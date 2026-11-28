@@ -420,6 +420,12 @@ details.info p{font-size:11px;color:var(--muted)}
 .radar-place-label{font:11px/1.3 system-ui;color:#153144;background:#f5fcffff;border:1px solid #79979f;border-radius:5px;box-shadow:0 1px 4px #0002;max-width:140px;white-space:normal}
 @media(max-width:1050px){.radar-layout{grid-template-columns:1fr}.radar-map-panel{position:static}#radar-cards{grid-template-columns:repeat(2,minmax(0,1fr))}#radar-map{height:330px}}
 @media(max-width:620px){#radar-cards{grid-template-columns:minmax(0,1fr)}#radar-map{height:285px}.radar-layout{gap:12px}}
+.place-preference{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:15px}.place-preference label{font-weight:650}.place-preference select{background:#102b3b;color:var(--text);border:1px solid #416576;border-radius:7px;padding:7px}.place-preference small{color:var(--muted);font-size:12px}
+.quick-weather{padding:14px;margin-bottom:16px}.quick-weather h2{font-size:16px;margin:0 0 10px}#quick-weather{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}#quick-weather small,#quick-weather strong{display:block}#quick-weather small{font-size:12px;color:var(--muted)}#quick-weather strong{font-size:15px;margin-top:4px}.quick-status{grid-column:1/-1;margin:0;font-size:13px}
+.model-options{font-size:13px;padding:8px;border:1px solid var(--border);border-radius:8px}.model-options label{margin-top:8px}
+.rain-outlook{padding:12px;margin-bottom:14px}.rain-outlook h3{font-size:14px;margin:0}#rain-timeline{display:flex;overflow-x:auto;gap:5px;padding:5px 0}.rain-hour{flex:1 0 62px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;min-width:0;padding:7px 4px;background:#102a3a;border-radius:7px}.rain-hour time{font-size:12px}.rain-hour strong{font-size:12px}.rain-hour small{font-size:11px;line-height:1.3;min-height:28px}.rain-meter{display:block;width:60%;background:#78cbdc;border-radius:3px}.rain-hour.missing{background:#1c2732;color:#b4bdc5}
+#radar-history-mode{display:inline-block;color:#ffcf8a;margin:8px 0}#radar-history-mode[hidden]{display:none}#radar-return-live{padding:6px 9px;border-radius:6px;border:1px solid #537687;background:#122e40;color:#eff7fb;font-size:13px}#radar .radar-source,#radar .radar-type,#radar-cards details{font-size:12px}
+@media(max-width:620px){#quick-weather{grid-template-columns:1fr}.place-preference small{font-size:12px}.radar-method-note,.radar-type-note{font-size:12px}}
 </style>
 <style>
 #live .station-comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:16px}
@@ -463,6 +469,7 @@ details.info p{font-size:11px;color:var(--muted)}
    <div id="data-message" class="banner" role="status"><strong>Kontrollin andmeid…</strong><p>Andmefaili laadimine ja värskuskontroll.</p></div>
 
    <section id="live" class="screen active" aria-label="Pärnu ilmajaamade mõõtmised">
+    <article class="panel quick-weather" aria-labelledby="quick-title"><h2 id="quick-title">Ilm praegu ja lähitundidel</h2><div id="quick-weather">Kontrollin ilmaandmeid…</div></article>
     <div class="station-comparison">
     <article class="panel live-panel">
      <div class="panel-title"><div><h3>TalTechi sadamajaama mõõtmised</h3><p id="live-time">Jaama mõõtmisaja kontroll on ootel…</p></div></div>
@@ -616,7 +623,7 @@ details.info p{font-size:11px;color:var(--muted)}
    <section id="forecast" class="screen okf-screen" aria-labelledby="okf-heading">
   <div class="section-header okf-header"><div><h2 id="okf-heading">🌤️ Ilmaprognoos</h2><p>Pärnu Ilmakeskuse prognoosivaade. Värsked mõõtmised ja mudeliprognoosid on eraldi.</p></div><div class="okf-choosers">
     <label>Asukoht<select id="okf-place" aria-label="Prognoosi asukoht"><option value="parnu">Pärnu</option><option value="haademeeste">Häädemeeste</option><option value="tostamaa">Tõstamaa</option><option value="sindi">Sindi</option></select></label>
-    <label>Mudel<select id="okf-model" aria-label="Ilmaprognoosi mudel"><option value="auto">Automaatne valik</option><option value="ecmwf_ifs025">ECMWF IFS</option><option value="icon_eu">DWD ICON-EU</option><option value="gfs_global">NOAA GFS</option><option value="metno_nordic">MET Nordic</option><option value="dmi_harmonie_arome_europe">DMI HARMONIE</option><option value="fmi_meps">FMI HARMONIE–MEPS</option></select></label>
+    <details class="model-options"><summary>Täpsemad valikud</summary><label>Mudel<select id="okf-model" aria-label="Ilmaprognoosi mudel"><option value="auto">Automaatne valik</option><option value="ecmwf_ifs025">ECMWF IFS</option><option value="icon_eu">DWD ICON-EU</option><option value="gfs_global">NOAA GFS</option><option value="metno_nordic">MET Nordic</option><option value="dmi_harmonie_arome_europe">DMI HARMONIE</option><option value="fmi_meps">FMI HARMONIE–MEPS</option></select></label></details>
   </div></div>
   <div class="okf-trust-line"><span id="okf-state">Andmete kontroll ootel</span><span id="okf-source">Mudelivalik ootel</span><span id="okf-updated">Aeg ootel</span></div>
 
@@ -708,10 +715,11 @@ details.info p{font-size:11px;color:var(--muted)}
    </section>
    <section id="radar" class="screen" aria-labelledby="radar-heading">
     <div class="section-header"><div><h2 id="radar-heading">Millal sadu algab?</h2><p>Radari lähihinnang ja ilmamudelite 24 tunni algusprognoos</p></div></div>
+    <article class="panel rain-outlook"><h3>Sadu järgmise 12 tunni jooksul</h3><p id="rain-timeline-source" class="fineprint">Kontrollin prognoosi…</p><div id="rain-timeline" tabindex="0" aria-label="Saju tunniprognoos, vajadusel keri horisontaalselt"></div></article>
     <div class="radar-layout">
     <div class="radar-outlooks"><div id="radar-cards" aria-live="polite"></div>
     <p class="fineprint radar-method-note">Radar: kuni 90 min. Mudelid: kuni 24 h. Sajuliik on mudelihinnang, mitte radari mõõtmine.</p></div>
-    <article class="panel radar-map-panel"><strong id="radar-time">Radarikaadri laadimine…</strong><div class="radar-history-box">
+    <article class="panel radar-map-panel"><strong id="radar-time">Radarikaadri laadimine…</strong><div><strong id="radar-history-mode" hidden></strong> <button id="radar-return-live" type="button" hidden>Tagasi viimasele kaadrile</button></div><div class="radar-history-box">
      <label for="radar-history" style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:650">🕒 Radarikaadrite ajalugu <span id="radar-history-time">Kaadrite laadimine…</span></label>
      <input id="radar-history" type="range" min="0" max="0" value="0" step="1" disabled aria-label="Vali varasem radarikaader" style="display:block;width:100%;margin:12px 0 4px;accent-color:var(--teal)">
      <div style="display:flex;justify-content:space-between;gap:10px;font-size:11px;color:var(--muted)"><span id="radar-history-start">Vanem kaader</span><span id="radar-history-end">Viimane kaader</span></div>
@@ -1652,6 +1660,7 @@ function show(){
  first.textContent=ok?'Avalik andmeedastus on ajakohane':'Avalik andmeedastus puudub või on aegunud';
  detail.textContent=ok?'Ilmamõõtmiste, mudelite ja teeilmajaamade värskus on eraldi kontrollitud.':'Ära tõlgenda puuduvaid või aegunud näite ohutute oludena. Vaata ametlikke allikaid.';
  renderLive();renderForecast();renderRoads();renderSources();renderFamilyExtras();renderMarine();
+ document.dispatchEvent(new Event('weather-data-updated'));
 }
 const sections=Object.keys(titles);
 const feedbackForm=$('feedback-form');
@@ -1673,7 +1682,8 @@ function selectSection(id,changeHash=true){
  if(!sections.includes(id))return;
  sections.forEach(n=>{$(n).classList.toggle('active',n===id);const b=document.querySelector('[data-section="'+n+'"]');b.classList.toggle('active',n===id);if(n===id)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
  put('page-title',titles[id]);
- if(changeHash&&location.hash!=='#'+id)history.replaceState(null,'','#'+id);
+ if(changeHash&&location.hash!=='#'+id)history.pushState(null,'','#'+id);
+ try{localStorage.setItem('parnu-view',id)}catch{}
  closeMenu();
 }
 function closeMenu(){
@@ -1684,7 +1694,8 @@ document.querySelectorAll('[data-goto]').forEach(b=>b.addEventListener('click',(
 $('menu-toggle').addEventListener('click',()=>{const open=$('sidebar').classList.toggle('open');$('drawer-scrim').classList.toggle('open',open);$('menu-toggle').setAttribute('aria-expanded',String(open))});
 $('drawer-scrim').addEventListener('click',closeMenu);
 document.addEventListener('keydown',event=>{if(event.key==='Escape')closeMenu()});
-window.addEventListener('hashchange',()=>{const section=location.hash.slice(1);selectSection(sections.includes(section)?section:'live',true)});
+function restoreSection(){const section=location.hash.slice(1);selectSection(sections.includes(section)?section:'live',false)}
+window.addEventListener('hashchange',restoreSection);window.addEventListener('popstate',restoreSection);
 $('okf-place').addEventListener('change',renderForecast);
 $('okf-model').addEventListener('change',renderForecast);
 $('okf-hours').addEventListener('change',renderForecast);
@@ -1709,13 +1720,16 @@ const phoneForecast=window.matchMedia('(max-width:760px)');
 function positionHourly(){if(phoneForecast.matches){document.querySelector('.okf-trust-line').after(hourCard)}else{hourAnchor.after(hourCard)}}
 positionHourly();phoneForecast.addEventListener('change',positionHourly);
 const originalHash=location.hash.slice(1);
-selectSection(sections.includes(originalHash)?originalHash:'live',!sections.includes(originalHash));
+let preferredView='live';try{const saved=localStorage.getItem('parnu-view');if(sections.includes(saved))preferredView=saved}catch{}
+const initialView=sections.includes(originalHash)?originalHash:preferredView;
+selectSection(initialView,false);if(!sections.includes(originalHash))history.replaceState(null,'','#'+initialView);
 function updateOnline(){ $('offline-banner').hidden=navigator.onLine!==false }
 window.addEventListener('online',updateOnline);window.addEventListener('offline',updateOnline);updateOnline();
 tickClock();load();loadRivers();loadMarine();
 setInterval(tickClock,60000);setInterval(()=>{if(!document.hidden)load()},120000);setInterval(show,60000);setInterval(()=>{if(!document.hidden)loadRivers()},600000);setInterval(()=>{if(!document.hidden)loadMarine()},300000);
 </script>
 <script src="./precip-start.js?v=20261128-compact-type"></script>
-<script src="./radar.js?v=20261128-compact-type"></script>
+<script src="./weather-ux.js?v=20261129"></script>
+<script src="./radar.js?v=20261129-ux"></script>
 </body>
 </html>

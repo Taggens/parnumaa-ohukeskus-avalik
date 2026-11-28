@@ -29,3 +29,9 @@ s.weather.places.parnu.models.forEach(m=>m.hours[0].weather_code=null);assert.eq
 s.weather.places.parnu.models[0].hours[0].weather_code=71;s.published_at_utc=iso(now-1801);assert.equal(precipType(s,'Pärnu linn',now,first,now).known,0);
 assert.equal(precipType(state([model('icon_eu',null)]),'Pärnu linn',now,first,now).known,0);
 console.log('PASS: precipitation type mapping, missing/stale codes, model disagreement and dry hours');
+let hours=ctx.PrecipStart.hourlyTimeline(model('icon_eu',2),now);assert.equal(hours.length,12);assert.equal(hours[0].t,first);assert.equal(hours[0].precip,0);assert.equal(hours[2].precip,.2);
+let broken=model('icon_eu',2);broken.hours.splice(1,1);hours=ctx.PrecipStart.hourlyTimeline(broken,now);assert.equal(hours[1].precip,null);assert.equal(hours[2].precip,.2);
+broken.hours.push(broken.hours[0]);assert.equal(ctx.PrecipStart.hourlyTimeline(broken,now)[0].precip,null);
+broken.hours[1].precip=NaN;assert.equal(ctx.PrecipStart.hourlyTimeline(broken,now)[2].precip,null);
+assert.ok(ctx.PrecipStart.hourlyTimeline(null,now).every(h=>h.precip===null));
+console.log('PASS: 12-hour timeline preserves hourly positions and distinguishes zero, missing, duplicate and invalid data');

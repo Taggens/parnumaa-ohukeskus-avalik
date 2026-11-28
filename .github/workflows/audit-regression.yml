@@ -6,6 +6,7 @@ on:
       - 'docs/index.html'
       - 'docs/radar.js'
       - 'docs/precip-start.js'
+      - 'docs/weather-ux.js'
       - 'scripts/test_precip_start.mjs'
       - 'scripts/test_public_frontend.mjs'
       - 'scripts/test_audit_backend.py'

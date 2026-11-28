@@ -64,5 +64,14 @@
   return {kind:complete?'no_start':'unavailable',source:complete?'Mudelihinnang · järgmised 24 h':null,reason,
    note:complete?`${complete} täielikus mudeliprognoosis ei leitud järgmise 24 h jooksul vähemalt 0,1 mm sajutunni algust. Nõrgem või uus tekkiv sadu on siiski võimalik.`:'Mudeliprognoosi tunnid puuduvad või on puudulikud; algusaega ei saa hinnata.'};
  }
- globalThis.PrecipStart={estimate,precipType,codeType};
+ function hourlyTimeline(model,now=Date.now()/1000){
+  const first=Math.floor(now/3600)*3600+3600;
+  return Array.from({length:12},(_,i)=>{
+   const t=first+i*3600,rows=(Array.isArray(model?.hours)?model.hours:[]).filter(h=>h?.t===t);
+   const h=rows.length===1?rows[0]:null;
+   const precip=typeof h?.precip==='number'&&Number.isFinite(h.precip)&&h.precip>=0&&h.precip<=400?h.precip:null;
+   return {t,precip,type:precip!==null&&precip>=0.1?codeType(h.weather_code):null};
+  });
+ }
+ globalThis.PrecipStart={estimate,precipType,codeType,hourlyTimeline};
 })();

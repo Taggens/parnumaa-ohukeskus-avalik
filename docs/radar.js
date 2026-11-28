@@ -25,12 +25,16 @@
   let index=frames.findIndex(x=>x.frame===selectedFrame);
   if(index<0){index=frames.length-1;selectedFrame=frames[index].frame;}
   slider.max=String(frames.length-1);slider.value=String(index);slider.disabled=frames.length<2;
+  const historical=index!==frames.length-1;
+  document.getElementById('radar-history-mode').hidden=!historical;
+  document.getElementById('radar-history-mode').textContent=historical?'AJALUGU · '+clock(selectedFrame):'';
+  document.getElementById('radar-return-live').hidden=!historical;
   document.getElementById('radar-history-start').textContent=clock(frames[0].frame);
   document.getElementById('radar-history-end').textContent=clock(frames[frames.length-1].frame);
   document.getElementById('radar-history-time').textContent=clock(selectedFrame)+(index===frames.length-1?' · viimane kaader':' · ajalugu');
   document.getElementById('radar-history-note').textContent=frames.length<2
    ?'Ajalugu koguneb automaatselt järgnevate radarikaadritega.'
-   :'Sirvi tegelikke KAIA radarikaadreid. Valitud kaader ei ole prognoos'+(index===frames.length-1?'.':' ega praeguse hetke mõõtmine.');
+   :'Sirvi tegelikke KAIA radarikaadreid.'+(historical?' Kõrval olevad prognoosid ja sajuliigisildid käivad praeguse aja kohta.':' Viimane kaader ei ole prognoos.');
  }
  function drawMap(){
   if(!window.L||!section.classList.contains('active'))return;
@@ -76,10 +80,11 @@
    const type=typeFor(name,outlook,now);
    const time=s=>new Intl.DateTimeFormat('et-EE',{timeZone:'Europe/Tallinn',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}).format(s*1000);
    let value=outlook.kind==='ongoing'?'Sadu võib olla juba alanud':outlook.kind==='no_start'?'Algust järgmise 24 h jooksul ei prognoosita':'Algusaega ei saa praegu hinnata';
-   if(outlook.kind==='radar'||outlook.kind==='model')value='Algus: '+(outlook.start<=now?(outlook.kind==='model'?'praegune tund':'praegusest hetkest'):time(outlook.start))+' – '+time(outlook.end);
+   if(outlook.kind==='radar'||outlook.kind==='model')value='Võimalik algus: '+(outlook.start<=now?(outlook.kind==='model'?'praegune tund':'praegusest hetkest'):time(outlook.start))+' – '+time(outlook.end);
    const card=document.createElement('article');card.className='panel';
    const source=outlook.kind==='model'?'Mudel · '+outlook.supporting+'/'+outlook.models+' mudelit'+(outlook.supporting<outlook.models/2?' · vähene kooskõla':''):outlook.source;
    for(const [tag,txt] of [['h3',name],['strong',value],['p',outlook.source?source:'Prognoos puudub']]){const el=document.createElement(tag);if(tag==='p')el.className='radar-source';el.textContent=txt;card.append(el);}
+   if(outlook.kind==='model'&&outlook.end-outlook.start>3*3600){const note=document.createElement('p');note.className='radar-source';note.textContent='Mudelite ajastus erineb';card.append(note);}
    if(['radar','model','ongoing'].includes(outlook.kind)){
     const badge=document.createElement('span');badge.className='radar-type';badge.textContent='Sajuliik (mudel): '+type.label;card.append(badge);
    }
@@ -99,6 +104,7 @@
   try{const r=await fetch('./data/radar.json',{cache:'no-store',credentials:'omit',signal:controller.signal});if(r.ok){const j=await r.json();if(Number.isFinite(j.frame)){
     const followLatest=selectedFrame===null||selectedFrame===data?.frame;
     data=j;
+    document.dispatchEvent(new CustomEvent('radar-data-updated',{detail:j}));
     if(followLatest)selectedFrame=j.frame;
    }}}catch{}finally{clearTimeout(timeout);loading=false;render();}
  }
@@ -109,6 +115,8 @@
   renderHistory();drawMap();
  });
  new MutationObserver(refresh).observe(section,{attributes:true,attributeFilter:['class']});
+ document.getElementById('radar-return-live').addEventListener('click',()=>{const frames=history();selectedFrame=frames.at(-1)?.frame??null;render();});
+ document.addEventListener('weather-data-updated',()=>{if(section.classList.contains('active'))render();});
  document.addEventListener('visibilitychange',refresh);
  document.getElementById('refresh').addEventListener('click',()=>{lastFetch=0;refresh();});
  setInterval(refresh,30000);refresh();
