@@ -404,6 +404,22 @@ details.info p{font-size:11px;color:var(--muted)}
  #roads .panel-title{flex-wrap:wrap}
  #roads .station-search{flex:1 1 100%;width:100%}
 }
+/* Radar map and compact onset list share the desktop viewport. */
+.radar-layout{display:grid;grid-template-columns:minmax(290px,.85fr) minmax(0,1.15fr);gap:18px;align-items:start}
+.radar-layout>*{min-width:0}
+#radar-cards{display:grid;gap:8px}
+#radar-cards .panel{padding:10px 12px;border-radius:11px;margin:0;min-height:0}
+#radar-cards h3{font-size:13px;line-height:1.3;margin:0 0 3px}
+#radar-cards strong{display:block;font-size:14px;line-height:1.35}
+#radar-cards .radar-source{font-size:11px;line-height:1.35;color:var(--muted);margin:3px 0}
+#radar-cards .radar-type{display:inline-block;font-size:11px;line-height:1.35;padding:1px 7px;border:1px solid #36586b;border-radius:6px;color:#bfe9e5;margin:0 0 2px}
+#radar-cards details{font-size:11px;line-height:1.35}#radar-cards details p{margin:6px 0}
+.radar-map-panel{padding:14px;position:sticky;top:12px}.radar-history-box{margin:10px 0;padding:9px 11px;border-radius:9px;background:var(--surface2)}
+#radar-map{height:370px;border-radius:10px;background:#dae4eb;isolation:isolate}
+.radar-method-note,.radar-type-note{font-size:11px;line-height:1.5;margin:9px 0}
+.radar-place-label{font:11px/1.3 system-ui;color:#153144;background:#f5fcffff;border:1px solid #79979f;border-radius:5px;box-shadow:0 1px 4px #0002;max-width:140px;white-space:normal}
+@media(max-width:1050px){.radar-layout{grid-template-columns:1fr}.radar-map-panel{position:static}#radar-cards{grid-template-columns:repeat(2,minmax(0,1fr))}#radar-map{height:330px}}
+@media(max-width:620px){#radar-cards{grid-template-columns:minmax(0,1fr)}#radar-map{height:285px}.radar-layout{gap:12px}}
 </style>
 <style>
 #live .station-comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:16px}
@@ -692,16 +708,19 @@ details.info p{font-size:11px;color:var(--muted)}
    </section>
    <section id="radar" class="screen" aria-labelledby="radar-heading">
     <div class="section-header"><div><h2 id="radar-heading">Millal sadu algab?</h2><p>Radari lähihinnang ja ilmamudelite 24 tunni algusprognoos</p></div></div>
-    <div id="radar-cards" class="rivers-grid" aria-live="polite"></div>
-    <p class="fineprint">Läheneva sajuala korral hindame algust radarist kuni 90 min ette. Muul juhul näitame eraldi tähistatud mudelite algusvahemikku. Prognoos hõlmab vihma, lörtsi ja lund vee-ekvivalendina; kellaaeg on hinnanguline.</p>
-    <article class="panel"><strong id="radar-time">Radarikaadri laadimine…</strong><div class="panel" style="margin:12px 0;padding:12px 14px;background:var(--surface2)">
+    <div class="radar-layout">
+    <div class="radar-outlooks"><div id="radar-cards" aria-live="polite"></div>
+    <p class="fineprint radar-method-note">Radar: kuni 90 min. Mudelid: kuni 24 h. Sajuliik on mudelihinnang, mitte radari mõõtmine.</p></div>
+    <article class="panel radar-map-panel"><strong id="radar-time">Radarikaadri laadimine…</strong><div class="radar-history-box">
      <label for="radar-history" style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:650">🕒 Radarikaadrite ajalugu <span id="radar-history-time">Kaadrite laadimine…</span></label>
      <input id="radar-history" type="range" min="0" max="0" value="0" step="1" disabled aria-label="Vali varasem radarikaader" style="display:block;width:100%;margin:12px 0 4px;accent-color:var(--teal)">
      <div style="display:flex;justify-content:space-between;gap:10px;font-size:11px;color:var(--muted)"><span id="radar-history-start">Vanem kaader</span><span id="radar-history-end">Viimane kaader</span></div>
      <p id="radar-history-note" class="fineprint" style="margin:7px 0 0">Ajalugu näitab ainult päriselt avaldatud radarikaadreid.</p>
     </div>
-    <div id="radar-map" aria-label="Pärnumaa sajuradari kaart" style="height:clamp(285px,48vh,480px);border-radius:12px;background:#dae4eb;isolation:isolate"></div>
+    <div id="radar-map" aria-label="Pärnumaa sajuradari kaart"></div>
+    <p class="fineprint radar-type-note">Kaardi asukohasildil on sajuliigi mudeliprognoos. Radari värv näitab ainult intensiivsust.</p>
     <div class="radar-scale"><strong>Saju intensiivsus (mm/h)</strong><div><span style="--rate:#8eddf3">0,05</span><span style="--rate:#55bbf0">0,1</span><span style="--rate:#3493da">0,3</span><span style="--rate:#1e6cc7">0,5</span><span style="--rate:#26a68b">1</span><span style="--rate:#4bbc56">2</span><span style="--rate:#e3d43d">4</span><span style="--rate:#fd9c30">8</span><span style="--rate:#ec413d">16</span><span style="--rate:#b839ab">50+</span></div></div></article>
+    </div>
    </section>
    <section id="rivers" class="screen" aria-labelledby="rivers-heading">
     <div class="section-header"><div><h2 id="rivers-heading">🌊 Pärnumaa jõeseire</h2><p>Viimati avaldatud ametliku XML-voo jõenäidud ja ajaloolised tunnikeskmised.</p></div><span class="kicker">KESKKONNAAGENTUUR</span></div>
@@ -1696,7 +1715,7 @@ window.addEventListener('online',updateOnline);window.addEventListener('offline'
 tickClock();load();loadRivers();loadMarine();
 setInterval(tickClock,60000);setInterval(()=>{if(!document.hidden)load()},120000);setInterval(show,60000);setInterval(()=>{if(!document.hidden)loadRivers()},600000);setInterval(()=>{if(!document.hidden)loadMarine()},300000);
 </script>
-<script src="./precip-start.js?v=20261128-onset"></script>
-<script src="./radar.js?v=20261128-onset"></script>
+<script src="./precip-start.js?v=20261128-compact-type"></script>
+<script src="./radar.js?v=20261128-compact-type"></script>
 </body>
 </html>

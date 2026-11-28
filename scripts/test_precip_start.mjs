@@ -19,3 +19,13 @@ s=state([model('fmi_meps',2)]);s.weather.places.parnu.models[0].run_utc=iso(now-
 assert.equal(estimate(moving,null,'Pärnu linn',now+2000).kind,'unavailable');
 assert.equal(estimate({...moving,targets:[{...moving.targets[0],eta_window_end_utc:NaN}]},null,'Pärnu linn',now).kind,'unavailable');
 console.log('PASS: 13 onset scenarios: radar precedence, model fallback/time windows, ongoing echo, no onset, stale/future-invalid/missing/duplicate data, expired ETA');
+const {precipType,codeType}=ctx.PrecipStart;
+for(const [code,type] of [[61,'Vihm'],[51,'Uduvihm'],[71,'Lumi'],[68,'Lörts / segasadu'],[66,'Jäätuv sadu'],[95,'Äikesesadu'],[3,null],[null,null]])assert.equal(codeType(code),type);
+s=state([model('icon_eu',0)]);s.weather.places.parnu.models[0].hours[0].weather_code=71;
+assert.equal(precipType(s,'Pärnu linn',now,first,now).label,'Lumi');
+s.weather.places.parnu.models.push(model('gfs_global',0));s.weather.places.parnu.models[1].hours[0].weather_code=61;
+r=precipType(s,'Pärnu rand',now,first,now);assert.equal(r.mixed,true);assert.match(r.label,/Lumi või Vihm/);assert.equal(r.known,2);
+s.weather.places.parnu.models.forEach(m=>m.hours[0].weather_code=null);assert.equal(precipType(s,'Pärnu linn',now,first,now).label,'Liik teadmata');
+s.weather.places.parnu.models[0].hours[0].weather_code=71;s.published_at_utc=iso(now-1801);assert.equal(precipType(s,'Pärnu linn',now,first,now).known,0);
+assert.equal(precipType(state([model('icon_eu',null)]),'Pärnu linn',now,first,now).known,0);
+console.log('PASS: precipitation type mapping, missing/stale codes, model disagreement and dry hours');

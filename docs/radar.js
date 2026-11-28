@@ -4,6 +4,10 @@
  const points={'Pärnu linn':[58.3859,24.4971],'Pärnu rand':[58.3765,24.4845],'Häädemeeste':[58.0825,24.495],'Tõstamaa':[58.3339,23.9921],'Sindi':[58.399,24.655]};
  const clock=s=>new Intl.DateTimeFormat('et-EE',{timeZone:'Europe/Tallinn',hour:'2-digit',minute:'2-digit'}).format(s*1000);
  let map,layer,data,lastImage,loading=false,lastFetch=0,mapLoading=false,selectedFrame=null;
+ const markers=new Map();
+ function typeFor(name,outlook,now){
+  return globalThis.PrecipStart.precipType(typeof state==='object'?state:null,name,outlook.start??now,outlook.end??now+3600,now);
+ }
  function history(){
   const rows=Array.isArray(data?.history)?data.history:[];
   const valid=rows.filter(x=>x&&Number.isFinite(x.frame)&&typeof x.image==='string'&&x.image.length>0);
@@ -33,9 +37,17 @@
   if(!map){
    map=L.map('radar-map',{scrollWheelZoom:false}).setView([58.32,24.36],8);
    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
-   for(const [name,pos] of Object.entries(points))L.circleMarker(pos,{radius:5,color:'#173957',fillColor:'#fff',fillOpacity:1}).bindTooltip(name).addTo(map);
+   for(const [name,pos] of Object.entries(points)){
+    const marker=L.circleMarker(pos,{radius:5,color:'#173957',fillColor:'#fff',fillOpacity:1}).bindTooltip(document.createElement('span'),{permanent:name!=='Pärnu rand',direction:name==='Sindi'?'right':name==='Pärnu linn'?'bottom':name==='Tõstamaa'?'left':'top',className:'radar-place-label'}).addTo(map);
+    markers.set(name,marker);
+   }
   }
   map.invalidateSize();
+  const now=Date.now()/1000;
+  for(const [name,marker] of markers){
+   const outlook=globalThis.PrecipStart.estimate(data,typeof state==='object'?state:null,name,now),type=typeFor(name,outlook,now),label=document.createElement('span');
+   const title=document.createElement('b'),kind=document.createElement('small');title.textContent=name;kind.textContent=outlook.kind==='no_start'?'Saju algust ei leitud':type.label+' (mudel)';label.append(title,document.createElement('br'),kind);marker.setTooltipContent(label);
+  }
   const frames=history(),selected=frames.find(x=>x.frame===selectedFrame)||frames[frames.length-1];
   if(lastImage===selected?.frame)return;
   if(layer){layer.remove();layer=null;}
@@ -61,12 +73,16 @@
   panel.replaceChildren();
   for(const name of Object.keys(points)){
    const outlook=globalThis.PrecipStart.estimate(data,typeof state==='object'?state:null,name,now);
+   const type=typeFor(name,outlook,now);
    const time=s=>new Intl.DateTimeFormat('et-EE',{timeZone:'Europe/Tallinn',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}).format(s*1000);
    let value=outlook.kind==='ongoing'?'Sadu võib olla juba alanud':outlook.kind==='no_start'?'Algust järgmise 24 h jooksul ei prognoosita':'Algusaega ei saa praegu hinnata';
-   if(outlook.kind==='radar'||outlook.kind==='model')value='Hinnanguline algus '+(outlook.start<=now?(outlook.kind==='model'?'praegune tund':'praegusest hetkest'):time(outlook.start))+' – '+time(outlook.end);
+   if(outlook.kind==='radar'||outlook.kind==='model')value='Algus: '+(outlook.start<=now?(outlook.kind==='model'?'praegune tund':'praegusest hetkest'):time(outlook.start))+' – '+time(outlook.end);
    const card=document.createElement('article');card.className='panel';
-   const source=outlook.source+(outlook.kind==='model'?' · '+outlook.supporting+'/'+outlook.models+' mudelit'+(outlook.supporting<outlook.models/2?' · vähene kooskõla':''):'');
-   for(const [tag,txt] of [['h3',name],['strong',value],['p',outlook.source?source:'Prognoos puudub']]){const el=document.createElement(tag);el.textContent=txt;card.append(el);}
+   const source=outlook.kind==='model'?'Mudel · '+outlook.supporting+'/'+outlook.models+' mudelit'+(outlook.supporting<outlook.models/2?' · vähene kooskõla':''):outlook.source;
+   for(const [tag,txt] of [['h3',name],['strong',value],['p',outlook.source?source:'Prognoos puudub']]){const el=document.createElement(tag);if(tag==='p')el.className='radar-source';el.textContent=txt;card.append(el);}
+   if(['radar','model','ongoing'].includes(outlook.kind)){
+    const badge=document.createElement('span');badge.className='radar-type';badge.textContent='Sajuliik (mudel): '+type.label;card.append(badge);
+   }
    const explanation=document.createElement('details'),summary=document.createElement('summary');summary.textContent='Hinnangu selgitus';explanation.append(summary);
    for(const txt of [outlook.note,outlook.reason||'Värske KAIA radar · kaader '+clock(f)]){const p=document.createElement('p');p.textContent=txt;explanation.append(p);}
    card.append(explanation);
@@ -97,3 +113,4 @@
  document.getElementById('refresh').addEventListener('click',()=>{lastFetch=0;refresh();});
  setInterval(refresh,30000);refresh();
 })();
+

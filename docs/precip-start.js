@@ -4,6 +4,30 @@
  const ids=['icon_eu','gfs_global','ecmwf_ifs025','metno_nordic','dmi_harmonie_arome_europe','fmi_meps'];
  const seconds=x=>typeof x==='string'?Date.parse(x)/1000:NaN;
  const fresh=(x,limit,now)=>Number.isFinite(x)&&now-x>=-300&&now-x<=limit;
+ function codeType(code){
+  if(!Number.isInteger(code))return null;
+  if([51,53,55].includes(code))return 'Uduvihm';
+  if([56,57,66,67].includes(code))return 'Jäätuv sadu';
+  if([61,63,65,80,81,82].includes(code))return 'Vihm';
+  if([68,69].includes(code))return 'Lörts / segasadu';
+  if([71,73,75,77,85,86].includes(code))return 'Lumi';
+  if([95,96,99].includes(code))return 'Äikesesadu';
+  return null;
+ }
+ function precipType(state,name,start,end,now=Date.now()/1000){
+  if(state?.schema!==1||!fresh(seconds(state.published_at_utc),1800,now))return {label:'Liik teadmata',known:0};
+  const types=new Set(),seen=new Set();let known=0;
+  const candidates=state.weather?.places?.[places[name]]?.models;
+  for(const m of Array.isArray(candidates)?candidates:[]){
+   if(!ids.includes(m?.id)||seen.has(m.id)||!fresh(seconds(m.source_received_at_utc),m.id==='fmi_meps'?12600:14400,now))continue;
+   if(m.id==='fmi_meps'&&!fresh(seconds(m.run_utc),32400,now))continue;
+   seen.add(m.id);
+   const row=(Array.isArray(m.hours)?m.hours:[]).filter(h=>h&&Number.isFinite(h.t)&&h.t>start&&h.t-3600<end&&typeof h.precip==='number'&&h.precip>=0.1&&h.precip<=400).sort((a,b)=>a.t-b.t)[0];
+   const type=codeType(row?.weather_code);
+   if(type){types.add(type);known++;}
+  }
+  return {label:types.size?[...types].sort().join(' või '):'Liik teadmata',known,mixed:types.size>1};
+ }
  function estimate(radar,state,name,now=Date.now()/1000){
   const f=radar?.frame,t=radar?.targets?.find(x=>x.name===name);
   const radarFresh=fresh(f,900,now);
@@ -40,5 +64,5 @@
   return {kind:complete?'no_start':'unavailable',source:complete?'Mudelihinnang · järgmised 24 h':null,reason,
    note:complete?`${complete} täielikus mudeliprognoosis ei leitud järgmise 24 h jooksul vähemalt 0,1 mm sajutunni algust. Nõrgem või uus tekkiv sadu on siiski võimalik.`:'Mudeliprognoosi tunnid puuduvad või on puudulikud; algusaega ei saa hinnata.'};
  }
- globalThis.PrecipStart={estimate};
+ globalThis.PrecipStart={estimate,precipType,codeType};
 })();
