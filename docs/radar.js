@@ -65,7 +65,11 @@
    let value=outlook.kind==='ongoing'?'Sadu võib olla juba alanud':outlook.kind==='no_start'?'Algust järgmise 24 h jooksul ei prognoosita':'Algusaega ei saa praegu hinnata';
    if(outlook.kind==='radar'||outlook.kind==='model')value='Hinnanguline algus '+(outlook.start<=now?(outlook.kind==='model'?'praegune tund':'praegusest hetkest'):time(outlook.start))+' – '+time(outlook.end);
    const card=document.createElement('article');card.className='panel';
-   for(const [tag,txt] of [['h3',name],['strong',value],['p',outlook.source||'Prognoos puudub'],['p',outlook.note],['small',outlook.reason||'Värske KAIA radar · kaader '+clock(f)]]){const el=document.createElement(tag);el.textContent=txt;card.append(el);}
+   const source=outlook.source+(outlook.kind==='model'?' · '+outlook.supporting+'/'+outlook.models+' mudelit'+(outlook.supporting<outlook.models/2?' · vähene kooskõla':''):'');
+   for(const [tag,txt] of [['h3',name],['strong',value],['p',outlook.source?source:'Prognoos puudub']]){const el=document.createElement(tag);el.textContent=txt;card.append(el);}
+   const explanation=document.createElement('details'),summary=document.createElement('summary');summary.textContent='Hinnangu selgitus';explanation.append(summary);
+   for(const txt of [outlook.note,outlook.reason||'Värske KAIA radar · kaader '+clock(f)]){const p=document.createElement('p');p.textContent=txt;explanation.append(p);}
+   card.append(explanation);
    panel.append(card);
   }
   drawMap();
@@ -93,4 +97,3 @@
  document.getElementById('refresh').addEventListener('click',()=>{lastFetch=0;refresh();});
  setInterval(refresh,30000);refresh();
 })();
-
