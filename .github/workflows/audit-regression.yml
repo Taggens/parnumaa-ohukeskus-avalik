@@ -5,6 +5,8 @@ on:
     paths:
       - 'docs/index.html'
       - 'docs/radar.js'
+      - 'docs/precip-start.js'
+      - 'scripts/test_precip_start.mjs'
       - 'scripts/test_public_frontend.mjs'
       - 'scripts/test_audit_backend.py'
       - 'scripts/update_public_radar.py'
@@ -31,6 +33,7 @@ jobs:
           node-version: '24'
       - run: python -m pip install numpy h5py Pillow pyproj
       - run: node scripts/test_public_frontend.mjs
+      - run: node scripts/test_precip_start.mjs
       - run: python scripts/test_audit_backend.py
       - run: python scripts/update_marine.py --selftest
       - run: python scripts/update_rivers.py --selftest

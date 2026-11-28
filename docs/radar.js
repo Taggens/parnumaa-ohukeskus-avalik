@@ -60,23 +60,12 @@
   renderHistory();
   panel.replaceChildren();
   for(const name of Object.keys(points)){
-   const t=data?.targets?.find(x=>x.name===name);
-   const here=fresh&&(t?.status==='radarikaja kohal'||data?.observations?.some(x=>x.name===name&&x.echo_detected===true));
-   let value='',detail='';
-   if(here){value='Kell '+clock(f)+' oli läheduses radarikaja';detail='Kaja tuvastati umbes 6 km raadiuses.';}
-   else if(fresh&&data.motion&&t?.status==='võimalik saabumine'&&t.eta_window_start_utc>=f&&t.eta_window_start_utc<=t.eta_from_frame_utc&&t.eta_from_frame_utc<=t.eta_window_end_utc&&t.eta_window_end_utc<=f+5400&&now<=t.eta_window_end_utc){
-    value=now>=t.eta_window_start_utc?'Võimalik saabumine kuni '+clock(t.eta_window_end_utc):clock(t.eta_window_start_utc)+'–'+clock(t.eta_window_end_utc);
-    detail='Radarikaja hinnanguline saabumisvahemik.';
-   }else if(!fresh){
-    value='Värske radarikaader puudub';
-    detail=Number.isFinite(f)?'Viimase kaadri aeg '+clock(f)+'. Praegust sadu ei saa hinnata.':'Kaadri mõõtmisaeg puudub.';
-   }else{
-    const observed=data.observations?.find(x=>x.name===name);
-    value=observed?.echo_detected===false?'Läheduses radarikaja ei tuvastatud':'Kohalik kajavaatlus puudub';
-    detail='Viimane kaader '+clock(f)+' · '+(observed?.echo_detected===false?'umbes 6 km raadiuses. ':'')+'Saabumisaeg on kinnitamata.';
-   }
+   const outlook=globalThis.PrecipStart.estimate(data,typeof state==='object'?state:null,name,now);
+   const time=s=>new Intl.DateTimeFormat('et-EE',{timeZone:'Europe/Tallinn',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}).format(s*1000);
+   let value=outlook.kind==='ongoing'?'Sadu võib olla juba alanud':outlook.kind==='no_start'?'Algust järgmise 24 h jooksul ei prognoosita':'Algusaega ei saa praegu hinnata';
+   if(outlook.kind==='radar'||outlook.kind==='model')value='Hinnanguline algus '+(outlook.start<=now?(outlook.kind==='model'?'praegune tund':'praegusest hetkest'):time(outlook.start))+' – '+time(outlook.end);
    const card=document.createElement('article');card.className='panel';
-   for(const [tag,txt] of [['h3',name],['strong',value],['p',detail]]){const el=document.createElement(tag);el.textContent=txt;card.append(el);}
+   for(const [tag,txt] of [['h3',name],['strong',value],['p',outlook.source||'Prognoos puudub'],['p',outlook.note],['small',outlook.reason||'Värske KAIA radar · kaader '+clock(f)]]){const el=document.createElement(tag);el.textContent=txt;card.append(el);}
    panel.append(card);
   }
   drawMap();

@@ -691,7 +691,9 @@ details.info p{font-size:11px;color:var(--muted)}
     </article>
    </section>
    <section id="radar" class="screen" aria-labelledby="radar-heading">
-    <div class="section-header"><div><h2 id="radar-heading">Pärnumaa sajuradar</h2><p>Keskkonnaagentuuri KAIA radarikomposiit</p></div></div>
+    <div class="section-header"><div><h2 id="radar-heading">Millal sadu algab?</h2><p>Radari lähihinnang ja ilmamudelite 24 tunni algusprognoos</p></div></div>
+    <div id="radar-cards" class="rivers-grid" aria-live="polite"></div>
+    <p class="fineprint">Läheneva sajuala korral hindame algust radarist kuni 90 min ette. Muul juhul näitame eraldi tähistatud mudelite algusvahemikku. Prognoos hõlmab vihma, lörtsi ja lund vee-ekvivalendina; kellaaeg on hinnanguline.</p>
     <article class="panel"><strong id="radar-time">Radarikaadri laadimine…</strong><div class="panel" style="margin:12px 0;padding:12px 14px;background:var(--surface2)">
      <label for="radar-history" style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:650">🕒 Radarikaadrite ajalugu <span id="radar-history-time">Kaadrite laadimine…</span></label>
      <input id="radar-history" type="range" min="0" max="0" value="0" step="1" disabled aria-label="Vali varasem radarikaader" style="display:block;width:100%;margin:12px 0 4px;accent-color:var(--teal)">
@@ -700,8 +702,6 @@ details.info p{font-size:11px;color:var(--muted)}
     </div>
     <div id="radar-map" aria-label="Pärnumaa sajuradari kaart" style="height:clamp(285px,48vh,480px);border-radius:12px;background:#dae4eb;isolation:isolate"></div>
     <div class="radar-scale"><strong>Saju intensiivsus (mm/h)</strong><div><span style="--rate:#8eddf3">0,05</span><span style="--rate:#55bbf0">0,1</span><span style="--rate:#3493da">0,3</span><span style="--rate:#1e6cc7">0,5</span><span style="--rate:#26a68b">1</span><span style="--rate:#4bbc56">2</span><span style="--rate:#e3d43d">4</span><span style="--rate:#fd9c30">8</span><span style="--rate:#ec413d">16</span><span style="--rate:#b839ab">50+</span></div></div></article>
-    <h3>Radarikaja saabumishinnang</h3><div id="radar-cards" class="rivers-grid"></div>
-    <p class="fineprint">Hinnang ulatub kuni 90 minuti kaugusele. Radar mõõdab sadu kõrgemal atmosfääris. Maapinnale jõudmise aeg võib erineda.</p>
    </section>
    <section id="rivers" class="screen" aria-labelledby="rivers-heading">
     <div class="section-header"><div><h2 id="rivers-heading">🌊 Pärnumaa jõeseire</h2><p>Viimati avaldatud ametliku XML-voo jõenäidud ja ajaloolised tunnikeskmised.</p></div><span class="kicker">KESKKONNAAGENTUUR</span></div>
@@ -1696,6 +1696,7 @@ window.addEventListener('online',updateOnline);window.addEventListener('offline'
 tickClock();load();loadRivers();loadMarine();
 setInterval(tickClock,60000);setInterval(()=>{if(!document.hidden)load()},120000);setInterval(show,60000);setInterval(()=>{if(!document.hidden)loadRivers()},600000);setInterval(()=>{if(!document.hidden)loadMarine()},300000);
 </script>
-<script src="./radar.js?v=20261127-freshness"></script>
+<script src="./precip-start.js?v=20261128-onset"></script>
+<script src="./radar.js?v=20261128-onset"></script>
 </body>
 </html>
