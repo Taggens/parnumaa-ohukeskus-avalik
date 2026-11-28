@@ -257,7 +257,12 @@ def _denoise(mask):
 
 
 def _best_shift(before,after,max_shift=SHIFT_MAX):
-    """Find best binary-mask translation. Report overlap and improvement vs no shift."""
+    """Find a translation and a spatially separate competing hypothesis.
+
+    Adjacent pixels describe the same resolution-limited peak. A second peak
+    more than 2.2 cells away can describe a different direction, however, and
+    must not be hidden by choosing the first equally good scanning position.
+    """
     if min(len(before),len(after))<45:
         return None
     a=list(before)
@@ -267,16 +272,23 @@ def _best_shift(before,after,max_shift=SHIFT_MAX):
     baseline=sum((x,y) in after for x,y in a)/len(a)
     best=(-1,None,None)
     second=(-1,None,None)
+    candidates=[]
     for dy in range(-max_shift,max_shift+1):
         for dx in range(-max_shift,max_shift+1):
             overlap=sum((x+dx,y+dy) in after for x,y in a)/len(a)
             candidate=(overlap,dx,dy)
+            candidates.append(candidate)
             if overlap>best[0]:
                 second=best;best=candidate
             elif overlap>second[0]:second=candidate
+    alternative=max((row for row in candidates
+                     if math.hypot(row[1]-best[1],row[2]-best[2])>2.2),
+                    default=(-1,None,None))
     return {'dx':best[1],'dy':best[2], 'overlap':best[0],
             'baseline':baseline,'gain':best[0]-baseline,
-            'runner_up':second[0], 'counts':[len(before),len(after)]}
+            'runner_up':second[0], 'alternative_overlap':alternative[0],
+            'uniqueness_margin':best[0]-alternative[0],
+            'counts':[len(before),len(after)]}
 
 
 def estimate_mask_motion(masks:list[set], stamps:list[int], now=None):
@@ -290,7 +302,7 @@ def estimate_mask_motion(masks:list[set], stamps:list[int], now=None):
     now=time.time() if now is None else now
     status={'quality':'unverified','motion_verified':False,'eta_verified':False,
             'latest_frame_utc':stamps[-1] if stamps else None,'targets':[],
-            'method_revision':'kaia_eta_v2',
+            'method_revision':'kaia_eta_v3',
             'reason':'Radari kaja liikumist ei saanud usaldusväärselt hinnata.'}
     if len(masks)!=3 or len(stamps)!=3:
         status['reason']='Vaja on kolme tegelikku järjestikust KAIA radarikaadrit.';return status
@@ -308,6 +320,8 @@ def estimate_mask_motion(masks:list[set], stamps:list[int], now=None):
         status['reason']='Radari liikumise võrdlus ebaõnnestus.';return status
     if any(s['overlap']<0.48 or s['gain']<0.065 for s in shifts):
         status['reason']='Sajuala kuju muutub või nihe pole piisavalt üheselt määratav.';return status
+    if any(s['uniqueness_margin']<0.04 for s in shifts):
+        status['reason']='Radarikaja mustril on mitu sama hästi sobivat liikumissuunda; saabumist ei hinnata.';return status
     if any(abs(s['dx'])>=SHIFT_MAX or abs(s['dy'])>=SHIFT_MAX for s in shifts):
         status['reason']='Radarikaja nihe jääb otsinguvahemiku piirile.';return status
     displacement_disagreement=math.hypot(shifts[0]['dx']-shifts[1]['dx'],
@@ -606,3 +620,4 @@ def main():
 
 if __name__=='__main__':
     main()
+

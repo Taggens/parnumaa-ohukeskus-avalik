@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/river-monitor.yml'
       - 'scripts/update_rivers.py'
+      - 'scripts/test_audit_backend.py'
       - 'docs/data/state.json'
   schedule:
     - cron: '21 * * * *'
@@ -53,7 +54,9 @@ jobs:
           python-version: '3.12'
       - name: Run river monitor validation tests
         if: steps.river.outputs.due == 'true'
-        run: python scripts/update_rivers.py --selftest
+        run: |
+          python scripts/update_rivers.py --selftest
+          python -B -m unittest discover -s scripts -p test_audit_backend.py -v
       - name: Refresh latest XML and historical water levels
         if: steps.river.outputs.due == 'true'
         run: python scripts/update_rivers.py --output docs/data/rivers.json
@@ -77,3 +80,4 @@ jobs:
           done
           echo "Push failed after retries" >&2
           exit 1
+

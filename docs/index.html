@@ -393,6 +393,17 @@ details.info p{font-size:11px;color:var(--muted)}
 .feedback-form select,.feedback-form textarea{width:100%;box-sizing:border-box}
 .feedback-form textarea{background:#132a3a;color:#dfe9ee;border:1px solid #416273;border-radius:9px;padding:.75rem;font:inherit;resize:vertical}
 .feedback-form button{justify-self:start}
+/* Keep controls inside narrow cards; hourly tables retain their own scrollbar. */
+.station-search{min-width:0;max-width:100%}
+.okf-title-line>div,.okf-hour-choice,.okf-model-row>*{min-width:0}
+.okf-model-row strong{white-space:normal;overflow-wrap:anywhere;text-align:right}
+@media(max-width:520px){
+ .okf-title-line{flex-wrap:wrap;align-items:flex-start}
+ .okf-hour-choice{max-width:100%}
+ .okf-hour-choice select{min-width:0;width:100%;max-width:100%}
+ #roads .panel-title{flex-wrap:wrap}
+ #roads .station-search{flex:1 1 100%;width:100%}
+}
 </style>
 <style>
 #live .station-comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:16px}
@@ -729,7 +740,7 @@ details.info p{font-size:11px;color:var(--muted)}
      <article class="panel"><div class="panel-title"><div><h3>Ilm ja meretase</h3><p>Pärnu mõõtmised</p></div></div><p>Pärnu sadama ilmaandmed ning Pärnu meretaseme mõõtmised EH2000 süsteemis.</p><div class="stat-foot" id="sources-live-time">Ilmamõõtmine: kinnitamata</div><div class="stat-foot" id="sources-sea-time">Meretase: kinnitamata</div></article>
      <article class="panel"><div class="panel-title"><div><h3>Ilmaprognoos</h3><p>Kuus mudelit neljas piirkonnas</p></div></div><p>ECMWF IFS, DWD ICON-EU, NOAA GFS, MET Nordic ja DMI HARMONIE (Open-Meteo vahendusel), FMI HARMONIE–MEPS.</p><div class="stat-foot" id="sources-forecast-time">Prognoosi värskus: kinnitamata</div></article>
      <article class="panel"><div class="panel-title"><div><h3>Teeilma mõõtmised</h3><p>Transpordiamet · DATEX II</p></div></div><p>11 kontrollitud Pärnumaa teeilmajaama. Mõõtmisajad ja andmete olemasolu võivad jaamade lõikes erineda.</p><div class="stat-foot" id="sources-roads-time">Viimane kontroll: kinnitamata</div><p><a target="_blank" rel="noopener noreferrer" href="https://tarktee.ee/">Ametlik teeinfo ↗</a></p></article>
-     <article class="panel"><div class="panel-title"><div><h3>Ametlikud hoiatused</h3><p>Hoiatusi ei järeldata teeilma- ega mudeliandmetest</p></div></div><p>Pärnu Ilmakeskus ei väljasta praegu automaatset ametliku hoiatuse olekut. Kehtivaid hoiatusi kontrolli otse Ilmateenistusest.</p><p><a target="_blank" rel="noopener noreferrer" href="https://www.ilmateenistus.ee/ilm/prognoosid/hoiatused/">Ilmateenistuse hoiatused ↗</a></p></article>
+     <article class="panel"><div class="panel-title"><div><h3>Ametlikud hoiatused</h3><p>Hoiatusi ei järeldata teeilma- ega mudeliandmetest</p></div></div><p>Lehe allosas kuvatakse ametliku hoiatusvoo kirjed koos viimase kontrolliajaga. Puuduv piirkonnakirje ei tõenda ohutut olukorda. Kehtivaid hoiatusi kontrolli ka otse Ilmateenistusest.</p><p><a target="_blank" rel="noopener noreferrer" href="https://www.ilmateenistus.ee/ilm/prognoosid/hoiatused/">Ilmateenistuse hoiatused ↗</a></p></article>
     </div>
     <article class="panel"><div class="panel-title"><div><h3>Mudelite ja piirkondade kontrolliajad</h3><p>Sarnane perelehe Allikate jaotise tabeliga</p></div></div>
       <details class="info"><summary>Ava kuue mudeli allikate ajad</summary><div class="table-scroll" style="margin-top:14px"><table><thead><tr><th>Mudel</th><th>Piirkond</th><th>Värskus</th><th>Viimati vastu võetud</th></tr></thead><tbody id="sources-model-table"><tr><td colspan="4">Ootan prognoose…</td></tr></tbody></table></div>
@@ -984,7 +995,7 @@ function renderLive(){
  el(risk,'h3','','Avalikus Live-ilmas jälgitavad kohalikud tähelepanupiirid');
  el(risk,'p','',freshAir&&hasWind?'Keskmine tuul: '+fmt(a.wind_ms)+' m/s; tähelepanupiir 15 m/s.':'Keskmise tuule tähelepanupiiri ei saa värske mõõtmise puudumisel kontrollida.');
  el(risk,'p','',level===null?(isSeaStale?'Meretase: viimane kontrollitud mõõtmine '+local(s.observed_at_utc)+' on aegunud; kohalikke tähelepanupiire selle põhjal ei hinnata.':'Meretase: värske kontrollitud mõõtmine puudub; kohalikke tähelepanupiire ei saa hinnata.'):'Meretase: '+(level>=0?'+':'')+fmt(level,0)+' cm EH2000; kohalikud tähelepanupiirid +100, +150 ja +180 cm.');
- el(risk,'p','','Kinnitatud tunnisadu ja administraatori teavitusseaded ei ole avalikus andmevoos. Näidatud tasemed ei ole ametlikud hoiatused.');
+ el(risk,'p','','Tunnisadu kuvatakse ainult kinnitatud mõõteperioodi korral. Administraatori teavitusseaded ei ole avalikud. Näidatud tasemed ei ole ametlikud hoiatused.');
 }
 
 function okfWeather(h){
@@ -1197,8 +1208,11 @@ function okfHourTable(hours,place){
 }
 function okfPeriod(model,period){
  const now=Date.now()/1000;
- const hours=model?model.hours.filter(h=>h&&numeric(h.t)&&h.t>=now-60&&h.t<now+period*3600).sort((a,b)=>a.t-b.t):[];
- const whole=hours.length>=period-1&&hours.length<=period+1&&hours.every((h,i)=>i===0||h.t-hours[i-1].t>=3300&&h.t-hours[i-1].t<=5400);
+ // Rain belongs to the interval ending at t. Require every next whole-hour
+ // endpoint; a missing boundary hour or duplicate cannot form a full period.
+ const first=Math.floor(now/3600)*3600+3600,last=first+(period-1)*3600;
+ const hours=Array.isArray(model?.hours)?model.hours.filter(h=>h&&numeric(h.t)&&h.t>=first&&h.t<=last).sort((a,b)=>a.t-b.t):[];
+ const whole=hours.length===period&&hours.every((h,i)=>h.t===first+i*3600);
  const validTemps=hours.every(h=>numeric(h.temp)),validGusts=hours.every(h=>numeric(h.gust));
  const completeRain=whole&&hours.every(h=>numeric(h.precip)&&h.precip>=0);
  return {hours,whole,
@@ -1576,6 +1590,9 @@ function renderRivers(){
  const feed=x.observations||{},hours=riverAge(feed.feed_timestamp_utc),fileHours=riverAge(x.generated_at_utc);
  const feedGood=hours>=0&&hours<=2&&fileHours>=0&&fileHours<=3&&feed.source_status==='ok';
  put('rivers-status','Veebilehe jõeseireandmed viimati uuendatud: '+riverDate(x.generated_at_utc)+(fileHours>3||fileHours<0?' · andmefail aegunud või kontrollimata':' · andmefail ajakohane'));
+ if(['error','partial'].includes(x.history?.last_attempt_status)){
+  $('rivers-status').textContent+=' · Ajaloo viimane päring '+riverDate(x.history.last_attempt_at_utc)+(x.history.last_attempt_status==='partial'?' oli osaline.':' ebaõnnestus.')+(x.history.retained_previous?' Kuvame säilinud ajalooandmeid nende algsete aegadega.':' Ajalooandmed võivad puududa.');
+ }
  put('rivers-feed','Keskkonnaagentuuri XML-andmevoo aeg: '+riverDate(feed.feed_timestamp_utc)+'. '+(feedGood?'Üksikjaamade mõõtmise täpsed kellaajad on kinnitamata.':'Voog puudub või on vananenud; näite ei esitata värskena.'));
  for(const [code,name,water] of riverInfo){
   const op=Array.isArray(feed.stations)?feed.stations.find(v=>v&&String(v.code)===code):null;
@@ -1595,7 +1612,7 @@ function renderRivers(){
   const last=pts[pts.length-1],before=pts.find(p=>p.ms===last.ms-86400000);
   el(h,'p','river-big',fmt(last.cm,1)+' cm');
   el(h,'p','fineprint','Viimase tunnikeskmise aeg: '+riverDate(last.t)+' · jaama graafiku null.');
-  el(h,'p','fineprint','Ajalooandmed viimati hangitud: '+riverDate(x.history?.generated_at_utc));
+  el(h,'p','fineprint','Ajalooandmed viimati hangitud: '+riverDate(st?.generated_at_utc||x.history?.generated_at_utc));
   if(before)el(h,'p','fineprint','Muutus 24 mõõtetunniga: '+(last.cm>=before.cm?'+':'')+fmt(last.cm-before.cm,1)+' cm');
   riverChart(h,pts.slice(-72));
  }

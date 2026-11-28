@@ -123,11 +123,69 @@ def parse_history(code, raw, now):
             "hours":hours,"status":"ok" if len(hours)>=24 and latest and now-latest<=timedelta(hours=96) else "incomplete"}
 def fetch_history_station(code, now):
     return parse_history(code,request(history_url(code,now)),now)
+def age_history_station(code, row, now):
+    """Revalidate retained observations without changing their acquisition time."""
+    row=dict(row) if isinstance(row,dict) else {}
+    points={}
+    for point in row.get("hours",[]) if isinstance(row.get("hours"),list) else []:
+        if not isinstance(point,dict):
+            continue
+        t=parse_time(point.get("t"));v=river_number(point.get("cm"))
+        if t is not None and v is not None and now-timedelta(days=8)<=t<=now+timedelta(minutes=5):
+            points[stamp(t)]=v
+    hours=[{"t":t,"cm":v} for t,v in sorted(points.items())[-72:]]
+    latest=parse_time(hours[-1]["t"]) if hours else None
+    old_latest=max((parse_time(p.get("t")) for p in row.get("hours",[]) if isinstance(p,dict)
+                    and parse_time(p.get("t")) is not None),default=None) if isinstance(row.get("hours"),list) else None
+    status="ok" if len(hours)>=24 and latest and now-latest<=timedelta(hours=96) else "incomplete"
+    if (latest and now-latest>timedelta(hours=96)) or (not hours and old_latest and now-old_latest>timedelta(hours=96)):
+        status="stale"
+    elif not hours and row.get("status")=="error":
+        status="error"
+    row.update({"code":code,"name":STATIONS[code][0],"waterbody":STATIONS[code][1],
+                "hours":hours,"status":status})
+    return row
+
+
+def assemble_history(now, results, old_history):
+    """Publish successful stations and explicitly label each retained fallback."""
+    old=old_history if isinstance(old_history,dict) else {}
+    prior_rows=old.get("stations")
+    old_rows={str(r.get("code")):r for r in prior_rows if isinstance(r,dict)} if isinstance(prior_rows,list) else {}
+    stations=[];received=False;successful=0
+    for code in STATIONS:
+        candidate=results.get(code)
+        attempt=candidate.get("status","error") if isinstance(candidate,dict) else "error"
+        successful+=attempt=="ok"
+        usable=isinstance(candidate,dict) and bool(candidate.get("hours"))
+        retained=not usable and code in old_rows
+        row=age_history_station(code,candidate if usable else old_rows.get(code,candidate),now)
+        if usable:
+            row["generated_at_utc"]=stamp(now);received=True
+        elif retained:
+            row["generated_at_utc"]=old_rows[code].get("generated_at_utc",old.get("generated_at_utc"))
+        else:
+            row["generated_at_utc"]=None
+            row["status"]="error" if attempt=="error" else "incomplete"
+        row.update({"last_attempt_at_utc":stamp(now),"last_attempt_status":attempt,
+                    "retained_previous":retained})
+        stations.append(row)
+    return {"source":HIST_URL,"generated_at_utc":stamp(now) if received else old.get("generated_at_utc"),
+            "last_attempt_at_utc":stamp(now),
+            "last_attempt_status":"ok" if successful==len(STATIONS) else "partial" if any(
+                isinstance(r,dict) and r.get("status")!="error" for r in results.values()) else "error",
+            "retained_previous":any(r["retained_previous"] for r in stations),
+            "unit":"cm","datum":"jaama graafiku null","is_live":False,"stations":stations}
+
+
 def history_result(now, old_history):
     recent=old_history if isinstance(old_history,dict) and isinstance(old_history.get("stations"),list) else None
     last=parse_time(recent.get("generated_at_utc")) if recent else None
-    if last and timedelta(0)<=now-last<timedelta(hours=12):
-        return recent
+    if last and timedelta(0)<=now-last<timedelta(hours=12) and recent.get("last_attempt_status","ok")=="ok":
+        cached=dict(recent)
+        cached["stations"]=[age_history_station(str(r.get("code")),r,now)
+                            for r in recent["stations"] if isinstance(r,dict) and str(r.get("code")) in STATIONS]
+        return cached
     result={}
     with ThreadPoolExecutor(max_workers=4) as pool:
         jobs={pool.submit(fetch_history_station,code,now):code for code in STATIONS}
@@ -138,21 +196,18 @@ def history_result(now, old_history):
             except Exception:
                 result[code]={"code":code,"name":STATIONS[code][0],
                               "waterbody":STATIONS[code][1],"hours":[],"status":"error"}
-    good=sum(s["status"]=="ok" for s in result.values())
-    if good<6:
-        if recent:
-            return recent
-        raise ValueError("vähem kui 6/8 ajaloojaama; ei avaldata eksitavat uut ajalugu")
-    return {"source":HIST_URL,"generated_at_utc":stamp(now),
-            "unit":"cm","datum":"jaama graafiku null","is_live":False,
-            "stations":[result[c] for c in STATIONS]}
+    return assemble_history(now,result,recent)
 def collect(now, previous=None, xml_fetch=None, history_fetch=None):
     previous=previous if isinstance(previous,dict) and previous.get("schema")=="river-monitor-v1" else {}
     try:
         observations=parse_xml((xml_fetch or (lambda:request(XML_URL,2500000)))(),now)
     except Exception:
         observations=empty_observation("error")
-    history=history_fetch(now,previous.get("history")) if history_fetch else history_result(now,previous.get("history"))
+    try:
+        history=history_fetch(now,previous.get("history")) if history_fetch else history_result(now,previous.get("history"))
+    except Exception:
+        # The optional history source must not discard a successfully read XML.
+        history=assemble_history(now,{},previous.get("history"))
     return {"schema":"river-monitor-v1", "generated_at_utc":stamp(now),
             "observations":observations,"history":history}
 def save(path, data):
@@ -218,3 +273,4 @@ def main():
           "; ajaloojaamu "+str(len(data["history"]["stations"])))
 if __name__=="__main__":
     main()
+

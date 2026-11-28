@@ -1,6 +1,6 @@
 # Pärnu Ilmakeskus · avalik prooviversioon
 
-Avalik ainult lugemiseks mõeldud Pärnu-keskne ilmaveeb. Jaotised: **Live-ilm**, **Ilmaprognoos**, **Teeolud** ja **Andmeallikad**. Teeolude vaade hõlmab ka Pärnumaa teeilmajaamu.
+Pärnu ja Pärnumaa ilmaandmete veeb. Jaotised: **Live-ilm**, **Ilmaprognoos**, **Sajuradar**, **Teeolud**, **Jõeseire**, **Mereseire**, **Andmeallikad** ja **Tagasiside**.
 
 ## Veebilehe avaldamine
 
@@ -10,7 +10,11 @@ Veebiaadress: https://taggens.github.io/parnumaa-ohukeskus-avalik/
 
 ## Andmete värskus
 
-Failis `docs/data/state.json` on esialgu ainult tühi näidisolek. **Päris mõõtmisi ei ole seni avaldatud.** Veebileht peab kuvama puuduvate või aegunud näitude asemel kriipse.
+Failis `docs/data/state.json` avaldatakse puhastatud päris ilma- ja prognoosiandmed: neli prognoosikohta, kuni kuus mudelit koha kohta ning 11 Pärnumaa teeilmajaama. Näidud võivad puududa või aeguda. Windowsi privaatse Ohukeskuse ekspordi peatumisel aegub see andmevoog.
+
+GitHub Actionsi eraldi tööd uuendavad KAIA radarit (`radar.json`), jõeseiret (`rivers.json`) ja rannikujaamu (`marine.json`). Igal allikal ja mõõtmisel on oma ajatempel. XML-voo avaldamisaega ei esitata kinnitatud jaamamõõtmise ajana. Jõgede ajalugu on eraldi operatiivsetest näitudest; päringutõrkel säilivad vanade andmete algsed ajad koos viimase katse olekuga.
+
+Brauser kontrollib andmete vanust ja katkestab liiga kaua kestvad päringud. 24/48 tunni summasid ja äärmusi arvutatakse ainult täieliku järjestikuse tunnikatvuse korral. Puuduv või aegunud näit asendub selgituse või kriipsuga, mitte nulli ega ohutu olukorra kinnitusega.
 
 Avalike andmete eksportimiseks on eraldi Windowsi paigalduspakk `PARNUMAA_OHUKESKUS_AVALIK_PROOVIVERSIOON_V1_20261122.zip`. Selle andmesild vajab kohalikku kontrolli enne automaatse üleslaadimise kasutuselevõttu.
 
@@ -20,7 +24,22 @@ Avalikku hoidlasse **ei tohi** laadida privaatset `server.py`, SQLite'i, sisselo
 
 - Teeilmajaamade andmed on üksikute jaamade mõõtmised, mitte tee sõiduohutuse hinnang.
 - Ametlikke hoiatusi vaata Ilmateenistusest, teeinfot Tark Teest.
-- Kui Windowsi server ei tööta või eksport ei uuene, muutuvad avalikud näidud aegunuks.
-- Avalik leht ei anna ligipääsu administraatori osale ega sisalda teavitusi.
+- Kui Windowsi server ei tööta või eksport ei uuene, muutuvad selle ekspordi näidud aegunuks; eraldi pilvetööd jätkavad oma andmevoogude uuendamist.
+- Avalik leht ei anna ligipääsu administraatori osale ega saada telefoniteavitusi. Tagasisidevorm salvestab sõnumi Google'i kaudu administraatorile.
+
+## Regresioonikontroll
+
+Käivita hoidla juurikas:
+
+```sh
+python scripts/update_marine.py --selftest
+python scripts/update_rivers.py --selftest
+python scripts/test_marine_public.py
+python scripts/test_audit_backend.py
+node scripts/test_public_frontend.mjs
+```
+
+Radari testid vajavad NumPy, h5py, Pillow ja pyproj pakette. Brauseri paigutust kontrollitakse eraldi ka kitsal ekraanil.
 
 Kohalikud veebi- ja andmeekspordi testid ei asenda päris Windowsi andmevoo ning GitHub Pagesi HTTPS-testimist.
+

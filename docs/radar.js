@@ -86,11 +86,12 @@
   activateMap();render();
   if(loading||Date.now()-lastFetch<30000)return;
   loading=true;lastFetch=Date.now();
-  try{const r=await fetch('./data/radar.json',{cache:'no-store'});if(r.ok){const j=await r.json();if(Number.isFinite(j.frame)){
+  const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),12000);
+  try{const r=await fetch('./data/radar.json',{cache:'no-store',credentials:'omit',signal:controller.signal});if(r.ok){const j=await r.json();if(Number.isFinite(j.frame)){
     const followLatest=selectedFrame===null||selectedFrame===data?.frame;
     data=j;
     if(followLatest)selectedFrame=j.frame;
-   }}}catch{}finally{loading=false;render();}
+   }}}catch{}finally{clearTimeout(timeout);loading=false;render();}
  }
  document.getElementById('radar-history').addEventListener('input',event=>{
   const frames=history(),index=Number(event.target.value);
@@ -103,3 +104,4 @@
  document.getElementById('refresh').addEventListener('click',()=>{lastFetch=0;refresh();});
  setInterval(refresh,30000);refresh();
 })();
+
