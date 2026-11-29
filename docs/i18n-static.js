@@ -230,11 +230,7 @@ globalThis.WeatherI18n.add([
   "TalTechi sadamajaama lehel ei ole tuulekiiruse keskmistamise perioodi täpsustatud.",
   "The TalTech harbour station page does not specify the wind averaging period."
  ],
- [
-  "Punane nool näitab, kuhu tuul puhub. Kaart on lihtsustatud, mitte navigatsioonikaart. Suunatõlgendus on ligikaudne ega näita üksi üleujutusohtu. Meretaset tuleb jälgida eraldi.",
-  "Punane nool näitab, kuhu tuul puhub. Kaart on lihtsustatud ega sobi navigeerimiseks. Tuule suund lahe suhtes on ligikaudne ega näita üksi üleujutusohtu. Meretaset tuleb jälgida eraldi.",
-  "The red arrow shows where the wind is blowing towards. This is a simplified map, not a navigation chart. The direction relative to the bay is approximate and cannot establish flood risk on its own. Monitor sea level separately."
- ],
+ ["Punane nool näitab, kuhu tuul puhub. Kaart on lihtsustatud, mitte navigatsioonikaart. Suunatõlgendus on ligikaudne ega näita üksi üleujutusohtu. Meretaset tuleb jälgida eraldi.","Nool näitab, kuhu tuul puhub. Kaart on ligikaudne ega sobi navigeerimiseks. Üleujutusohu hindamiseks jälgi ka meretaset.","The arrow shows where the wind is blowing. This simplified map is not for navigation. Also check sea level when assessing flood risk."],
  [
   "Keskkonnaagentuuri mõõtmised",
   "Keskkonnaagentuuri mõõtmised",
@@ -310,21 +306,13 @@ globalThis.WeatherI18n.add([
   "Sademete kestus · periood teadmata",
   "Precipitation duration · period unknown"
  ],
- [
-  "Kui TalTechi sademenäidu mõõteperioodi pole kinnitatud, ei tohi seda käsitleda viimase tunni sajukogusena ega kasutada tunnisaju hoiatusena.",
-  "Kui TalTechi sademenäidu mõõteperioodi pole kinnitatud, ei tohi seda käsitleda viimase tunni sajukogusena ega kasutada tunnisaju hoiatusena.",
-  "If the measurement period for a TalTech precipitation reading is unverified, it cannot be treated as the total for the past hour or used for an hourly precipitation alert."
- ],
+ ["Kui TalTechi sademenäidu mõõteperioodi pole kinnitatud, ei tohi seda käsitleda viimase tunni sajukogusena ega kasutada tunnisaju hoiatusena.","Mõõteperiood on kinnitamata: see näit ei ole tunni sajukogus ega tunnisaju hoiatuse alus.","The measurement period is unverified. This reading is not an hourly total or a basis for hourly rainfall alerts."],
  [
   "Mõõtmiste tehnilised piirangud ja algallikas",
   "Mõõtmiste tehnilised piirangud ja algallikas",
   "Measurement limitations and original source"
  ],
- [
-  "Live-lehe kohalik tuule tähelepanupiir 15 m/s põhineb ainult värskel keskmise tuule mõõtmisel, mitte puhangul. Avalikus vaates puuduvad administraatori teavitusseaded. TalTechi mõõtmise puudumine või vananemine ei tähenda vaikimisi ohutuid olusid. Jaamanäit ei ole prognoos.",
-  "Hetkeilma lehe kohalik tuule tähelepanupiir 15 m/s põhineb ainult värskel keskmise tuulekiiruse mõõtmisel, mitte puhangutel. Administraatori teavitusseaded ei ole avalikud. TalTechi mõõtmise puudumine või aegumine ei tähenda ohutuid olusid. Jaamanäit ei ole prognoos.",
-  "The local caution threshold of 15 m/s for wind on the current weather page uses only recent mean wind observations, not gusts. Administrator notification settings are not public. Missing or outdated TalTech observations do not imply safe conditions. A station reading is not a forecast."
- ],
+ ["Live-lehe kohalik tuule tähelepanupiir 15 m/s põhineb ainult värskel keskmise tuule mõõtmisel, mitte puhangul. Avalikus vaates puuduvad administraatori teavitusseaded. TalTechi mõõtmise puudumine või vananemine ei tähenda vaikimisi ohutuid olusid. Jaamanäit ei ole prognoos.","Kohalik tuulepiir 15 m/s kehtib värske keskmise tuulekiiruse, mitte puhangute kohta. Jaamanäit kirjeldab mõõtmiskohta, mitte tulevast ilma. Puuduv või aegunud näit ei kinnita ohutust.","The local 15 m/s threshold uses recent mean wind speed, not gusts. Station readings describe observed conditions, not future weather. Missing or outdated readings do not establish safety."],
  [
   "Ava TalTechi algne leht ja graafikud ↗",
   "Ava TalTechi algne leht ja graafikud ↗",
@@ -355,11 +343,7 @@ globalThis.WeatherI18n.add([
   "Allikas ja mõõteperiood",
   "Source and measurement period"
  ],
- [
-  "Keskkonnaagentuuri Pärnu jaam. Täistunni mõõteperiood ja sajukogus peavad olema kinnitatud. Teejaama sajuintensiivsus ei asenda tunni kogust.",
-  "Keskkonnaagentuuri Pärnu jaam. Nii täistunni mõõteperiood kui ka sajukogus peavad olema kinnitatud. Teejaama sajuintensiivsus ei asenda tunni sajukogust.",
-  "Estonian Environment Agency Pärnu station. Both the full-hour measurement period and precipitation total must be verified. Road station precipitation intensity is not a substitute for an hourly total."
- ],
+ ["Keskkonnaagentuuri Pärnu jaam. Täistunni mõõteperiood ja sajukogus peavad olema kinnitatud. Teejaama sajuintensiivsus ei asenda tunni kogust.","Pärnu jaama kinnitatud sajukogus täistunni kohta. Teejaama sajuintensiivsus seda ei asenda.","Verified precipitation total for a full hour at Pärnu station. Road station intensity is not a substitute."],
  [
   "Ava tunnivaatlused ↗",
   "Ava tunnivaatlused ↗",
@@ -485,11 +469,7 @@ globalThis.WeatherI18n.add([
   "📖 Kuidas ilmaandmeid ja prognoose lugeda? · KKK ja legend",
   "📖 How to read weather observations and forecasts · FAQ and legend"
  ],
- [
-  "Lühikesed selgitused ilmaikoonide, numbrite ja andmete usaldusväärsuse kohta. Ava sind huvitav küsimus.",
-  "Lühikesed selgitused ilmaikoonide, arvväärtuste ja andmete usaldusväärsuse kohta. Ava sind huvitav küsimus.",
-  "Short explanations of weather symbols, readings and data reliability. Open a question to learn more."
- ],
+ ["Lühikesed selgitused ilmaikoonide, numbrite ja andmete usaldusväärsuse kohta. Ava sind huvitav küsimus.","Ilmaikoonid, näidud ja prognoosid lahti seletatult. Ava sind huvitav küsimus.","Weather icons, readings and forecasts explained. Open a question to learn more."],
  [
   "🌡️ Mis vahe on mõõdetud ilmal ja prognoosil?",
   "🌡️ Mis vahe on mõõdetud ilmal ja prognoosil?",
@@ -500,16 +480,8 @@ globalThis.WeatherI18n.add([
   "Mõõdetud ilm",
   "Observed weather"
  ],
- [
-  "näitab ilmajaama tegelikku mõõtmist kindlal ajal ja kindlas kohas. Prognoosilehel puudutab see Pärnu sadamajaama, mitte automaatselt kogu linna.",
-  "näitab ilmajaama tegelikku mõõtmist kindlal ajal ja kindlas kohas. Prognoosilehel pärinevad mõõtmised Pärnu sadamajaamast ega kirjelda automaatselt kogu linna ilma.",
-  "shows an actual weather station measurement at a specific time and place. On the forecast page, this refers to Pärnu harbour station, not the whole city."
- ],
- [
-  "on arvutimudeli hinnang tulevaste tundide ilma kohta. See ei ole jaamamõõtmine ega garanteeritud tulemus.",
-  "on arvutimudeli hinnang tulevaste tundide ilma kohta. See ei ole jaamamõõtmine ega garanteeritud tulemus.",
-  "is a computer model estimate of the weather in the coming hours. It is not a station observation or a guaranteed outcome."
- ],
+ ["näitab ilmajaama tegelikku mõõtmist kindlal ajal ja kindlas kohas. Prognoosilehel puudutab see Pärnu sadamajaama, mitte automaatselt kogu linna.","kirjeldab ilma kindlas jaamas ja kindlal ajal. Siin pärinevad mõõtmised Pärnu sadamast ega esinda kogu linna.","describes conditions at a station at a specific time. These observations are from Pärnu harbour and do not represent the whole city."],
+ ["on arvutimudeli hinnang tulevaste tundide ilma kohta. See ei ole jaamamõõtmine ega garanteeritud tulemus.","on mudeli hinnang tulevasele ilmale. Tegelik ilm võib erineda.","is a model estimate of future weather. Actual conditions may differ."],
  [
   "🌤️ Mida ilmaikoonid tähendavad?",
   "🌤️ Mida ilmaikoonid tähendavad?",
@@ -560,11 +532,7 @@ globalThis.WeatherI18n.add([
   "Ilma liiki ei saa olemasolevate andmete põhjal määrata.",
   "The weather type cannot be determined from the available data."
  ],
- [
-  "Ikoon kirjeldab valitud mudeli prognoosi, mitte kinnitatud hetkeilma. Ülaltoodud sümbolid on selgitavad näited.",
-  "Ikoon kirjeldab valitud mudeli prognoosi, mitte kinnitatud hetkeilma. Ülaltoodud sümbolid on selgitavad näited.",
-  "The symbol describes the selected model forecast, not verified current weather. The symbols above are illustrative examples."
- ],
+ ["Ikoon kirjeldab valitud mudeli prognoosi, mitte kinnitatud hetkeilma. Ülaltoodud sümbolid on selgitavad näited.","Ikoon näitab valitud mudeli prognoosi. Ülal on sümbolite näited.","Icons show the selected model's forecast. The symbols above are examples."],
  [
   "🌬️ Mida tähendavad tuul, puhangud ja m/s?",
   "🌬️ Mida tähendavad tuul, puhangud ja m/s?",
@@ -605,31 +573,19 @@ globalThis.WeatherI18n.add([
   "Sadu (1 h)",
   "Precipitation (1 h)"
  ],
- [
-  "on prognoositud sajukogus ühe tunni jooksul millimeetrites. Näiteks 2 mm vastab ligikaudu 2 liitrile veele ruutmeetri kohta.",
-  "on prognoositud sajukogus ühe tunni jooksul millimeetrites. Näiteks 2 mm vastab ligikaudu 2 liitrile veele ruutmeetri kohta.",
-  "is the forecast precipitation total for one hour, in millimetres. For example, 2 mm is approximately 2 litres of water per square metre."
- ],
+ ["on prognoositud sajukogus ühe tunni jooksul millimeetrites. Näiteks 2 mm vastab ligikaudu 2 liitrile veele ruutmeetri kohta.","näitab tunni prognoositud sajukogust. 2 mm vastab umbes 2 liitrile veele ruutmeetri kohta.","is the forecast precipitation total for one hour. 2 mm is about 2 litres of water per square metre."],
  [
   "24/48 tunni kokkuvõtted",
   "24/48 tunni kokkuvõtted",
   "24/48-hour summaries"
  ],
- [
-  "näitavad vahemiku temperatuuriulatust, suurimat tuulepuhangut ja sademete summat ainult piisava tunnikatvuse korral. Kui vajalikud andmed puuduvad, jätab leht kokkuvõtte arvutamata.",
-  "näitavad ajavahemiku temperatuurivahemikku, suurimat tuulepuhangut ja sademete kogust ainult siis, kui tunniandmeid on piisavalt. Kui vajalikud andmed puuduvad, kokkuvõtet ei arvutata.",
-  "show the temperature range, strongest gust and precipitation total for the period only when enough hourly data is available. If required data is missing, the summary is not calculated."
- ],
+ ["näitavad vahemiku temperatuuriulatust, suurimat tuulepuhangut ja sademete summat ainult piisava tunnikatvuse korral. Kui vajalikud andmed puuduvad, jätab leht kokkuvõtte arvutamata.","näitavad temperatuurivahemikku, tugevaimat puhangut ja sajukogust. Kokkuvõte arvutatakse ainult täielike tunniandmete korral.","show the temperature range, strongest gust and precipitation total. Summaries require complete hourly data."],
  [
   "🛰️ Mis on ECMWF, ICON, GFS ja HARMONIE?",
   "🛰️ Mis on ECMWF, ICON, GFS ja HARMONIE?",
   "🛰️ What are ECMWF, ICON, GFS and HARMONIE?"
  ],
- [
-  "Need on erinevad arvutuslikud ilmaprognoosimudelid. Lehel saab valida ECMWF IFS-i, DWD ICON-EU, NOAA GFS-i, MET Nordicu ning DMI ja FMI HARMONIE mudelite vahel.",
-  "Need on erinevad arvutuslikud ilmaprognoosimudelid. Lehel saab valida ECMWF IFS-i, DWD ICON-EU, NOAA GFS-i, MET Nordicu ning DMI ja FMI HARMONIE mudelite vahel.",
-  "These are numerical weather prediction models. You can select ECMWF IFS, DWD ICON-EU, NOAA GFS, MET Nordic, or the DMI and FMI HARMONIE models."
- ],
+ ["Need on erinevad arvutuslikud ilmaprognoosimudelid. Lehel saab valida ECMWF IFS-i, DWD ICON-EU, NOAA GFS-i, MET Nordicu ning DMI ja FMI HARMONIE mudelite vahel.","Need on ilmamudelid. Vali mudel lehe ülaosas olevast menüüst.","These are weather models. Choose one from the menu at the top of the page."],
  [
   "Prognoosid võivad erineda eri lähteandmete ja arvutusviiside tõttu.",
   "Prognoosid võivad erineda eri lähteandmete ja arvutusviiside tõttu.",
@@ -690,21 +646,13 @@ globalThis.WeatherI18n.add([
   "Kompassi punane nool",
   "The red compass arrow"
  ],
- [
-  "näitab suunda, kuhu tuul liigub. Kraadid näitavad meteoroloogilist suunda ehk kust tuul tuleb. Märked „puhub lahte” ja „puhub lahest välja” on ligikaudsed. Tuulesuund üksi ei näita üleujutusohtu.",
-  "näitab suunda, kuhu tuul liigub. Kraadid näitavad meteoroloogilist suunda ehk kust tuul tuleb. Märked „puhub lahte” ja „puhub lahest välja” on ligikaudsed. Tuulesuund üksi ei näita üleujutusohtu.",
-  "shows the direction the wind is blowing towards. The bearing gives the meteorological direction: where the wind comes from. The labels “into the bay” and “out of the bay” are approximate. Wind direction alone cannot establish flood risk."
- ],
+ ["näitab suunda, kuhu tuul liigub. Kraadid näitavad meteoroloogilist suunda ehk kust tuul tuleb. Märked „puhub lahte” ja „puhub lahest välja” on ligikaudsed. Tuulesuund üksi ei näita üleujutusohtu.","näitab, kuhu tuul puhub; kraadid näitavad, kust tuul tuleb. Lahe suunamärked on ligikaudsed. Üleujutusohu hindamiseks jälgi ka meretaset.","shows where the wind is blowing; degrees show where it comes from. Bay direction labels are approximate. Also check sea level when assessing flood risk."],
  [
   "🕒 Miks näen kriipsu või kirja „andmed aegunud”?",
   "🕒 Miks näen kriipsu või kirja „andmed aegunud”?",
   "🕒 Why do I see a dash or an “outdated data” message?"
  ],
- [
-  "tähendab, et usaldusväärset näitu ei saa praegu kuvada, näiteks puuduvate, kontrollimata või aegunud andmete tõttu.",
-  "tähendab, et usaldusväärset näitu ei saa praegu kuvada, näiteks puuduvate, kontrollimata või aegunud andmete tõttu.",
-  "means a reliable reading cannot currently be shown, for example because data is missing, unverified or outdated."
- ],
+ ["tähendab, et usaldusväärset näitu ei saa praegu kuvada, näiteks puuduvate, kontrollimata või aegunud andmete tõttu.","tähendab, et näit puudub, on aegunud või kontrollimata.","means the reading is missing, outdated or unverified."],
  [
   "„MITTE HETKETASE”",
   "„MITTE HETKETASE”",
@@ -730,11 +678,7 @@ globalThis.WeatherI18n.add([
   "🚗 Kas teeilmajaama näit kinnitab sõiduohutust?",
   "🚗 Does a road weather station reading establish that driving is safe?"
  ],
- [
-  "Ei. Teeilmajaam mõõdab tingimusi ainult oma asukohas. Sama tee mujal võib olla libedam või kuivem. Puuduv või aegunud näit ei tähenda ohutuid teeolusid.",
-  "Ei. Teeilmajaam mõõdab tingimusi ainult oma asukohas. Sama tee mujal võib olla libedam või kuivem. Puuduv või aegunud näit ei tähenda ohutuid teeolusid.",
-  "No. A road weather station measures conditions only at its own location. Other parts of the same road may be more slippery or drier. Missing or outdated readings do not mean road conditions are safe."
- ],
+ ["Ei. Teeilmajaam mõõdab tingimusi ainult oma asukohas. Sama tee mujal võib olla libedam või kuivem. Puuduv või aegunud näit ei tähenda ohutuid teeolusid.","Ei. Jaamanäit kehtib ainult mõõtmiskohas; mujal võivad olud erineda. Puuduv või aegunud näit ei kinnita tee ohutust.","No. A station reading describes its measurement site; conditions elsewhere may differ. Missing or outdated data does not establish road safety."],
  [
   "Ametlikku teeinfot vaata",
   "Ametlikku teeinfot vaata",
@@ -835,11 +779,7 @@ globalThis.WeatherI18n.add([
   "Mudelite nähtavuskauguse prognoos pole praeguses andmevoos saadaval.",
   "Model visibility forecasts are not available in the current data feed."
  ],
- [
-  "Puuduta tingmärki, et lugeda selle selgitust. Märgid on mudelipõhised tähelepanutasemed. 0 °C ei kinnita teede jäätumist; puuduv märk ei tõenda ohutust.",
-  "Selgituse lugemiseks vali tingmärk. Märgid tähistavad mudelipõhiseid tähelepanutasemeid. 0 °C ei kinnita teede jäätumist; märgi puudumine ei tõenda ohutust.",
-  "Select a symbol to read its explanation. Symbols are model-based caution indicators. A temperature of 0 °C does not confirm icy roads; an absent symbol does not establish safety."
- ],
+ ["Puuduta tingmärki, et lugeda selle selgitust. Märgid on mudelipõhised tähelepanutasemed. 0 °C ei kinnita teede jäätumist; puuduv märk ei tõenda ohutust.","Vali tingmärk, et lugeda selgitust. Märgid põhinevad prognoosil: 0 °C ei kinnita jäätumist ja märgi puudumine ei kinnita ohutust.","Select a symbol for its meaning. Symbols are forecast-based: 0 °C does not confirm ice, and an absent symbol does not establish safety."],
  [
   "▣ Järgmised 24 tundi",
   "▣ Järgmised 24 tundi",
@@ -895,11 +835,7 @@ globalThis.WeatherI18n.add([
   "Mudelivaliku andmeallikat kontrollitakse.",
   "Checking the source of the selected model."
  ],
- [
-  "Kuvatud aeg näitab andmete vastuvõttu, mitte tingimata mudeli arvutusjooksu. Automaatne valik eelistab kõige värskemat vastuvõturühma ja alles siis mudelite eelistusjärjekorda. Põhjalik mudelivõrdlus jääb administraatorile.",
-  "Kuvatud aeg näitab andmete vastuvõtmist, mitte tingimata mudeli arvutusjooksu. Automaatne valik eelistab kõige hiljem vastu võetud prognooside rühma ning arvestab seejärel mudelite eelistusjärjekorda.",
-  "The time shown is when data was received, not necessarily the model run time. Automatic selection first considers the most recently received group of forecasts, then the model preference order."
- ],
+ ["Kuvatud aeg näitab andmete vastuvõttu, mitte tingimata mudeli arvutusjooksu. Automaatne valik eelistab kõige värskemat vastuvõturühma ja alles siis mudelite eelistusjärjekorda. Põhjalik mudelivõrdlus jääb administraatorile.","Vastuvõtuaeg näitab, millal andmed meieni jõudsid. Mudeli arvutuse algusaeg on eraldi. Automaatvalik eelistab värskeimat prognoosirühma.","Reception time is when we received the data. Model run time is shown separately. Automatic selection favours the most recently received group of forecasts."],
  [
   "📊 Prognoosi täpsus · Pärnu",
   "📊 Prognoosi täpsus · Pärnu",
@@ -910,16 +846,8 @@ globalThis.WeatherI18n.add([
   "Täpsusajaloo andmed ootel.",
   "Awaiting accuracy history."
  ],
- [
-  "Võrdlus kasutab Pärnu sadama kontrollitud temperatuuri- ja tuulemõõtmisi. MAE on keskmine absoluutviga: väiksem on parem. Võrreldakse meie salvestushetkel ligikaudu 24 tunni kaugusele ulatunud prognoose, mitte kinnitatud mudelijooksu vanust. See ei ole kogu Pärnumaa täpsushinnang.",
-  "Võrdluses kasutatakse Pärnu sadama kontrollitud temperatuuri- ja tuulemõõtmisi. MAE on keskmine absoluutviga: väiksem väärtus on parem. Võrreldakse prognoose, mis ulatusid meie salvestushetkel ligikaudu 24 tunni kaugusele, mitte kindla vanusega mudelijookse. See ei ole kogu Pärnumaa täpsushinnang.",
-  "This comparison uses verified temperature and wind observations from Pärnu harbour. MAE is mean absolute error: lower is better. We compare forecasts for roughly 24 hours ahead at the time we saved them, rather than forecasts of a verified model run age. This is not an accuracy assessment for all of Pärnu County."
- ],
- [
-  "Andmed pärinevad olemasolevatest ilmaandmete allikatest, uut API-t ei lisata. Prognoosimudeli täpne lähtejooks võib olla kinnitamata. Värske mõõtmine kuvatakse ainult Pärnu sadama jaamast, kui selle mõõtmisaeg on kontrollitud. 24 ja 48 tunni kokkuvõtte katvust kontrollitakse valitud mudeli tunniandmetest.",
-  "Prognoosid pärinevad lehel loetletud ilmaandmete allikatest. Mudeli täpne arvutusjooks võib olla kinnitamata. Sellel lehel kuvatavad värsked jaamamõõtmised pärinevad ainult Pärnu sadamast ja neid näidatakse kontrollitud mõõtmisaja korral. Enne 24 ja 48 tunni kokkuvõtte arvutamist kontrollitakse, kas valitud mudeli tunniandmed katavad kogu ajavahemiku.",
-  "Forecasts come from the sources listed on this site. The exact model run may be unverified. Recent station observations on this page are from Pärnu harbour only and are shown when their observation time is verified. The selected model’s hourly data is checked for complete 24- and 48-hour coverage before summaries are calculated."
- ],
+ ["Võrdlus kasutab Pärnu sadama kontrollitud temperatuuri- ja tuulemõõtmisi. MAE on keskmine absoluutviga: väiksem on parem. Võrreldakse meie salvestushetkel ligikaudu 24 tunni kaugusele ulatunud prognoose, mitte kinnitatud mudelijooksu vanust. See ei ole kogu Pärnumaa täpsushinnang.","Pärnu sadama temperatuuri ja tuult võrdleme salvestamisel umbes 24 h ette ulatunud prognoosiga. See pole kogu maakonna ega kindla vanusega mudelijooksude hinnang. MAE on keskmine absoluutviga: väiksem on parem.","Pärnu harbour temperature and wind observations are compared with forecasts about 24 hours ahead when saved. Results do not cover the whole county or a fixed model run age. MAE is mean absolute error; lower is better."],
+ ["Andmed pärinevad olemasolevatest ilmaandmete allikatest, uut API-t ei lisata. Prognoosimudeli täpne lähtejooks võib olla kinnitamata. Värske mõõtmine kuvatakse ainult Pärnu sadama jaamast, kui selle mõõtmisaeg on kontrollitud. 24 ja 48 tunni kokkuvõtte katvust kontrollitakse valitud mudeli tunniandmetest.","Pärnu sadama mõõtmisi näitame kontrollitud ajaga. Mudelijooksu aeg võib olla kinnitamata; 24 ja 48 tunni kokkuvõtted nõuavad täielikke tunniandmeid.","Pärnu harbour observations are shown only with a verified time. Model run times may be unverified; 24- and 48-hour summaries require complete hourly data."],
  [
   "Teeolud Pärnumaal",
   "Teeolud Pärnumaal",
@@ -1005,11 +933,7 @@ globalThis.WeatherI18n.add([
   "Ootan mõõtmisi…",
   "Awaiting observations…"
  ],
- [
-  "Jaamad on kinnitatud Pärnumaa maakonnapiiri järgi. Mõõtmiste värskuse piir on 50 minutit ning allika enda kontrolli aeg eraldi kuni 40 minutit. Punakas tabelirida ja ⚠ tähistavad värskel jaamamõõtmisel märgitud jääd või libedust. Teeilmajaama näit kirjeldab ainult mõõtmiskohta.",
-  "Jaamad on valitud Pärnumaa maakonnapiiri järgi. Mõõtmisi peetakse värskeks kuni 50 minutit; andmeallikat peab olema kontrollitud viimase 40 minuti jooksul. Punakas tabelirida ja ⚠ tähistavad värske jaamamõõtmisega tuvastatud jääd või libedust. Teeilmajaama näit kirjeldab ainult mõõtmiskohta.",
-  "Stations are selected using the Pärnu County boundary. Observations are considered recent for 50 minutes; the source itself must have been checked within 40 minutes. A reddish table row and ⚠ mark ice or slippery conditions reported by a recent station observation. A road weather reading describes only its measurement site."
- ],
+ ["Jaamad on kinnitatud Pärnumaa maakonnapiiri järgi. Mõõtmiste värskuse piir on 50 minutit ning allika enda kontrolli aeg eraldi kuni 40 minutit. Punakas tabelirida ja ⚠ tähistavad värskel jaamamõõtmisel märgitud jääd või libedust. Teeilmajaama näit kirjeldab ainult mõõtmiskohta.","Pärnumaa jaamade näidud kehtivad mõõtmiskohas. Värskuse piirid: mõõtmine 50 min, allika kontroll 40 min. Punakas rida ja ⚠ tähistavad värske näidu põhjal jääd või libedust.","Readings from Pärnu County stations describe their measurement sites. Freshness limits: 50 min for observations, 40 min for source checks. A reddish row and ⚠ mark recently reported ice or slippery conditions."],
  [
   "Teeilmajaamad telefonis",
   "Teeilmajaamad telefonis",
@@ -1165,21 +1089,13 @@ globalThis.WeatherI18n.add([
   "Operatiivne XML ei kinnita üksikjaama mõõtmise aega.",
   "The operational XML feed does not verify each station’s observation time."
  ],
- [
-  "Kuva allika väljastatud viimane teadaolev näit, mitte sõltumatult tõendatud hetkeseis. Ajalugu (WL avg) uueneb üldjuhul kord ööpäevas. Operatiivse XML-i veetaseme võrdlusnivoo on allika dokumentatsiooni järgi Amsterdami null, ajaloolistel kirjetel jaama graafiku null. Neid ei võrrelda omavahel. Meretaseme EH2000 tähelepanupiirid ei kehti jõgedele; jõeseire ei saada üleujutuse tõuketeavitusi.",
-  "Kuvatakse allika viimane teadaolev näit, mitte sõltumatult kinnitatud hetkeolukord. Ajalooandmed (WL avg) uuenevad üldjuhul kord ööpäevas. Allika dokumentatsiooni järgi on operatiivse XML-voo veetaseme võrdlusnivoo Amsterdami null, ajaloolistel kirjetel aga jaama graafiku null. Neid omavahel ei võrrelda. Meretaseme EH2000 tähelepanupiirid ei kehti jõgedele. Jõeseire ei saada üleujutuse tõuketeavitusi.",
-  "The latest known reading supplied by the source is shown, rather than independently verified current conditions. History (WL avg) is generally updated once a day. According to the source documentation, water levels in the operational XML feed use Amsterdam zero as their reference; historical records use each station’s gauge zero. The two are not compared. EH2000 sea level caution thresholds do not apply to rivers. River monitoring does not send flood push notifications."
- ],
+ ["Kuva allika väljastatud viimane teadaolev näit, mitte sõltumatult tõendatud hetkeseis. Ajalugu (WL avg) uueneb üldjuhul kord ööpäevas. Operatiivse XML-i veetaseme võrdlusnivoo on allika dokumentatsiooni järgi Amsterdami null, ajaloolistel kirjetel jaama graafiku null. Neid ei võrrelda omavahel. Meretaseme EH2000 tähelepanupiirid ei kehti jõgedele; jõeseire ei saada üleujutuse tõuketeavitusi.","XML-näidud on Amsterdami nulli, ajalooandmed jaama nullpunkti suhtes. Neid omavahel ei võrrelda. Ajalugu uueneb üldjuhul kord päevas. Mere tähelepanupiirid jõgedele ei kehti. Jõeseire ei saada telefoniteateid.","XML readings use Amsterdam datum; historical readings use each station's gauge zero. Do not compare them directly. History usually updates daily. Sea level caution thresholds do not apply to rivers. River monitoring sends no phone alerts."],
  [
   "Viimased 72 avaldatud tunninäitu",
   "Viimased 72 avaldatud tunninäitu",
   "Latest 72 published hourly readings"
  ],
- [
-  "Tunnikeskmised, mitte reaalaja mõõtmised. Veetase sentimeetrites iga jaama graafiku nulli suhtes. Näidatud on eraldi viimase tunnikeskmise aeg ja meie viimase ajalooandmete päringu aeg.",
-  "Tunnikeskmised, mitte reaalajas mõõtmised. Veetase on sentimeetrites iga jaama graafiku nulli suhtes. Eraldi näidatakse viimase tunnikeskmise aega ja aega, mil me viimati ajalooandmeid pärisime.",
-  "Hourly averages, not real-time observations. Water level is shown in centimetres relative to each station’s gauge zero. The time of the latest hourly average and the time we last requested historical data are shown separately."
- ],
+ ["Tunnikeskmised, mitte reaalaja mõõtmised. Veetase sentimeetrites iga jaama graafiku nulli suhtes. Näidatud on eraldi viimase tunnikeskmise aeg ja meie viimase ajalooandmete päringu aeg.","Veetase on tunni keskmine sentimeetrites jaama nullpunkti suhtes. Tunnikeskmise aeg ja andmete vastuvõtuaeg on näidatud eraldi.","Water level is an hourly mean in centimetres above the station's gauge zero. The hourly mean time and data retrieval time are shown separately."],
  [
   "Jõgede ajaloolised graafikud",
   "Jõgede ajaloolised graafikud",
@@ -1475,11 +1391,7 @@ globalThis.WeatherI18n.add([
   "Hoiatusi ei järeldata teeilma- ega mudeliandmetest",
   "Warnings are not inferred from road weather or model data"
  ],
- [
-  "Lehe allosas kuvatakse ametliku hoiatusvoo kirjed koos viimase kontrolliajaga. Puuduv piirkonnakirje ei tõenda ohutut olukorda. Kehtivaid hoiatusi kontrolli ka otse Ilmateenistusest.",
-  "Lehe allosas kuvatakse ametliku hoiatusvoo kirjed koos viimase kontrolliajaga. Piirkonnakirje puudumine ei kinnita ohutut olukorda. Kehtivaid hoiatusi kontrolli ka otse Ilmateenistusest.",
-  "Official warning feed entries and the latest check time are shown at the bottom of the page. The absence of a regional entry does not establish safe conditions. Also check current warnings directly with the Estonian Weather Service."
- ],
+ ["Lehe allosas kuvatakse ametliku hoiatusvoo kirjed koos viimase kontrolliajaga. Puuduv piirkonnakirje ei tõenda ohutut olukorda. Kehtivaid hoiatusi kontrolli ka otse Ilmateenistusest.","Ametlikud hoiatuskirjed ja kontrolliaeg on lehe allosas. Puuduv piirkonnakirje ei kinnita ohutust. Kontrolli ka Ilmateenistuse hoiatuskaarti.","Official warning entries and the check time appear below. A missing regional entry does not establish safety. Also check the official warning map."],
  [
   "Ilmateenistuse hoiatused ↗",
   "Ilmateenistuse hoiatused ↗",

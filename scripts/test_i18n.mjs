@@ -89,11 +89,14 @@ for(const [options,want] of [
  equal(c.i18n.translate('Algust järgmise 24 h jooksul ei prognoosita','en'),'No precipitation onset predicted in the next 24 hours');
  equal(c.i18n.translate('KAIA radarikaader 09:10 · 22 min tagasi · aegunud või kinnitamata','en'),'KAIA radar frame 09:10 · 22 min ago · outdated or unverified');
  equal(c.i18n.translate('Sademete algust näitab 3/6 mudelit. Vahemik hõlmab nende esimesi vähemalt 0,1 mm sajutunde; see ei ole täpne minutiprognoos. Mudelid ei pruugi olla sõltumatud.','en'),
-  'Precipitation onset predicted by 3/6 models. The window covers their first forecast hours with at least 0.1 mm of precipitation. This is not a minute-by-minute forecast. The models may not be independent.');
+  'Precipitation onset predicted by 3/6 models. The window covers their first hours with at least 0.1 mm of precipitation. Timing is approximate; models may not be independent.');
  equal(c.i18n.translate('3 täielikus mudeliprognoosis ei leitud järgmise 24 h jooksul vähemalt 0,1 mm sajutunni algust. Nõrgem või uus tekkiv sadu on siiski võimalik.','en'),
   '3 complete model forecasts show no hour with at least 0.1 mm of precipitation in the next 24 hours. Lighter precipitation or newly developing showers remain possible.');
  equal(c.i18n.translate('Pärnu linn · Tõstamaa · Häädemeeste','en'),'Pärnu city · Tõstamaa · Häädemeeste');
  equal(c.i18n.translate('Andmed puuduvad','en'),'Data unavailable');
+ equal(c.i18n.translate(' või „varasem mõõtmine” tähistab kontrollitud, kuid vananenud näitu, mida ei kasutata värske ohuolukorra kinnitamiseks. ','en'),
+  ' or “previous observation” identifies a verified but outdated reading. It is not used to assess current caution thresholds. ',
+  'a complete help sentence wins over a shorter fragment even with surrounding spaces');
 
  c.i18n.add([['Katse','Parandus','Test'],['Katse sõna','Terve vaste','Whole match'],['Test','Järgmine','Cascaded'],['õun','õun','apple'],['Lumi','Lumi','Snow']]);
  equal(c.i18n.translate('Katse sõna · Katse','en'),'Whole match · Test','longest matching fragment wins without cascading');

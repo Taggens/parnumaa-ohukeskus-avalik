@@ -20,6 +20,11 @@
  function translate(value,lang=language){
   const source=String(value??'');
   if(entries.has(source))return entries.get(source)[lang]??source;
+  const trimmed=source.trim();
+  if(trimmed&&entries.has(trimmed)){
+   const start=source.indexOf(trimmed);
+   return source.slice(0,start)+(entries.get(trimmed)[lang]??trimmed)+source.slice(start+trimmed.length);
+  }
   if(!matcher){
    const keys=[...entries.keys()].sort((a,b)=>b.length-a.length).map(escape);
    matcher=keys.length?new RegExp(keys.join('|'),'gu'):/(?!)/gu;
