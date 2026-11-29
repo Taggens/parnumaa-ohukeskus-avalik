@@ -1,9 +1,9 @@
 {
   "schema": "marine-monitor-v1",
-  "generated_at_utc": "2026-11-29T04:46:13Z",
+  "generated_at_utc": "2026-11-29T05:01:13Z",
   "official_observations": {
     "source_status": "ok",
-    "feed_timestamp_utc": "2026-11-29T04:46:15Z",
+    "feed_timestamp_utc": "2026-11-29T05:01:14Z",
     "station_measurement_time_verified": false,
     "stations": [
       {
@@ -13,10 +13,10 @@
         "station_measurement_time_verified": false,
         "sea_level_eh2000_cm": 33.0,
         "water_temperature_c": 1.2,
-        "air_temperature_c": -1.0,
+        "air_temperature_c": -0.8,
         "wind_ms": 8.0,
-        "gust_ms": 10.7,
-        "wind_direction_deg": 150.0
+        "gust_ms": 10.0,
+        "wind_direction_deg": 147.0
       },
       {
         "code": "86031",
@@ -25,10 +25,10 @@
         "station_measurement_time_verified": false,
         "sea_level_eh2000_cm": 30.0,
         "water_temperature_c": 6.4,
-        "air_temperature_c": -2.2,
-        "wind_ms": 3.4,
-        "gust_ms": 5.8,
-        "wind_direction_deg": 180.0
+        "air_temperature_c": -2.1,
+        "wind_ms": 3.6,
+        "gust_ms": 6.2,
+        "wind_direction_deg": 178.0
       },
       {
         "code": "26128",
@@ -37,10 +37,10 @@
         "station_measurement_time_verified": false,
         "sea_level_eh2000_cm": 28.0,
         "water_temperature_c": 3.6,
-        "air_temperature_c": -0.2,
-        "wind_ms": 4.0,
-        "gust_ms": 6.2,
-        "wind_direction_deg": 222.0
+        "air_temperature_c": -0.3,
+        "wind_ms": 2.8,
+        "gust_ms": 3.9,
+        "wind_direction_deg": 220.0
       },
       {
         "code": "26226",
@@ -50,20 +50,20 @@
         "sea_level_eh2000_cm": null,
         "water_temperature_c": null,
         "air_temperature_c": 0.3,
-        "wind_ms": 8.7,
-        "gust_ms": 10.3,
-        "wind_direction_deg": 191.0
+        "wind_ms": 7.6,
+        "gust_ms": 9.6,
+        "wind_direction_deg": 189.0
       }
     ],
     "local_weather_stations": [
       {
         "water_temperature_c": 1.2,
-        "air_temperature_c": -1.0,
+        "air_temperature_c": -0.8,
         "wind_ms": 8.0,
-        "gust_ms": 10.7,
-        "wind_direction_deg": 150.0,
-        "pressure_hpa": 1041.2,
-        "humidity_pct": 89.4,
+        "gust_ms": 10.0,
+        "wind_direction_deg": 147.0,
+        "pressure_hpa": 1041.1,
+        "humidity_pct": 88.7,
         "code": "41803",
         "name": "Pärnu"
       },
@@ -110,7 +110,7 @@
   },
   "automatic_alerts": false,
   "warnings": {
-    "checked": "2026-11-29T04:46:17Z",
+    "checked": "2026-11-29T05:01:15Z",
     "items": [
       {
         "area": "Peipsi järv",
@@ -132,12 +132,12 @@
   },
   "airport": {
     "code": "EEPU",
-    "observed_at_utc": "2026-11-29T04:20:00Z",
+    "observed_at_utc": "2026-11-29T04:50:00Z",
     "air_temperature_c": -1.0,
     "dewpoint_c": -2.0,
-    "wind_ms": 6.17,
+    "wind_ms": 6.69,
     "gust_ms": null,
-    "wind_direction_deg": 190.0,
+    "wind_direction_deg": 180.0,
     "pressure_hpa": 1040.0
   }
 }
