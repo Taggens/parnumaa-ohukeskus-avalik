@@ -1,9 +1,9 @@
 {
   "schema": "marine-monitor-v1",
-  "generated_at_utc": "2026-11-29T00:16:12Z",
+  "generated_at_utc": "2026-11-29T00:31:11Z",
   "official_observations": {
     "source_status": "ok",
-    "feed_timestamp_utc": "2026-11-29T00:16:13Z",
+    "feed_timestamp_utc": "2026-11-29T00:31:12Z",
     "station_measurement_time_verified": false,
     "stations": [
       {
@@ -110,7 +110,7 @@
   },
   "automatic_alerts": false,
   "warnings": {
-    "checked": "2026-11-29T00:16:15Z",
+    "checked": "2026-11-29T00:31:13Z",
     "items": [
       {
         "area": "Peipsi järv",
@@ -132,12 +132,12 @@
   },
   "airport": {
     "code": "EEPU",
-    "observed_at_utc": "2026-11-28T23:50:00Z",
+    "observed_at_utc": "2026-11-29T00:20:00Z",
     "air_temperature_c": 0.0,
     "dewpoint_c": 0.0,
-    "wind_ms": 7.2,
+    "wind_ms": 6.69,
     "gust_ms": null,
     "wind_direction_deg": 210.0,
-    "pressure_hpa": 1042.0
+    "pressure_hpa": 1041.0
   }
 }
