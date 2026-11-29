@@ -1,9 +1,9 @@
 {
   "schema": "marine-monitor-v1",
-  "generated_at_utc": "2026-11-29T19:01:12Z",
+  "generated_at_utc": "2026-11-29T19:03:38Z",
   "official_observations": {
     "source_status": "ok",
-    "feed_timestamp_utc": "2026-11-29T19:01:14Z",
+    "feed_timestamp_utc": "2026-11-29T19:03:40Z",
     "station_measurement_time_verified": false,
     "stations": [
       {
@@ -80,7 +80,7 @@
       },
       {
         "water_temperature_c": 1.7,
-        "air_temperature_c": -0.5,
+        "air_temperature_c": -1.0,
         "wind_ms": null,
         "gust_ms": null,
         "wind_direction_deg": null,
@@ -110,7 +110,7 @@
   },
   "automatic_alerts": false,
   "warnings": {
-    "checked": "2026-11-29T19:01:15Z",
+    "checked": "2026-11-29T19:03:41Z",
     "items": [
       {
         "area": "Peipsi järv",
