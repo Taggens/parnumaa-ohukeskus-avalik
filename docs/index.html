@@ -413,10 +413,9 @@ details.info p{font-size:11px;color:var(--muted)}
 @media(max-width:1050px){.radar-layout{grid-template-columns:1fr}.radar-map-panel{position:static}#radar-cards{grid-template-columns:repeat(2,minmax(0,1fr))}#radar-map{height:330px}}
 @media(max-width:620px){#radar-cards{grid-template-columns:minmax(0,1fr)}#radar-map{height:285px}.radar-layout{gap:12px}}
 .place-preference{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:15px}.place-preference label{font-weight:650}.place-preference select{background:#102b3b;color:var(--text);border:1px solid #416576;border-radius:7px;padding:7px}.place-preference small{color:var(--muted);font-size:12px}
-.quick-weather{padding:14px;margin-bottom:16px}.quick-weather h2{font-size:16px;margin:0 0 10px}#quick-weather{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}#quick-weather small,#quick-weather strong{display:block}#quick-weather small{font-size:12px;color:var(--muted)}#quick-weather strong{font-size:15px;margin-top:4px}.quick-status{grid-column:1/-1;margin:0;font-size:13px}
 .rain-outlook{padding:12px;margin-bottom:14px}.rain-outlook h3{font-size:14px;margin:0}#rain-timeline{display:flex;overflow-x:auto;gap:5px;padding:5px 0}.rain-hour{flex:1 0 62px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;min-width:0;padding:7px 4px;background:#102a3a;border-radius:7px}.rain-hour time{font-size:12px}.rain-hour strong{font-size:12px}.rain-hour small{font-size:11px;line-height:1.3;min-height:28px}.rain-meter{display:block;width:60%;background:#78cbdc;border-radius:3px}.rain-hour.missing{background:#1c2732;color:#b4bdc5}
 #radar-history-mode{display:inline-block;color:#ffcf8a;margin:8px 0}#radar-history-mode[hidden]{display:none}#radar-return-live{padding:6px 9px;border-radius:6px;border:1px solid #537687;background:#122e40;color:#eff7fb;font-size:13px}#radar .radar-source,#radar .radar-type,#radar-cards details{font-size:12px}
-@media(max-width:620px){#quick-weather{grid-template-columns:1fr}.place-preference small{font-size:12px}.radar-method-note,.radar-type-note{font-size:12px}}
+@media(max-width:620px){.place-preference small{font-size:12px}.radar-method-note,.radar-type-note{font-size:12px}}
 </style>
 <style>
 #live .station-comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:16px}
@@ -463,7 +462,6 @@ details.info p{font-size:11px;color:var(--muted)}
    <div id="data-message" class="banner" role="status"><strong>Kontrollin andmeid…</strong><p>Andmefaili laadimine ja värskuskontroll.</p></div>
 
    <section id="live" class="screen active" aria-label="Pärnu ilmajaamade mõõtmised">
-    <article class="panel quick-weather" aria-labelledby="quick-title"><h2 id="quick-title">Ilm praegu ja lähitundidel</h2><div id="quick-weather">Kontrollin ilmaandmeid…</div></article>
     <div class="station-comparison">
     <article class="panel live-panel">
      <div class="panel-title"><div><h3>TalTechi sadamajaama mõõtmised</h3><p id="live-time">Jaama mõõtmisaja kontroll on ootel…</p></div></div>
@@ -1730,7 +1728,7 @@ tickClock();load();loadRivers();loadMarine();
 setInterval(tickClock,60000);setInterval(()=>{if(!document.hidden)load()},120000);setInterval(show,60000);setInterval(()=>{if(!document.hidden)loadRivers()},600000);setInterval(()=>{if(!document.hidden)loadMarine()},300000);
 </script>
 <script src="./precip-start.js?v=20261128-compact-type"></script>
-<script src="./weather-ux.js?v=20261129-location-scope"></script>
+<script src="./weather-ux.js?v=20261129-live-clean"></script>
 <script src="./radar.js?v=20261129-ux"></script>
 <script src="./situation.js?v=20261129-visible-areas"></script>
 <script>
