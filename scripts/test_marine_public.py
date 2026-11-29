@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Statistical public frontend checks for the Pärnu Ilmakeskus marine monitoring view."""
+"""Static public frontend checks for the Pärnu Ilmakeskus marine monitoring view."""
 from html.parser import HTMLParser
 from pathlib import Path
 from subprocess import run
@@ -43,12 +43,16 @@ def main():
         assert text in html, "marine safety/UI logic missing: "+text
     scripts=re.findall(r"<script(?:\s[^>]*)?>([\s\S]*?)</script>",html)
     scripts=[body for body in scripts if body.strip()]
-    assert len(scripts)==1, "Expected one inline script"
+    assert scripts, "Expected the public UI initialization scripts"
     with TemporaryDirectory() as tmp:
         js=Path(tmp)/"site.js"
-        js.write_text(scripts[0],encoding="utf-8")
+        # Classic scripts share a global scope. Check every inline script,
+        # including language initialization, together rather than assuming
+        # the page has exactly one script block.
+        js.write_text("\n;\n".join(scripts),encoding="utf-8")
         result=run(["node","--check",str(js)],text=True,capture_output=True)
         assert result.returncode==0, result.stdout+result.stderr
     print("OK: 14 marine UI assertions + JS syntax + unique DOM IDs + eight menus")
 if __name__=="__main__":
     main()
+
