@@ -800,7 +800,7 @@ details.info p{font-size:11px;color:var(--muted)}
 <script src="./i18n.js?v=20261129"></script>
 <script src="./i18n-static.js?v=20261129"></script>
 <script src="./i18n-main.js?v=20261129"></script>
-<script src="./i18n-radar.js?v=20261129"></script>
+<script src="./i18n-radar.js?v=20261129-location-scope"></script>
 <script src="./temperature-summary.js?v=1"></script>
 <script>
 'use strict';
@@ -1739,7 +1739,7 @@ tickClock();load();loadRivers();loadMarine();
 setInterval(tickClock,60000);setInterval(()=>{if(!document.hidden)load()},120000);setInterval(show,60000);setInterval(()=>{if(!document.hidden)loadRivers()},600000);setInterval(()=>{if(!document.hidden)loadMarine()},300000);
 </script>
 <script src="./precip-start.js?v=20261128-compact-type"></script>
-<script src="./weather-ux.js?v=20261129"></script>
+<script src="./weather-ux.js?v=20261129-location-scope"></script>
 <script src="./radar.js?v=20261129-ux"></script>
 <script>
 document.addEventListener('weather-language-changed',()=>{

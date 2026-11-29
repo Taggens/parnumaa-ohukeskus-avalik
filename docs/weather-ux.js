@@ -3,10 +3,10 @@
  const targets={parnu:'Pärnu linn',haademeeste:'Häädemeeste',tostamaa:'Tõstamaa',sindi:'Sindi'};
  const $=id=>document.getElementById(id),make=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n;};
  const bar=make('div');bar.className='place-preference';
- const label=make('label','Minu prognoosikoht '),select=make('select');select.id='preferred-place';select.setAttribute('aria-label','Minu prognoosikoht');
+ const label=make('label','Sajuprognoosi asukoht '),select=make('select');select.id='preferred-place';select.setAttribute('aria-label','Sajuprognoosi asukoht');
  for(const [id,name] of Object.entries(names)){const option=make('option',name);option.value=id;select.append(option);}
- label.append(select);bar.append(label,make('small','Valik jääb selles brauseris meelde. Hetkeilma mõõtmised on Pärnu jaamadest.'));
- document.querySelector('main').prepend(bar);
+ label.append(select);bar.append(label,make('small','Valik mõjutab 12 tunni sajuprognoosi. Kaardil on näha kõik seirekohad.'));
+ document.querySelector('#radar .rain-outlook').before(bar);
  let place='parnu',radar=null;
  try{const saved=localStorage.getItem('parnu-place');if(names[saved])place=saved;}catch{}
  function setPlace(value){
