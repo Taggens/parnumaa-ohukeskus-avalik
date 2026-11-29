@@ -1,10 +1,10 @@
 {
  "schema": "river-monitor-v1",
- "generated_at_utc": "2026-11-29T00:16:10Z",
+ "generated_at_utc": "2026-11-29T01:16:12Z",
  "observations": {
   "source": "https://ilmateenistus.ee/ilma_andmed/xml/observations.php",
   "source_status": "ok",
-  "feed_timestamp_utc": "2026-11-29T00:16:12Z",
+  "feed_timestamp_utc": "2026-11-29T01:16:14Z",
   "station_measurement_time_verified": false,
   "datum_note": "Sisevete waterlevel: cm Amsterdami nulli suhtes, üksikjaama mõõtmishetk kinnitamata",
   "stations": [
@@ -17,7 +17,7 @@
    {
     "code": "41183",
     "name": "Audru",
-    "cm": 127.0,
+    "cm": 126.0,
     "station_time_verified": false
    },
    {
@@ -47,13 +47,13 @@
    {
     "code": "41140",
     "name": "Riisa",
-    "cm": 124.0,
+    "cm": 123.0,
     "station_time_verified": false
    },
    {
     "code": "41126",
     "name": "Tahkuse",
-    "cm": null,
+    "cm": 59.0,
     "station_time_verified": false
    }
   ]
