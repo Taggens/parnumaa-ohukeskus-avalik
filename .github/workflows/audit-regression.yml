@@ -12,6 +12,7 @@ on:
       - 'scripts/test_precip_start.mjs'
       - 'scripts/test_public_frontend.mjs'
       - 'scripts/test_audit_backend.py'
+      - 'scripts/test_marine_public.py'
       - 'scripts/update_public_radar.py'
       - 'scripts/update_rivers.py'
       - '.github/workflows/audit-regression.yml'
