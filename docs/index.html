@@ -430,7 +430,7 @@ details.info p{font-size:11px;color:var(--muted)}
 #official-warnings.is-local{border-inline-start:4px solid #f0af55}
 </style><style>#ka-station{max-width:100%;padding:.4em .7em;border:1px solid #486979;border-radius:7px;background:#112c40;color:#eefaff}#ka-wind-bay-svg .airport-scene,#ka-wind-bay-svg.airport .coastal-scene{display:none}#ka-wind-bay-svg.airport .airport-scene{display:inline}
 #live .bay-map .airport-speed{display:none}
-@media(max-width:760px){#live #ka-wind-bay-svg.airport .airport-speed{display:block;font-size:30px;font-weight:700;fill:white;stroke:#183039;stroke-width:6px;paint-order:stroke}}.situation-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.situation-grid h3{margin:0;font-size:14px}.situation-value{display:block;font-size:30px;line-height:1.3;margin-top:12px;font-variant-numeric:tabular-nums}.power-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.power-grid>div{border:1px solid var(--border);border-radius:9px;padding:12px}.power-grid span{display:block;color:var(--muted);font-size:11px;min-height:36px}.power-grid strong{display:block;font-size:25px;font-variant-numeric:tabular-nums}.power-areas{padding-left:20px;font-size:12px;line-height:1.8}.warning-count{margin-left:auto;border-radius:10px;background:#f0af55;color:#211700;font-size:11px;padding:1px 7px}.situation-links{margin-bottom:18px}#situation .subtle-button{display:inline-block;max-width:100%;white-space:normal}@media(max-width:1000px){.power-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:620px){.situation-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){#live #ka-wind-bay-svg.airport .airport-speed{display:block;font-size:30px;font-weight:700;fill:white;stroke:#183039;stroke-width:6px;paint-order:stroke}}.situation-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.situation-grid h3{margin:0;font-size:14px}.situation-value{display:block;font-size:30px;line-height:1.3;margin-top:12px;font-variant-numeric:tabular-nums}.power-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.power-grid>div{border:1px solid var(--border);border-radius:9px;padding:12px}.power-grid span{display:block;color:var(--muted);font-size:11px;min-height:36px}.power-grid strong{display:block;font-size:25px;font-variant-numeric:tabular-nums}.power-areas{padding-left:20px;font-size:12px;line-height:1.8}.warning-count{margin-left:auto;border-radius:10px;background:#f0af55;color:#211700;font-size:11px;padding:1px 7px}.situation-links{margin-bottom:18px}#situation .subtle-button{display:inline-block;max-width:100%;white-space:normal}@media(max-width:1000px){.power-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:1100px){.situation-grid{grid-template-columns:minmax(0,1fr)}}
 </style></head>
 <body>
 <div id="app" class="app-shell">
@@ -755,6 +755,7 @@ details.info p{font-size:11px;color:var(--muted)}
    <aside id="official-warnings" class="panel" aria-labelledby="official-warning-title"><strong id="official-warning-title">Keskkonnaagentuuri ametlikud hoiatused</strong><div id="official-warning-list">Kontrollin hoiatusvoogu…</div><p class="fineprint">Ametliku hoiatuse tekst on eesti keeles. Ingliskeelse info leiad ametlikult hoiatuskaardilt.</p><a id="official-warning-link" href="https://www.ilmateenistus.ee/ilm/prognoosid/hoiatused/" target="_blank" rel="noopener noreferrer">Ametlik hoiatuskaart ↗</a></aside>
     <div class="situation-grid">
      <article class="panel"><h3>Tuulepuhangud · Pärnu sadam</h3><strong id="situation-gust" class="situation-value" translate="no">—</strong><p id="situation-wind-mean" translate="no"></p><p id="situation-wind-time" class="fineprint" translate="no"></p><p class="fineprint">Allikas: TalTechi sadamajaam. Näit ei kirjelda kogu maakonna tugevaimat puhangut.</p><button type="button" class="subtle-button" data-goto="live">Vaata tuulemõõtmisi →</button></article>
+     <article class="panel"><h3>Tuulepuhangud · Pärnu rannikujaam</h3><strong id="situation-ka-gust" class="situation-value" translate="no">—</strong><p id="situation-ka-mean" translate="no"></p><p id="situation-ka-time" class="fineprint" translate="no"></p><p class="fineprint">Allikas: Keskkonnaagentuur. Andmevoo aeg ei kinnita jaama täpset mõõtmisaega.</p><button type="button" class="subtle-button" data-goto="live">Vaata tuulemõõtmisi →</button></article>
      <article class="panel"><h3>Meretase · Pärnu</h3><strong id="situation-sea" class="situation-value" translate="no">—</strong><span class="fineprint"> EH2000</span><p id="situation-sea-trend"></p><p id="situation-sea-time" class="fineprint" translate="no"></p><button type="button" class="subtle-button" data-goto="marine">Vaata mereseiret →</button></article>
     </div>
     <article class="panel" aria-labelledby="power-heading">
@@ -802,7 +803,7 @@ details.info p{font-size:11px;color:var(--muted)}
 </div>
 <script src="./i18n.js?v=20261129-concise"></script>
 <script src="./i18n-static.js?v=20261129-concise"></script>
-<script src="./i18n-main.js?v=20261129-forecast-focus"></script>
+<script src="./i18n-main.js?v=20261129-official-wind"></script>
 <script src="./i18n-radar.js?v=20261129-concise"></script>
 <script src="./temperature-summary.js?v=1"></script>
 <script>
@@ -1592,7 +1593,7 @@ async function loadMarine(){
  loadMarinePending=true;
  const c=new AbortController(),to=setTimeout(()=>c.abort(),12000);
  try{const r=await fetch('./data/marine.json?v='+Date.now(),{cache:'no-store',credentials:'omit',signal:c.signal});if(!r.ok)throw Error('marine HTTP');const v=await r.json();marineState=v?.schema==='marine-monitor-v1'?v:null}
- catch(e){/* Keep the last response with its original timestamps. */}finally{loadMarinePending=false;clearTimeout(to);renderMarine()}
+ catch(e){/* Keep the last response with its original timestamps. */}finally{loadMarinePending=false;clearTimeout(to);renderMarine();document.dispatchEvent(new Event('marine-data-updated'))}
 }
 
 let riverState=null;
@@ -1731,7 +1732,7 @@ setInterval(tickClock,60000);setInterval(()=>{if(!document.hidden)load()},120000
 <script src="./precip-start.js?v=20261128-compact-type"></script>
 <script src="./weather-ux.js?v=20261129-location-scope"></script>
 <script src="./radar.js?v=20261129-ux"></script>
-<script src="./situation.js?v=20261129-situation"></script>
+<script src="./situation.js?v=20261129-official-wind"></script>
 <script>
 document.addEventListener('weather-language-changed',()=>{
  show();renderRivers();tickClock();

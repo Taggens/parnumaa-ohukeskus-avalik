@@ -2,7 +2,7 @@ name: Pärnumaa elektrikatkestuste ülevaade
 on:
   push:
     branches: [main]
-    paths: ['scripts/update_power.py', 'scripts/test_power.py', '.github/workflows/power-monitor.yml']
+    paths: ['scripts/update_power.py', 'scripts/test_power.py', '.github/workflows/power-monitor.yml', 'docs/data/state.json']
   schedule:
     - cron: '7,22,37,52 * * * *'
   workflow_dispatch:

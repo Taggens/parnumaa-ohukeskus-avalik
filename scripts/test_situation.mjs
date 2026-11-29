@@ -23,6 +23,31 @@ check({...original,county:{...original.county,fault_customers:1}},false);
 check({...original,municipalities:original.municipalities.slice(1)},false);
 check({...original,municipalities:[original.municipalities[1],...original.municipalities.slice(1)]},false);
 check({...original,county:{...original.county,faults:2,fault_customers:25}},true);
+// Coastal wind is a separate source: never substitute harbour observations
+// or label the XML feed timestamp as an individual station measurement.
+const marine={schema:'marine-monitor-v1',generated_at_utc:new Date(now).toISOString(),
+ official_observations:{source_status:'ok',feed_timestamp_utc:new Date(now).toISOString(),
+  local_weather_stations:[{code:'41803',name:'Pärnu',wind_ms:7.8,gust_ms:9.9}]}};
+function coast(data){context.data=data;context.now=now;return JSON.parse(JSON.stringify(vm.runInContext('officialCoastWind(data,now)',context)));}
+assert.deepEqual(coast(marine),{wind_ms:7.8,gust_ms:9.9,feed_time:marine.official_observations.feed_timestamp_utc});checks++;
+for(const [field,age] of [['generated_at_utc',91],['feed_timestamp_utc',111],['generated_at_utc',-6]]){
+ const data=structuredClone(marine),target=field==='generated_at_utc'?data:data.official_observations;
+ target[field]=new Date(now-age*60000).toISOString();assert.equal(coast(data),null);checks++;
+}
+for(const change of [
+ data=>{data.schema='unknown';},data=>{data.official_observations.source_status='error';},
+ data=>{data.official_observations.feed_timestamp_utc='invalid';},
+ data=>{data.official_observations.local_weather_stations[0].code='EEPU';},
+ data=>{data.official_observations.local_weather_stations[0].name='Another station';},
+ data=>{data.official_observations.local_weather_stations.push({...data.official_observations.local_weather_stations[0]});}
+]){const data=structuredClone(marine);change(data);assert.equal(coast(data),null);checks++;}
+for(const value of [null,false,'9.9',-1,101]){
+ const data=structuredClone(marine);data.official_observations.local_weather_stations[0].gust_ms=value;
+ assert.equal(coast(data).gust_ms,null);assert.equal(coast(data).wind_ms,7.8);checks+=2;
+}
+const calm=structuredClone(marine);calm.official_observations.local_weather_stations[0].wind_ms=0;
+calm.official_observations.local_weather_stations[0].gust_ms=0;
+assert.equal(coast(calm).wind_ms,0);assert.equal(coast(calm).gust_ms,0);checks+=2;
 const html=fs.readFileSync(path.join(root,'docs/index.html'),'utf8');
 const section=html.match(/<section id="situation"[\s\S]*?<\/section>/)?.[0];
 assert.ok(section?.includes('id="official-warnings"'),'official warnings stay inside the Situation screen');checks++;

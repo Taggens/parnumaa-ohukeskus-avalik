@@ -204,4 +204,7 @@ globalThis.WeatherI18n.add([
 ,
  ["Tunniprognoos ja järgmise 24–48 tunni kokkuvõte.", "Tunniprognoos ja järgmise 24–48 tunni kokkuvõte.", "Hourly forecast and a summary for the next 24–48 hours."],
  ["Prognoos põhineb ilmamudelitel. Mudeli lähtejooksu aeg võib olla kinnitamata. 24 ja 48 tunni kokkuvõte kuvatakse ainult piisava tunnikatvuse korral.", "Prognoos põhineb ilmamudelitel. Mudeli lähtejooksu aeg võib olla kinnitamata. 24 ja 48 tunni kokkuvõte kuvatakse ainult piisava tunnikatvuse korral.", "Forecasts are based on weather models. The model run time may be unverified. The 24- and 48-hour summaries are shown only when sufficient hourly data is available."]
+,
+ ["Tuulepuhangud · Pärnu rannikujaam", "Tuulepuhangud · Pärnu rannikujaam", "Wind gusts · Pärnu coastal station"],
+ ["Allikas: Keskkonnaagentuur. Andmevoo aeg ei kinnita jaama täpset mõõtmisaega.", "Allikas: Keskkonnaagentuur. Andmevoo aeg ei kinnita jaama täpset mõõtmisaega.", "Source: Estonian Environment Agency. The feed timestamp does not confirm the station’s exact observation time."]
 ]);
