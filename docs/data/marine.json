@@ -1,9 +1,9 @@
 {
   "schema": "marine-monitor-v1",
-  "generated_at_utc": "2026-11-29T19:34:12Z",
+  "generated_at_utc": "2026-11-29T19:46:14Z",
   "official_observations": {
     "source_status": "ok",
-    "feed_timestamp_utc": "2026-11-29T19:34:14Z",
+    "feed_timestamp_utc": "2026-11-29T19:46:15Z",
     "station_measurement_time_verified": false,
     "stations": [
       {
@@ -11,12 +11,12 @@
         "name": "Pärnu",
         "kind": "coast",
         "station_measurement_time_verified": false,
-        "sea_level_eh2000_cm": 24.0,
+        "sea_level_eh2000_cm": 25.0,
         "water_temperature_c": 0.8,
-        "air_temperature_c": -2.8,
-        "wind_ms": 8.3,
-        "gust_ms": 10.6,
-        "wind_direction_deg": 145.0
+        "air_temperature_c": -2.7,
+        "wind_ms": 8.1,
+        "gust_ms": 10.4,
+        "wind_direction_deg": 146.0
       },
       {
         "code": "86031",
@@ -25,10 +25,10 @@
         "station_measurement_time_verified": false,
         "sea_level_eh2000_cm": 22.0,
         "water_temperature_c": 6.1,
-        "air_temperature_c": -3.7,
-        "wind_ms": 3.3,
-        "gust_ms": 6.0,
-        "wind_direction_deg": 172.0
+        "air_temperature_c": -3.8,
+        "wind_ms": 3.4,
+        "gust_ms": 6.9,
+        "wind_direction_deg": 155.0
       },
       {
         "code": "26128",
@@ -37,10 +37,10 @@
         "station_measurement_time_verified": false,
         "sea_level_eh2000_cm": 25.0,
         "water_temperature_c": 3.4,
-        "air_temperature_c": 0.5,
-        "wind_ms": 4.6,
-        "gust_ms": 6.8,
-        "wind_direction_deg": 201.0
+        "air_temperature_c": 0.7,
+        "wind_ms": 2.8,
+        "gust_ms": 5.6,
+        "wind_direction_deg": 185.0
       },
       {
         "code": "26226",
@@ -49,21 +49,21 @@
         "station_measurement_time_verified": false,
         "sea_level_eh2000_cm": null,
         "water_temperature_c": null,
-        "air_temperature_c": 0.4,
-        "wind_ms": 9.3,
-        "gust_ms": 13.8,
+        "air_temperature_c": 0.5,
+        "wind_ms": 9.8,
+        "gust_ms": 12.1,
         "wind_direction_deg": 181.0
       }
     ],
     "local_weather_stations": [
       {
         "water_temperature_c": 0.8,
-        "air_temperature_c": -2.8,
-        "wind_ms": 8.3,
-        "gust_ms": 10.6,
-        "wind_direction_deg": 145.0,
+        "air_temperature_c": -2.7,
+        "wind_ms": 8.1,
+        "gust_ms": 10.4,
+        "wind_direction_deg": 146.0,
         "pressure_hpa": 1037.5,
-        "humidity_pct": 83.7,
+        "humidity_pct": 85.2,
         "code": "41803",
         "name": "Pärnu"
       },
@@ -110,7 +110,7 @@
   },
   "automatic_alerts": false,
   "warnings": {
-    "checked": "2026-11-29T19:34:16Z",
+    "checked": "2026-11-29T19:46:16Z",
     "items": [
       {
         "area": "Peipsi järv",
