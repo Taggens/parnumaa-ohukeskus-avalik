@@ -61,11 +61,14 @@ function officialCoastWind(data, now=Date.now()) {
   }
   const list=document.getElementById('power-areas');list.replaceChildren();
   const affected=data?.municipalities.filter(row=>row.faults>0||row.planned>0)||[];
-  document.getElementById('power-area-details').hidden=!affected.length;
+  document.getElementById('power-area-summary').hidden=!affected.length;
   for(const row of affected){
-   const item=node('li');item.append(node('strong',row.name+' · '),node('span',
-    tr('rikked ','faults ')+fmt(row.faults,0)+' / '+fmt(row.fault_customers,0)+tr(' klienti; plaanilised ',' customers; planned ')+
-    fmt(row.planned,0)+' / '+fmt(row.planned_customers,0)+tr(' klienti',' customers')));list.append(item);
+   const descriptions=[];
+   if(row.faults>0)descriptions.push(tr('Rikkekatkestusi ','Unplanned outages ')+fmt(row.faults,0)+
+    tr(' · elektrita kliente ',' · customers affected ')+fmt(row.fault_customers,0));
+   if(row.planned>0)descriptions.push(tr('Plaanilisi katkestusi ','Planned outages ')+fmt(row.planned,0)+
+    tr(' · mõjutatud kliente ',' · customers affected ')+fmt(row.planned_customers,0));
+   const item=node('li');item.append(node('strong',row.name+' · '),node('span',descriptions.join('; ')));list.append(item);
   }
  }
  async function loadPower(){
