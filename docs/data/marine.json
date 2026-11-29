@@ -1,9 +1,9 @@
 {
   "schema": "marine-monitor-v1",
-  "generated_at_utc": "2026-11-29T19:03:38Z",
+  "generated_at_utc": "2026-11-29T19:09:53Z",
   "official_observations": {
     "source_status": "ok",
-    "feed_timestamp_utc": "2026-11-29T19:03:40Z",
+    "feed_timestamp_utc": "2026-11-29T19:09:54Z",
     "station_measurement_time_verified": false,
     "stations": [
       {
@@ -14,21 +14,21 @@
         "sea_level_eh2000_cm": 23.0,
         "water_temperature_c": 0.8,
         "air_temperature_c": -2.6,
-        "wind_ms": 8.3,
+        "wind_ms": 8.5,
         "gust_ms": 10.8,
-        "wind_direction_deg": 143.0
+        "wind_direction_deg": 146.0
       },
       {
         "code": "86031",
         "name": "Häädemeeste",
         "kind": "coast",
         "station_measurement_time_verified": false,
-        "sea_level_eh2000_cm": 22.0,
+        "sea_level_eh2000_cm": 21.0,
         "water_temperature_c": 6.1,
-        "air_temperature_c": -3.6,
-        "wind_ms": 3.4,
-        "gust_ms": 6.3,
-        "wind_direction_deg": 150.0
+        "air_temperature_c": -3.7,
+        "wind_ms": 3.7,
+        "gust_ms": 6.7,
+        "wind_direction_deg": 159.0
       },
       {
         "code": "26128",
@@ -37,10 +37,10 @@
         "station_measurement_time_verified": false,
         "sea_level_eh2000_cm": 25.0,
         "water_temperature_c": 3.4,
-        "air_temperature_c": -0.2,
-        "wind_ms": 4.1,
-        "gust_ms": 6.4,
-        "wind_direction_deg": 198.0
+        "air_temperature_c": -0.1,
+        "wind_ms": 4.7,
+        "gust_ms": 8.7,
+        "wind_direction_deg": 199.0
       },
       {
         "code": "26226",
@@ -49,21 +49,21 @@
         "station_measurement_time_verified": false,
         "sea_level_eh2000_cm": null,
         "water_temperature_c": null,
-        "air_temperature_c": 0.4,
-        "wind_ms": 9.7,
-        "gust_ms": 12.0,
-        "wind_direction_deg": 180.0
+        "air_temperature_c": 0.3,
+        "wind_ms": 8.9,
+        "gust_ms": 12.4,
+        "wind_direction_deg": 177.0
       }
     ],
     "local_weather_stations": [
       {
         "water_temperature_c": 0.8,
         "air_temperature_c": -2.6,
-        "wind_ms": 8.3,
+        "wind_ms": 8.5,
         "gust_ms": 10.8,
-        "wind_direction_deg": 143.0,
-        "pressure_hpa": 1037.7,
-        "humidity_pct": 84.6,
+        "wind_direction_deg": 146.0,
+        "pressure_hpa": 1037.6,
+        "humidity_pct": 84.7,
         "code": "41803",
         "name": "Pärnu"
       },
@@ -91,7 +91,7 @@
       },
       {
         "water_temperature_c": 0.8,
-        "air_temperature_c": -3.1,
+        "air_temperature_c": -3.4,
         "wind_ms": null,
         "gust_ms": null,
         "wind_direction_deg": null,
@@ -110,7 +110,7 @@
   },
   "automatic_alerts": false,
   "warnings": {
-    "checked": "2026-11-29T19:03:41Z",
+    "checked": "2026-11-29T19:09:56Z",
     "items": [
       {
         "area": "Peipsi järv",
