@@ -9,6 +9,8 @@ from urllib.request import Request, urlopen
 
 BASE = 'https://taggens.github.io/parnumaa-ohukeskus-avalik/data/'
 FILES = ('state', 'radar', 'marine', 'rivers')
+MAX_WAIT_SECONDS = 8 * 60
+POLL_SECONDS = 30
 
 
 def coverage(hours, published):
@@ -46,36 +48,76 @@ def report(files):
             print(place, model['id'], count, 'järjestikust tulevikutundi')
 
 
-def main():
+def verify_delivery(expected, latest, download, *, clock=time.monotonic, sleep=time.sleep,
+                    max_wait=MAX_WAIT_SECONDS, poll=POLL_SECONDS):
+    """Allow a bounded Pages deployment delay; require exact committed JSON.
+
+    Retain heads observed during this check so a valid intermediate deployment
+    is accepted even when another publisher advances main while Pages builds.
+    Never accept a payload merely because it has a newer timestamp.
+    """
     pending = set(FILES)
     verified = {}
-    for attempt in range(6):
-        # A later deployment can overtake this run. Accept a complete file from
-        # the current publisher head as well as the originally checked-out file.
-        subprocess.run(['git', 'fetch', '-q', 'origin', 'main'], check=True)
+    candidates = {name: [expected[name]] for name in FILES}
+    deadline = clock() + max_wait
+    attempt = 0
+    while clock() < deadline:
+        attempt += 1
+        print(f'Edastuskontrolli katse {attempt}; ootan faile: {", ".join(sorted(pending))}', flush=True)
+        try:
+            newer = latest()
+            for name in pending:
+                if newer[name] not in candidates[name]:
+                    candidates[name].append(newer[name])
+                    # Keep the original snapshot plus recent observed heads.
+                    if len(candidates[name]) > 20:
+                        del candidates[name][1]
+        except (OSError, ValueError, subprocess.SubprocessError) as error:
+            print('Hoidla viimase seisu lugemine ebaõnnestus:', error, flush=True)
         for name in sorted(pending.copy()):
-            path = f'docs/data/{name}.json'
-            expected = json.loads(Path(path).read_bytes())
-            newer = json.loads(subprocess.check_output(['git', 'show', f'FETCH_HEAD:{path}']))
-            request = Request(f'{BASE}{name}.json?check={time.time_ns()}', headers={'Cache-Control': 'no-cache'})
+            remaining = deadline - clock()
+            if remaining <= 0:
+                break
             try:
-                with urlopen(request, timeout=15) as response:
-                    actual = json.load(response)
+                actual = download(name, min(15, remaining))
             except (OSError, ValueError) as error:
-                print(name, error)
+                print(name, error, flush=True)
                 continue
-            if actual == expected or actual == newer:
+            if actual in candidates[name]:
                 verified[name] = actual
                 pending.remove(name)
+                print(name, 'vastab hoidla kontrollitud andmefailile.', flush=True)
             else:
-                print(name, 'Pagesi sisu erineb avaldamiseks ette valmistatud failist.')
+                stamp = actual.get('published_at_utc', actual.get('generated_at_utc')) if isinstance(actual, dict) else None
+                print(name, 'Pagesi sisu pole veel kontrollitud hoidla seisuni jõudnud; avalik ajatempel:', stamp, flush=True)
         if not pending:
-            report(verified)
-            return
-        if attempt < 5:
-            time.sleep(40)
-    raise SystemExit('Pagesi edastuskontroll ebaõnnestus: ' + ', '.join(sorted(pending)))
+            return verified
+        remaining = deadline - clock()
+        if remaining > 0:
+            sleep(min(poll, remaining))
+    raise RuntimeError(f'Pagesi sisu ei vastanud {max_wait / 60:g} minuti jooksul hoidla kontrollitud andmetele: ' + ', '.join(sorted(pending)))
+
+
+def latest_snapshots():
+    subprocess.run(['git', 'fetch', '-q', 'origin', 'main'], check=True, timeout=25)
+    return {name: json.loads(subprocess.check_output(
+        ['git', 'show', f'FETCH_HEAD:docs/data/{name}.json'], timeout=10)) for name in FILES}
+
+
+def download_snapshot(name, timeout):
+    request = Request(f'{BASE}{name}.json?check={time.time_ns()}', headers={'Cache-Control': 'no-cache'})
+    with urlopen(request, timeout=timeout) as response:
+        return json.load(response)
+
+
+def main():
+    expected = {name: json.loads(Path(f'docs/data/{name}.json').read_bytes()) for name in FILES}
+    try:
+        report(verify_delivery(expected, latest_snapshots, download_snapshot))
+    except RuntimeError as error:
+        raise SystemExit(str(error)) from error
 
 
 if __name__ == '__main__':
     main()
+
