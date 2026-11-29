@@ -1,0 +1,160 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import vm from 'node:vm';
+import assert from 'node:assert/strict';
+import {fileURLToPath} from 'node:url';
+
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+const source=file=>fs.readFileSync(path.join(root,'docs',file),'utf8');
+
+// A small DOM with browser-like focus loss on removal. Rebuilding the cards,
+// or moving the focused card through append(), makes these checks fail.
+class Element{
+ constructor(tag,document){
+  this.tagName=tag.toUpperCase();this.nodeType=1;this.ownerDocument=document;
+  this.childNodes=[];this.parentNode=null;this.attributes=new Map();this.listeners=new Map();
+  this.open=false;this.hidden=false;this.className='';
+  this.classList={contains:name=>this.className.split(/\s+/).includes(name)};
+ }
+ get children(){return this.childNodes.filter(node=>node.nodeType===1)}
+ get parentElement(){return this.parentNode}
+ get isConnected(){return this===this.ownerDocument.documentElement||!!this.parentNode?.isConnected}
+ get textContent(){return this.childNodes.map(node=>node.nodeType===3?node.nodeValue:node.textContent).join('')}
+ set textContent(value){
+  this.replaceChildren();
+  if(value!==null&&value!==undefined&&String(value)!==''){
+   const node={nodeType:3,nodeValue:String(value),parentNode:this,get parentElement(){return this.parentNode},get isConnected(){return !!this.parentNode?.isConnected}};
+   this.childNodes.push(node);
+  }
+ }
+ contains(node){return node===this||this.childNodes.some(child=>child===node||child.nodeType===1&&child.contains(node))}
+ detach(node){
+  if(node.nodeType===1&&node.contains(this.ownerDocument.activeElement))this.ownerDocument.activeElement=this.ownerDocument.body;
+  this.childNodes.splice(this.childNodes.indexOf(node),1);node.parentNode=null;
+ }
+ append(...nodes){for(const node of nodes){node.parentNode?.detach(node);node.parentNode=this;this.childNodes.push(node)}}
+ insertBefore(node,next){
+  assert.ok(this.childNodes.includes(next));node.parentNode?.detach(node);
+  node.parentNode=this;this.childNodes.splice(this.childNodes.indexOf(next),0,node);return node;
+ }
+ remove(){this.parentNode?.detach(this)}
+ replaceChildren(...nodes){for(const node of [...this.childNodes])this.detach(node);this.append(...nodes)}
+ focus(){assert.ok(this.isConnected);this.ownerDocument.activeElement=this}
+ setAttribute(name,value){this.attributes.set(name,String(value))}
+ getAttribute(name){return this.attributes.get(name)??null}
+ hasAttribute(name){return this.attributes.has(name)}
+ closest(){
+  for(let node=this;node;node=node.parentNode)if(['SCRIPT','STYLE','NOSCRIPT'].includes(node.tagName)||node.getAttribute('translate')==='no'||node.hasAttribute('data-no-translate'))return node;
+  return null;
+ }
+ addEventListener(type,listener){if(!this.listeners.has(type))this.listeners.set(type,[]);this.listeners.get(type).push(listener)}
+ dispatchEvent(event){for(const listener of this.listeners.get(event.type)??[])listener(event);return true}
+}
+
+function harness(initial){
+ let now=Date.parse('2026-11-28T12:00:00Z')/1000,payload=initial,timerId=0;
+ const timers=new Map(),intervals=[],fetches=[],events=[],ids=new Map();
+ const document={hidden:false,listeners:new Map(),createElement(tag){return new Element(tag,this)},getElementById:id=>ids.get(id)??null,addEventListener:Element.prototype.addEventListener,dispatchEvent(event){events.push(event);return Element.prototype.dispatchEvent.call(this,event)}};
+ document.documentElement=document.createElement('html');document.head=document.createElement('head');document.body=document.createElement('body');
+ document.documentElement.append(document.head,document.body);document.activeElement=document.body;
+ for(const id of ['radar','radar-cards','radar-history','radar-history-time','radar-history-note','radar-history-mode','radar-return-live','radar-history-start','radar-history-end','radar-map','radar-time','refresh']){
+  const element=document.createElement(id==='radar-history'?'input':'div');ids.set(id,element);document.body.append(element);
+ }
+ ids.get('radar').className='active';
+ class Clock extends Date{static now(){return now*1000}}
+ const context=vm.createContext({document,window:{},Date:Clock,Intl,URL,location:{href:'https://example.test/?lang=et'},localStorage:{getItem:()=>null},AbortController,
+  CustomEvent:class{constructor(type,options={}){this.type=type;this.detail=options.detail}},
+  MutationObserver:class{observe(){}},
+  setTimeout:callback=>{const id=++timerId;timers.set(id,callback);return id},clearTimeout:id=>timers.delete(id),setInterval:callback=>{intervals.push(callback)},
+  state:{},PrecipStart:{estimate:(data,_state,name)=>data?.outlooks?.[name]??{kind:'unknown',note:'Ootel',reason:'Puudub'},precipType:()=>({label:payload.type??'Vihm'})},
+  fetch:async(url,options)=>{fetches.push({url,options});const result=payload;return {ok:true,json:async()=>result}}
+ });
+ for(const file of ['i18n.js','i18n-radar.js','radar.js'])vm.runInContext(source(file),context,{filename:file});
+ return {document,context,intervals,fetches,events,timers,get:id=>ids.get(id),advance:seconds=>{now+=seconds},respond:next=>{payload=next},dispatch:type=>document.dispatchEvent({type}),settle:()=>new Promise(resolve=>setImmediate(resolve))};
+}
+
+const names=['Pärnu linn','Pärnu rand','Häädemeeste','Tõstamaa','Sindi'];
+const frame=Date.parse('2026-11-28T11:55:00Z')/1000;
+const model={kind:'model',start:frame+3900,end:frame+18300,source:'Mudel',supporting:1,models:3,note:'Esimene selgitus',reason:'Esimene põhjus'};
+const initial={frame,image:'first-image',history:[{frame:frame-300,image:'old-image'},{frame,image:'first-image'}],outlooks:Object.fromEntries(names.map(name=>[name,{...model}]))};
+const h=harness(initial),panel=h.get('radar-cards');
+const initialCards=[...panel.children];
+await h.settle();
+assert.equal(initialCards.length,5);
+const sameCards=()=>{
+ assert.equal(panel.children.length,initialCards.length);
+ panel.children.forEach((card,index)=>assert.ok(card===initialCards[index],'the same card node must survive every render'));
+};
+sameCards();
+const details=initialCards.map(card=>card.children.find(node=>node.tagName==='DETAILS'));
+const summaries=details.map(node=>node.children[0]);
+details[0].open=true;details[2].open=true;summaries[0].focus();
+
+// Run the actual scheduled refresh, including its pre-fetch and post-fetch
+// renders, while the user is reading and focusing an expanded explanation.
+const unsafe='<img src=x onerror=alert(1)>',nextFrame=frame+300;
+const next={...initial,frame:nextFrame,image:'second-image',type:unsafe,history:[...initial.history,{frame:nextFrame,image:'second-image'}],outlooks:{...initial.outlooks,
+ [names[0]]:{kind:'radar',start:nextFrame+900,end:nextFrame+1800,source:'Uus radar',note:unsafe,reason:'<script>alert(2)</script>'},
+ [names[1]]:{kind:'no_start',source:'Mudel',note:'Sadu pole oodata',reason:'Uus põhjus'}
+}};
+h.respond(next);h.advance(31);assert.equal(h.intervals.length,1);await h.intervals[0]();
+sameCards();
+for(let i=0;i<names.length;i++){
+ assert.strictEqual(initialCards[i].children.find(node=>node.tagName==='DETAILS'),details[i]);
+ assert.strictEqual(details[i].children[0],summaries[i]);
+ assert.equal(details[i].open,i===0||i===2,'each place keeps its own open state');
+}
+assert.strictEqual(h.document.activeElement,summaries[0],'the same focused summary survives both refresh renders');
+assert.match(initialCards[0].children.find(node=>node.tagName==='STRONG').textContent,/Võimalik algus: /);
+assert.equal(initialCards[0].children.find(node=>node.className==='radar-source').textContent,'Uus radar');
+assert.equal(details[0].children[1].textContent,unsafe);
+assert.equal(details[0].children[2].textContent,'<script>alert(2)</script>');
+assert.equal(details[0].children[1].children.length,0,'forecast text must not become HTML');
+assert.equal(initialCards[0].children.find(node=>node.className==='radar-type').textContent,'Sajuliik (mudel): '+unsafe);
+assert.equal(initialCards[0].children.filter(node=>node.className==='radar-source').length,1,'obsolete model timing note is removed');
+assert.equal(initialCards[1].children.some(node=>node.className==='radar-type'),false,'no-start outlook has no model type badge');
+assert.equal(h.fetches.length,2);assert.equal(h.timers.size,0);
+assert.equal(h.fetches[1].options.credentials,'omit');
+assert.ok(h.events.some(event=>event.type==='radar-data-updated'&&event.detail===next));
+
+// Weather events and language changes share the same render path. Keep a
+// user-closed explanation closed, retain focus, and restore optional content.
+details[0].open=false;summaries[2].focus();
+next.outlooks[names[0]]={...model,supporting:2,note:'Värskendatud selgitus'};
+h.dispatch('weather-data-updated');
+assert.equal(details[0].open,false);assert.equal(details[2].open,true);
+assert.strictEqual(h.document.activeElement,summaries[2]);
+assert.equal(details[0].children[1].textContent,'Värskendatud selgitus');
+assert.match(initialCards[0].children.find(node=>node.className==='radar-source').textContent,/2\/3 mudelit/);
+assert.deepEqual(initialCards[0].children.map(node=>node.tagName),['H3','STRONG','P','P','SPAN','DETAILS'],'a returning model timing note keeps its original reading order');
+h.context.WeatherI18n.setLanguage('en',{remember:false});
+assert.strictEqual(h.document.activeElement,summaries[2]);
+assert.strictEqual(details[2].children[0],summaries[2]);
+assert.equal(summaries[2].textContent,'About this estimate');
+assert.equal(details[2].open,true);
+
+// The range's spoken value includes the selected time and latest/history
+// state, translated with the production catalog; browsing does not fetch.
+const slider=h.get('radar-history');
+assert.match(slider.getAttribute('aria-valuetext'),/^\d\d:\d\d · latest frame$/);
+assert.equal(slider.value,'2');
+slider.value='0';slider.dispatchEvent({type:'input',target:slider});
+assert.equal(slider.getAttribute('aria-valuetext'),'13:50 · earlier frame');
+assert.equal(h.get('radar-history-mode').hidden,false);
+assert.equal(h.get('radar-return-live').hidden,false);
+const newer={...next,frame:nextFrame+300,history:[...next.history,{frame:nextFrame+300,image:'third-image'}]};
+h.respond(newer);h.advance(31);await h.intervals[0]();
+assert.equal(slider.value,'0','a new frame does not move a historical selection');
+assert.equal(slider.getAttribute('aria-valuetext'),'13:50 · earlier frame');
+h.get('radar-return-live').dispatchEvent({type:'click'});
+assert.equal(slider.value,'3');assert.equal(h.get('radar-history-mode').hidden,true);
+assert.equal(slider.getAttribute('aria-valuetext'),'14:05 · latest frame');
+assert.strictEqual(h.document.activeElement,summaries[2]);
+sameCards();
+
+const empty=harness({frame:NaN,history:[]});await empty.settle();
+assert.equal(empty.get('radar-history').disabled,true);
+assert.equal(empty.get('radar-history').getAttribute('aria-valuetext'),'Radarikaadrid puuduvad');
+empty.context.WeatherI18n.setLanguage('en',{remember:false});
+assert.equal(empty.get('radar-history').getAttribute('aria-valuetext'),'No radar frames available');
+console.log('PASS: radar refresh preserves explanation nodes, open state and keyboard focus; text updates safely and history values are translated');

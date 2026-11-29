@@ -149,6 +149,7 @@ details.info p{font-size:11px;color:var(--muted)}
 @media(max-width:1150px){.sidebar{width:205px}.branding{padding-left:17px}.stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.split-grid{grid-template-columns:1fr}.station-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:720px){.app-shell{display:block}.sidebar{height:auto;min-height:0;position:fixed;z-index:1001;bottom:0;left:0;top:0;width:255px;transform:translateX(-100%);transition:transform .2s;box-shadow:8px 0 40px #0008}.sidebar.open{transform:translateX(0)}#drawer-scrim.open{display:block;position:fixed;inset:0;z-index:1000;background:#03101bcc}.menu-toggle{display:inline-block}.topbar{padding:15px 18px;min-height:78px}.top-heading h1{font-size:17px}.clock{display:none}.top-actions{gap:8px}.refresh-button{padding:9px}.refresh-button .text{display:none}.content{padding:19px 15px}.intro{gap:8px}.section-header{align-items:flex-start;flex-wrap:wrap}.stat-grid{gap:10px}.stat-card{padding:15px;min-height:125px}.stat-value{font-size:24px}.panel{padding:16px}.station-grid{grid-template-columns:1fr}.live-priority-grid,.trust-grid{grid-template-columns:1fr}.footer{display:block;line-height:1.8}}
 @media(max-width:420px){.role-indicator{display:none}.stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stat-caption{font-size:10px}.station-search{width:100%}.forecast-controls label{width:100%}.forecast-controls select{width:100%}}
+@media(max-width:720px){.sidebar:not(.open){visibility:hidden}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sidebar{transition:none}}
 
 /* Family-page inspired information blocks; no private pages or server data are embedded. */
@@ -459,7 +460,7 @@ details.info p{font-size:11px;color:var(--muted)}
  <div class="main-wrap">
   <header class="topbar"><div class="top-heading">
    <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Ava menüü" aria-controls="nav" aria-expanded="false">☰</button>
-   <div><div class="eyebrow">PÄRNU / AVALIK ILMASEIRE</div><h1 id="page-title">Live-ilm</h1></div>
+   <div><div class="eyebrow">PÄRNU / AVALIK ILMASEIRE</div><h1 id="page-title" tabindex="-1">Live-ilm</h1></div>
   </div><div class="top-actions">
    <label class="language-choice" for="site-language" translate="no">Keel / Language <select id="site-language" aria-label="Keel / Language"><option value="et" lang="et">Eesti</option><option value="en" lang="en">English</option></select></label>
    <time id="clock" class="clock"></time><span class="role-indicator">Avalik vaade</span>
@@ -810,8 +811,8 @@ details.info p{font-size:11px;color:var(--muted)}
 </div>
 <script src="./i18n.js?v=20261129-concise"></script>
 <script src="./i18n-static.js?v=20261129-concise"></script>
-<script src="./i18n-main.js?v=20261129-situation-limits"></script>
-<script src="./i18n-radar.js?v=20261129-concise"></script>
+<script src="./i18n-main.js?v=20261129-ux-fixes"></script>
+<script src="./i18n-radar.js?v=20261129-ux-fixes"></script>
 <script src="./temperature-summary.js?v=1"></script>
 <script>
 'use strict';
@@ -1561,7 +1562,7 @@ function renderMarine(){renderLocalStations();
   const has=cm!==null&&numeric(cm);
   const label=sourceVerified?'Kinnitatud mõõtmine':has?'XML viimati avaldatud':'Puudub / aegunud';
   const card=el(levels,'article','panel marine-card'),head=el(card,'div','marine-card-head');
-  const left=el(head,'div');el(left,'strong','',name);el(left,'p','fineprint',sub);
+  const left=el(head,'div');el(left,'strong','',name);el(left,'p','fineprint',sourceVerified?'TalTechi Pärnu meretasemejaam':isP?'Keskkonnaagentuuri Pärnu rannikujaam':sub);
   el(head,'span',has?'marine-tag':'marine-tag missing',label);
   if(sourceVerified&&cm>=180)card.classList.add('marine-severe');
   else if(sourceVerified&&cm>=150)card.classList.add('marine-high');
@@ -1587,7 +1588,7 @@ function renderMarine(){renderLocalStations();
   const windValue=trusted?v.wind_ms:v.wind_ms,gustValue=trusted?v.gust_ms:v.gust_ms,tempValue=trusted?v.temperature_c:v.air_temperature_c;
   const valid=avail&&(numeric(windValue)||numeric(gustValue)||numeric(tempValue));
   const card=el(weatherCards,'article','panel marine-card'),top=el(card,'div','marine-card-head');
-  const left=el(top,'div');el(left,'strong','',name);el(left,'p','fineprint',sub);
+  const left=el(top,'div');el(left,'strong','',name);el(left,'p','fineprint',trusted?'TalTechi Pärnu sadamajaam':isP?'Keskkonnaagentuuri Pärnu rannikujaam':sub);
   el(top,'span',valid?'marine-tag':'marine-tag missing',trusted?'Mõõtmisaeg kinnitatud':valid?'XML viimati avaldatud':'Puudub / aegunud');
   const metrics=el(card,'div','marine-metrics');
   el(metrics,'span','','Tuul '+(numeric(windValue)?fmt(windValue,1)+' m/s':'—'));
@@ -1691,22 +1692,52 @@ feedbackForm.addEventListener('submit',event=>{
  message.value=message.value.trim();
  if(feedbackForm.querySelector('button').disabled || !message.reportValidity())event.preventDefault();
 });
+/* Section navigation and the mobile drawer share focus and visibility state. */
+const mobileNavigation=window.matchMedia('(max-width:720px)');
+function syncMenuAccessibility(){
+ const sidebar=$('sidebar'),closed=mobileNavigation.matches&&!sidebar.classList.contains('open');
+ if(closed&&sidebar.contains(document.activeElement))$('menu-toggle').focus({preventScroll:true});
+ sidebar.inert=closed;
+ if(closed)sidebar.setAttribute('aria-hidden','true');else sidebar.removeAttribute('aria-hidden');
+}
 function selectSection(id,changeHash=true){
  if(!sections.includes(id))return;
  sections.forEach(n=>{$(n).classList.toggle('active',n===id);const b=document.querySelector('[data-section="'+n+'"]');b.classList.toggle('active',n===id);if(n===id)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
  put('page-title',titles[id]);
  if(changeHash&&location.hash!=='#'+id)history.pushState(null,'','#'+id);
  try{localStorage.setItem('parnu-view',id)}catch{}
- closeMenu();
+ if(changeHash)$('page-title').focus({preventScroll:true});
+ closeMenu(false);
+ // Explicit navigation starts at the page heading. History traversal keeps
+ // the browser's scroll restoration instead of overwriting it.
+ if(changeHash)window.scrollTo({top:0,left:0,behavior:'instant'});
 }
-function closeMenu(){
+function closeMenu(restoreFocus=true){
+ const wasOpen=$('sidebar').classList.contains('open');
  $('sidebar').classList.remove('open');$('drawer-scrim').classList.remove('open');$('menu-toggle').setAttribute('aria-expanded','false');
+ if(restoreFocus&&wasOpen&&mobileNavigation.matches)$('menu-toggle').focus({preventScroll:true});
+ syncMenuAccessibility();
+}
+function openMenu(){
+ $('sidebar').classList.add('open');$('drawer-scrim').classList.add('open');$('menu-toggle').setAttribute('aria-expanded','true');
+ syncMenuAccessibility();
+ document.querySelector('#nav [aria-current="page"]')?.focus({preventScroll:true});
 }
 document.querySelectorAll('[data-section]').forEach(b=>b.addEventListener('click',()=>selectSection(b.dataset.section)));
-document.querySelectorAll('[data-goto]').forEach(b=>b.addEventListener('click',()=>{selectSection(b.dataset.goto);scrollTo({top:0,behavior:'smooth'})}));
-$('menu-toggle').addEventListener('click',()=>{const open=$('sidebar').classList.toggle('open');$('drawer-scrim').classList.toggle('open',open);$('menu-toggle').setAttribute('aria-expanded',String(open))});
-$('drawer-scrim').addEventListener('click',closeMenu);
-document.addEventListener('keydown',event=>{if(event.key==='Escape')closeMenu()});
+document.querySelectorAll('[data-goto]').forEach(b=>b.addEventListener('click',()=>selectSection(b.dataset.goto)));
+$('menu-toggle').addEventListener('click',()=>{$('sidebar').classList.contains('open')?closeMenu():openMenu()});
+$('drawer-scrim').addEventListener('click',()=>closeMenu());
+document.addEventListener('keydown',event=>{
+ if(!mobileNavigation.matches||!$('sidebar').classList.contains('open'))return;
+ if(event.key==='Escape'){event.preventDefault();closeMenu();return;}
+ if(event.key!=='Tab')return;
+ const buttons=[...document.querySelectorAll('#nav .nav-link')],first=buttons[0],last=buttons.at(-1);
+ if(!first)return;
+ if(event.shiftKey&&(document.activeElement===first||!$('sidebar').contains(document.activeElement))){event.preventDefault();last.focus();}
+ else if(!event.shiftKey&&(document.activeElement===last||!$('sidebar').contains(document.activeElement))){event.preventDefault();first.focus();}
+});
+mobileNavigation.addEventListener('change',()=>closeMenu(false));
+syncMenuAccessibility();
 function restoreSection(){const section=location.hash.slice(1);selectSection(sections.includes(section)?section:'live',false)}
 window.addEventListener('hashchange',restoreSection);window.addEventListener('popstate',restoreSection);
 $('okf-place').addEventListener('change',renderForecast);
@@ -1742,8 +1773,8 @@ tickClock();load();loadRivers();loadMarine();
 setInterval(tickClock,60000);setInterval(()=>{if(!document.hidden)load()},120000);setInterval(show,60000);setInterval(()=>{if(!document.hidden)loadRivers()},600000);setInterval(()=>{if(!document.hidden)loadMarine()},300000);
 </script>
 <script src="./precip-start.js?v=20261128-compact-type"></script>
-<script src="./weather-ux.js?v=20261129-live-clean"></script>
-<script src="./radar.js?v=20261129-ux"></script>
+<script src="./weather-ux.js?v=20261129-ux-fixes"></script>
+<script src="./radar.js?v=20261129-ux-fixes"></script>
 <script src="./situation.js?v=20261129-visible-areas"></script>
 <script>
 document.addEventListener('weather-language-changed',()=>{

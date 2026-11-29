@@ -216,4 +216,8 @@ globalThis.WeatherI18n.add([
  ["≥ +150 cm · oranž", "≥ +150 cm · oranž", "≥ +150 cm · orange"],
  ["≥ +180 cm · punane", "≥ +180 cm · punane", "≥ +180 cm · red"],
  ["Meie kohalikud tähelepanupiirid ei ole ametlikud hoiatusastmed. Puuduvad või aegunud näidud ei kinnita ohutut olukorda.", "Meie kohalikud tähelepanupiirid ei ole ametlikud hoiatusastmed. Puuduvad või aegunud näidud ei kinnita ohutut olukorda.", "Our local thresholds are not official warning levels. Missing or outdated readings do not confirm safe conditions."]
+,
+ ["TalTechi Pärnu sadamajaam", "TalTechi Pärnu sadamajaam", "TalTech Pärnu harbour station"],
+ ["TalTechi Pärnu meretasemejaam", "TalTechi Pärnu meretasemejaam", "TalTech Pärnu sea-level station"],
+ ["Keskkonnaagentuuri Pärnu rannikujaam", "Keskkonnaagentuuri Pärnu rannikujaam", "Estonian Environment Agency Pärnu coastal station"]
 ]);

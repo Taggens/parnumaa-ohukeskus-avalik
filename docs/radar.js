@@ -5,6 +5,7 @@
  const clock=s=>new Intl.DateTimeFormat((globalThis.WeatherI18n?.locale||'et-EE'),{timeZone:'Europe/Tallinn',hour12:false,hour:'2-digit',minute:'2-digit'}).format(s*1000);
  let map,layer,data,lastImage,loading=false,lastFetch=0,mapLoading=false,selectedFrame=null;
  const markers=new Map();
+ const cards=new Map();
  function typeFor(name,outlook,now){
   return globalThis.PrecipStart.precipType(typeof state==='object'?state:null,name,outlook.start??now,outlook.end??now+3600,now);
  }
@@ -18,6 +19,7 @@
   const frames=history(),slider=document.getElementById('radar-history');
   if(!frames.length){
    slider.disabled=true;slider.max='0';slider.value='0';
+   slider.setAttribute('aria-valuetext',globalThis.WeatherI18n?.translate?.('Kaadrid puuduvad')??'Kaadrid puuduvad');
    document.getElementById('radar-history-time').textContent='Kaadrid puuduvad';
    document.getElementById('radar-history-note').textContent='Radari ajalugu ei ole kättesaadav.';
    return;
@@ -31,7 +33,9 @@
   document.getElementById('radar-return-live').hidden=!historical;
   document.getElementById('radar-history-start').textContent=clock(frames[0].frame);
   document.getElementById('radar-history-end').textContent=clock(frames[frames.length-1].frame);
-  document.getElementById('radar-history-time').textContent=clock(selectedFrame)+(index===frames.length-1?' · viimane kaader':' · ajalugu');
+  const frameLabel=clock(selectedFrame)+(index===frames.length-1?' · viimane kaader':' · ajalugu');
+  document.getElementById('radar-history-time').textContent=frameLabel;
+  slider.setAttribute('aria-valuetext',globalThis.WeatherI18n?.translate?.(frameLabel)??frameLabel);
   document.getElementById('radar-history-note').textContent=frames.length<2
    ?'Ajalugu koguneb automaatselt järgnevate radarikaadritega.'
    :'Sirvi tegelikke KAIA radarikaadreid.'+(historical?' Kõrval olevad prognoosid ja sajuliigisildid käivad praeguse aja kohta.':' Viimane kaader ei ole prognoos.');
@@ -69,29 +73,39 @@
   const js=document.createElement('script');js.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';js.onload=drawMap;
   js.onerror=()=>{mapLoading=false;document.getElementById('radar-map').textContent='Aluskaardi laadimine ebaõnnestus.';};document.head.append(js);
  }
+ function cardFor(name){
+  if(cards.has(name))return cards.get(name);
+  const card=document.createElement('article');card.className='panel';
+  const title=document.createElement('h3'),value=document.createElement('strong'),source=document.createElement('p'),note=document.createElement('p'),badge=document.createElement('span');
+  title.textContent=name;source.className=note.className='radar-source';badge.className='radar-type';
+  const explanation=document.createElement('details'),summary=document.createElement('summary'),detailNote=document.createElement('p'),reason=document.createElement('p');
+  summary.textContent='Hinnangu selgitus';explanation.append(summary,detailNote,reason);
+  card.append(title,value,source,explanation);
+  const view={card,value,source,note,badge,explanation,detailNote,reason};
+  cards.set(name,view);panel.append(card);
+  return view;
+ }
  function render(){
   const now=Date.now()/1000,f=data?.frame,age=Math.floor((now-f)/60);
   const fresh=Number.isFinite(f)&&now-f>=-120&&now-f<=900;
   document.getElementById('radar-time').textContent=f?'KAIA radarikaader '+clock(f)+' · '+Math.max(0,age)+' min tagasi'+(fresh?'':' · aegunud või kinnitamata'):'Värske radarikaader puudub.';
   renderHistory();
-  panel.replaceChildren();
   for(const name of Object.keys(points)){
    const outlook=globalThis.PrecipStart.estimate(data,typeof state==='object'?state:null,name,now);
    const type=typeFor(name,outlook,now);
    const time=s=>new Intl.DateTimeFormat((globalThis.WeatherI18n?.locale||'et-EE'),{timeZone:'Europe/Tallinn',hour12:false,day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}).format(s*1000);
    let value=outlook.kind==='ongoing'?'Sadu võib olla juba alanud':outlook.kind==='no_start'?'Algust järgmise 24 h jooksul ei prognoosita':'Algusaega ei saa praegu hinnata';
    if(outlook.kind==='radar'||outlook.kind==='model')value='Võimalik algus: '+(outlook.start<=now?(outlook.kind==='model'?'praegune tund':'praegusest hetkest'):time(outlook.start))+' – '+time(outlook.end);
-   const card=document.createElement('article');card.className='panel';
+   // Retain the details and summary nodes so an automatic refresh preserves
+   // the reader's open explanation and keyboard focus.
+   const view=cardFor(name);
    const source=outlook.kind==='model'?'Mudel · '+outlook.supporting+'/'+outlook.models+' mudelit'+(outlook.supporting<outlook.models/2?' · vähene kooskõla':''):outlook.source;
-   for(const [tag,txt] of [['h3',name],['strong',value],['p',outlook.source?source:'Prognoos puudub']]){const el=document.createElement(tag);if(tag==='p')el.className='radar-source';el.textContent=txt;card.append(el);}
-   if(outlook.kind==='model'&&outlook.end-outlook.start>3*3600){const note=document.createElement('p');note.className='radar-source';note.textContent='Mudelite ajastus erineb';card.append(note);}
-   if(['radar','model','ongoing'].includes(outlook.kind)){
-    const badge=document.createElement('span');badge.className='radar-type';badge.textContent='Sajuliik (mudel): '+type.label;card.append(badge);
+   const differing=outlook.kind==='model'&&outlook.end-outlook.start>3*3600,hasType=['radar','model','ongoing'].includes(outlook.kind);
+   if(differing){if(!view.note.parentNode)view.card.insertBefore(view.note,view.badge.parentNode?view.badge:view.explanation);}else view.note.remove();
+   if(hasType){if(!view.badge.parentNode)view.card.insertBefore(view.badge,view.explanation);}else view.badge.remove();
+   for(const [el,txt] of [[view.value,value],[view.source,outlook.source?source:'Prognoos puudub'],[view.note,differing?'Mudelite ajastus erineb':''],[view.badge,hasType?'Sajuliik (mudel): '+type.label:''],[view.detailNote,outlook.note],[view.reason,outlook.reason||'Värske KAIA radar · kaader '+clock(f)]]){
+    if(el.textContent!==txt)el.textContent=txt;
    }
-   const explanation=document.createElement('details'),summary=document.createElement('summary');summary.textContent='Hinnangu selgitus';explanation.append(summary);
-   for(const txt of [outlook.note,outlook.reason||'Värske KAIA radar · kaader '+clock(f)]){const p=document.createElement('p');p.textContent=txt;explanation.append(p);}
-   card.append(explanation);
-   panel.append(card);
   }
   drawMap();
  }

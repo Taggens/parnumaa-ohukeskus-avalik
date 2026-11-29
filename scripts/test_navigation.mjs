@@ -1,0 +1,68 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import vm from 'node:vm';
+import assert from 'node:assert/strict';
+import {fileURLToPath} from 'node:url';
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+const html=fs.readFileSync(path.join(root,'docs/index.html'),'utf8');
+const start=html.indexOf('/* Section navigation and the mobile drawer');
+const source=html.slice(start,html.indexOf("$('okf-place').addEventListener('change',renderForecast);",start));
+let checks=0;
+const equal=(actual,want,message)=>{assert.equal(actual,want,message);checks++;};
+function setup(mobile=false){
+ const document={activeElement:null,listeners:{},addEventListener(name,cb){this.listeners[name]=cb;}};
+ class Node {
+  constructor(id){this.id=id;this.attrs=new Map();this.listeners={};this.classes=new Set();this.dataset={};this.textContent='';this.inert=false;this.children=[];
+   this.classList={contains:c=>this.classes.has(c),add:c=>this.classes.add(c),remove:c=>this.classes.delete(c),toggle:(c,yes)=>{yes?this.classes.add(c):this.classes.delete(c);}};}
+  setAttribute(k,v){this.attrs.set(k,String(v));}
+  getAttribute(k){return this.attrs.get(k)??null;}
+  removeAttribute(k){this.attrs.delete(k);}
+  addEventListener(name,cb){this.listeners[name]=cb;}
+  contains(node){return node===this||this.children.includes(node);}
+  focus(){document.activeElement=this;}
+  click(){this.listeners.click?.();}
+ }
+ const titles={live:'Live',situation:'Situation',forecast:'Forecast',radar:'Radar',roads:'Roads',rivers:'Rivers',marine:'Marine',sources:'Sources',feedback:'Feedback'};
+ const sections=Object.keys(titles),nodes=new Map();
+ const $=id=>{if(!nodes.has(id))nodes.set(id,new Node(id));return nodes.get(id);};
+ const buttons=sections.map(section=>{const n=new Node(section+'-button');n.dataset.section=section;return n;});
+ buttons[0].setAttribute('aria-current','page');
+ $('sidebar').children=buttons;
+ const shortcut=new Node('shortcut');shortcut.dataset.goto='marine';
+ document.querySelectorAll=selector=>selector==='[data-goto]'?[shortcut]:buttons;
+ document.querySelector=selector=>selector.startsWith('#nav ')?buttons.find(b=>b.getAttribute('aria-current')==='page'):
+  buttons.find(b=>selector.includes('"'+b.dataset.section+'"'));
+ const media={matches:mobile,addEventListener(_name,cb){this.change=cb;}};
+ const location={hash:'#live'},history={calls:[],pushState(_s,_t,url){this.calls.push(url);location.hash=url;}};
+ const window={scrollY:600,listeners:{},matchMedia:()=>media,scrollTo(options){this.scrollY=options.top;},addEventListener(name,cb){this.listeners[name]=cb;}};
+ const context=vm.createContext({document,window,location,history,titles,sections,$,put:(id,text)=>{$(id).textContent=text;},localStorage:{setItem(){}}});
+ vm.runInContext(source,context);
+ return {context,document,window,media,location,history,$,buttons,shortcut,call:code=>vm.runInContext(code,context),key(key,shiftKey=false){let prevented=false;document.listeners.keydown({key,shiftKey,preventDefault(){prevented=true;}});return prevented;}};
+}
+{
+ const a=setup();equal(a.$('sidebar').inert,false);
+ a.buttons[2].click();equal(a.window.scrollY,0,'new section starts at top');
+ equal(a.document.activeElement,a.$('page-title'),'destination heading gets keyboard focus');
+ equal(a.$('forecast').classList.contains('active'),true);equal(a.location.hash,'#forecast');
+ equal(a.buttons[2].getAttribute('aria-current'),'page');equal(a.buttons[0].getAttribute('aria-current'),null);
+ a.window.scrollY=900;a.shortcut.click();equal(a.window.scrollY,0);equal(a.$('marine').classList.contains('active'),true);
+ const count=a.history.calls.length;a.window.scrollY=635;a.$('some-control').focus();a.location.hash='#situation';a.window.listeners.popstate();
+ equal(a.window.scrollY,635,'history traversal preserves browser scroll restoration');
+ equal(a.document.activeElement,a.$('some-control'),'history traversal does not steal focus');equal(a.history.calls.length,count);
+ a.call("selectSection('unknown')");equal(a.$('situation').classList.contains('active'),true);
+}
+{
+ const a=setup(true);equal(a.$('sidebar').inert,true,'closed drawer is inert');equal(a.$('sidebar').getAttribute('aria-hidden'),'true');
+ a.$('menu-toggle').click();equal(a.$('sidebar').inert,false);equal(a.$('sidebar').getAttribute('aria-hidden'),null);
+ equal(a.document.activeElement,a.buttons[0]);equal(a.$('menu-toggle').getAttribute('aria-expanded'),'true');
+ a.buttons.at(-1).focus();equal(a.key('Tab'),true);equal(a.document.activeElement,a.buttons[0]);
+ equal(a.key('Tab',true),true);equal(a.document.activeElement,a.buttons.at(-1));
+ equal(a.key('Escape'),true);equal(a.document.activeElement,a.$('menu-toggle'));equal(a.$('sidebar').inert,true);
+ equal(a.$('menu-toggle').getAttribute('aria-expanded'),'false');
+ a.$('menu-toggle').click();a.buttons[3].click();equal(a.document.activeElement,a.$('page-title'));
+ equal(a.$('sidebar').inert,true);equal(a.window.scrollY,0);
+ a.$('menu-toggle').click();a.$('drawer-scrim').click();equal(a.document.activeElement,a.$('menu-toggle'));equal(a.$('sidebar').inert,true);
+ a.media.matches=false;a.media.change();equal(a.$('sidebar').inert,false,'desktop menu stays available after resize');equal(a.$('sidebar').getAttribute('aria-hidden'),null);
+ a.media.matches=true;a.media.change();equal(a.$('sidebar').inert,true);
+}
+console.log(`Navigation: ${checks} assertions passed.`);

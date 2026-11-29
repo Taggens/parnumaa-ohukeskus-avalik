@@ -1,6 +1,8 @@
 /* UI text catalog. Source labels remain unchanged in the weather data. */
 globalThis.WeatherI18n.add([
  ['Sajuprognoosi asukoht','Sajuprognoosi asukoht','Precipitation forecast location'],
+ ['12 tunni prognoosi mudel','12 tunni prognoosi mudel','12-hour forecast model'],
+ ['Valikud mõjutavad ainult 12 tunni ajajoont. Saju algust hinnatakse radari või ilmamudelite järgi; kaardil on kõik seirekohad.','Valikud mõjutavad ainult 12 tunni ajajoont. Saju algust hinnatakse radari või ilmamudelite järgi; kaardil on kõik seirekohad.','The selections affect only the 12-hour timeline. Onset estimates use radar or weather models; the map shows all monitoring locations.'],
  ['Valik mõjutab 12 tunni sajuprognoosi. Kaardil on näha kõik seirekohad.','Valik mõjutab 12 tunni sajuprognoosi. Kaardil on näha kõik seirekohad.','Your selection changes the 12-hour precipitation forecast. The map shows all monitored locations.'],
  ['Pärnu linn','Pärnu linn','Pärnu city'],
  ['Pärnu rand','Pärnu rand','Pärnu beach'],

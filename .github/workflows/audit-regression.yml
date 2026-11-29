@@ -11,6 +11,9 @@ on:
       - 'scripts/update_power.py'
       - 'scripts/test_power.py'
       - 'scripts/test_situation.mjs'
+      - 'scripts/test_navigation.mjs'
+      - 'scripts/test_radar_ui.mjs'
+      - 'scripts/test_weather_ux.mjs'
       - 'docs/i18n*.js'
       - 'scripts/test_i18n.mjs'
       - 'scripts/test_precip_start.mjs'
@@ -44,6 +47,9 @@ jobs:
       - run: node scripts/test_precip_start.mjs
       - run: node scripts/test_i18n.mjs
       - run: node scripts/test_situation.mjs
+      - run: node scripts/test_navigation.mjs
+      - run: node scripts/test_radar_ui.mjs
+      - run: node scripts/test_weather_ux.mjs
       - run: python -B -m unittest discover -s scripts -p test_power.py -v
       - run: python scripts/test_audit_backend.py
       - run: python scripts/update_marine.py --selftest
