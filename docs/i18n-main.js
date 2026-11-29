@@ -201,4 +201,7 @@ globalThis.WeatherI18n.add([
  ["Vaata teeolusid →", "Vaata teeolusid →", "View road conditions →"],
  ["Vaata jõeseiret →", "Vaata jõeseiret →", "View river observations →"],
  ["Olukorra lehel kuvatakse ametliku hoiatusvoo kirjed koos viimase kontrolliajaga. Puuduv piirkonnakirje ei tõenda ohutut olukorda. Kehtivaid hoiatusi kontrolli ka otse Ilmateenistusest.", "Olukorra lehel kuvatakse ametliku hoiatusvoo kirjed koos viimase kontrolliajaga. Puuduv piirkonnakirje ei tõenda ohutut olukorda. Kehtivaid hoiatusi kontrolli ka otse Ilmateenistusest.", "The Situation page shows official warning feed entries and the latest check time. An absent area entry does not confirm safe conditions. Also check the Estonian Environment Agency’s official warnings."]
+,
+ ["Tunniprognoos ja järgmise 24–48 tunni kokkuvõte.", "Tunniprognoos ja järgmise 24–48 tunni kokkuvõte.", "Hourly forecast and a summary for the next 24–48 hours."],
+ ["Prognoos põhineb ilmamudelitel. Mudeli lähtejooksu aeg võib olla kinnitamata. 24 ja 48 tunni kokkuvõte kuvatakse ainult piisava tunnikatvuse korral.", "Prognoos põhineb ilmamudelitel. Mudeli lähtejooksu aeg võib olla kinnitamata. 24 ja 48 tunni kokkuvõte kuvatakse ainult piisava tunnikatvuse korral.", "Forecasts are based on weather models. The model run time may be unverified. The 24- and 48-hour summaries are shown only when sufficient hourly data is available."]
 ]);
