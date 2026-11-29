@@ -207,4 +207,13 @@ globalThis.WeatherI18n.add([
 ,
  ["Tuulepuhangud · Pärnu rannikujaam", "Tuulepuhangud · Pärnu rannikujaam", "Wind gusts · Pärnu coastal station"],
  ["Allikas: Keskkonnaagentuur. Andmevoo aeg ei kinnita jaama täpset mõõtmisaega.", "Allikas: Keskkonnaagentuur. Andmevoo aeg ei kinnita jaama täpset mõõtmisaega.", "Source: Estonian Environment Agency. The feed timestamp does not confirm the station’s exact observation time."]
+,
+ ["Meie tähelepanupiir", "Meie tähelepanupiir", "Our local threshold"],
+ ["Keskmine tuul ≥ 15 m/s", "Keskmine tuul ≥ 15 m/s", "Mean wind ≥ 15 m/s"],
+ ["Piir kehtib keskmisele tuulele.", "Piir kehtib keskmisele tuulele.", "The threshold applies to mean wind."],
+ ["Meie tähelepanupiirid · EH2000", "Meie tähelepanupiirid · EH2000", "Our local thresholds · EH2000"],
+ ["≥ +100 cm · kollane", "≥ +100 cm · kollane", "≥ +100 cm · yellow"],
+ ["≥ +150 cm · oranž", "≥ +150 cm · oranž", "≥ +150 cm · orange"],
+ ["≥ +180 cm · punane", "≥ +180 cm · punane", "≥ +180 cm · red"],
+ ["Meie kohalikud tähelepanupiirid ei ole ametlikud hoiatusastmed. Puuduvad või aegunud näidud ei kinnita ohutut olukorda.", "Meie kohalikud tähelepanupiirid ei ole ametlikud hoiatusastmed. Puuduvad või aegunud näidud ei kinnita ohutut olukorda.", "Our local thresholds are not official warning levels. Missing or outdated readings do not confirm safe conditions."]
 ]);
