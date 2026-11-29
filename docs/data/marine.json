@@ -1,9 +1,9 @@
 {
   "schema": "marine-monitor-v1",
-  "generated_at_utc": "2026-11-29T18:42:42Z",
+  "generated_at_utc": "2026-11-29T18:46:11Z",
   "official_observations": {
     "source_status": "ok",
-    "feed_timestamp_utc": "2026-11-29T18:42:44Z",
+    "feed_timestamp_utc": "2026-11-29T18:46:12Z",
     "station_measurement_time_verified": false,
     "stations": [
       {
@@ -110,7 +110,7 @@
   },
   "automatic_alerts": false,
   "warnings": {
-    "checked": "2026-11-29T18:42:45Z",
+    "checked": "2026-11-29T18:46:13Z",
     "items": [
       {
         "area": "Peipsi järv",
