@@ -18,7 +18,7 @@
  select.addEventListener('change',()=>setPlace(select.value));
  $('okf-place').addEventListener('change',()=>setPlace($('okf-place').value));
  $('okf-model').addEventListener('change',render);
- const fmtTime=t=>new Intl.DateTimeFormat('et-EE',{timeZone:'Europe/Tallinn',hour:'2-digit',minute:'2-digit'}).format(t*1000);
+ const fmtTime=t=>new Intl.DateTimeFormat((globalThis.WeatherI18n?.locale||'et-EE'),{timeZone:'Europe/Tallinn',hour12:false,hour:'2-digit',minute:'2-digit'}).format(t*1000);
  function render(){
   const now=Date.now()/1000,reading=air(),outlook=PrecipStart.estimate(radar,state,targets[place],now);
   const summary=$('quick-weather');summary.replaceChildren();
@@ -41,6 +41,7 @@
   }
  }
  document.addEventListener('weather-data-updated',render);
+ document.addEventListener('weather-language-changed',render);
  document.addEventListener('radar-data-updated',e=>{radar=e.detail;render();});
  renderForecast();render();
 })();

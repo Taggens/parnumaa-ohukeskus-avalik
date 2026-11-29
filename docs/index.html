@@ -42,7 +42,12 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{ou
 .topbar{min-height:101px;border-bottom:1px solid #1a3041;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:19px clamp(20px,3vw,48px);background:#0b1827}
 .top-heading{display:flex;align-items:center;gap:13px;min-width:0}
 .top-heading h1{font-size:22px;margin:5px 0 0;letter-spacing:-.03em;font-weight:680}
-.top-actions{display:flex;align-items:center;gap:16px}
+.top-actions{display:flex;align-items:center;gap:16px;margin-left:auto;max-width:100%}
+.topbar{flex-wrap:wrap}
+.language-choice{display:grid;gap:2px;font-size:11px;color:#b1c9cc;flex-shrink:0}
+.language-choice select{background:#102b3b;color:var(--text);border:1px solid #416576;border-radius:7px;padding:6px 9px;min-height:36px}
+@media(max-width:1050px){.top-actions .role-indicator{display:none}}
+@media(max-width:720px){.topbar{gap:10px}.top-actions{justify-content:space-between;width:100%}.language-choice{display:flex;align-items:center;gap:8px}}
 .clock{color:#9fb1c1;font-size:12px;white-space:nowrap}
 .role-indicator{border:1px solid #397b85;border-radius:18px;padding:5px 9px;color:#9feaf0;font-size:12px;white-space:nowrap}
 .refresh-button,.subtle-button{background:#163945;color:#b8f4ed;border:1px solid #2b626b;border-radius:9px;padding:10px 14px;font-size:12px;font-weight:670}
@@ -461,6 +466,7 @@ details.info p{font-size:11px;color:var(--muted)}
    <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Ava menüü" aria-controls="nav" aria-expanded="false">☰</button>
    <div><div class="eyebrow">PÄRNU / AVALIK ILMASEIRE</div><h1 id="page-title">Live-ilm</h1></div>
   </div><div class="top-actions">
+   <label class="language-choice" for="site-language" translate="no">Keel / Language <select id="site-language" aria-label="Keel / Language"><option value="et" lang="et">Eesti</option><option value="en" lang="en">English</option></select></label>
    <time id="clock" class="clock"></time><span class="role-indicator">Avalik vaade</span>
    <button type="button" id="refresh" class="refresh-button">↻ <span class="text">Uuenda andmeid</span></button>
   </div></header>
@@ -775,7 +781,7 @@ details.info p{font-size:11px;color:var(--muted)}
       </details>
     </article>
    </section>
-   <aside id="official-warnings" class="panel" aria-labelledby="official-warning-title"><strong id="official-warning-title">Keskkonnaagentuuri ametlikud hoiatused</strong><div id="official-warning-list">Kontrollin hoiatusvoogu…</div><a href="https://www.ilmateenistus.ee/ilm/prognoosid/hoiatused/" target="_blank" rel="noopener noreferrer">Ametlik hoiatuskaart ↗</a></aside>
+   <aside id="official-warnings" class="panel" aria-labelledby="official-warning-title"><strong id="official-warning-title">Keskkonnaagentuuri ametlikud hoiatused</strong><div id="official-warning-list">Kontrollin hoiatusvoogu…</div><p class="fineprint">Ametliku hoiatuse tekst on eesti keeles. Ingliskeelse info leiad ametlikult hoiatuskaardilt.</p><a id="official-warning-link" href="https://www.ilmateenistus.ee/ilm/prognoosid/hoiatused/" target="_blank" rel="noopener noreferrer">Ametlik hoiatuskaart ↗</a></aside>
    <footer id="page-footer" class="footer"><span>Pärnu Ilmakeskus · Avalik vaade · Andmete puudumine ≠ ohutu olukord · <a href="https://m.me/ch/Tfgs2U37qe5dkC1e/" target="_blank" rel="noopener noreferrer" aria-label="Pärnu Ilmakeskuse Messengeri chat">💬 Ilmakeskuse Messenger</a></span><span id="footer-updated">—</span></footer>
    <section id="feedback" class="screen" aria-labelledby="feedback-heading">
     <div class="section-header"><h2 id="feedback-heading">Tagasiside</h2></div>
@@ -791,6 +797,10 @@ details.info p{font-size:11px;color:var(--muted)}
   </main>
  </div>
 </div>
+<script src="./i18n.js?v=20261129"></script>
+<script src="./i18n-static.js?v=20261129"></script>
+<script src="./i18n-main.js?v=20261129"></script>
+<script src="./i18n-radar.js?v=20261129"></script>
 <script src="./temperature-summary.js?v=1"></script>
 <script>
 'use strict';
@@ -803,10 +813,10 @@ const $=id=>document.getElementById(id);
 const put=(id,str)=>{$(id).textContent=str};
 const el=(parent,tag,className,value)=>{const node=document.createElement(tag);if(className)node.className=className;if(value!==undefined)node.textContent=value;parent.append(node);return node};
 const numeric=v=>typeof v==='number'&&Number.isFinite(v);
-const fmt=(v,precision=1)=>numeric(v)?v.toLocaleString('et-EE',{minimumFractionDigits:precision,maximumFractionDigits:precision}):'—';
+const fmt=(v,precision=1)=>numeric(v)?v.toLocaleString((globalThis.WeatherI18n?.locale||'et-EE'),{minimumFractionDigits:precision,maximumFractionDigits:precision}):'—';
 const timestamp=v=>{if(numeric(v))return v*1000;const n=typeof v==='string'?Date.parse(v):NaN;return Number.isFinite(n)?n:null};
 const fresh=(v,minutes)=>{const t=timestamp(v),diff=t===null?Infinity:Date.now()-t;return diff>=-300000&&diff<=minutes*60000};
-const local=v=>{const t=timestamp(v);return t===null?'—':new Intl.DateTimeFormat('et-EE',{timeZone:'Europe/Tallinn',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}).format(new Date(t))};
+const local=v=>{const t=timestamp(v);return t===null?'—':new Intl.DateTimeFormat((globalThis.WeatherI18n?.locale||'et-EE'),{timeZone:'Europe/Tallinn',hour12:false,day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}).format(new Date(t))};
 const temp=v=>numeric(v)?fmt(v)+' °C':'—';
 const wind=v=>numeric(v)?fmt(v)+' m/s':'—';
 let state=null,loading=false;
@@ -1216,7 +1226,7 @@ function okfHourTable(hours,place){
  const root=$('okf-hour-table');root.replaceChildren();
  const selected=Number($('okf-hours').value),list=hours.slice(0,selected);
  const head=el(root,'thead'),tr=el(head,'tr');el(tr,'th','','Aeg');
- for(const h of list)el(tr,'th','',new Intl.DateTimeFormat('et-EE',{timeZone:'Europe/Tallinn',hour:'2-digit',minute:'2-digit'}).format(new Date(h.t*1000)));
+ for(const h of list)el(tr,'th','',new Intl.DateTimeFormat((globalThis.WeatherI18n?.locale||'et-EE'),{timeZone:'Europe/Tallinn',hour12:false,hour:'2-digit',minute:'2-digit'}).format(new Date(h.t*1000)));
  const body=el(root,'tbody');
  const build=(label,renderer)=>{const row=el(body,'tr');el(row,'th','',label);for(const h of list){const td=el(row,'td');renderer(h,td)}};
  build('Ilm',(h,td)=>{const w=okfWeatherAtTime(h,place);const holder=el(td,'span','okf-weather-symbol');okfSvgIcon(holder,w);el(td,'small','okf-small',w.kind==='unknown'?'Andmed puuduvad':w.label)});
@@ -1351,8 +1361,8 @@ function renderRoads(){
  const r=roads(),all=r?r.stations:[],count=all.filter(stationFresh).length;
  put('roads-summary',r?'Värskeid mõõtmisi '+count+' / 11':'Värskeid mõõtmisi pole kinnitatud');
  put('roads-time',r?'Allika kontroll: '+local(r.checked_at_utc):'DATEX II kontroll: värskeid andmeid pole');
- const query=$('station-filter').value.trim().toLocaleLowerCase('et-EE'),root=$('station-list');root.replaceChildren();
- let names=stationNames.filter(n=>n.toLocaleLowerCase('et-EE').includes(query));
+ const query=$('station-filter').value.trim().toLocaleLowerCase((globalThis.WeatherI18n?.locale||'et-EE')),root=$('station-list');root.replaceChildren();
+ let names=stationNames.filter(n=>n.toLocaleLowerCase((globalThis.WeatherI18n?.locale||'et-EE')).includes(query));
  if(!names.length){el(root,'div','empty','Sellise nimega teeilmajaama ei ole.');return}
  names.forEach(name=>{
   const s=all.find(x=>x&&x.name===name),valid=stationFresh(s),v=valid?s.values:{};
@@ -1485,7 +1495,7 @@ function renderOfficialWarnings(){
  let localCount=0;
  for(const item of w.items){
   const relevant=/pärnu|liivi lah[te]|eesti tervikuna|kogu eesti|^eesti$/i.test(item.area);
-  const p=document.createElement('p');p.textContent=item.area+' · '+item.message;
+  const p=document.createElement('p');p.lang='et';p.setAttribute('translate','no');p.textContent=item.area+' · '+item.message;
   (relevant?box:other).append(p);if(relevant)localCount++;
  }
  positionOfficialWarnings(localCount>0);
@@ -1598,7 +1608,7 @@ async function loadMarine(){
 let riverState=null;
 const riverInfo=[['41137','Aesoo','Navesti'],['41183','Audru','Audru jõgi'],['41174','Kaansoo','Saarjõgi'],['41197','Laadi','Reiu'],['41198','Nurme','Sauga'],['41127','Oore','Pärnu jõgi'],['41140','Riisa','Halliste'],['41126','Tahkuse','Pärnu jõgi']];
 function riverAge(t){const x=Date.parse(t||'');return Number.isFinite(x)?(Date.now()-x)/3600000:Infinity}
-function riverDate(t){return riverAge(t)!==Infinity?new Intl.DateTimeFormat('et-EE',{timeZone:'Europe/Tallinn',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}).format(new Date(t))+' (Eesti aeg)':'teadmata'}
+function riverDate(t){return riverAge(t)!==Infinity?new Intl.DateTimeFormat((globalThis.WeatherI18n?.locale||'et-EE'),{timeZone:'Europe/Tallinn',hour12:false,day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}).format(new Date(t))+' (Eesti aeg)':'teadmata'}
 function riverChart(host,pts){
  if(pts.length<2){el(host,'p','fineprint','Graafikuks pole piisavalt kirjeid.');return}
  const a=pts[0],b=pts[pts.length-1],min=Math.min(...pts.map(x=>x.cm)),max=Math.max(...pts.map(x=>x.cm)),pad=Math.max(1,(max-min)*.15);
@@ -1700,7 +1710,7 @@ $('okf-place').addEventListener('change',renderForecast);
 $('okf-model').addEventListener('change',renderForecast);
 $('okf-hours').addEventListener('change',renderForecast);
 $('station-filter').addEventListener('input',renderRoads);
-function tickClock(){put('clock',new Intl.DateTimeFormat('et-EE',{timeZone:'Europe/Tallinn',hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'}).format(new Date()))}
+function tickClock(){put('clock',new Intl.DateTimeFormat((globalThis.WeatherI18n?.locale||'et-EE'),{timeZone:'Europe/Tallinn',hour12:false,hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'}).format(new Date()))}
 async function load(){
  if(loading)return;loading=true;$('refresh').disabled=true;
  const ctrl=new AbortController(),timeout=setTimeout(()=>ctrl.abort(),12000);
@@ -1731,5 +1741,12 @@ setInterval(tickClock,60000);setInterval(()=>{if(!document.hidden)load()},120000
 <script src="./precip-start.js?v=20261128-compact-type"></script>
 <script src="./weather-ux.js?v=20261129"></script>
 <script src="./radar.js?v=20261129-ux"></script>
+<script>
+document.addEventListener('weather-language-changed',()=>{
+ show();renderRivers();tickClock();
+ $('official-warning-link').href=WeatherI18n.language==='en'?'https://www.ilmateenistus.ee/ilm/prognoosid/hoiatused/?lang=en':'https://www.ilmateenistus.ee/ilm/prognoosid/hoiatused/';
+});
+WeatherI18n.start();
+</script>
 </body>
 </html>

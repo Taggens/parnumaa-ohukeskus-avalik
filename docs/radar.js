@@ -2,7 +2,7 @@
  const section=document.getElementById('radar');
  const panel=document.getElementById('radar-cards');
  const points={'Pärnu linn':[58.3859,24.4971],'Pärnu rand':[58.3765,24.4845],'Häädemeeste':[58.0825,24.495],'Tõstamaa':[58.3339,23.9921],'Sindi':[58.399,24.655]};
- const clock=s=>new Intl.DateTimeFormat('et-EE',{timeZone:'Europe/Tallinn',hour:'2-digit',minute:'2-digit'}).format(s*1000);
+ const clock=s=>new Intl.DateTimeFormat((globalThis.WeatherI18n?.locale||'et-EE'),{timeZone:'Europe/Tallinn',hour12:false,hour:'2-digit',minute:'2-digit'}).format(s*1000);
  let map,layer,data,lastImage,loading=false,lastFetch=0,mapLoading=false,selectedFrame=null;
  const markers=new Map();
  function typeFor(name,outlook,now){
@@ -78,7 +78,7 @@
   for(const name of Object.keys(points)){
    const outlook=globalThis.PrecipStart.estimate(data,typeof state==='object'?state:null,name,now);
    const type=typeFor(name,outlook,now);
-   const time=s=>new Intl.DateTimeFormat('et-EE',{timeZone:'Europe/Tallinn',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}).format(s*1000);
+   const time=s=>new Intl.DateTimeFormat((globalThis.WeatherI18n?.locale||'et-EE'),{timeZone:'Europe/Tallinn',hour12:false,day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}).format(s*1000);
    let value=outlook.kind==='ongoing'?'Sadu võib olla juba alanud':outlook.kind==='no_start'?'Algust järgmise 24 h jooksul ei prognoosita':'Algusaega ei saa praegu hinnata';
    if(outlook.kind==='radar'||outlook.kind==='model')value='Võimalik algus: '+(outlook.start<=now?(outlook.kind==='model'?'praegune tund':'praegusest hetkest'):time(outlook.start))+' – '+time(outlook.end);
    const card=document.createElement('article');card.className='panel';
@@ -117,6 +117,7 @@
  new MutationObserver(refresh).observe(section,{attributes:true,attributeFilter:['class']});
  document.getElementById('radar-return-live').addEventListener('click',()=>{const frames=history();selectedFrame=frames.at(-1)?.frame??null;render();});
  document.addEventListener('weather-data-updated',()=>{if(section.classList.contains('active'))render();});
+ document.addEventListener('weather-language-changed',()=>{if(section.classList.contains('active'))render();});
  document.addEventListener('visibilitychange',refresh);
  document.getElementById('refresh').addEventListener('click',()=>{lastFetch=0;refresh();});
  setInterval(refresh,30000);refresh();

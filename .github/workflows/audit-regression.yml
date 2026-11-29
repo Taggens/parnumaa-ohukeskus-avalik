@@ -7,6 +7,8 @@ on:
       - 'docs/radar.js'
       - 'docs/precip-start.js'
       - 'docs/weather-ux.js'
+      - 'docs/i18n*.js'
+      - 'scripts/test_i18n.mjs'
       - 'scripts/test_precip_start.mjs'
       - 'scripts/test_public_frontend.mjs'
       - 'scripts/test_audit_backend.py'
@@ -35,6 +37,7 @@ jobs:
       - run: python -m pip install numpy h5py Pillow pyproj
       - run: node scripts/test_public_frontend.mjs
       - run: node scripts/test_precip_start.mjs
+      - run: node scripts/test_i18n.mjs
       - run: python scripts/test_audit_backend.py
       - run: python scripts/update_marine.py --selftest
       - run: python scripts/update_rivers.py --selftest
