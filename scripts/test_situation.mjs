@@ -1,0 +1,31 @@
+import fs from 'node:fs';
+import vm from 'node:vm';
+import assert from 'node:assert/strict';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+const source=fs.readFileSync(path.join(root,'docs/situation.js'),'utf8');
+const pure=source.slice(0,source.indexOf('(() =>'));
+const context=vm.createContext({});vm.runInContext(pure,context);
+const now=Date.parse('2026-11-29T15:00:00Z');
+const row=name=>({name,faults:0,fault_customers:0,planned:0,planned_customers:0});
+const original={schema:'power-monitor-v1',status:'ok',checked_at_utc:new Date(now).toISOString(),county:row('Pärnu maakond'),
+ municipalities:['Pärnu linn','Häädemeeste vald','Kihnu vald','Lääneranna vald','Põhja-Pärnumaa vald','Saarde vald','Tori vald'].map(row)};
+let checks=0;
+function check(data,want){context.data=data;context.now=now;assert.equal(Boolean(vm.runInContext('powerSummary(data,now)',context)),want);checks++;}
+check(original,true);
+for(const age of [-6,31,300])check({...original,checked_at_utc:new Date(now-age*60000).toISOString()},false);
+for(const status of ['unavailable','error',null])check({...original,status},false);
+for(const value of [null,false,-1,'0',NaN,2000001])check({...original,county:{...original.county,faults:value}},false);
+check({...original,checked_at_utc:'not a date'},false);
+check({...original,county:{...original.county,name:'Eesti'}},false);
+check({...original,county:{...original.county,fault_customers:1}},false);
+check({...original,municipalities:original.municipalities.slice(1)},false);
+check({...original,municipalities:[original.municipalities[1],...original.municipalities.slice(1)]},false);
+check({...original,county:{...original.county,faults:2,fault_customers:25}},true);
+const html=fs.readFileSync(path.join(root,'docs/index.html'),'utf8');
+const section=html.match(/<section id="situation"[\s\S]*?<\/section>/)?.[0];
+assert.ok(section?.includes('id="official-warnings"'),'official warnings stay inside the Situation screen');checks++;
+assert.equal((html.match(/id="official-warnings"/g)||[]).length,1);checks++;
+assert.ok(!html.includes("hasLocalWarning?'data-message':'page-footer'"),'warnings must not be moved outside the screen');checks++;
+console.log(`Situation: ${checks} assertions passed.`);

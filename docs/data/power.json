@@ -1,0 +1,66 @@
+{
+  "schema": "power-monitor-v1",
+  "attempted_at_utc": "2026-11-29T14:51:42+00:00",
+  "status": "ok",
+  "source": "https://rikkekaart.elektrilevi.ee/geoserver-api/GetApplicationData",
+  "map": "https://elektrilevi.ee/et/katkestused/katkestuste-kaart",
+  "county": {
+    "name": "Pärnu maakond",
+    "faults": 0,
+    "fault_customers": 0,
+    "planned": 0,
+    "planned_customers": 0
+  },
+  "municipalities": [
+    {
+      "name": "Pärnu linn",
+      "faults": 0,
+      "fault_customers": 0,
+      "planned": 0,
+      "planned_customers": 0
+    },
+    {
+      "name": "Häädemeeste vald",
+      "faults": 0,
+      "fault_customers": 0,
+      "planned": 0,
+      "planned_customers": 0
+    },
+    {
+      "name": "Kihnu vald",
+      "faults": 0,
+      "fault_customers": 0,
+      "planned": 0,
+      "planned_customers": 0
+    },
+    {
+      "name": "Lääneranna vald",
+      "faults": 0,
+      "fault_customers": 0,
+      "planned": 0,
+      "planned_customers": 0
+    },
+    {
+      "name": "Põhja-Pärnumaa vald",
+      "faults": 0,
+      "fault_customers": 0,
+      "planned": 0,
+      "planned_customers": 0
+    },
+    {
+      "name": "Saarde vald",
+      "faults": 0,
+      "fault_customers": 0,
+      "planned": 0,
+      "planned_customers": 0
+    },
+    {
+      "name": "Tori vald",
+      "faults": 0,
+      "fault_customers": 0,
+      "planned": 0,
+      "planned_customers": 0
+    }
+  ],
+  "checked_at_utc": "2026-11-29T14:51:42+00:00"
+}

@@ -7,6 +7,10 @@ on:
       - 'docs/radar.js'
       - 'docs/precip-start.js'
       - 'docs/weather-ux.js'
+      - 'docs/situation.js'
+      - 'scripts/update_power.py'
+      - 'scripts/test_power.py'
+      - 'scripts/test_situation.mjs'
       - 'docs/i18n*.js'
       - 'scripts/test_i18n.mjs'
       - 'scripts/test_precip_start.mjs'
@@ -39,6 +43,8 @@ jobs:
       - run: node scripts/test_public_frontend.mjs
       - run: node scripts/test_precip_start.mjs
       - run: node scripts/test_i18n.mjs
+      - run: node scripts/test_situation.mjs
+      - run: python -B -m unittest discover -s scripts -p test_power.py -v
       - run: python scripts/test_audit_backend.py
       - run: python scripts/update_marine.py --selftest
       - run: python scripts/update_rivers.py --selftest
