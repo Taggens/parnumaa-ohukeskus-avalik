@@ -427,6 +427,14 @@ details.info p{font-size:11px;color:var(--muted)}
 #live .station-comparison .bay-compass{margin-top:14px}
 @media(min-width:851px) and (max-width:1250px){#live .station-comparison .bay-layout{grid-template-columns:minmax(115px,40%) minmax(0,1fr);gap:8px}}
 #official-warnings.is-local{border-inline-start:4px solid #f0af55}
+.official-warning-item{margin:14px 0;padding:16px 18px;border:1px solid #a78047;border-radius:11px;background:#342c20;color:#fff1d8}
+.official-warning-area{display:flex;align-items:flex-start;gap:10px;margin:0;font-size:16px;font-weight:750;line-height:1.45;color:#ffe0a4}
+.official-warning-icon{font-size:21px;line-height:1.1;flex-shrink:0;color:#ffd075}
+.official-warning-message{margin:10px 0 0;font-size:15px;line-height:1.7;white-space:pre-line;overflow-wrap:anywhere}
+.official-warning-item.is-other{background:#142b3c;border-color:#456174;color:#deebf5}
+.official-warning-item.is-other .official-warning-area{color:#e6f2f8}
+@media(max-width:520px){.official-warning-item{padding:13px}.official-warning-area{font-size:15px}.official-warning-message{font-size:14px}}
+
 </style><style>#ka-station{max-width:100%;padding:.4em .7em;border:1px solid #486979;border-radius:7px;background:#112c40;color:#eefaff}#ka-wind-bay-svg .airport-scene,#ka-wind-bay-svg.airport .coastal-scene{display:none}#ka-wind-bay-svg.airport .airport-scene{display:inline}
 #live .bay-map .airport-speed{display:none}
 @media(max-width:760px){#live #ka-wind-bay-svg.airport .airport-speed{display:block;font-size:30px;font-weight:700;fill:white;stroke:#183039;stroke-width:6px;paint-order:stroke}}.situation-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.situation-grid h3{margin:0;font-size:14px}.situation-value{display:block;font-size:30px;line-height:1.3;margin-top:12px;font-variant-numeric:tabular-nums}.power-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.power-grid>div{border:1px solid var(--border);border-radius:9px;padding:12px}.power-grid span{display:block;color:var(--muted);font-size:11px;min-height:36px}.power-grid strong{display:block;font-size:25px;font-variant-numeric:tabular-nums}.power-area-summary{margin-top:14px;padding:12px 14px;border:1px solid var(--border);border-radius:9px}.power-area-summary h4{font-size:12px;margin:0}.power-areas{padding-left:20px;margin:7px 0 0;font-size:12px;line-height:1.8}.warning-count{margin-left:auto;border-radius:10px;background:#f0af55;color:#211700;font-size:11px;padding:1px 7px}.situation-links{margin-bottom:18px}#situation .subtle-button{display:inline-block;max-width:100%;white-space:normal}@media(max-width:1000px){.power-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:1100px){.situation-grid{grid-template-columns:minmax(0,1fr)}}
@@ -1484,8 +1492,13 @@ function renderOfficialWarnings(){
  let localCount=0;
  for(const item of w.items){
   const relevant=/pärnu|liivi lah[te]|eesti tervikuna|kogu eesti|^eesti$/i.test(item.area);
-  const p=document.createElement('p');p.lang='et';p.setAttribute('translate','no');p.textContent=item.area+' · '+item.message;
-  (relevant?box:other).append(p);if(relevant)localCount++;
+  const card=document.createElement('article');card.className='official-warning-item'+(relevant?'':' is-other');
+  card.lang='et';card.setAttribute('translate','no');
+  const heading=el(card,'h4','official-warning-area');
+  const icon=el(heading,'span','official-warning-icon','⚠');icon.setAttribute('aria-hidden','true');
+  el(heading,'span','',item.area);
+  el(card,'p','official-warning-message',item.message);
+  (relevant?box:other).append(card);if(relevant)localCount++;
  }
  positionOfficialWarnings(localCount>0,localCount);
  if(!localCount)caption.append(' Voos '+(w.items.length?'puudub eraldi Pärnumaa või Liivi lahe kirje.':'hoiatuskirjeid ei olnud.'));
