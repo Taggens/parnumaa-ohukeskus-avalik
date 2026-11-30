@@ -1,6 +1,6 @@
 {
   "schema": "power-monitor-v1",
-  "attempted_at_utc": "2026-11-30T08:16:13+00:00",
+  "attempted_at_utc": "2026-11-30T08:31:14+00:00",
   "status": "ok",
   "source": "https://rikkekaart.elektrilevi.ee/geoserver-api/GetApplicationData",
   "map": "https://elektrilevi.ee/et/katkestused/katkestuste-kaart",
@@ -8,8 +8,8 @@
     "name": "Pärnu maakond",
     "faults": 0,
     "fault_customers": 0,
-    "planned": 5,
-    "planned_customers": 87
+    "planned": 6,
+    "planned_customers": 90
   },
   "municipalities": [
     {
@@ -17,7 +17,7 @@
       "faults": 0,
       "fault_customers": 0,
       "planned": 2,
-      "planned_customers": 9
+      "planned_customers": 11
     },
     {
       "name": "Häädemeeste vald",
@@ -51,8 +51,8 @@
       "name": "Saarde vald",
       "faults": 0,
       "fault_customers": 0,
-      "planned": 1,
-      "planned_customers": 65
+      "planned": 2,
+      "planned_customers": 66
     },
     {
       "name": "Tori vald",
@@ -62,5 +62,5 @@
       "planned_customers": 12
     }
   ],
-  "checked_at_utc": "2026-11-30T08:16:13+00:00"
+  "checked_at_utc": "2026-11-30T08:31:15+00:00"
 }
