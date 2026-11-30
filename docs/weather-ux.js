@@ -37,7 +37,13 @@
   syncModel();
   const now=Date.now()/1000;
   const model=forecastModel(place,selectedModel),rows=PrecipStart.hourlyTimeline(model,now);
-  const caption=$('rain-timeline-source');caption.textContent=names[place]+' · '+(model?modelNames[model.id]:'Värske mudel puudub')+' · tunniprognoos, mitte radarimõõtmine';
+  // Explicit selection may return a retained forecast. Keep its original
+  // reception time and refresh failure visible beside the hourly amounts.
+  const retained=model&&(model.retained_previous||model.last_poll_failed);
+  const sourceTime=model?(model.retained_previous?runTimeLabel(model):'Andmed vastu võetud '+local(model.source_received_at_utc)+(model.last_poll_failed?' · viimane päring ebaõnnestus':'')):'';
+  const caption=$('rain-timeline-source');
+  caption.className='fineprint'+(retained?' stat-risk':'');
+  caption.textContent=names[place]+' · '+(model?modelNames[model.id]:'Värske mudel puudub')+' · tunniprognoos, mitte radarimõõtmine'+(model?' · '+(retained?'⚠ ':'')+sourceTime+' (Eesti aeg)':'');
   const timeline=$('rain-timeline');timeline.replaceChildren();
   for(const h of rows){
    const cell=make('div');cell.className='rain-hour'+(h.precip===null?' missing':'');

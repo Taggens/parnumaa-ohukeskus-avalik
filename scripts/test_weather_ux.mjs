@@ -7,6 +7,12 @@ import {fileURLToPath} from 'node:url';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const read=name=>fs.readFileSync(path.join(root,'docs',name),'utf8');
 const html=read('index.html');
+const sourceLine=prefix=>{const line=html.split(/\r?\n/).find(line=>line.startsWith(prefix));assert.ok(line,prefix);return line;};
+const sourceSlice=(start,end)=>{const a=html.indexOf(start),b=html.indexOf(end,a);assert.ok(a>=0&&b>a,start);return html.slice(a,b);};
+// Exercise the same time labels as the host in every case. Integration cases
+// additionally load its actual selection/freshness functions, not a resolver stub.
+const hostHelpers=[...['const numeric=','const timestamp=','const fresh=','const local='].map(sourceLine),sourceSlice('function sourceAgeLabel(','function upcoming(')].join('\n');
+const hostModelSelection=['let state=stateFixture;',sourceLine('const modelNames='),sourceLine('const modelOrder='),sourceSlice('function active(){','function roads(){'),sourceSlice("function forecastModel(place,selected='auto'){",'function sourceAgeLabel(')].join('\n');
 // Read the actual forecast options: adding a model must also add it on radar.
 const modelOptions=[...html.match(/<select id="okf-model"[^>]*>(.*?)<\/select>/s)[1].matchAll(/<option value="([^"]+)">([^<]+)<\/option>/g)].map(([,id,label])=>({id,label}));
 let checks=0;
@@ -43,7 +49,7 @@ class Element extends Events {
 }
 const now=Date.parse('2026-11-29T12:15:00Z'),first=Math.floor(now/3600000)*3600+3600;
 class FixedDate extends Date {static now(){return now;}}
-function create({savedPlace='parnu',initialModel='auto',storageBlocked=false}={}){
+function create({savedPlace='parnu',initialModel='auto',storageBlocked=false,stateFixture=null}={}){
  const document=new Events(),tree=new Element('html'),body=new Element('body'),radar=new Element('section',{id:'radar'}),outlook=new Element('div');
  tree.root=true;tree.append(body);body.append(radar);radar.append(outlook);outlook.className='rain-outlook';
  const add=(tag,id,parent=body)=>{const node=new Element(tag,{id});parent.append(node);return node;};
@@ -54,7 +60,7 @@ function create({savedPlace='parnu',initialModel='auto',storageBlocked=false}={}
  const find=(node,id)=>{if(node.id===id)return node;for(const child of node.childNodes)if(child.nodeType===1){const found=find(child,id);if(found)return found;}return null;};
  Object.assign(document,{documentElement:tree,createElement:tag=>new Element(tag),getElementById:id=>find(tree,id),querySelector:query=>query==='#radar .rain-outlook'?outlook:null});
  const storage=new Map([['parnu-place',savedPlace]]),observers=[],forecastRenders=[],modelCalls=[];
- const data=new Map(modelOptions.filter(({id})=>id!=='auto').map(({id},index)=>[id,{id,hours:Array.from({length:12},(_,i)=>({t:first+i*3600,precip:index+1,weather_code:61}))}]));
+ const data=new Map(modelOptions.filter(({id})=>id!=='auto').map(({id},index)=>[id,{id,source_received_at_utc:new Date(now).toISOString(),hours:Array.from({length:12},(_,i)=>({t:first+i*3600,precip:index+1,weather_code:61}))}]));
  const resolve=(place,choice)=>{modelCalls.push({place,choice});return data.get(choice==='auto'?'ecmwf_ifs025':choice)||null;};
  const renderForecast=()=>forecastRenders.push({place:forecastPlace.value,model:forecastSelect.value});
  // Match the host: forecast listeners exist before weather-ux.js is loaded.
@@ -65,8 +71,9 @@ function create({savedPlace='parnu',initialModel='auto',storageBlocked=false}={}
   location:{href:'https://example.test/#radar'},history:{state:null,replaceState(){}},
   MutationObserver:class{constructor(callback){this.callback=callback;observers.push(this);}observe(){}},
   localStorage:{getItem(key){if(storageBlocked)throw Error('blocked');return storage.get(key)??null;},setItem(key,value){if(storageBlocked)throw Error('blocked');storage.set(key,String(value));}},
-  renderForecast,forecastModel:resolve,modelNames:Object.fromEntries(modelOptions.map(({id,label})=>[id,label])),fmt:value=>value.toFixed(1)
+  renderForecast,stateFixture,forecastModel:resolve,modelNames:Object.fromEntries(modelOptions.map(({id,label})=>[id,label])),fmt:value=>value.toFixed(1)
  });
+ vm.runInContext(hostHelpers+(stateFixture?'\n'+hostModelSelection:''),context,{filename:'index.html:host-helpers'});
  for(const name of ['i18n.js','i18n-static.js','i18n-main.js','i18n-radar.js','precip-start.js','weather-ux.js'])vm.runInContext(read(name),context,{filename:name});
  context.WeatherI18n.start();
  const get=id=>document.getElementById(id),change=select=>select.dispatchEvent(new Event('change'));
@@ -144,5 +151,70 @@ function create({savedPlace='parnu',initialModel='auto',storageBlocked=false}={}
 }
 for(const options of [{savedPlace:'__proto__'},{storageBlocked:true},{initialModel:'unknown'}]){
  const c=create(options);equal(c.get('preferred-place').value,'parnu');equal(c.get('rain-model').value,'auto');
+}
+
+// A retained 24-hour-old package is deliberately usable only when explicitly
+// selected. Its radar timeline must expose the same retained/failed-refresh
+// information as the forecast page, including the original reception time.
+const iso=value=>new Date(value).toISOString();
+function fixture({ageHours=24,retained=true,failed=true,id='icon_eu'}={}){
+ return {schema:1,published_at_utc:iso(now),roads:{},weather:{places:{parnu:{models:[{
+  id,source_received_at_utc:iso(now-ageHours*3600000),run_utc:null,retained_previous:retained,last_poll_failed:failed,
+  hours:Array.from({length:12},(_,i)=>({t:first+i*3600,precip:1.2,weather_code:61}))
+ }]}}}};
+}
+{
+ const data=fixture(),c=create({initialModel:'icon_eu',stateFixture:data}),caption=c.get('rain-timeline-source');
+ const received=vm.runInContext('local(stateFixture.weather.places.parnu.models[0].source_received_at_utc)',c.context);
+ const amounts=()=>c.get('rain-timeline').childNodes.map(cell=>cell.childNodes[1].textContent);
+ equal(vm.runInContext("forecastModel('parnu','icon_eu')?.id",c.context),'icon_eu','actual host accepts the explicitly selected retained package');
+ c.translate();
+ ok(amounts().every(amount=>amount==='1.2 mm'),'retained hourly quantities remain available');
+ ok(caption.textContent.includes('⚠ Viimane salvestatud prognoos · vastu võetud '+received));
+ ok(caption.textContent.includes('viimane päring ebaõnnestus'));
+ ok(caption.textContent.includes('(Eesti aeg)'));
+ ok(caption.className.includes('stat-risk'),'retained source has a visible warning treatment');
+ const retainedText=caption.textContent;
+
+ c.context.WeatherI18n.setLanguage('en');c.translate();
+ ok(caption.textContent.includes('Last saved forecast · received '));
+ ok(caption.textContent.includes('latest request failed'));
+ ok(caption.textContent.includes('(Estonian time)'));
+ ok(!/salvestatud|vastu võetud|päring|Eesti aeg/.test(caption.textContent),'retained warning is fully translated with all three catalogs loaded');
+ equal(c.get('rain-model').value,'icon_eu','language changes preserve model selection');
+
+ c.context.WeatherI18n.setLanguage('et');c.translate();
+ equal(caption.textContent,retainedText,'Estonian warning survives a language round trip');
+ data.weather.places.parnu.models[0].last_poll_failed=false;c.update('weather-data-updated');c.translate();
+ ok(caption.textContent.includes(' · aegunud'));
+ ok(!caption.textContent.includes('päring ebaõnnestus'),'resolved failure does not leave an obsolete failure notice');
+ c.context.WeatherI18n.setLanguage('en');c.translate();
+ ok(caption.textContent.includes(' · outdated'));
+ ok(!caption.textContent.includes('latest request failed'));
+
+ // A newly received package clears the retained warning on the next refresh.
+ Object.assign(data.weather.places.parnu.models[0],{source_received_at_utc:iso(now),retained_previous:false,last_poll_failed:false});
+ c.update('weather-data-updated');c.translate();
+ ok(caption.textContent.includes('Data received '));
+ ok(!caption.textContent.includes('Last saved forecast'));
+ ok(!caption.className.includes('stat-risk'),'a successful refresh removes the warning treatment');
+ c.context.WeatherI18n.setLanguage('et');c.translate();
+ ok(caption.textContent.includes('Andmed vastu võetud '));
+ ok(!caption.textContent.includes('Viimane salvestatud prognoos'));
+
+ c.get('rain-model').value='auto';c.change(c.get('rain-model'));c.translate();
+ equal(vm.runInContext("forecastModel('parnu','auto')?.id",c.context),'icon_eu','automatic selection accepts the fresh replacement');
+ ok(amounts().every(amount=>amount==='1.2 mm'));
+ ok(caption.textContent.includes('Andmed vastu võetud '));
+ ok(!caption.textContent.includes('⚠'));
+}
+for(const [options,selection] of [
+ [{},'auto'],[{retained:false},'icon_eu'],[{ageHours:121},'icon_eu'],[{id:'fmi_meps'},'fmi_meps']
+]){
+ const c=create({initialModel:selection,stateFixture:fixture(options)});
+ equal(vm.runInContext(`forecastModel('parnu',${JSON.stringify(selection)})`,c.context),null,'actual host rejects stale automatic/unretained/expired/MEPS forecasts');
+ equal(c.get('rain-model').value,selection,'a rejected package does not change the selected model');
+ ok(c.get('rain-timeline').childNodes.every(cell=>cell.childNodes[1].textContent==='—'));
+ ok(!c.get('rain-timeline-source').textContent.includes('Viimane salvestatud prognoos'),'missing data never keeps an old retained warning');
 }
 console.log(`Weather UX: ${checks} assertions passed.`);

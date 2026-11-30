@@ -1,5 +1,7 @@
 """Offline delivery regression tests: a slow deployment must not be a false alarm."""
 import unittest
+import io
+from contextlib import redirect_stdout
 from unittest.mock import patch
 import check_public_delivery as delivery
 
@@ -21,6 +23,24 @@ class DeliveryTests(unittest.TestCase):
     def test_existing_deployment_passes_immediately(self):
         self.assertEqual(self.verify(lambda name,timeout:self.expected[name]),self.expected)
         self.assertEqual(self.time.now,0)
+
+    def test_power_is_required_and_a_missing_or_wrong_file_fails(self):
+        self.assertIn('power', delivery.FILES)
+        with self.assertRaisesRegex(RuntimeError, 'power'):
+            self.verify(lambda name,timeout:{'old': True} if name=='power' else self.expected[name],max_wait=30)
+
+    def test_failed_source_state_still_has_correct_delivery_equality(self):
+        # Source health has its own monitor. An honestly published error payload
+        # must not be misreported as a delivery mismatch.
+        self.expected['marine']={'official_observations':{'source_status':'error'}}
+        self.expected['rivers']={'observations':{'source_status':'error'}}
+        self.expected['power']={'status':'unavailable'}
+        actual=self.verify(lambda name,timeout:self.expected[name])
+        output=io.StringIO()
+        with patch.dict('os.environ',{'GITHUB_STEP_SUMMARY':''}),redirect_stdout(output):
+            delivery.report(actual)
+        self.assertNotIn('::warning::',output.getvalue())
+        self.assertNotIn('::error::',output.getvalue())
 
     def test_six_minute_pages_delay_matches_incident_and_recovers(self):
         def download(name,timeout):

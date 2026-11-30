@@ -1,0 +1,57 @@
+name: Avalike andmeallikate tervisekontroll
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '12,27,42,57 * * * *'
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/check_public_health.py'
+      - 'scripts/test_public_health.py'
+      - 'scripts/update_marine.py'
+      - 'scripts/update_rivers.py'
+      - 'scripts/update_power.py'
+      - 'scripts/update_public_radar.py'
+      - 'docs/index.html'
+      - 'docs/situation.js'
+      - 'docs/precip-start.js'
+      - '.github/workflows/check-public-health.yml'
+permissions:
+  contents: read
+concurrency:
+  # Serialize restore/check/save so an older run cannot overwrite newer history.
+  group: public-source-health
+  cancel-in-progress: false
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Kontrolli terviseseire regressioonikatseid
+        run: python -B -m unittest discover -s scripts -p test_public_health.py -v
+      - name: Taasta varasemate tõrgete algusajad
+        id: history
+        continue-on-error: true
+        uses: actions/cache/restore@v6
+        with:
+          path: .health/public-source-health.json
+          key: public-source-health-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: public-source-health-v1-
+      - name: Märgi seireajaloo taastamise tõrge
+        if: steps.history.outcome == 'failure'
+        run: echo '::warning title=Seireajalugu::Tõrgete varasemat kestust ei saanud taastada; ajatempleid kontrollitakse endiselt.'
+      - name: Kontrolli avaldatud allikate värskust ja tulevikukatet
+        run: python -B -u scripts/check_public_health.py --state-file .health/public-source-health.json
+      - name: Salvesta tõrgete kestus ka punase tervisekontrolli korral
+        if: always() && hashFiles('.health/public-source-health.json') != ''
+        uses: actions/cache/save@v6
+        with:
+          path: .health/public-source-health.json
+          # Every attempt is immutable and unique; never save the restored key.
+          key: public-source-health-v1-${{ github.run_id }}-${{ github.run_attempt }}

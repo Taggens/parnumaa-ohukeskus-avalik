@@ -1,0 +1,246 @@
+"""Offline regression tests for source health, persistence and recovery."""
+import copy
+from contextlib import redirect_stdout
+from datetime import datetime, timezone
+import io
+import json
+import math
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+
+import check_public_health as health
+
+NOW = datetime(2026, 11, 29, 20, 15, tzinfo=timezone.utc).timestamp()
+
+
+def stamp(epoch=NOW):
+    return datetime.fromtimestamp(epoch, timezone.utc).isoformat(timespec='seconds')
+
+
+def fixtures(now=NOW):
+    t = stamp(now)
+    first = math.floor(now / 3600) * 3600 + 3600
+    model = {'id': 'icon_eu', 'source_received_at_utc': t,
+             'hours': [{'t': first + i * 3600, 'temp': -2, 'wind': 3, 'gust': 5, 'precip': 0} for i in range(48)]}
+    counts = {'faults': 0, 'fault_customers': 0, 'planned': 0, 'planned_customers': 0}
+    return {
+        'state': {'schema': 1, 'published_at_utc': t,
+                  'weather': {'live': {'observed_at_utc': t, 'temperature_c': -2, 'wind_ms': 3},
+                              'sea': {'observed_at_utc': t, 'level_cm': 10, 'vertical_datum': 'EH2000'},
+                              'hourly_rain': {'observed_at_utc': t, 'period_start_utc': stamp(now-3600),
+                                              'source_received_at_utc': t, 'unit': 'mm', 'period_hours': 1,
+                                              'timestamp_verified': True, 'value_mm': 0},
+                              'places': {place: {'models': [copy.deepcopy(model)]} for place in health.PLACES}},
+                  'roads': {'checked_at_utc': t, 'available': True,
+                            'stations': [{'name': 'Audru', 'status': 'varske', 'measured_at_utc': t,
+                                          'values': {'road_temp_c': 0}}]}},
+        'radar': {'frame': int(now), 'image': 'synthetic-image', 'motion': False},
+        'marine': {'schema': 'marine-monitor-v1', 'generated_at_utc': t,
+                   'official_observations': {'source_status': 'ok', 'feed_timestamp_utc': t,
+                                             'stations': [{'code': '41803', 'sea_level_eh2000_cm': 10}]},
+                   'warnings': {'checked': t, 'items': []}, 'airport': None},
+        'rivers': {'schema': 'river-monitor-v1', 'generated_at_utc': t,
+                   'observations': {'source_status': 'ok', 'feed_timestamp_utc': t,
+                                    'stations': [{'code': '41140', 'cm': 100}]},
+                   'history': {'generated_at_utc': t, 'last_attempt_status': 'ok',
+                               'stations': [{'code': '41140', 'name': 'Riisa', 'generated_at_utc': t,
+                                             'last_attempt_status': 'ok', 'hours': [
+                                                 {'t': stamp(now - (72+i)*3600), 'cm': 100} for i in range(24)]}]}},
+        'power': {'schema': 'power-monitor-v1', 'status': 'ok', 'checked_at_utc': t, 'attempted_at_utc': t,
+                  'county': {'name': 'Pärnu maakond', **counts},
+                  'municipalities': [{'name': name, **counts} for name in health.MUNICIPALITIES]},
+    }
+
+
+def failed_sources(now=NOW):
+    data = fixtures(now)
+    data['marine']['official_observations'] = {'source_status': 'error', 'feed_timestamp_utc': None, 'stations': []}
+    data['marine']['warnings'] = None
+    data['rivers']['observations'] = {'source_status': 'error', 'feed_timestamp_utc': None, 'stations': []}
+    return data
+
+
+class HealthTests(unittest.TestCase):
+    def check(self, data=None, previous=None, now=NOW):
+        return health.classify(health.assess(data if data is not None else fixtures(now), now), previous or {}, now)
+
+    def by_key(self, checked):
+        return {row['key']: row for row in checked}
+
+    def test_actual_schemas_optional_models_airport_and_delayed_history(self):
+        checked, state = self.check()
+        self.assertTrue(all(row['level'] == 'ok' for row in checked), checked)
+        self.assertEqual(state['failures'], {})
+        # No EEPU, no five optional models, no active warnings, no motion, zero
+        # rain/outages and 72-hour historical lag are all legitimate.
+
+    def test_fresh_files_with_failed_sources_warn_then_fail(self):
+        first, state = self.check(failed_sources())
+        for key in ('marine.xml', 'rivers.xml', 'warnings'):
+            self.assertEqual(self.by_key(first)[key]['level'], 'warning')
+        later, _ = self.check(failed_sources(NOW+5500), state, NOW+5500)
+        for key in ('marine.xml', 'rivers.xml', 'warnings'):
+            self.assertEqual(self.by_key(later)[key]['level'], 'error')
+
+    def test_recovery_resets_first_seen_and_a_new_failure_gets_grace(self):
+        _, state = self.check(failed_sources())
+        recovered, state = self.check(fixtures(NOW+60), state, NOW+60)
+        self.assertTrue(all(row['level'] == 'ok' for row in recovered))
+        self.assertEqual(state['failures'], {})
+        again, state = self.check(failed_sources(NOW+7200), state, NOW+7200)
+        self.assertEqual(self.by_key(again)['marine.xml']['level'], 'warning')
+        self.assertEqual(state['failures']['marine.xml']['first_seen'], NOW+7200)
+
+    def test_old_observations_fail_without_any_monitoring_history(self):
+        data = fixtures()
+        data['state']['published_at_utc'] = stamp(NOW-2*3600)
+        data['radar']['frame'] = int(NOW-3601)
+        checked, _ = self.check(data)
+        self.assertEqual(self.by_key(checked)['state.publish']['level'], 'error')
+        self.assertEqual(self.by_key(checked)['radar']['level'], 'error')
+
+    def test_future_timestamps_and_naive_dates_are_errors(self):
+        paths = [('state', 'published_at_utc'), ('state', 'weather', 'live', 'observed_at_utc'),
+                 ('state', 'weather', 'sea', 'observed_at_utc'), ('state', 'weather', 'hourly_rain', 'period_start_utc'),
+                 ('state', 'weather', 'hourly_rain', 'source_received_at_utc'), ('state', 'roads', 'checked_at_utc'),
+                 ('state', 'roads', 'stations', 0, 'measured_at_utc'), ('marine', 'generated_at_utc'),
+                 ('marine', 'official_observations', 'feed_timestamp_utc'), ('marine', 'warnings', 'checked'),
+                 ('rivers', 'generated_at_utc'), ('rivers', 'observations', 'feed_timestamp_utc'),
+                 ('rivers', 'history', 'generated_at_utc'), ('rivers', 'history', 'stations', 0, 'generated_at_utc'),
+                 ('rivers', 'history', 'stations', 0, 'hours', 0, 't'), ('power', 'checked_at_utc'), ('power', 'attempted_at_utc'),
+                 ('state', 'weather', 'places', 'parnu', 'models', 0, 'source_received_at_utc')]
+        for path in paths:
+            with self.subTest(path=path):
+                data = fixtures()
+                target = data
+                for key in path[:-1]: target = target[key]
+                target[path[-1]] = stamp(NOW+3600)
+                checked, _ = self.check(data)
+                self.assertTrue(any(row['level'] == 'error' for row in checked))
+        data = fixtures(); data['state']['published_at_utc'] = '2026-11-29T20:15:00'
+        self.assertEqual(self.by_key(self.check(data)[0])['state.publish']['level'], 'error')
+
+    def test_radar_future_limit_matches_two_minute_ui_tolerance(self):
+        data = fixtures(); data['radar']['frame'] = NOW+180
+        self.assertEqual(self.by_key(self.check(data)[0])['radar']['level'], 'error')
+
+    def test_optional_airport_may_be_missing_or_old_but_never_future(self):
+        data = fixtures(); data['marine']['airport'] = {'observed_at_utc': stamp(NOW-48*3600)}
+        checked, _ = self.check(data)
+        self.assertEqual(self.by_key(checked)['airport']['level'], 'warning')
+        self.assertFalse(any(row['level'] == 'error' for row in checked))
+        data['marine']['airport']['observed_at_utc'] = stamp(NOW+3600)
+        self.assertEqual(self.by_key(self.check(data)[0])['airport']['level'], 'error')
+
+    def test_optional_stale_model_does_not_remove_healthy_alternative(self):
+        data = fixtures()
+        model = copy.deepcopy(data['state']['weather']['places']['parnu']['models'][0])
+        model.update(id='gfs_global', source_received_at_utc=stamp(NOW-3*86400), retained_previous=True)
+        data['state']['weather']['places']['parnu']['models'].append(model)
+        checked, _ = self.check(data)
+        self.assertEqual(self.by_key(checked)['forecast.parnu']['level'], 'ok')
+        self.assertEqual(self.by_key(checked)['model.parnu.gfs_global']['level'], 'warning')
+
+    def test_fmi_run_and_issue_time_are_validated_separately(self):
+        for field in ('run_utc', 'result_utc'):
+            data = fixtures()
+            model = data['state']['weather']['places']['parnu']['models'][0]
+            model.update(id='fmi_meps', run_utc=stamp(NOW-3600), result_utc=stamp(NOW-600))
+            model[field] = stamp(NOW+3600)
+            self.assertEqual(self.by_key(self.check(data)[0])['model.parnu.fmi_meps']['level'], 'error')
+        model.update(run_utc=stamp(NOW-600), result_utc=stamp(NOW-3600))
+        self.assertEqual(self.by_key(self.check(data)[0])['model.parnu.fmi_meps']['level'], 'error')
+
+    def test_coverage_uses_now_and_consecutive_valid_rows_not_old_publication(self):
+        model = fixtures()['state']['weather']['places']['parnu']['models'][0]
+        self.assertEqual(health.coverage(model['hours'], NOW), 48)
+        self.assertEqual(health.coverage(model['hours'], NOW+25*3600), 23)
+        del model['hours'][4]
+        self.assertEqual(health.coverage(model['hours'], NOW), 4)
+        model['hours'][0]['precip'] = float('nan')
+        self.assertEqual(health.coverage(model['hours'], NOW), 0)
+
+    def test_all_forecast_hours_in_past_or_far_future_do_not_count(self):
+        for offset in (-5*86400, 5*86400):
+            data = fixtures()
+            model = data['state']['weather']['places']['parnu']['models'][0]
+            for row in model['hours']: row['t'] += offset
+            checked, state = self.check(data)
+            self.assertEqual(self.by_key(checked)['forecast.parnu']['level'], 'warning')
+            later = NOW+3601
+            # Fresh source reception/publication cannot conceal missing coverage.
+            data['state']['published_at_utc'] = stamp(later)
+            model['source_received_at_utc'] = stamp(later)
+            checked, _ = self.check(data, state, later)
+            self.assertEqual(self.by_key(checked)['forecast.parnu']['level'], 'error')
+
+    def test_power_unavailable_is_not_a_fresh_zero_or_immediate_alarm(self):
+        data = fixtures(); data['power']['status'] = 'unavailable'
+        checked, state = self.check(data)
+        self.assertEqual(self.by_key(checked)['power']['level'], 'warning')
+        later = NOW+2701
+        data = fixtures(later); data['power']['status'] = 'unavailable'
+        self.assertEqual(self.by_key(self.check(data, state, later)[0])['power']['level'], 'error')
+
+    def test_malformed_payloads_do_not_crash_and_empty_json_is_not_healthy(self):
+        for bad in ({}, [], 'invalid', 4):
+            data = fixtures(); data['power'] = bad
+            self.assertEqual(self.by_key(self.check(data)[0])['file.power']['level'], 'error')
+        data = fixtures(); data['power']['municipalities'][0]['name'] = {}
+        self.assertEqual(self.by_key(self.check(data)[0])['power']['level'], 'warning')
+
+    def test_transport_failure_gets_grace_then_fails(self):
+        data = fixtures(); data['power'] = None
+        checked, state = self.check(data)
+        self.assertEqual(self.by_key(checked)['file.power']['level'], 'warning')
+        self.assertEqual(self.by_key(self.check(data, state, NOW+1801)[0])['file.power']['level'], 'error')
+
+    def test_historical_error_has_longer_grace_and_preserves_measurement_time(self):
+        data = fixtures(); data['rivers']['history']['last_attempt_status'] = 'error'
+        original = copy.deepcopy(data)
+        checked, state = self.check(data)
+        self.assertEqual(self.by_key(checked)['rivers.history']['level'], 'warning')
+        self.assertEqual(data, original)
+        later = NOW+12*3600+1
+        data = fixtures(later); data['rivers']['history']['last_attempt_status'] = 'error'
+        self.assertEqual(self.by_key(self.check(data, state, later)[0])['rivers.history']['level'], 'error')
+
+    def test_partial_history_and_one_old_road_station_do_not_require_every_station(self):
+        data = fixtures()
+        data['rivers']['history']['last_attempt_status'] = 'partial'
+        data['state']['roads']['stations'].append({'name': 'Offline', 'status': 'aegunud',
+                                                   'measured_at_utc': stamp(NOW-2*86400), 'values': {}})
+        checked, state = self.check(data)
+        self.assertFalse(any(row['level'] == 'error' for row in checked))
+        later = NOW+24*3600
+        data = fixtures(later)
+        data['rivers']['history']['last_attempt_status'] = 'partial'
+        checked, _ = self.check(data, state, later)
+        self.assertEqual(self.by_key(checked)['rivers.history']['level'], 'ok')
+        self.assertEqual(self.by_key(checked)['rivers.history.partial']['level'], 'warning')
+
+    def test_long_outage_is_not_reset_after_thirty_days(self):
+        data = failed_sources()
+        previous = {'schema': 1, 'failures': {'marine.xml': {'first_seen': NOW-40*86400}}}
+        self.assertEqual(self.by_key(self.check(data, previous)[0])['marine.xml']['level'], 'error')
+
+    def test_main_persists_first_seen_even_on_error_and_clears_on_recovery(self):
+        with tempfile.TemporaryDirectory() as directory:
+            state_file = Path(directory)/'health.json'
+            state_file.write_text(json.dumps({'schema': 1, 'failures': {'marine.xml': {'first_seen': NOW-7200}}}), encoding='utf-8')
+            summary = Path(directory)/'summary.md'
+            data = failed_sources()
+            with patch.object(health, 'download', side_effect=lambda name: data[name]), patch.object(health.time, 'time', return_value=NOW), patch.dict('os.environ', {'GITHUB_STEP_SUMMARY': str(summary)}), redirect_stdout(io.StringIO()):
+                self.assertEqual(health.main(['--state-file', str(state_file)]), 1)
+            saved = json.loads(state_file.read_text(encoding='utf-8'))
+            self.assertEqual(saved['failures']['marine.xml']['first_seen'], NOW-7200)
+            self.assertIn('Rannikujaamade XML-voog', summary.read_text(encoding='utf-8'))
+            with patch.object(health, 'download', side_effect=lambda name: fixtures()[name]), patch.object(health.time, 'time', return_value=NOW), patch.dict('os.environ', {'GITHUB_STEP_SUMMARY': ''}), redirect_stdout(io.StringIO()):
+                self.assertEqual(health.main(['--state-file', str(state_file)]), 0)
+            self.assertEqual(json.loads(state_file.read_text(encoding='utf-8'))['failures'], {})
+
+
+if __name__ == '__main__':
+    unittest.main(verbosity=2)

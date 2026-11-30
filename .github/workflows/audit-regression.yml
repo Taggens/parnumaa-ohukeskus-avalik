@@ -22,6 +22,12 @@ on:
       - 'scripts/test_marine_public.py'
       - 'scripts/update_public_radar.py'
       - 'scripts/update_rivers.py'
+      - 'scripts/check_public_delivery.py'
+      - 'scripts/test_public_delivery.py'
+      - 'scripts/check_public_health.py'
+      - 'scripts/test_public_health.py'
+      - '.github/workflows/check-public-delivery.yml'
+      - '.github/workflows/check-public-health.yml'
       - '.github/workflows/audit-regression.yml'
   pull_request:
   workflow_dispatch:
@@ -55,3 +61,5 @@ jobs:
       - run: python scripts/update_marine.py --selftest
       - run: python scripts/update_rivers.py --selftest
       - run: python scripts/test_marine_public.py
+      - run: python -B -m unittest discover -s scripts -p test_public_delivery.py -v
+      - run: python -B -m unittest discover -s scripts -p test_public_health.py -v

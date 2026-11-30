@@ -1,51 +1,25 @@
 """Compare the deployed Pages JSON with the publisher's committed snapshots."""
 import json
-import math
+import os
 import subprocess
 import time
-from datetime import datetime, timezone
 from pathlib import Path
 from urllib.request import Request, urlopen
 
 BASE = 'https://taggens.github.io/parnumaa-ohukeskus-avalik/data/'
-FILES = ('state', 'radar', 'marine', 'rivers')
+FILES = ('state', 'radar', 'marine', 'rivers', 'power')
 MAX_WAIT_SECONDS = 8 * 60
 POLL_SECONDS = 30
 
 
-def coverage(hours, published):
-    first = math.floor(published / 3600) * 3600 + 3600
-    available = {row['t'] for row in hours if isinstance(row, dict) and 't' in row}
-    count = 0
-    while first + count * 3600 in available:
-        count += 1
-    return count
-
-
 def report(files):
-    state = files['state']
-    published = datetime.fromisoformat(state['published_at_utc'])
-    weather = state['weather']
-    print('Avaldatud:', published.isoformat(), 'UTC nihe ajatempli lõpus')
-    now = datetime.now(timezone.utc)
-    def warn_age(label, moment, minutes):
-        if moment is None or not -300 <= (now - moment).total_seconds() <= minutes * 60:
-            print(f'::warning::{label}: avaldatud failis on aegunud või puuduva ajaga andmed.')
-    warn_age('Avaldamine', published, 30)
-    for field, limit in [('live', 30), ('sea', 40), ('hourly_rain', 120)]:
-        stamp = (weather.get(field) or {}).get('observed_at_utc')
-        print(field, stamp)
-        warn_age(field, datetime.fromisoformat(stamp) if stamp else None, limit)
-    marine = files['marine']
-    print('EEPU:', (marine.get('airport') or {}).get('observed_at_utc'))
-    print('Rannikujaama XML:', (marine.get('official_observations') or {}).get('feed_timestamp_utc'))
-    frame = files['radar'].get('frame')
-    print('Radar:', datetime.fromtimestamp(frame, timezone.utc) if frame else 'kaader puudub')
-    warn_age('Radar', datetime.fromtimestamp(frame, timezone.utc) if frame else None, 15)
-    for place, data in weather['places'].items():
-        for model in data.get('models', []):
-            count = coverage(model.get('hours') or [], published.timestamp())
-            print(place, model['id'], count, 'järjestikust tulevikutundi')
+    """Report transport equality only; check_public_health.py checks source health."""
+    message = 'Pagesi JSON vastab kontrollitud hoidla sisule: ' + ', '.join(sorted(files))
+    print(message)
+    if os.environ.get('GITHUB_STEP_SUMMARY'):
+        with Path(os.environ['GITHUB_STEP_SUMMARY']).open('a', encoding='utf-8') as out:
+            out.write('## Avalike failide edastamine\n\n' + message +
+                      '.\n\nAllikate värskust kontrollib eraldi allikate tervisekontroll.\n')
 
 
 def verify_delivery(expected, latest, download, *, clock=time.monotonic, sleep=time.sleep,
@@ -115,6 +89,8 @@ def main():
     try:
         report(verify_delivery(expected, latest_snapshots, download_snapshot))
     except RuntimeError as error:
+        message = str(error).replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A')
+        print('::error title=Andmeedastus::' + message)
         raise SystemExit(str(error)) from error
 
 
