@@ -1,9 +1,9 @@
 {
   "schema": "marine-monitor-v1",
-  "generated_at_utc": "2026-11-30T18:31:13Z",
+  "generated_at_utc": "2026-11-30T18:46:25Z",
   "official_observations": {
     "source_status": "ok",
-    "feed_timestamp_utc": "2026-11-30T18:31:14Z",
+    "feed_timestamp_utc": "2026-11-30T18:46:28Z",
     "station_measurement_time_verified": false,
     "stations": [
       {
@@ -11,12 +11,12 @@
         "name": "Pärnu",
         "kind": "coast",
         "station_measurement_time_verified": false,
-        "sea_level_eh2000_cm": 46.0,
+        "sea_level_eh2000_cm": 47.0,
         "water_temperature_c": 0.6,
         "air_temperature_c": 1.5,
-        "wind_ms": 9.1,
-        "gust_ms": 13.7,
-        "wind_direction_deg": 173.0
+        "wind_ms": 9.2,
+        "gust_ms": 13.5,
+        "wind_direction_deg": 174.0
       },
       {
         "code": "86031",
@@ -26,9 +26,9 @@
         "sea_level_eh2000_cm": 34.0,
         "water_temperature_c": 6.4,
         "air_temperature_c": 0.9,
-        "wind_ms": 7.0,
-        "gust_ms": 12.4,
-        "wind_direction_deg": 197.0
+        "wind_ms": 7.3,
+        "gust_ms": 13.0,
+        "wind_direction_deg": 202.0
       },
       {
         "code": "26128",
@@ -38,9 +38,9 @@
         "sea_level_eh2000_cm": 33.0,
         "water_temperature_c": 2.9,
         "air_temperature_c": 2.8,
-        "wind_ms": 5.9,
-        "gust_ms": 10.5,
-        "wind_direction_deg": 211.0
+        "wind_ms": 5.3,
+        "gust_ms": 8.1,
+        "wind_direction_deg": 213.0
       },
       {
         "code": "26226",
@@ -49,21 +49,21 @@
         "station_measurement_time_verified": false,
         "sea_level_eh2000_cm": null,
         "water_temperature_c": null,
-        "air_temperature_c": 2.7,
-        "wind_ms": 12.2,
-        "gust_ms": 14.4,
-        "wind_direction_deg": 198.0
+        "air_temperature_c": 2.8,
+        "wind_ms": 11.7,
+        "gust_ms": 13.9,
+        "wind_direction_deg": 203.0
       }
     ],
     "local_weather_stations": [
       {
         "water_temperature_c": 0.6,
         "air_temperature_c": 1.5,
-        "wind_ms": 9.1,
-        "gust_ms": 13.7,
-        "wind_direction_deg": 173.0,
-        "pressure_hpa": 1029.2,
-        "humidity_pct": 86.0,
+        "wind_ms": 9.2,
+        "gust_ms": 13.5,
+        "wind_direction_deg": 174.0,
+        "pressure_hpa": 1029.3,
+        "humidity_pct": 86.4,
         "code": "41803",
         "name": "Pärnu"
       },
@@ -110,7 +110,7 @@
   },
   "automatic_alerts": false,
   "warnings": {
-    "checked": "2026-11-30T18:31:15Z",
+    "checked": "2026-11-30T18:46:29Z",
     "items": [
       {
         "area": "Harju maakond",
