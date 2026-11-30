@@ -1,6 +1,10 @@
 name: Avalike andmeallikate tervisekontroll
 on:
   workflow_dispatch:
+  workflow_run:
+    workflows: ['pages build and deployment']
+    types: [completed]
+    branches: [main]
   schedule:
     - cron: '12,27,42,57 * * * *'
   push:
@@ -24,6 +28,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   health:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 6
     steps:

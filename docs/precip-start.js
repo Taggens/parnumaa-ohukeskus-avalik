@@ -30,7 +30,8 @@
  }
  function estimate(radar,state,name,now=Date.now()/1000){
   const f=radar?.frame,t=radar?.targets?.find(x=>x.name===name);
-  const radarFresh=fresh(f,900,now);
+  // Match the radar header and health check; models retain their 300 s allowance.
+  const radarFresh=Number.isFinite(f)&&now-f>=-120&&now-f<=900;
   const reason=!radarFresh?'Radarikaader puudub või on üle 15 minuti vana.':!radar?.motion?'Radarikaja liikumine pole üheselt määratav.':'Radar ei näita selle koha juurde saabuvat sajuala järgmise 90 minuti jooksul.';
   if(radarFresh&&(t?.status==='radarikaja kohal'||radar.observations?.some(x=>x.name===name&&x.echo_detected===true)))
    return {kind:'ongoing',source:'Radar',note:'Viimases kaadris on umbes 6 km lähiümbruses sajukaja. Sadu võib olla juba alanud; radar ei kinnita maapinnasadu.',at:f};

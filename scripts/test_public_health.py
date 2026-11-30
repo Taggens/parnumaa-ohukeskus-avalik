@@ -126,6 +126,107 @@ class HealthTests(unittest.TestCase):
         data = fixtures(); data['radar']['frame'] = NOW+180
         self.assertEqual(self.by_key(self.check(data)[0])['radar']['level'], 'error')
 
+    def radar_check(self, now, frame, previous=None, image='synthetic-image'):
+        data = fixtures(now)
+        data['radar'] = {'frame': frame, 'image': image}
+        checked, state = self.check(data, previous, now)
+        return self.by_key(checked)['radar'], state
+
+    def test_advancing_24_minute_old_frames_never_accumulate_soft_outage_time(self):
+        state = {}
+        for i in range(50):
+            now = NOW+i*900
+            row, state = self.radar_check(now, now-24*60, state)
+            self.assertEqual(row['level'], 'warning')
+            self.assertEqual(row['failing_seconds'], 0)
+            self.assertEqual(row['same_frame_seconds'], 0)
+            self.assertEqual(state['failures']['radar']['progress_marker'], now-24*60)
+
+    def test_same_frame_escalates_after_thirty_minutes_below_hard_age(self):
+        frame = NOW-24*60
+        _, state = self.radar_check(NOW, frame)
+        row, state = self.radar_check(NOW+1800, frame, state)
+        self.assertEqual(row['level'], 'error')
+        self.assertEqual(row['failing_seconds'], 1800)
+        self.assertEqual(row['same_frame_seconds'], 1800)
+        self.assertEqual(state['failures']['radar']['first_seen'], NOW)
+
+    def test_regression_and_partial_rebound_do_not_reset_the_high_water_marker(self):
+        frame = NOW-24*60
+        _, state = self.radar_check(NOW, frame)
+        for now, regressed in ((NOW+900, frame-600), (NOW+1800, frame-300)):
+            row, state = self.radar_check(now, regressed, state)
+            self.assertEqual(state['failures']['radar']['first_seen'], NOW)
+            self.assertEqual(state['failures']['radar']['progress_marker'], frame)
+        self.assertEqual(row['level'], 'error')
+
+    def test_missing_invalid_or_future_frame_does_not_clear_existing_timer(self):
+        frame = NOW-24*60
+        for bad in (None, 'not-an-epoch', True, float('nan'), NOW+2*3600):
+            with self.subTest(frame=bad):
+                _, state = self.radar_check(NOW, frame)
+                row, state = self.radar_check(NOW+1800, bad, state)
+                self.assertEqual(row['level'], 'error')
+                self.assertEqual(state['failures']['radar']['first_seen'], NOW)
+                self.assertEqual(state['failures']['radar']['progress_marker'], frame)
+
+    def test_missing_file_retains_radar_failure_context(self):
+        _, state = self.radar_check(NOW, NOW-24*60)
+        data = fixtures(NOW+1800)
+        data['radar'] = None
+        checked, state = self.check(data, state, NOW+1800)
+        self.assertEqual(self.by_key(checked)['radar']['level'], 'error')
+        self.assertEqual(state['failures']['radar']['first_seen'], NOW)
+
+    def test_advancing_frame_with_missing_image_does_not_renew_grace(self):
+        _, state = self.radar_check(NOW, NOW-24*60)
+        now = NOW+1800
+        row, state = self.radar_check(now, now-24*60, state, image=None)
+        self.assertEqual(row['level'], 'error')
+        self.assertEqual(state['failures']['radar']['first_seen'], NOW)
+
+    def test_soft_fresh_soft_recovery_clears_the_old_failure(self):
+        _, state = self.radar_check(NOW, NOW-24*60)
+        row, state = self.radar_check(NOW+900, NOW+900-5*60, state)
+        self.assertEqual(row['level'], 'ok')
+        self.assertNotIn('radar', state['failures'])
+        now = NOW+7200
+        row, state = self.radar_check(now, now-24*60, state)
+        self.assertEqual(row['level'], 'warning')
+        self.assertEqual(row['failing_seconds'], 0)
+
+    def test_legacy_697_minute_cache_gets_one_soft_marker_seed(self):
+        previous = {'schema': 1, 'failures': {'radar': {'first_seen': NOW-697*60}}}
+        row, state = self.radar_check(NOW, NOW-24*60, previous)
+        self.assertEqual(row['level'], 'warning')
+        self.assertEqual(row['failing_seconds'], 0)
+        self.assertEqual(state['failures']['radar']['first_seen'], NOW)
+        row, state = self.radar_check(NOW+1800, NOW-24*60, state)
+        self.assertEqual(row['level'], 'error')
+        self.assertEqual(state['failures']['radar']['first_seen'], NOW)
+
+    def test_hard_invalid_future_and_missing_image_are_not_softened_by_legacy_cache(self):
+        legacy = {'schema': 1, 'failures': {'radar': {'first_seen': NOW-697*60}}}
+        for frame, image in ((NOW-61*60, 'image'), ('invalid', 'image'),
+                             (NOW+180, 'image'), (NOW-24*60, None), (None, 'image')):
+            with self.subTest(frame=frame, image=image):
+                row, state = self.radar_check(NOW, frame, legacy, image=image)
+                self.assertEqual(row['level'], 'error')
+                self.assertEqual(state['failures']['radar']['first_seen'], NOW-697*60)
+        # A completely new valid timestamp cannot override the 60-minute ceiling.
+        row, state = self.radar_check(NOW, NOW-90*60)
+        self.assertEqual(row['level'], 'error')
+        row, _ = self.radar_check(NOW+900, NOW+900-61*60, state)
+        self.assertEqual(row['level'], 'error')
+
+    def test_report_distinguishes_frame_age_from_observed_same_frame_duration(self):
+        row, state = self.radar_check(NOW, NOW-24*60)
+        output = io.StringIO()
+        with redirect_stdout(output): health.report([row])
+        self.assertIn('Kaader on 24 min vana', output.getvalue())
+        self.assertIn('Sama kaadri viidet seires jälgitud 0 min', output.getvalue())
+        self.assertNotIn('kestnud', output.getvalue())
+
     def test_optional_airport_may_be_missing_or_old_but_never_future(self):
         data = fixtures(); data['marine']['airport'] = {'observed_at_utc': stamp(NOW-48*3600)}
         checked, _ = self.check(data)

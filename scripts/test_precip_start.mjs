@@ -19,6 +19,28 @@ s=state([model('fmi_meps',2)]);s.weather.places.parnu.models[0].run_utc=iso(now-
 assert.equal(estimate(moving,null,'Pärnu linn',now+2000).kind,'unavailable');
 assert.equal(estimate({...moving,targets:[{...moving.targets[0],eta_window_end_utc:NaN}]},null,'Pärnu linn',now).kind,'unavailable');
 console.log('PASS: 13 onset scenarios: radar precedence, model fallback/time windows, ongoing echo, no onset, stale/future-invalid/missing/duplicate data, expired ETA');
+
+// Both radar arrival and current echo must expire at the same inclusive
+// 15-minute/two-minute bounds as the radar header and source health check.
+for(const [age,valid] of [[900,true],[901,false],[-120,true],[-121,false]]){
+ const radar={...moving,frame:now-age};
+ for(const [input,kind] of [
+  [radar,'radar'],
+  [{...radar,motion:false,targets:[{name:'Pärnu linn',status:'radarikaja kohal'}]},'ongoing'],
+  [{...radar,motion:false,targets:[],observations:[{name:'Pärnu linn',echo_detected:true}]},'ongoing']
+ ]){
+  assert.equal(estimate(input,null,'Pärnu linn',now).kind,valid?kind:'unavailable',`${kind}: frame age ${age}s without model`);
+  assert.equal(estimate(input,state([model('icon_eu',2)]),'Pärnu linn',now).kind,valid?kind:'model',`${kind}: frame age ${age}s with fresh model fallback`);
+ }
+}
+// Tightening radar timestamps must not change the separate model/feed allowance.
+for(const [ahead,kind] of [[300,'model'],[301,'unavailable']]){
+ let data=state([model('icon_eu',2)]);data.published_at_utc=iso(now+ahead);
+ assert.equal(estimate(null,data,'Pärnu linn',now).kind,kind,`publication ${ahead}s in the future`);
+ data=state([model('icon_eu',2)]);data.weather.places.parnu.models[0].source_received_at_utc=iso(now+ahead);
+ assert.equal(estimate(null,data,'Pärnu linn',now).kind,kind,`model reception ${ahead}s in the future`);
+}
+console.log('PASS: 28 radar/model freshness boundary assertions: 900/901s old, 120/121s future, ETA/current echo/model fallback and unchanged 300s model allowance');
 const {precipType,codeType}=ctx.PrecipStart;
 for(const [code,type] of [[61,'Vihm'],[51,'Uduvihm'],[71,'Lumi'],[68,'Lörts / segasadu'],[66,'Jäätuv sadu'],[95,'Äikesesadu'],[3,null],[null,null]])assert.equal(codeType(code),type);
 s=state([model('icon_eu',0)]);s.weather.places.parnu.models[0].hours[0].weather_code=71;

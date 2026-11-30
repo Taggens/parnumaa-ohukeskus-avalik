@@ -185,11 +185,18 @@ def assess(snapshots, now):
                   detail='Ajalooline arhiiv: ' + str(accuracy.get('status', 'teadmata')))
 
     radar = mapping(snapshots.get('radar'))
-    if radar:
-        problems = c.age(radar.get('frame'), 15, 60, epoch=True, future_allowance=120)
-        if not isinstance(radar.get('image'), str) or not radar['image']:
-            problems.append(('Radaripilt puudub', False))
-        c.add('radar', 'KAIA radarikaader', problems, grace=1800)
+    frame = timestamp(radar.get('frame'), epoch=True)
+    problems = [(message.replace('Andmed on', 'Kaader on').replace('min vanad', 'min vana'), urgent)
+                for message, urgent in c.age(radar.get('frame'), 15, 60, epoch=True, future_allowance=120)]
+    has_image = isinstance(radar.get('image'), str) and bool(radar['image'])
+    if not has_image:
+        problems.append(('Radaripilt puudub', False))
+    # Keep this check even during a missing-file response: losing the payload
+    # must not erase the existing radar outage or its last valid progress marker.
+    c.add('radar', 'KAIA radarikaader', problems, grace=1800)
+    if frame is not None and frame <= now + 120:
+        c.items[-1].update(progress_marker=frame,
+                           reset_on_progress=has_image and not c.items[-1]['urgent'])
 
     marine = mapping(snapshots.get('marine'))
     if marine:
@@ -266,7 +273,12 @@ def assess(snapshots, now):
 
 
 def classify(checks, previous, now):
-    """Track continuous degradation; successful checks remove their first_seen."""
+    """Track degradation; only advancing, valid radar frames renew soft grace.
+
+    A new frame may still be slightly late at each scheduled sample. Its age is
+    not evidence that the previously observed frame remained stuck throughout
+    an unsampled interval. All hard/invalid/image failures retain their timer.
+    """
     old = mapping(mapping(previous).get('failures')) if mapping(previous).get('schema') == 1 else {}
     failures, result = {}, []
     for raw in checks:
@@ -274,10 +286,35 @@ def classify(checks, previous, now):
         if not row['degraded']:
             row.update(level='ok', failing_seconds=0)
         else:
-            first = mapping(old.get(row['key'])).get('first_seen')
+            prior = mapping(old.get(row['key']))
+            first = prior.get('first_seen')
             if not finite(first) or not 0 <= first <= now:
                 first = now
-            failures[row['key']] = {'first_seen': first}
+            entry = {'first_seen': first}
+            if row['key'] == 'radar':
+                marker = timestamp(row.get('progress_marker'), epoch=True)
+                prior_marker = timestamp(prior.get('progress_marker'), epoch=True)
+                # Schema-1 caches have no marker. Seed that missing evidence
+                # once for a valid soft-age case; never soften a hard failure.
+                new_marker = marker is not None and (
+                    'progress_marker' not in prior or (prior_marker is not None and marker > prior_marker))
+                if new_marker and row.get('reset_on_progress') and not row['urgent']:
+                    first = now
+                    entry['first_seen'] = first
+                # Preserve a high-water mark through regression, missing data,
+                # and missing images. A regressed frame followed by a partial
+                # rebound must not look like progress beyond the last good one.
+                markers = [value for value in (prior_marker, marker) if value is not None]
+                if markers:
+                    highest = max(markers)
+                    seen = prior.get('progress_seen_at')
+                    if prior_marker != highest or not finite(seen) or not 0 <= seen <= now:
+                        seen = now
+                    entry.update(progress_marker=highest, progress_seen_at=seen)
+                    row['progress_idle_seconds'] = now - seen
+                    if marker == highest:
+                        row['same_frame_seconds'] = now - seen
+            failures[row['key']] = entry
             elapsed = now - first
             level = 'error' if row['urgent'] or (not row['optional'] and elapsed >= row['grace_seconds']) else 'warning'
             row.update(level=level, failing_seconds=elapsed)
@@ -307,7 +344,17 @@ def report(checks, summary=None):
     for row in checks:
         level, label, message = row['level'], row['label'], row['message']
         if level != 'ok':
-            print(f'::{level} title={escaped(label, property=True)}::{escaped(message)}; kestnud {row["failing_seconds"] / 60:.0f} min')
+            if row['key'] == 'radar':
+                if 'same_frame_seconds' in row:
+                    duration = f'Sama kaadri viidet seires jälgitud {row["same_frame_seconds"] / 60:.0f} min'
+                elif 'progress_idle_seconds' in row:
+                    duration = f'Kaadri edasiminekut pole seires nähtud {row["progress_idle_seconds"] / 60:.0f} min'
+                else:
+                    duration = f'Radari tõrget seires jälgitud {row["failing_seconds"] / 60:.0f} min'
+                message += '; ' + duration
+                print(f'::{level} title={escaped(label, property=True)}::{escaped(message)}')
+            else:
+                print(f'::{level} title={escaped(label, property=True)}::{escaped(message)}; kestnud {row["failing_seconds"] / 60:.0f} min')
         else:
             print(f'OK: {label}: {message}')
         lines.append('| ' + ' | '.join(str(s).replace('|', '\\|').replace('\n', ' ') for s in (label, level, message)) + ' |')
