@@ -1,6 +1,6 @@
 {
   "schema": "power-monitor-v1",
-  "attempted_at_utc": "2026-12-01T08:46:15+00:00",
+  "attempted_at_utc": "2026-12-01T09:01:12+00:00",
   "status": "ok",
   "source": "https://rikkekaart.elektrilevi.ee/geoserver-api/GetApplicationData",
   "map": "https://elektrilevi.ee/et/katkestused/katkestuste-kaart",
@@ -9,7 +9,7 @@
     "faults": 2,
     "fault_customers": 3,
     "planned": 3,
-    "planned_customers": 42
+    "planned_customers": 114
   },
   "municipalities": [
     {
@@ -52,7 +52,7 @@
       "faults": 0,
       "fault_customers": 0,
       "planned": 1,
-      "planned_customers": 22
+      "planned_customers": 94
     },
     {
       "name": "Tori vald",
@@ -62,5 +62,5 @@
       "planned_customers": 0
     }
   ],
-  "checked_at_utc": "2026-12-01T08:46:16+00:00"
+  "checked_at_utc": "2026-12-01T09:01:13+00:00"
 }
