@@ -46,15 +46,34 @@ for(const callback of [...timers.values()])callback();
 await pending;assert.equal(vm.runInContext('loading',ctx),false);assert.equal(timers.size,0);assertions+=2;
 time+=31000;await ctx.refresh();
 assert.equal(attempts,2);assert.equal(vm.runInContext('data.frame',ctx),123456);assert.equal(vm.runInContext('loading',ctx),false);assert.equal(timers.size,0);assertions+=4;
-// Verify oblique flow instead of forcing a near-boundary wind into cross-bay.
-const bay=vm.createContext({});
-vm.runInContext(slice(html,'function bayFlow(degrees){','function initBayScale('),bay);
-for(const [degrees,label] of [[162,'Puhub viltu lahte'],[342,'Puhub viltu lahest välja'],[180,'Puhub lahte'],[215,'Puhub lahte'],[0,'Puhub lahest välja'],[35,'Puhub lahest välja'],[125,'Puhub üle lahe'],[305,'Puhub üle lahe'],[165,'Puhub lahte'],[164.9,'Puhub viltu lahte'],[140,'Puhub üle lahe'],[140.1,'Puhub viltu lahte'],[110,'Puhub üle lahe'],[109.9,'Puhub viltu lahest välja'],[85,'Puhub lahest välja'],[85.1,'Puhub viltu lahest välja']]){
- assert.equal(bay.bayFlow(degrees)[1],label,'Wind from '+degrees+' degrees');assertions++;
+// Render both compasses against the real remaining DOM IDs: removing the
+// interpretation must not break measurements, missing data or airport mode.
+for(const prefix of ['', 'ka-']){
+ const nodes=new Map([...html.matchAll(/id="([^"]+)"/g)].map(m=>[m[1],{textContent:'',style:{},childNodes:[{}],attributes:new Map(),setAttribute(k,v){this.attributes.set(k,v)}}]));
+ const get=id=>{assert.ok(nodes.has(id),'Unknown or removed DOM node: '+id);return nodes.get(id)};
+ const compass=vm.createContext({$:get,put:(id,value)=>{get(id).textContent=value},wind:v=>v+' m/s',fmt:(v,n)=>v.toFixed(n)});
+ vm.runInContext(slice(html,'const publicWindPoints=','function renderLive(){'),compass);
+ const measurement={wind_direction_deg:162,wind_ms:6.1,gust_ms:9.2};
+ compass.renderBayCompass(prefix,measurement,true,false,true,true,'measured');
+ assert.equal(get(prefix+'bay-bearing').textContent,'162°');
+ assert.equal(get(prefix+'bay-cardinal').textContent,'Tuul lõunast (S)');
+ assert.equal(get(prefix+'wind-bay-arrow').attributes.get('transform'),'translate(260 260) rotate(342)');
+ assert.equal(get(prefix+'bay-speed').textContent,'6.1 m/s');assert.equal(get(prefix+'bay-gust').textContent,'9.2 m/s');assertions+=5;
+ compass.renderBayCompass(prefix,measurement,true,true,true,true,'earlier');
+ assert.equal(get(prefix+'bay-speed').textContent,'6.1 m/s');assertions++;
+ compass.renderBayCompass(prefix,{...measurement,wind_ms:0.2},true,false,true,true,'measured');
+ assert.equal(get(prefix+'wind-bay-arrow').style.display,'');assertions++;
+ compass.renderBayCompass(prefix,measurement,false,false,true,true,'unconfirmed direction');
+ assert.equal(get(prefix+'wind-bay-arrow').style.display,'none');assert.equal(get(prefix+'bay-bearing').textContent,'—');
+ assert.match(get(prefix+'wind-bay-svg').attributes.get('aria-label'),/puudub või on aegunud/);assertions+=3;
+ compass.renderBayCompass(prefix,null,false,false,false,false,'missing');
+ assert.equal(get(prefix+'bay-speed').textContent,'—');assert.equal(get(prefix+'bay-gust').textContent,'—');assertions+=2;
+ if(prefix==='ka-'){
+  compass.renderBayCompass(prefix,measurement,true,false,true,false,'METAR',true);
+  assert.equal(get('ka-bay-gust').textContent,'Teates puudub');
+  assert.equal(get('ka-compass-speed').textContent,'6.1 m/s');
+  assert.equal(get('ka-bay-svg-help').textContent,'Punane nool näitab, kuhu tuul lennujaamas puhub.');assertions+=3;
+ }
 }
-for(let degrees=0;degrees<360;degrees++){
- const kind=bay.bayFlow(degrees)[0],opposite=bay.bayFlow((degrees+180)%360)[0];
- assert.equal(opposite,{inward:'outward',outward:'inward',cross:'cross'}[kind]);assertions++;
-}
-assert.equal(bay.bayFlow(0)[1],bay.bayFlow(360)[1]);assertions++;
-console.log(`PASS: ${assertions} public forecast, radar recovery and bay wind direction assertions`);
+for(const match of html.matchAll(/<script(?![^>]*src=)[^>]*>([\s\S]*?)<\/script>/g))new vm.Script(match[1]);
+console.log(`PASS: ${assertions} public forecast, radar recovery and wind compass assertions`);

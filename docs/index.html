@@ -325,12 +325,6 @@ details.info p{font-size:11px;color:var(--muted)}
 #live .bay-bearing{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
 #live .bay-bearing strong{color:#eafaff;font-size:clamp(1.6rem,2.5vw,2rem);line-height:1.2}
 #live .bay-bearing span{font-size:12px;font-weight:700;color:#b8d9e6}
-#live .bay-status{display:inline-block;background:#25485b;border:1px solid #507a91;color:#ecf9ff;border-radius:8px;padding:5px 9px;margin:6px 0 5px;font-size:12px;line-height:1.3}
-#live .bay-status.inward{background:#4a3628;border-color:#a68154;color:#ffebca}
-#live .bay-status.outward{background:#18403e;border-color:#548f88;color:#c6f7e8}
-#live .bay-status.cross{background:#243956;border-color:#6486b3;color:#dfedff}
-#live .bay-status.stale{background:#493d29;border-color:#94794d;color:#fce6b9}
-#live .bay-detail{color:#c4dce7;font-size:12px;line-height:1.4;margin:0}
 #live .bay-stats{display:flex;flex-wrap:wrap;gap:7px;margin-top:7px}
 #live .bay-stats>div{background:#112c40;border:1px solid #3a596b;border-radius:8px;padding:6px 9px;min-width:90px}
 #live .bay-stats small{color:#b3d3df;font-size:10px;display:block}
@@ -340,7 +334,7 @@ details.info p{font-size:11px;color:var(--muted)}
 #live .bay-help summary{cursor:pointer;color:#9cded6;font-size:11px}
 #live .bay-help p{margin:5px 0 0}
 @media(max-width:760px){#live .bay-layout{grid-template-columns:150px minmax(0,1fr);gap:10px}#live .bay-map{max-width:150px}}
-@media(max-width:420px){#live .bay-compass{padding:10px}#live .bay-layout{grid-template-columns:minmax(110px,42%) minmax(0,1fr);gap:8px}#live .bay-bearing strong{font-size:1.45rem}#live .bay-bearing span{font-size:11px}#live .bay-stats{gap:4px}#live .bay-stats>div{padding:4px 6px;min-width:0;flex:1 1 100%}#live .bay-stats strong{font-size:15px}#live .bay-stats small{display:inline;margin-right:5px}#live .bay-detail{font-size:11px}}
+@media(max-width:420px){#live .bay-compass{padding:10px}#live .bay-layout{grid-template-columns:minmax(110px,42%) minmax(0,1fr);gap:8px}#live .bay-bearing strong{font-size:1.45rem}#live .bay-bearing span{font-size:11px}#live .bay-stats{gap:4px}#live .bay-stats>div{padding:4px 6px;min-width:0;flex:1 1 100%}#live .bay-stats strong{font-size:15px}#live .bay-stats small{display:inline;margin-right:5px}}
 
 /* Kompaktne Live-ilma töölaud: tuulekompassi kõrval ilmajaama mõõtmised. */
 #live .primary-live-grid{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);align-items:stretch;gap:12px}
@@ -516,11 +510,9 @@ details.info p{font-size:11px;color:var(--muted)}
        </div>
        <div>
         <div class="bay-bearing"><strong id="bay-bearing">—</strong><span id="bay-cardinal">Suund ootel</span></div>
-        <strong id="bay-status" class="bay-status">Mõõtmine ootel</strong>
-        <p id="bay-detail" class="bay-detail">Nool ilmub, kui suuna mõõtmine on kontrollitud.</p>
         <div class="bay-stats"><div><small>Tuule kiirus</small><strong id="bay-speed">—</strong></div><div><small>Puhangud</small><strong id="bay-gust">—</strong></div></div>
         <p id="bay-age" class="bay-age">Mõõteaja kontroll ootel</p>
-        <details class="bay-help"><summary>Tuulenäidu selgitus</summary><p>TalTechi sadamajaama lehel on tuule keskmistamise periood täpsustamata.</p><p>Punane nool näitab, kuhu tuul puhub. Kaart on lihtsustatud, mitte navigatsioonikaart. Suunatõlgendus on ligikaudne ega näita üksi üleujutusohtu. Meretaset tuleb jälgida eraldi.</p></details>
+        <details class="bay-help"><summary>Tuulenäidu selgitus</summary><p>TalTechi sadamajaama lehel on tuule keskmistamise periood täpsustamata.</p><p>Punane nool näitab, kuhu tuul puhub. Lahe kaart on lihtsustatud.</p></details>
        </div>
       </div>
      </section>
@@ -578,11 +570,9 @@ details.info p{font-size:11px;color:var(--muted)}
        </div>
        <div>
         <div class="bay-bearing"><strong id="ka-bay-bearing">—</strong><span id="ka-bay-cardinal">Suund ootel</span></div>
-        <strong id="ka-bay-status" class="bay-status">Mõõtmine ootel</strong>
-        <p id="ka-bay-detail" class="bay-detail">Nool ilmub, kui suuna mõõtmine on kontrollitud.</p>
         <div class="bay-stats"><div><small id="ka-wind-label">Keskmine tuulekiirus</small><strong id="ka-bay-speed">—</strong></div><div><small>Puhangud</small><strong id="ka-bay-gust">—</strong></div></div>
         <p id="ka-bay-age" class="bay-age">Mõõteaja kontroll ootel</p>
-        <details class="bay-help"><summary>Tuulenäidu selgitus</summary><p id="ka-wind-period"></p><p id="ka-bay-svg-help">Punane nool näitab, kuhu tuul puhub. Kaart on lihtsustatud, mitte navigatsioonikaart. Suunatõlgendus on ligikaudne ega näita üksi üleujutusohtu. Meretaset tuleb jälgida eraldi.</p></details>
+        <details class="bay-help"><summary>Tuulenäidu selgitus</summary><p id="ka-wind-period"></p><p id="ka-bay-svg-help">Punane nool näitab, kuhu tuul puhub. Lahe kaart on lihtsustatud.</p></details>
        </div>
       </div>
      </section>
@@ -900,16 +890,6 @@ function publicWindChill(temperatureC,windMs){
 }
 const publicWindPoints=[['N','põhjast'],['NE','kirdest'],['E','idast'],['SE','kagust'],['S','lõunast'],['SW','edelast'],['W','läänest'],['NW','loodest']];
 
-function bayFlow(degrees){
- // Skeemi ligikaudne telg: 35° lahe suudmest Pärnu suunas.
- // Viltusel tuulel säilivad nii piki- kui ka ristisuunaline komponent.
- const heading=(degrees+180)%360,diff=Math.abs((heading-35+540)%360-180);
- if(diff<=50)return ['inward','Puhub lahte','Tuul liigub üldjoontes Pärnu lahe suudmest Pärnu poole.'];
- if(diff<75)return ['inward','Puhub viltu lahte','Tuulel on nii Pärnu poole suunduv kui ka laheülene komponent.'];
- if(diff<=105)return ['cross','Puhub üle lahe','Tuul puhub lahe pikitelje suhtes pigem külgsuunas.'];
- if(diff<130)return ['outward','Puhub viltu lahest välja','Tuulel on nii lahe suudme poole suunduv kui ka laheülene komponent.'];
- return ['outward','Puhub lahest välja','Tuul liigub üldjoontes Pärnu poolt lahe suudme poole.'];
-}
 function initBayScale(g){
  if(g.childNodes.length)return;
  const ns='http://www.w3.org/2000/svg',labels=['N','NE','E','SE','S','SW','W','NW'];
@@ -928,8 +908,7 @@ function renderBayCompass(prefix,a,hasDirection,isAirStale,hasWind,hasGust,airSt
  const part=id=>$(prefix+id);
  const write=(id,value)=>put(prefix+id,value);
  initBayScale(part('wind-bay-scale'));
- const arrow=part('wind-bay-arrow'),svg=part('wind-bay-svg'),status=part('bay-status');
- status.className='bay-status';
+ const arrow=part('wind-bay-arrow'),svg=part('wind-bay-svg');
  write('bay-speed',hasWind?wind(a.wind_ms):'—');
  write('bay-gust',hasGust?wind(a.gust_ms):airport&&a?'Teates puudub':'—');
  if(airport)put('ka-compass-speed',hasWind?wind(a.wind_ms):'—');
@@ -938,8 +917,6 @@ function renderBayCompass(prefix,a,hasDirection,isAirStale,hasWind,hasGust,airSt
  else if(prefix==='ka-')part('bay-svg-help').textContent='Punane nool näitab, kuhu tuul puhub. Lahe kaart on lihtsustatud.';
  if(!hasDirection){
   arrow.style.display='none';write('bay-bearing','—');write('bay-cardinal','Suund puudub');
-  write('bay-status','Tuulesuunda ei saa kinnitada');
-  write('bay-detail','Ilma kontrollitud jaamamõõtmiseta suunanoolt ei näidata.');
   svg.setAttribute('aria-label','Tuulekompass: tuulesuuna mõõtmine puudub või on aegunud.');return;
  }
  const degrees=a.wind_direction_deg%360,heading=(degrees+180)%360;
@@ -948,20 +925,6 @@ function renderBayCompass(prefix,a,hasDirection,isAirStale,hasWind,hasGust,airSt
  write('bay-cardinal','Tuul '+point[1]+' ('+point[0]+')');
  arrow.style.display='';arrow.setAttribute('transform','translate(260 260) rotate('+heading+')');
  svg.setAttribute('aria-label','Tuulekompass: tuul '+point[1]+' '+fmt(degrees,0)+' kraadi, nool näitab liikumissuunda '+fmt(heading,0)+' kraadi.');
- if(airport){
-  write('bay-status','Lennujaama tuul');
-  write('bay-detail','Nool näitab õhu liikumise suunda lennuväljal.');
-  return;
- }
- if(hasWind&&a.wind_ms<0.5){
-  write('bay-status',(isAirStale?'Varasem mõõtmine: ':'')+'väga nõrk tuul');
-  write('bay-detail','Nii nõrga tuulega ei ole lahe suhtes antud suunatõlgendus usaldusväärne.');
- }else{
-  const flow=bayFlow(degrees);status.classList.add(flow[0]);
-  write('bay-status',(isAirStale?'Varasem mõõtmine: ':'')+flow[1]);
-  write('bay-detail',flow[2]+(isAirStale?' See ei kirjelda hetkeilma.':''));
- }
- if(isAirStale)status.classList.add('stale');
 }
 function renderLive(){
  // Keep current-risk checks on fresh observations. Up to 60-minute-old verified
