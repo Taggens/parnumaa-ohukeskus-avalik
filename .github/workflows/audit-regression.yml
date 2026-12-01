@@ -5,6 +5,8 @@ on:
     paths:
       - 'docs/index.html'
       - 'docs/radar.js'
+      - 'docs/visit-statistics.js'
+      - 'scripts/test_statistics.mjs'
       - 'docs/precip-start.js'
       - 'docs/weather-ux.js'
       - 'docs/situation.js'
@@ -54,6 +56,7 @@ jobs:
       - run: node scripts/test_i18n.mjs
       - run: node scripts/test_situation.mjs
       - run: node scripts/test_navigation.mjs
+      - run: node scripts/test_statistics.mjs
       - run: node scripts/test_radar_ui.mjs
       - run: node scripts/test_weather_ux.mjs
       - run: python -B -m unittest discover -s scripts -p test_power.py -v

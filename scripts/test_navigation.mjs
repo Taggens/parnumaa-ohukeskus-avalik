@@ -10,7 +10,7 @@ const source=html.slice(start,html.indexOf("$('okf-place').addEventListener('cha
 let checks=0;
 const equal=(actual,want,message)=>{assert.equal(actual,want,message);checks++;};
 function setup(mobile=false){
- const document={activeElement:null,listeners:{},addEventListener(name,cb){this.listeners[name]=cb;}};
+ const document={activeElement:null,events:[],dispatchEvent(event){this.events.push(event);return true;},listeners:{},addEventListener(name,cb){this.listeners[name]=cb;}};
  class Node {
   constructor(id){this.id=id;this.attrs=new Map();this.listeners={};this.classes=new Set();this.dataset={};this.textContent='';this.inert=false;this.children=[];
    this.classList={contains:c=>this.classes.has(c),add:c=>this.classes.add(c),remove:c=>this.classes.delete(c),toggle:(c,yes)=>{yes?this.classes.add(c):this.classes.delete(c);}};}
@@ -35,13 +35,13 @@ function setup(mobile=false){
  const media={matches:mobile,addEventListener(_name,cb){this.change=cb;}};
  const location={hash:'#live'},history={calls:[],pushState(_s,_t,url){this.calls.push(url);location.hash=url;}};
  const window={scrollY:600,listeners:{},matchMedia:()=>media,scrollTo(options){this.scrollY=options.top;},addEventListener(name,cb){this.listeners[name]=cb;}};
- const context=vm.createContext({document,window,location,history,titles,sections,$,put:(id,text)=>{$(id).textContent=text;},localStorage:{setItem(){}}});
+ const context=vm.createContext({CustomEvent,document,window,location,history,titles,sections,$,put:(id,text)=>{$(id).textContent=text;},localStorage:{setItem(){}}});
  vm.runInContext(source,context);
  return {context,document,window,media,location,history,$,buttons,shortcut,call:code=>vm.runInContext(code,context),key(key,shiftKey=false){let prevented=false;document.listeners.keydown({key,shiftKey,preventDefault(){prevented=true;}});return prevented;}};
 }
 {
  const a=setup();equal(a.$('sidebar').inert,false);
- a.buttons[2].click();equal(a.window.scrollY,0,'new section starts at top');
+ a.buttons[2].click();equal(a.document.events.at(-1).type,'weather-section-changed');equal(a.document.events.at(-1).detail,'forecast');equal(a.window.scrollY,0,'new section starts at top');
  equal(a.document.activeElement,a.$('page-title'),'destination heading gets keyboard focus');
  equal(a.$('forecast').classList.contains('active'),true);equal(a.location.hash,'#forecast');
  equal(a.buttons[2].getAttribute('aria-current'),'page');equal(a.buttons[0].getAttribute('aria-current'),null);

@@ -37,7 +37,7 @@
   // No queue, retries or referrer: withdrawal stops all subsequent events.
   fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({page,consent:true}),credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',keepalive:true,signal:AbortSignal.timeout(5000)}).catch(()=>{});
  }
- function choose(allowed){preference={version:1,allowed,expires:Date.now()+MAX_AGE};try{localStorage.setItem(KEY,JSON.stringify(preference));}catch{}lastPage=null;hide();settings.focus({preventScroll:true});if(allowed)pageView();}
+ function choose(allowed){const wasAllowed=preference?.allowed===true;preference={version:1,allowed,expires:Date.now()+MAX_AGE};try{localStorage.setItem(KEY,JSON.stringify(preference));}catch{}if(!allowed||!wasAllowed)lastPage=null;hide();settings.focus({preventScroll:true});if(allowed)pageView();}
  el('statistics-deny').addEventListener('click',()=>choose(false));el('statistics-allow').addEventListener('click',()=>choose(true));settings.addEventListener('click',()=>shown?hide():show(true));
  document.addEventListener('weather-section-changed',pageView);document.addEventListener('weather-language-changed',translate);
  window.addEventListener('hashchange',pageView);window.addEventListener('popstate',pageView);document.addEventListener('visibilitychange',pageView);
