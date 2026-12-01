@@ -87,8 +87,11 @@
  }
  function render(){
   const now=Date.now()/1000,f=data?.frame,age=Math.floor((now-f)/60);
-  const fresh=Number.isFinite(f)&&now-f>=-120&&now-f<=900;
-  document.getElementById('radar-time').textContent=f?'KAIA radarikaader '+clock(f)+' · '+Math.max(0,age)+' min tagasi'+(fresh?'':' · aegunud või kinnitamata'):'Värske radarikaader puudub.';
+  // KAIA frames, the updater and GitHub Pages deployment each add a little
+  // latency. Twenty minutes avoids a false stale warning at the 15-minute
+  // boundary while still making a real interruption visible promptly.
+  const fresh=Number.isFinite(f)&&now-f>=-120&&now-f<=1200;
+  document.getElementById('radar-time').textContent=f?'KAIA radarikaader '+clock(f)+' · '+Math.max(0,age)+' min tagasi'+(fresh?'':' · aegunud või kinnitamata'):loading?'Radarikaadri laadimine…':'Värske radarikaader puudub.';
   renderHistory();
   for(const name of Object.keys(points)){
    const outlook=globalThis.PrecipStart.estimate(data,typeof state==='object'?state:null,name,now);
@@ -111,9 +114,10 @@
  }
  async function refresh(){
   if(!section.classList.contains('active')||document.hidden)return;
-  activateMap();render();
-  if(loading||Date.now()-lastFetch<30000)return;
+  activateMap();
+  if(loading||Date.now()-lastFetch<30000){render();return;}
   loading=true;lastFetch=Date.now();
+  render();
   const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),12000);
   try{const r=await fetch('./data/radar.json',{cache:'no-store',credentials:'omit',signal:controller.signal});if(r.ok){const j=await r.json();if(Number.isFinite(j.frame)){
     const followLatest=selectedFrame===null||selectedFrame===data?.frame;

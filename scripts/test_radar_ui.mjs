@@ -79,6 +79,7 @@ const model={kind:'model',start:frame+3900,end:frame+18300,source:'Mudel',suppor
 const initial={frame,image:'first-image',history:[{frame:frame-300,image:'old-image'},{frame,image:'first-image'}],outlooks:Object.fromEntries(names.map(name=>[name,{...model}]))};
 const h=harness(initial),panel=h.get('radar-cards');
 const initialCards=[...panel.children];
+assert.equal(h.get('radar-time').textContent,'Radarikaadri laadimine…','the first render must not claim that a frame is missing while fetch is pending');
 await h.settle();
 assert.equal(initialCards.length,5);
 const sameCards=()=>{
@@ -154,7 +155,15 @@ sameCards();
 
 const empty=harness({frame:NaN,history:[]});await empty.settle();
 assert.equal(empty.get('radar-history').disabled,true);
+assert.equal(empty.get('radar-time').textContent,'Värske radarikaader puudub.');
 assert.equal(empty.get('radar-history').getAttribute('aria-valuetext'),'Radarikaadrid puuduvad');
 empty.context.WeatherI18n.setLanguage('en',{remember:false});
 assert.equal(empty.get('radar-history').getAttribute('aria-valuetext'),'No radar frames available');
+
+const borderlineFrame=Date.parse('2026-11-28T11:42:00Z')/1000;
+const borderline=harness({...initial,frame:borderlineFrame,history:[{frame:borderlineFrame,image:'borderline-image'}]});
+await borderline.settle();
+assert.doesNotMatch(borderline.get('radar-time').textContent,/aegunud või kinnitamata/,'an 18-minute frame remains fresh while deployment catches up');
+borderline.advance(181);borderline.dispatch('weather-data-updated');
+assert.match(borderline.get('radar-time').textContent,/aegunud või kinnitamata/,'a frame older than 20 minutes is marked stale');
 console.log('PASS: radar refresh preserves explanation nodes, open state and keyboard focus; text updates safely and history values are translated');
