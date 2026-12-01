@@ -1707,6 +1707,7 @@ function selectSection(id,changeHash=true){
  if(changeHash&&location.hash!=='#'+id)history.pushState(null,'','#'+id);
  try{localStorage.setItem('parnu-view',id)}catch{}
  if(changeHash)$('page-title').focus({preventScroll:true});
+ document.dispatchEvent(new CustomEvent('weather-section-changed',{detail:id}));
  closeMenu(false);
  // Explicit navigation starts at the page heading. History traversal keeps
  // the browser's scroll restoration instead of overwriting it.
@@ -1783,5 +1784,6 @@ document.addEventListener('weather-language-changed',()=>{
 });
 WeatherI18n.start();
 </script>
+<script src="./visit-statistics.js?v=20261201-consent-v1"></script>
 </body>
 </html>
