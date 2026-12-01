@@ -1,9 +1,9 @@
 {
   "schema": "marine-monitor-v1",
-  "generated_at_utc": "2026-12-01T11:46:19Z",
+  "generated_at_utc": "2026-12-01T12:01:14Z",
   "official_observations": {
     "source_status": "ok",
-    "feed_timestamp_utc": "2026-12-01T11:46:21Z",
+    "feed_timestamp_utc": "2026-12-01T12:01:16Z",
     "station_measurement_time_verified": false,
     "stations": [
       {
@@ -14,8 +14,8 @@
         "sea_level_eh2000_cm": 48.0,
         "water_temperature_c": 0.7,
         "air_temperature_c": 2.5,
-        "wind_ms": 6.5,
-        "gust_ms": 10.6,
+        "wind_ms": 6.8,
+        "gust_ms": 11.6,
         "wind_direction_deg": 176.0
       },
       {
@@ -26,8 +26,8 @@
         "sea_level_eh2000_cm": 42.0,
         "water_temperature_c": 6.3,
         "air_temperature_c": 2.1,
-        "wind_ms": 10.0,
-        "gust_ms": 14.0,
+        "wind_ms": 9.4,
+        "gust_ms": 13.2,
         "wind_direction_deg": 214.0
       },
       {
@@ -35,12 +35,12 @@
         "name": "Virtsu",
         "kind": "coast",
         "station_measurement_time_verified": false,
-        "sea_level_eh2000_cm": 38.0,
+        "sea_level_eh2000_cm": 40.0,
         "water_temperature_c": 2.9,
         "air_temperature_c": 4.2,
-        "wind_ms": 5.2,
-        "gust_ms": 9.2,
-        "wind_direction_deg": 212.0
+        "wind_ms": 4.7,
+        "gust_ms": 8.5,
+        "wind_direction_deg": 217.0
       },
       {
         "code": "26226",
@@ -49,21 +49,21 @@
         "station_measurement_time_verified": false,
         "sea_level_eh2000_cm": null,
         "water_temperature_c": null,
-        "air_temperature_c": 3.7,
-        "wind_ms": 11.1,
-        "gust_ms": 13.7,
-        "wind_direction_deg": 203.0
+        "air_temperature_c": 3.5,
+        "wind_ms": 10.8,
+        "gust_ms": 12.6,
+        "wind_direction_deg": 208.0
       }
     ],
     "local_weather_stations": [
       {
         "water_temperature_c": 0.7,
         "air_temperature_c": 2.5,
-        "wind_ms": 6.5,
-        "gust_ms": 10.6,
+        "wind_ms": 6.8,
+        "gust_ms": 11.6,
         "wind_direction_deg": 176.0,
-        "pressure_hpa": 1025.0,
-        "humidity_pct": 97.4,
+        "pressure_hpa": 1024.9,
+        "humidity_pct": 97.2,
         "code": "41803",
         "name": "Pärnu"
       },
@@ -110,19 +110,11 @@
   },
   "automatic_alerts": false,
   "warnings": {
-    "checked": "2026-12-01T11:46:22Z",
+    "checked": "2026-12-01T12:01:17Z",
     "items": [
       {
-        "area": "Harju maakond",
-        "message": "Jäiteoht. 2026-12-01 02:00 - 2026-12-01 14:00"
-      },
-      {
         "area": "Ida-Viru maakond",
-        "message": "Jäiteoht. 2026-12-01 02:00 - 2026-12-01 14:00"
-      },
-      {
-        "area": "Jõgeva maakond",
-        "message": "Jäiteoht. 2026-12-01 02:00 - 2026-12-01 14:00"
+        "message": "On jäiteoht ja teed libedad! 2026-12-01 14:00 - 2026-12-02 09:00"
       },
       {
         "area": "Järva maakond",
@@ -130,27 +122,7 @@
       },
       {
         "area": "Lääne-Viru maakond",
-        "message": "Jäiteoht. 2026-12-01 02:00 - 2026-12-01 14:00"
-      },
-      {
-        "area": "Põlva maakond",
-        "message": "Jäiteoht. 2026-12-01 02:00 - 2026-12-01 14:00"
-      },
-      {
-        "area": "Tartu maakond",
-        "message": "Jäiteoht. 2026-12-01 02:00 - 2026-12-01 14:00"
-      },
-      {
-        "area": "Valga maakond",
-        "message": "Jäiteoht. 2026-12-01 02:00 - 2026-12-01 14:00"
-      },
-      {
-        "area": "Viljandi maakond",
-        "message": "Jäiteoht. 2026-12-01 02:00 - 2026-12-01 14:00"
-      },
-      {
-        "area": "Võru maakond",
-        "message": "Jäiteoht. 2026-12-01 02:00 - 2026-12-01 14:00"
+        "message": "On jäiteoht ja teed libedad! 2026-12-01 14:00 - 2026-12-02 09:00"
       },
       {
         "area": "Peipsi järv",
@@ -166,7 +138,7 @@
       },
       {
         "area": "Läänemere põhjaosa",
-        "message": "Edelatuul 13, puhanguti kuni 18 m/s. Laine kõrgus 2-3 m. 2026-12-01 08:00 - 2026-12-01 22:00"
+        "message": "Edelatuul 13, puhanguti kuni 18 m/s. Laine kõrgus 1,5-4 m. 2026-12-01 14:00 - 2026-12-03 02:00"
       },
       {
         "area": "Väinameri",
@@ -180,12 +152,12 @@
   },
   "airport": {
     "code": "EEPU",
-    "observed_at_utc": "2026-12-01T11:20:00Z",
+    "observed_at_utc": "2026-12-01T11:50:00Z",
     "air_temperature_c": 3.0,
     "dewpoint_c": 3.0,
-    "wind_ms": 8.75,
+    "wind_ms": 8.23,
     "gust_ms": null,
     "wind_direction_deg": 210.0,
-    "pressure_hpa": 1025.0
+    "pressure_hpa": 1024.0
   }
 }
