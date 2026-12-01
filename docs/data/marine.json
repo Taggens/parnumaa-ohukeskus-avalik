@@ -1,9 +1,9 @@
 {
   "schema": "marine-monitor-v1",
-  "generated_at_utc": "2026-12-01T03:31:15Z",
+  "generated_at_utc": "2026-12-01T03:46:13Z",
   "official_observations": {
     "source_status": "ok",
-    "feed_timestamp_utc": "2026-12-01T03:31:17Z",
+    "feed_timestamp_utc": "2026-12-01T03:46:15Z",
     "station_measurement_time_verified": false,
     "stations": [
       {
@@ -11,24 +11,24 @@
         "name": "Pärnu",
         "kind": "coast",
         "station_measurement_time_verified": false,
-        "sea_level_eh2000_cm": 35.0,
+        "sea_level_eh2000_cm": 36.0,
         "water_temperature_c": 0.6,
         "air_temperature_c": 2.3,
-        "wind_ms": 7.8,
-        "gust_ms": 10.2,
-        "wind_direction_deg": 197.0
+        "wind_ms": 7.3,
+        "gust_ms": 10.4,
+        "wind_direction_deg": 193.0
       },
       {
         "code": "86031",
         "name": "Häädemeeste",
         "kind": "coast",
         "station_measurement_time_verified": false,
-        "sea_level_eh2000_cm": 39.0,
+        "sea_level_eh2000_cm": 38.0,
         "water_temperature_c": 6.5,
-        "air_temperature_c": 2.3,
-        "wind_ms": 9.1,
-        "gust_ms": 12.3,
-        "wind_direction_deg": 219.0
+        "air_temperature_c": 2.1,
+        "wind_ms": 8.1,
+        "gust_ms": 11.7,
+        "wind_direction_deg": 220.0
       },
       {
         "code": "26128",
@@ -37,9 +37,9 @@
         "station_measurement_time_verified": false,
         "sea_level_eh2000_cm": 35.0,
         "water_temperature_c": 2.9,
-        "air_temperature_c": 3.0,
-        "wind_ms": 3.6,
-        "gust_ms": 8.7,
+        "air_temperature_c": 3.1,
+        "wind_ms": 4.7,
+        "gust_ms": 8.0,
         "wind_direction_deg": 210.0
       },
       {
@@ -49,21 +49,21 @@
         "station_measurement_time_verified": false,
         "sea_level_eh2000_cm": null,
         "water_temperature_c": null,
-        "air_temperature_c": 3.0,
-        "wind_ms": 10.0,
-        "gust_ms": 11.3,
-        "wind_direction_deg": 217.0
+        "air_temperature_c": 3.1,
+        "wind_ms": 10.3,
+        "gust_ms": 11.8,
+        "wind_direction_deg": 214.0
       }
     ],
     "local_weather_stations": [
       {
         "water_temperature_c": 0.6,
         "air_temperature_c": 2.3,
-        "wind_ms": 7.8,
-        "gust_ms": 10.2,
-        "wind_direction_deg": 197.0,
-        "pressure_hpa": 1027.4,
-        "humidity_pct": 95.6,
+        "wind_ms": 7.3,
+        "gust_ms": 10.4,
+        "wind_direction_deg": 193.0,
+        "pressure_hpa": 1027.2,
+        "humidity_pct": 96.1,
         "code": "41803",
         "name": "Pärnu"
       },
@@ -110,7 +110,7 @@
   },
   "automatic_alerts": false,
   "warnings": {
-    "checked": "2026-12-01T03:31:18Z",
+    "checked": "2026-12-01T03:46:17Z",
     "items": [
       {
         "area": "Harju maakond",
