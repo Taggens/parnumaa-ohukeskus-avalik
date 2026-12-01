@@ -1,9 +1,9 @@
 {
   "schema": "marine-monitor-v1",
-  "generated_at_utc": "2026-12-01T10:16:25Z",
+  "generated_at_utc": "2026-12-01T10:31:14Z",
   "official_observations": {
     "source_status": "ok",
-    "feed_timestamp_utc": "2026-12-01T10:16:27Z",
+    "feed_timestamp_utc": "2026-12-01T10:31:15Z",
     "station_measurement_time_verified": false,
     "stations": [
       {
@@ -11,12 +11,12 @@
         "name": "Pärnu",
         "kind": "coast",
         "station_measurement_time_verified": false,
-        "sea_level_eh2000_cm": 46.0,
+        "sea_level_eh2000_cm": 47.0,
         "water_temperature_c": 0.6,
-        "air_temperature_c": 2.5,
-        "wind_ms": 6.5,
-        "gust_ms": 10.6,
-        "wind_direction_deg": 175.0
+        "air_temperature_c": 2.4,
+        "wind_ms": 6.6,
+        "gust_ms": 10.7,
+        "wind_direction_deg": 177.0
       },
       {
         "code": "86031",
@@ -24,11 +24,11 @@
         "kind": "coast",
         "station_measurement_time_verified": false,
         "sea_level_eh2000_cm": 40.0,
-        "water_temperature_c": 6.3,
-        "air_temperature_c": 2.4,
+        "water_temperature_c": 6.4,
+        "air_temperature_c": 2.3,
         "wind_ms": 8.6,
-        "gust_ms": 12.5,
-        "wind_direction_deg": 214.0
+        "gust_ms": 11.9,
+        "wind_direction_deg": 211.0
       },
       {
         "code": "26128",
@@ -39,8 +39,8 @@
         "water_temperature_c": 2.9,
         "air_temperature_c": 4.0,
         "wind_ms": 3.8,
-        "gust_ms": 6.4,
-        "wind_direction_deg": 217.0
+        "gust_ms": 6.5,
+        "wind_direction_deg": 212.0
       },
       {
         "code": "26226",
@@ -50,20 +50,20 @@
         "sea_level_eh2000_cm": null,
         "water_temperature_c": null,
         "air_temperature_c": 3.7,
-        "wind_ms": 11.0,
-        "gust_ms": 12.8,
+        "wind_ms": 11.2,
+        "gust_ms": 13.1,
         "wind_direction_deg": 204.0
       }
     ],
     "local_weather_stations": [
       {
         "water_temperature_c": 0.6,
-        "air_temperature_c": 2.5,
-        "wind_ms": 6.5,
-        "gust_ms": 10.6,
-        "wind_direction_deg": 175.0,
+        "air_temperature_c": 2.4,
+        "wind_ms": 6.6,
+        "gust_ms": 10.7,
+        "wind_direction_deg": 177.0,
         "pressure_hpa": 1025.8,
-        "humidity_pct": 95.5,
+        "humidity_pct": 96.2,
         "code": "41803",
         "name": "Pärnu"
       },
@@ -110,7 +110,7 @@
   },
   "automatic_alerts": false,
   "warnings": {
-    "checked": "2026-12-01T10:16:29Z",
+    "checked": "2026-12-01T10:31:16Z",
     "items": [
       {
         "area": "Harju maakond",
@@ -118,23 +118,23 @@
       },
       {
         "area": "Ida-Viru maakond",
-        "message": "Sajab lund. lörtsi, tuleb sekka ka jäävihma. Teed on libedad! 2026-12-01 14:00 - 2026-12-02 01:00"
+        "message": "Teed on libedad! 2026-12-01 14:00 - 2026-12-02 01:00"
       },
       {
         "area": "Jõgeva maakond",
-        "message": "Sajab lund. lörtsi, tuleb sekka ka jäävihma. Teed on libedad! 2026-12-01 14:00 - 2026-12-02 01:00"
+        "message": "Teed on libedad! 2026-12-01 14:00 - 2026-12-02 01:00"
       },
       {
         "area": "Järva maakond",
-        "message": "Jäiteoht. 2026-12-01 02:00 - 2026-12-01 14:00"
+        "message": "Teed on libedad! 2026-12-01 14:00 - 2026-12-02 01:00"
       },
       {
         "area": "Lääne-Viru maakond",
-        "message": "Jäiteoht. 2026-12-01 02:00 - 2026-12-01 14:00"
+        "message": "Teed on libedad! 2026-12-01 14:00 - 2026-12-02 01:00"
       },
       {
         "area": "Põlva maakond",
-        "message": "Sajab lund. lörtsi, tuleb sekka ka jäävihma. Teed on libedad! 2026-12-01 14:00 - 2026-12-02 01:00"
+        "message": "Teed on libedad! 2026-12-01 14:00 - 2026-12-02 01:00"
       },
       {
         "area": "Tartu maakond",
@@ -146,7 +146,7 @@
       },
       {
         "area": "Viljandi maakond",
-        "message": "Jäiteoht. 2026-12-01 02:00 - 2026-12-01 14:00"
+        "message": "Teed on libedad! 2026-12-01 14:00 - 2026-12-02 01:00"
       },
       {
         "area": "Võru maakond",
@@ -162,7 +162,7 @@
       },
       {
         "area": "Soome lahe lääneosa",
-        "message": "Lõuna- ja edelatuul puhanguti 16 m/s. Laine kõrgus 1-2 m.  2026-12-01 02:00 - 2026-12-01 12:00"
+        "message": "Lõuna- ja edelatuul 12, puhanguti kuni 18 m/s. Laine kõrgus 1-2,5 m.  2026-12-01 12:00 - 2026-12-01 22:00"
       },
       {
         "area": "Läänemere põhjaosa",
@@ -180,7 +180,7 @@
   },
   "airport": {
     "code": "EEPU",
-    "observed_at_utc": "2026-12-01T09:50:00Z",
+    "observed_at_utc": "2026-12-01T10:20:00Z",
     "air_temperature_c": 3.0,
     "dewpoint_c": 2.0,
     "wind_ms": 8.23,
