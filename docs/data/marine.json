@@ -1,9 +1,9 @@
 {
   "schema": "marine-monitor-v1",
-  "generated_at_utc": "2026-12-01T13:31:14Z",
+  "generated_at_utc": "2026-12-01T13:46:25Z",
   "official_observations": {
     "source_status": "ok",
-    "feed_timestamp_utc": "2026-12-01T13:31:15Z",
+    "feed_timestamp_utc": "2026-12-01T13:46:28Z",
     "station_measurement_time_verified": false,
     "stations": [
       {
@@ -11,12 +11,12 @@
         "name": "Pärnu",
         "kind": "coast",
         "station_measurement_time_verified": false,
-        "sea_level_eh2000_cm": 45.0,
+        "sea_level_eh2000_cm": 43.0,
         "water_temperature_c": 0.6,
-        "air_temperature_c": 2.4,
-        "wind_ms": 6.2,
-        "gust_ms": 10.5,
-        "wind_direction_deg": 175.0
+        "air_temperature_c": 2.5,
+        "wind_ms": 5.9,
+        "gust_ms": 9.4,
+        "wind_direction_deg": 182.0
       },
       {
         "code": "86031",
@@ -25,10 +25,10 @@
         "station_measurement_time_verified": false,
         "sea_level_eh2000_cm": 39.0,
         "water_temperature_c": 6.3,
-        "air_temperature_c": 2.1,
-        "wind_ms": 8.9,
-        "gust_ms": 12.7,
-        "wind_direction_deg": 210.0
+        "air_temperature_c": 2.2,
+        "wind_ms": 8.4,
+        "gust_ms": 12.3,
+        "wind_direction_deg": 209.0
       },
       {
         "code": "26128",
@@ -37,10 +37,10 @@
         "station_measurement_time_verified": false,
         "sea_level_eh2000_cm": 38.0,
         "water_temperature_c": 3.0,
-        "air_temperature_c": 4.3,
-        "wind_ms": 3.9,
-        "gust_ms": 6.8,
-        "wind_direction_deg": 209.0
+        "air_temperature_c": 4.4,
+        "wind_ms": 5.4,
+        "gust_ms": 8.8,
+        "wind_direction_deg": 208.0
       },
       {
         "code": "26226",
@@ -49,19 +49,19 @@
         "station_measurement_time_verified": false,
         "sea_level_eh2000_cm": null,
         "water_temperature_c": null,
-        "air_temperature_c": 3.8,
-        "wind_ms": 11.1,
-        "gust_ms": 12.8,
-        "wind_direction_deg": 211.0
+        "air_temperature_c": 3.7,
+        "wind_ms": 10.7,
+        "gust_ms": 12.1,
+        "wind_direction_deg": 213.0
       }
     ],
     "local_weather_stations": [
       {
         "water_temperature_c": 0.6,
-        "air_temperature_c": 2.4,
-        "wind_ms": 6.2,
-        "gust_ms": 10.5,
-        "wind_direction_deg": 175.0,
+        "air_temperature_c": 2.5,
+        "wind_ms": 5.9,
+        "gust_ms": 9.4,
+        "wind_direction_deg": 182.0,
         "pressure_hpa": 1024.8,
         "humidity_pct": 96.7,
         "code": "41803",
@@ -110,7 +110,7 @@
   },
   "automatic_alerts": false,
   "warnings": {
-    "checked": "2026-12-01T13:31:17Z",
+    "checked": "2026-12-01T13:46:29Z",
     "items": [
       {
         "area": "Ida-Viru maakond",
