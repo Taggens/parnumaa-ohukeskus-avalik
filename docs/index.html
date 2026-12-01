@@ -811,7 +811,7 @@ details.info p{font-size:11px;color:var(--muted)}
 </div>
 <script src="./i18n.js?v=20261129-concise"></script>
 <script src="./i18n-static.js?v=20261129-concise"></script>
-<script src="./i18n-main.js?v=20261129-ux-fixes"></script>
+<script src="./i18n-main.js?v=20261201-oblique-wind"></script>
 <script src="./i18n-radar.js?v=20261129-ux-fixes"></script>
 <script src="./temperature-summary.js?v=1"></script>
 <script>
@@ -901,11 +901,14 @@ function publicWindChill(temperatureC,windMs){
 const publicWindPoints=[['N','põhjast'],['NE','kirdest'],['E','idast'],['SE','kagust'],['S','lõunast'],['SW','edelast'],['W','läänest'],['NW','loodest']];
 
 function bayFlow(degrees){
- // Lahe pikitelg ligikaudu 35° lahe suudmest Pärnu suunas.
+ // Skeemi ligikaudne telg: 35° lahe suudmest Pärnu suunas.
+ // Viltusel tuulel säilivad nii piki- kui ka ristisuunaline komponent.
  const heading=(degrees+180)%360,diff=Math.abs((heading-35+540)%360-180);
  if(diff<=50)return ['inward','Puhub lahte','Tuul liigub üldjoontes Pärnu lahe suudmest Pärnu poole.'];
- if(diff>=130)return ['outward','Puhub lahest välja','Tuul liigub üldjoontes Pärnu poolt lahe suudme poole.'];
- return ['cross','Puhub üle lahe','Tuul puhub lahe pikitelje suhtes pigem külgsuunas.'];
+ if(diff<75)return ['inward','Puhub viltu lahte','Tuulel on nii Pärnu poole suunduv kui ka laheülene komponent.'];
+ if(diff<=105)return ['cross','Puhub üle lahe','Tuul puhub lahe pikitelje suhtes pigem külgsuunas.'];
+ if(diff<130)return ['outward','Puhub viltu lahest välja','Tuulel on nii lahe suudme poole suunduv kui ka laheülene komponent.'];
+ return ['outward','Puhub lahest välja','Tuul liigub üldjoontes Pärnu poolt lahe suudme poole.'];
 }
 function initBayScale(g){
  if(g.childNodes.length)return;

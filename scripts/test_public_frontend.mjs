@@ -46,4 +46,15 @@ for(const callback of [...timers.values()])callback();
 await pending;assert.equal(vm.runInContext('loading',ctx),false);assert.equal(timers.size,0);assertions+=2;
 time+=31000;await ctx.refresh();
 assert.equal(attempts,2);assert.equal(vm.runInContext('data.frame',ctx),123456);assert.equal(vm.runInContext('loading',ctx),false);assert.equal(timers.size,0);assertions+=4;
-console.log(`PASS: ${assertions} public forecast boundary and radar timeout/recovery assertions`);
+// Verify oblique flow instead of forcing a near-boundary wind into cross-bay.
+const bay=vm.createContext({});
+vm.runInContext(slice(html,'function bayFlow(degrees){','function initBayScale('),bay);
+for(const [degrees,label] of [[162,'Puhub viltu lahte'],[342,'Puhub viltu lahest välja'],[180,'Puhub lahte'],[215,'Puhub lahte'],[0,'Puhub lahest välja'],[35,'Puhub lahest välja'],[125,'Puhub üle lahe'],[305,'Puhub üle lahe'],[165,'Puhub lahte'],[164.9,'Puhub viltu lahte'],[140,'Puhub üle lahe'],[140.1,'Puhub viltu lahte'],[110,'Puhub üle lahe'],[109.9,'Puhub viltu lahest välja'],[85,'Puhub lahest välja'],[85.1,'Puhub viltu lahest välja']]){
+ assert.equal(bay.bayFlow(degrees)[1],label,'Wind from '+degrees+' degrees');assertions++;
+}
+for(let degrees=0;degrees<360;degrees++){
+ const kind=bay.bayFlow(degrees)[0],opposite=bay.bayFlow((degrees+180)%360)[0];
+ assert.equal(opposite,{inward:'outward',outward:'inward',cross:'cross'}[kind]);assertions++;
+}
+assert.equal(bay.bayFlow(0)[1],bay.bayFlow(360)[1]);assertions++;
+console.log(`PASS: ${assertions} public forecast, radar recovery and bay wind direction assertions`);
