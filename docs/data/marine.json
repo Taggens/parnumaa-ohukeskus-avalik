@@ -1,9 +1,9 @@
 {
   "schema": "marine-monitor-v1",
-  "generated_at_utc": "2026-12-02T00:31:13Z",
+  "generated_at_utc": "2026-12-02T00:46:20Z",
   "official_observations": {
     "source_status": "ok",
-    "feed_timestamp_utc": "2026-12-02T00:31:15Z",
+    "feed_timestamp_utc": "2026-12-02T00:46:22Z",
     "station_measurement_time_verified": false,
     "stations": [
       {
@@ -110,7 +110,7 @@
   },
   "automatic_alerts": false,
   "warnings": {
-    "checked": "2026-12-02T00:31:17Z",
+    "checked": "2026-12-02T00:46:23Z",
     "items": [
       {
         "area": "Ida-Viru maakond",
@@ -150,11 +150,11 @@
       },
       {
         "area": "Soome lahe idaosa",
-        "message": "Lõuna- ja edelatuul puhanguti16 m/s. Laine kõrgus 1-2,5 m.  2026-12-02 00:00 - 2026-12-02 03:00"
+        "message": "Lõuna- ja edelatuul puhanguti 16 m/s. Laine kõrgus 1-2,5 m.  2026-12-02 00:00 - 2026-12-02 04:00"
       },
       {
         "area": "Soome lahe lääneosa",
-        "message": "Lõuna- ja edelatuul 12, puhanguti kuni 18 m/s. Laine kõrgus 1-2,5 m.  2026-12-02 00:00 - 2026-12-02 03:00"
+        "message": "Edela- ja lõunatuul puhanguti kuni 16 m/s. Laine kõrgus 1-2 m.  2026-12-02 00:00 - 2026-12-02 04:00"
       },
       {
         "area": "Läänemere põhjaosa",
@@ -162,7 +162,7 @@
       },
       {
         "area": "Liivi lahe põhjaosa",
-        "message": "Edela- ja lõunatuul puhanguti kuni 16 m/s. Laine kõrgus 1-2 m. 2026-12-02 00:00 - 2026-12-02 09:00"
+        "message": "Edela- ja lõunatuul puhanguti 15 m/s. Laine kõrgus 1-2 m. 2026-12-02 00:00 - 2026-12-02 09:00"
       }
     ]
   },
