@@ -1,9 +1,9 @@
 {
   "schema": "marine-monitor-v1",
-  "generated_at_utc": "2026-12-02T09:46:14Z",
+  "generated_at_utc": "2026-12-02T10:01:17Z",
   "official_observations": {
     "source_status": "ok",
-    "feed_timestamp_utc": "2026-12-02T09:46:17Z",
+    "feed_timestamp_utc": "2026-12-02T10:01:19Z",
     "station_measurement_time_verified": false,
     "stations": [
       {
@@ -13,10 +13,10 @@
         "station_measurement_time_verified": false,
         "sea_level_eh2000_cm": 44.0,
         "water_temperature_c": 1.0,
-        "air_temperature_c": 4.0,
-        "wind_ms": 4.2,
-        "gust_ms": 7.0,
-        "wind_direction_deg": 163.0
+        "air_temperature_c": 3.8,
+        "wind_ms": 3.8,
+        "gust_ms": 6.3,
+        "wind_direction_deg": 168.0
       },
       {
         "code": "86031",
@@ -26,21 +26,21 @@
         "sea_level_eh2000_cm": 43.0,
         "water_temperature_c": 5.9,
         "air_temperature_c": 4.5,
-        "wind_ms": 6.4,
-        "gust_ms": 8.5,
-        "wind_direction_deg": 208.0
+        "wind_ms": 6.3,
+        "gust_ms": 9.1,
+        "wind_direction_deg": 207.0
       },
       {
         "code": "26128",
         "name": "Virtsu",
         "kind": "coast",
         "station_measurement_time_verified": false,
-        "sea_level_eh2000_cm": 42.0,
+        "sea_level_eh2000_cm": 41.0,
         "water_temperature_c": 3.6,
         "air_temperature_c": 5.8,
-        "wind_ms": 6.3,
-        "gust_ms": 8.9,
-        "wind_direction_deg": 212.0
+        "wind_ms": 6.5,
+        "gust_ms": 9.6,
+        "wind_direction_deg": 213.0
       },
       {
         "code": "26226",
@@ -50,20 +50,20 @@
         "sea_level_eh2000_cm": null,
         "water_temperature_c": null,
         "air_temperature_c": 6.0,
-        "wind_ms": 8.2,
-        "gust_ms": 9.4,
-        "wind_direction_deg": 217.0
+        "wind_ms": 7.5,
+        "gust_ms": 9.0,
+        "wind_direction_deg": 215.0
       }
     ],
     "local_weather_stations": [
       {
         "water_temperature_c": 1.0,
-        "air_temperature_c": 4.0,
-        "wind_ms": 4.2,
-        "gust_ms": 7.0,
-        "wind_direction_deg": 163.0,
+        "air_temperature_c": 3.8,
+        "wind_ms": 3.8,
+        "gust_ms": 6.3,
+        "wind_direction_deg": 168.0,
         "pressure_hpa": 1022.2,
-        "humidity_pct": 95.4,
+        "humidity_pct": 95.2,
         "code": "41803",
         "name": "Pärnu"
       },
@@ -110,7 +110,7 @@
   },
   "automatic_alerts": false,
   "warnings": {
-    "checked": "2026-12-02T09:46:19Z",
+    "checked": "2026-12-02T10:01:20Z",
     "items": [
       {
         "area": "Jõgeva maakond",
@@ -134,11 +134,11 @@
       },
       {
         "area": "Soome lahe idaosa",
-        "message": "Edela- ja lõunatuul puhanguti kuni 15 m/s. Laine kõrgus 1-2 m.  2026-12-02 05:00 - 2026-12-02 10:00"
+        "message": "Loodetuul puhanguti 15 m/s. Laine kõrgus 1-2 m.  2026-12-03 12:00 - 2026-12-04 02:00"
       },
       {
         "area": "Soome lahe lääneosa",
-        "message": "Edela- ja lõunatuul puhanguti 15 m/s. Laine kõrgus 1-2 m. \n 2026-12-02 05:00 - 2026-12-02 16:00"
+        "message": "Edela- ja lõunatuul 12, puhanguti kuni 17 m/s. Laine kõrgus 1,5-3 m.  2026-12-02 11:00 - 2026-12-03 06:00"
       },
       {
         "area": "Läänemere põhjaosa",
@@ -152,12 +152,12 @@
   },
   "airport": {
     "code": "EEPU",
-    "observed_at_utc": "2026-12-02T09:20:00Z",
+    "observed_at_utc": "2026-12-02T09:50:00Z",
     "air_temperature_c": 5.0,
     "dewpoint_c": 4.0,
-    "wind_ms": 6.17,
+    "wind_ms": 7.2,
     "gust_ms": null,
     "wind_direction_deg": 210.0,
-    "pressure_hpa": 1022.0
+    "pressure_hpa": 1021.0
   }
 }
