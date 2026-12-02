@@ -1,9 +1,9 @@
 {
   "schema": "marine-monitor-v1",
-  "generated_at_utc": "2026-12-02T04:31:15Z",
+  "generated_at_utc": "2026-12-02T04:46:13Z",
   "official_observations": {
     "source_status": "ok",
-    "feed_timestamp_utc": "2026-12-02T04:31:17Z",
+    "feed_timestamp_utc": "2026-12-02T04:46:14Z",
     "station_measurement_time_verified": false,
     "stations": [
       {
@@ -11,11 +11,11 @@
         "name": "Pärnu",
         "kind": "coast",
         "station_measurement_time_verified": false,
-        "sea_level_eh2000_cm": 41.0,
+        "sea_level_eh2000_cm": 40.0,
         "water_temperature_c": 0.8,
-        "air_temperature_c": 3.6,
-        "wind_ms": 3.4,
-        "gust_ms": 8.1,
+        "air_temperature_c": 3.7,
+        "wind_ms": 3.1,
+        "gust_ms": 4.9,
         "wind_direction_deg": 172.0
       },
       {
@@ -25,10 +25,10 @@
         "station_measurement_time_verified": false,
         "sea_level_eh2000_cm": 46.0,
         "water_temperature_c": 6.0,
-        "air_temperature_c": 4.6,
+        "air_temperature_c": 4.7,
         "wind_ms": 6.9,
-        "gust_ms": 8.8,
-        "wind_direction_deg": 227.0
+        "gust_ms": 9.1,
+        "wind_direction_deg": 230.0
       },
       {
         "code": "26128",
@@ -37,10 +37,10 @@
         "station_measurement_time_verified": false,
         "sea_level_eh2000_cm": 40.0,
         "water_temperature_c": 3.2,
-        "air_temperature_c": 5.5,
-        "wind_ms": 4.6,
-        "gust_ms": 7.2,
-        "wind_direction_deg": 211.0
+        "air_temperature_c": 5.6,
+        "wind_ms": 3.5,
+        "gust_ms": 6.2,
+        "wind_direction_deg": 221.0
       },
       {
         "code": "26226",
@@ -49,21 +49,21 @@
         "station_measurement_time_verified": false,
         "sea_level_eh2000_cm": null,
         "water_temperature_c": null,
-        "air_temperature_c": 6.5,
-        "wind_ms": 9.5,
-        "gust_ms": 11.4,
-        "wind_direction_deg": 236.0
+        "air_temperature_c": 6.4,
+        "wind_ms": 9.9,
+        "gust_ms": 12.7,
+        "wind_direction_deg": 233.0
       }
     ],
     "local_weather_stations": [
       {
         "water_temperature_c": 0.8,
-        "air_temperature_c": 3.6,
-        "wind_ms": 3.4,
-        "gust_ms": 8.1,
+        "air_temperature_c": 3.7,
+        "wind_ms": 3.1,
+        "gust_ms": 4.9,
         "wind_direction_deg": 172.0,
-        "pressure_hpa": 1022.5,
-        "humidity_pct": 97.7,
+        "pressure_hpa": 1022.4,
+        "humidity_pct": 97.5,
         "code": "41803",
         "name": "Pärnu"
       },
@@ -110,7 +110,7 @@
   },
   "automatic_alerts": false,
   "warnings": {
-    "checked": "2026-12-02T04:31:18Z",
+    "checked": "2026-12-02T04:46:15Z",
     "items": [
       {
         "area": "Ida-Viru maakond",
@@ -118,7 +118,7 @@
       },
       {
         "area": "Jõgeva maakond",
-        "message": "On jäiteoht ja teed libedad! 2026-12-02 00:00 - 2026-12-02 14:00"
+        "message": "On jäiteoht ja teed libedad! 2026-12-02 00:00 - 2026-12-02 13:00"
       },
       {
         "area": "Järva maakond",
@@ -130,15 +130,15 @@
       },
       {
         "area": "Põlva maakond",
-        "message": "On jäiteoht ja teed libedad! 2026-12-02 00:00 - 2026-12-02 14:00"
+        "message": "On jäiteoht ja teed libedad! 2026-12-02 00:00 - 2026-12-02 13:00"
       },
       {
         "area": "Tartu maakond",
-        "message": "On jäiteoht ja teed libedad! 2026-12-02 00:00 - 2026-12-02 14:00"
+        "message": "On jäiteoht ja teed libedad! 2026-12-02 00:00 - 2026-12-02 13:00"
       },
       {
         "area": "Valga maakond",
-        "message": "On jäiteoht ja teed libedad! 2026-12-02 00:00 - 2026-12-02 14:00"
+        "message": "On jäiteoht ja teed libedad! 2026-12-02 00:00 - 2026-12-02 13:00"
       },
       {
         "area": "Viljandi maakond",
@@ -146,15 +146,15 @@
       },
       {
         "area": "Võru maakond",
-        "message": "On jäiteoht ja teed libedad! 2026-12-02 00:00 - 2026-12-02 14:00"
+        "message": "On jäiteoht ja teed libedad! 2026-12-02 00:00 - 2026-12-02 13:00"
       },
       {
         "area": "Soome lahe idaosa",
-        "message": "Edela- ja lõunatuul puhanguti kuni 16 m/s. Laine kõrgus 1-2 m.  2026-12-02 05:00 - 2026-12-02 10:00"
+        "message": "Edela- ja lõunatuul puhanguti kuni 15 m/s. Laine kõrgus 1-2 m.  2026-12-02 05:00 - 2026-12-02 10:00"
       },
       {
         "area": "Soome lahe lääneosa",
-        "message": "Edela- ja lõunatuul puhanguti 16 m/s. Laine kõrgus 1-2 m. \n 2026-12-02 05:00 - 2026-12-02 16:00"
+        "message": "Edela- ja lõunatuul puhanguti 15 m/s. Laine kõrgus 1-2 m. \n 2026-12-02 05:00 - 2026-12-02 16:00"
       },
       {
         "area": "Läänemere põhjaosa",
