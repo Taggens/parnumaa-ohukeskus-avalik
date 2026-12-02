@@ -1,9 +1,9 @@
 {
   "schema": "marine-monitor-v1",
-  "generated_at_utc": "2026-12-02T10:16:13Z",
+  "generated_at_utc": "2026-12-02T10:31:13Z",
   "official_observations": {
     "source_status": "ok",
-    "feed_timestamp_utc": "2026-12-02T10:16:14Z",
+    "feed_timestamp_utc": "2026-12-02T10:31:14Z",
     "station_measurement_time_verified": false,
     "stations": [
       {
@@ -15,19 +15,19 @@
         "water_temperature_c": 1.0,
         "air_temperature_c": 3.9,
         "wind_ms": 4.1,
-        "gust_ms": 6.5,
-        "wind_direction_deg": 168.0
+        "gust_ms": 6.9,
+        "wind_direction_deg": 169.0
       },
       {
         "code": "86031",
         "name": "Häädemeeste",
         "kind": "coast",
         "station_measurement_time_verified": false,
-        "sea_level_eh2000_cm": 43.0,
+        "sea_level_eh2000_cm": 42.0,
         "water_temperature_c": 5.9,
-        "air_temperature_c": 4.7,
-        "wind_ms": 7.1,
-        "gust_ms": 10.8,
+        "air_temperature_c": 4.8,
+        "wind_ms": 7.4,
+        "gust_ms": 10.9,
         "wind_direction_deg": 210.0
       },
       {
@@ -38,9 +38,9 @@
         "sea_level_eh2000_cm": 40.0,
         "water_temperature_c": 3.6,
         "air_temperature_c": 5.7,
-        "wind_ms": 5.6,
-        "gust_ms": 9.0,
-        "wind_direction_deg": 214.0
+        "wind_ms": 3.9,
+        "gust_ms": 7.0,
+        "wind_direction_deg": 211.0
       },
       {
         "code": "26226",
@@ -50,9 +50,9 @@
         "sea_level_eh2000_cm": null,
         "water_temperature_c": null,
         "air_temperature_c": 5.9,
-        "wind_ms": 8.4,
-        "gust_ms": 9.6,
-        "wind_direction_deg": 212.0
+        "wind_ms": 8.2,
+        "gust_ms": 9.4,
+        "wind_direction_deg": 210.0
       }
     ],
     "local_weather_stations": [
@@ -60,10 +60,10 @@
         "water_temperature_c": 1.0,
         "air_temperature_c": 3.9,
         "wind_ms": 4.1,
-        "gust_ms": 6.5,
-        "wind_direction_deg": 168.0,
-        "pressure_hpa": 1022.0,
-        "humidity_pct": 95.4,
+        "gust_ms": 6.9,
+        "wind_direction_deg": 169.0,
+        "pressure_hpa": 1021.9,
+        "humidity_pct": 95.2,
         "code": "41803",
         "name": "Pärnu"
       },
@@ -79,8 +79,8 @@
         "name": "Nurme"
       },
       {
-        "water_temperature_c": 3.1,
-        "air_temperature_c": 6.2,
+        "water_temperature_c": null,
+        "air_temperature_c": null,
         "wind_ms": null,
         "gust_ms": null,
         "wind_direction_deg": null,
@@ -110,8 +110,12 @@
   },
   "automatic_alerts": false,
   "warnings": {
-    "checked": "2026-12-02T10:16:15Z",
+    "checked": "2026-12-02T10:31:15Z",
     "items": [
+      {
+        "area": "Peipsi järv",
+        "message": "Edela- ja lõunatuul 8, puhanguti 12 m/s. Laine kõrgus 0,5-1,1 m.  2026-12-03 02:00 - 2026-12-03 12:00"
+      },
       {
         "area": "Soome lahe idaosa",
         "message": "Edela- ja lõunatuul puhanguti kuni 15 m/s. Laine kõrgus 1-2 m.  2026-12-02 12:00 - 2026-12-03 12:00"
@@ -125,6 +129,10 @@
         "message": "Edelatuul 13, puhanguti kuni 18 m/s. Laine kõrgus 2-4 m. 2026-12-02 11:00 - 2026-12-03 02:00"
       },
       {
+        "area": "Väinameri",
+        "message": "Edela- ja lõunatuul puhanguti 15 m/s. Laine kõrgus 0,7-1,5 m.  2026-12-02 12:00 - 2026-12-03 07:00"
+      },
+      {
         "area": "Liivi lahe põhjaosa",
         "message": "Edela- ja lõunatuul puhanguti 16 m/s. Laine kõrgus 1-2 m. 2026-12-02 11:00 - 2026-12-03 07:00"
       }
@@ -132,12 +140,12 @@
   },
   "airport": {
     "code": "EEPU",
-    "observed_at_utc": "2026-12-02T09:50:00Z",
+    "observed_at_utc": "2026-12-02T10:20:00Z",
     "air_temperature_c": 5.0,
     "dewpoint_c": 4.0,
-    "wind_ms": 7.2,
+    "wind_ms": 6.69,
     "gust_ms": null,
-    "wind_direction_deg": 210.0,
+    "wind_direction_deg": 200.0,
     "pressure_hpa": 1021.0
   }
 }
