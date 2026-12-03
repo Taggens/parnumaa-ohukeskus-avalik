@@ -124,6 +124,24 @@ for(const clock of ['2026-11-28T12:00:00Z','2026-11-28T12:30:00Z','2026-11-28T12
  assert.match(html,/id="radar-parnu-arrival"[\s\S]*id="radar-map"[\s\S]*id="radar-history"/);
  assertions+=5;
 }
+// The forecast band compares identical UTC hours and never fills missing data.
+{
+ const {build}=createRequire(import.meta.url)('../docs/model-range.js');
+ const t=Date.parse('2026-12-03T22:00:00Z')/1000;
+ const model=(id,rows,retained_previous=false)=>({id,hours:rows.map(([offset,temp])=>({t:t+offset*3600,temp,precip:temp})),retained_previous});
+ const data=build([model('a',[[0,0],[1,1],[2,2],[4,4],[5,5],[5,6]]),model('b',[[0,3],[1,2],[3,3],[4,4],[5,5]]),
+  model('c',[[0,9],[1,9]],true),model('d',[[4,8]])],'temp',t-720);
+ assert.equal(data.series.length,4);
+ assert.deepEqual(data.span[0]&&[data.span[0].min,data.span[0].max,data.span[0].count],[0,3,2]);
+ assert.equal(data.span[2],null);
+ assert.equal(data.span[3],null);
+ assert.equal(data.span[5],null);
+ assert.equal(data.bands.length,2);
+ assert.deepEqual(data.bands.map(b=>b.map(p=>p.i)),[[0,1],[4]]);
+ assert.match(html,/<th>Teekate °C<\/th><th>Õhk °C<\/th><th>Teekatte seisund<\/th>/);
+ assert.match(html,/id="model-range-toggle" type="checkbox"/);
+ assertions+=9;
+}
 // Run the real radar refresh function with a fetch that cannot complete until
 // its AbortSignal is triggered, then prove the next request can succeed.
 let time=100000,attempts=0,timerId=0;

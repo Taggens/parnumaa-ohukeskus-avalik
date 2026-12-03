@@ -1,0 +1,25 @@
+.model-range-card{min-width:0;margin:0 0 14px}
+.model-range-controls{display:flex;flex-wrap:wrap;gap:8px 13px;align-items:center;font-size:.81rem}
+.model-range-controls select{max-width:100%;margin-inline-start:4px}
+.model-range-controls input,.model-range-pick input{accent-color:#82d8e6}
+#model-range-chart:empty{display:none}
+#model-range-chart svg{display:block;width:100%;max-height:350px;height:auto;margin:8px 0;color:#d4edf3}
+.model-range-grid{stroke:#3a596e;stroke-width:1}
+.model-range-axis{font:13px system-ui,sans-serif;fill:currentColor}
+.model-range-band{fill:#c3edf6;fill-opacity:.22}
+.model-range-single{stroke:#c3edf6;stroke-opacity:.55;stroke-width:4}
+.model-range-series{fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.model-range-cursor{stroke:#b9d1db;stroke-opacity:.45;stroke-dasharray:3 3}
+.model-range-legend{display:flex;flex-wrap:wrap;gap:5px 13px;padding:3px 0 7px;font-size:.76rem}
+.model-range-legend span{display:inline-flex;align-items:center;gap:5px}
+.model-range-legend i{width:16px;border-top-width:2px}
+.model-range-pick{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:.8rem}
+.model-range-pick input{flex:1 1 200px;min-width:0}
+#model-range-hour-summary{overflow-wrap:anywhere;line-height:1.45}
+.road-temperature-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:12px 0 2px}
+.road-temperature-tile{min-width:0;padding:8px 9px;border-radius:8px;border:1px solid #355266;background:#112c3e}
+.road-temperature-tile .station-sub{display:block;overflow-wrap:anywhere}
+.road-temperature-tile .station-temp{display:block;margin:4px 0 0;font-size:clamp(1.05rem,5vw,1.4rem);font-variant-numeric:tabular-nums}
+.road-temperature-cell{font-variant-numeric:tabular-nums}
+.model-range-card{scroll-margin-top:12px}
+#model-range-jump{margin:0;padding:4px 8px;line-height:1.35}

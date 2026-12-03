@@ -178,7 +178,7 @@ details.info p{font-size:11px;color:var(--muted)}
 .road-table th{white-space:nowrap}.road-table td{white-space:nowrap}.road-table td:first-child{font-weight:700}
 /* Arvuti tabel: jää ja libedus ainult värske kinnitatud teeilmajaama näidu korral. */
 .road-table tbody tr.road-hazard td{background:#3b2630;border-bottom-color:#7f5056;color:#f1d9e2}
-.road-table tbody tr.road-hazard td:nth-child(3){color:#ffd5c5;font-weight:800}
+.road-table tbody tr.road-hazard td.road-state{color:#ffd5c5;font-weight:800}
 .road-mobile-cards{display:none}
 .source-catalog{display:grid;gap:10px}
 .source-entry{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:14px 16px;background:#112b3b;border:1px solid #305067;border-radius:11px}
@@ -449,7 +449,7 @@ details.info p{font-size:11px;color:var(--muted)}
 </style><style>#ka-station{max-width:100%;padding:.4em .7em;border:1px solid #486979;border-radius:7px;background:#112c40;color:#eefaff}#ka-wind-bay-svg .airport-scene,#ka-wind-bay-svg.airport .coastal-scene{display:none}#ka-wind-bay-svg.airport .airport-scene{display:inline}
 #live .bay-map .airport-speed{display:none}
 @media(max-width:760px){#live #ka-wind-bay-svg.airport .airport-speed{display:block;font-size:30px;font-weight:700;fill:white;stroke:#183039;stroke-width:6px;paint-order:stroke}}.situation-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.situation-grid h3{margin:0;font-size:14px}.situation-reading{display:flex;flex-wrap:wrap;gap:0 18px;align-items:flex-start}.situation-reading>div:first-child{flex:1 1 125px;min-width:0}.situation-limits{margin:13px 0 10px;padding-left:10px;border-left:2px solid #426477;max-width:160px;font-size:11px;line-height:1.7}.situation-limits span,.situation-limits small,.situation-limits strong{display:block}.situation-limits span,.situation-limits small{color:var(--muted);font-size:10px}.situation-limits .sea-level-watch{color:#f2d577}.situation-limits .sea-level-high{color:#ffb276}.situation-limits .sea-level-severe{color:#f6a2a5}.situation-limits-note{margin:-5px 0 20px}.situation-value{display:block;font-size:30px;line-height:1.3;margin-top:12px;font-variant-numeric:tabular-nums}.power-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.power-grid>div{border:1px solid var(--border);border-radius:9px;padding:12px}.power-grid span{display:block;color:var(--muted);font-size:11px;min-height:36px}.power-grid strong{display:block;font-size:25px;font-variant-numeric:tabular-nums}.power-area-summary{margin-top:14px;padding:12px 14px;border:1px solid var(--border);border-radius:9px}.power-area-summary h4{font-size:12px;margin:0}.power-areas{padding-left:20px;margin:7px 0 0;font-size:12px;line-height:1.8}.warning-count{margin-left:auto;border-radius:10px;background:#f0af55;color:#211700;font-size:11px;padding:1px 7px}.situation-links{margin-bottom:18px}#situation .subtle-button{display:inline-block;max-width:100%;white-space:normal}@media(max-width:1000px){.power-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:1100px){.situation-grid{grid-template-columns:minmax(0,1fr)}}
-</style><link rel="stylesheet" href="./live-glance.css?v=20261203-4"></head>
+</style><link rel="stylesheet" href="./live-glance.css?v=20261203-4"><link rel="stylesheet" href="./model-roads.css?v=20261203-1"></head>
 <body>
 <div id="app" class="app-shell">
  <aside id="sidebar" class="sidebar" aria-label="Põhimenüü">
@@ -649,7 +649,7 @@ details.info p{font-size:11px;color:var(--muted)}
     <label>Asukoht<select id="okf-place" aria-label="Prognoosi asukoht"><option value="parnu">Pärnu</option><option value="haademeeste">Häädemeeste</option><option value="tostamaa">Tõstamaa</option><option value="sindi">Sindi</option></select></label>
     <label>Mudel<select id="okf-model" aria-label="Ilmaprognoosi mudel"><option value="auto">Automaatne valik</option><option value="ecmwf_ifs025">ECMWF IFS</option><option value="icon_eu">DWD ICON-EU</option><option value="gfs_global">NOAA GFS</option><option value="metno_nordic">MET Nordic</option><option value="dmi_harmonie_arome_europe">DMI HARMONIE</option><option value="fmi_meps">FMI HARMONIE–MEPS</option></select></label>
   </div></div>
-  <div class="okf-trust-line"><span id="okf-state">Andmete kontroll ootel</span><span id="okf-source">Mudelivalik ootel</span><span id="okf-updated">Aeg ootel</span></div>
+  <div class="okf-trust-line"><span id="okf-state">Andmete kontroll ootel</span><span id="okf-source">Mudelivalik ootel</span><span id="okf-updated">Aeg ootel</span><button type="button" class="subtle-button" id="model-range-jump" translate="no">Mudelivõrdlus ↓</button></div>
 
 
   <details class="okf-guide" id="forecast-guide">
@@ -708,12 +708,23 @@ details.info p{font-size:11px;color:var(--muted)}
   <div id="okf-fog-summary" class="okf-fog-summary" role="status" aria-live="polite">Kontrollin mudelite uduprognoosi…</div>
   <p id="okf-visibility-note" class="okf-subtle">Mudelite nähtavuskauguse prognoos pole praeguses andmevoos saadaval.</p>
   <p id="okf-flag-detail" class="okf-subtle" aria-live="polite">Puuduta tingmärki, et lugeda selle selgitust. Märgid on mudelipõhised tähelepanutasemed. 0 °C ei kinnita teede jäätumist; puuduv märk ei tõenda ohutust.</p></article>
+  <article class="okf-card model-range-card" id="model-compare" tabindex="-1" aria-labelledby="model-range-title" translate="no">
+    <div class="okf-title-line"><div><h3 id="model-range-title">Mudelivõrdlus</h3><p class="okf-subtle" id="model-range-status">Kontrollin mudelite andmeid…</p></div>
+     <div class="model-range-controls"><label><span id="model-range-metric-label">Näit</span> <select id="model-range-metric">
+      <option value="temp">Õhutemperatuur</option><option value="wind">Keskmine tuul</option><option value="gust">Tuulepuhangud</option><option value="precip">Tunnisadu</option>
+     </select></label><label><input id="model-range-toggle" type="checkbox" checked> <span id="model-range-toggle-label">Näita mudelite vahemikku</span></label></div>
+    </div>
+    <div id="model-range-chart"></div><div id="model-range-legend" class="model-range-legend"></div>
+    <label class="model-range-pick"><span id="model-range-hour-label">Vaata valitud tundi</span> <input type="range" id="model-range-hour" min="0" max="23" value="0" step="1"></label>
+    <p class="okf-subtle" id="model-range-hour-summary" aria-live="polite"></p>
+    <p class="okf-subtle" id="model-range-note">Hele riba näitab iga tunni väikseimat ja suurimat värsket mudelinäitu, kui neid on vähemalt kaks. See ei ole tõenäosusvahemik.</p>
+  </article>
   <div class="okf-forecast-grid">
     <article class="okf-card okf-period"><h3>▣ Järgmised 24 tundi</h3><div class="okf-period-data"><div><small>Temperatuur</small><strong id="okf-24-temp">—</strong></div><div><small>Suurim puhang</small><strong id="okf-24-gust">—</strong></div><div><small>Sadu kokku</small><strong id="okf-24-rain">—</strong></div></div><div class="okf-flag-row" id="okf-24-flags"></div><p id="okf-24-status" class="okf-subtle">Ootel</p></article>
     <article class="okf-card okf-period"><h3>▣ Järgmised 48 tundi</h3><div class="okf-period-data"><div><small>Temperatuur</small><strong id="okf-48-temp">—</strong></div><div><small>Suurim puhang</small><strong id="okf-48-gust">—</strong></div><div><small>Sadu kokku</small><strong id="okf-48-rain">—</strong></div></div><div class="okf-flag-row" id="okf-48-flags"></div><p id="okf-48-status" class="okf-subtle">Ootel</p></article>
   </div>
   <div class="okf-bottom-grid"><article class="okf-card"><h3>⚠ Olulisemad tähelepanud <small>(prognoosi põhjal)</small></h3><div id="okf-alerts" class="okf-alert-grid"></div><p class="okf-subtle">Kohalikud sõelamärgid, mitte Keskkonnaagentuuri ametlikud hoiatused. Sellest vaatest telefoniteavitusi ei saadeta.</p></article>
-  <article class="okf-card"><h3>ℹ Valitud mudeli andmed</h3><div id="okf-model-list"></div><p id="okf-model-note" class="okf-subtle">Mudelivaliku andmeallikat kontrollitakse.</p><p class="okf-subtle">Kuvatud aeg näitab andmete vastuvõttu, mitte tingimata mudeli arvutusjooksu. Automaatne valik eelistab kõige värskemat vastuvõturühma ja alles siis mudelite eelistusjärjekorda. Põhjalik mudelivõrdlus jääb administraatorile.</p></article></div>
+  <article class="okf-card"><h3>ℹ Valitud mudeli andmed</h3><div id="okf-model-list"></div><p id="okf-model-note" class="okf-subtle">Mudelivaliku andmeallikat kontrollitakse.</p><p class="okf-subtle">Kuvatud aeg näitab andmete vastuvõttu, mitte tingimata mudeli arvutusjooksu. Automaatne valik eelistab kõige värskemat vastuvõturühma ja alles siis mudelite eelistusjärjekorda.</p></article></div>
   <article class="okf-card okf-accuracy" aria-labelledby="okf-accuracy-title">
     <h3 id="okf-accuracy-title">📊 Prognoosi täpsus · Pärnu</h3>
     <p id="okf-accuracy-status" class="okf-subtle okf-accuracy-status" role="status">Täpsusajaloo andmed ootel.</p>
@@ -725,8 +736,9 @@ details.info p{font-size:11px;color:var(--muted)}
    <section id="roads" class="screen" aria-labelledby="roads-heading">
     <div class="section-header"><div><h2 id="roads-heading">Teeolud Pärnumaal</h2><p>DATEX II teeilmajaamade mõõtmised samasuguse tabelivaatega nagu perelehel.</p></div><span class="kicker">TRANSPORDIAMET · DATEX II</span></div>
     <article class="panel"><div class="panel-title"><div><h3>11 Pärnumaa teeilmajaama</h3><p id="roads-time">Viimane allikakontroll ootel</p></div><span id="roads-summary" class="kicker">Kontrollin mõõtmisi…</span></div>
-     <div class="road-table-desktop table-scroll" tabindex="0" aria-label="Teeilmajaamade tabel, vajadusel keri horisontaalselt"><table class="road-table"><thead><tr><th>Jaam</th><th>Teekate °C</th><th>Teekatte seisund</th><th>Õhk °C</th><th>Sademed</th><th>Nähtavus</th><th>Tuul</th><th>Kaart</th><th>Andmete seis</th><th>Mõõdetud (Eesti aeg)</th></tr></thead><tbody id="road-table-body"><tr><td colspan="10">Ootan mõõtmisi…</td></tr></tbody></table></div>
+     <div class="road-table-desktop table-scroll" tabindex="0" aria-label="Teeilmajaamade tabel, vajadusel keri horisontaalselt"><table class="road-table"><thead><tr><th>Jaam</th><th>Teekate °C</th><th>Õhk °C</th><th>Teekatte seisund</th><th>Sademed</th><th>Nähtavus</th><th>Tuul</th><th>Kaart</th><th>Andmete seis</th><th>Mõõdetud (Eesti aeg)</th></tr></thead><tbody id="road-table-body"><tr><td colspan="10">Ootan mõõtmisi…</td></tr></tbody></table></div>
      <p class="fineprint">Jaamad on kinnitatud Pärnumaa maakonnapiiri järgi. Mõõtmiste värskuse piir on 50 minutit ning allika enda kontrolli aeg eraldi kuni 40 minutit. Punakas tabelirida ja ⚠ tähistavad värskel jaamamõõtmisel märgitud jääd või libedust. Teeilmajaama näit kirjeldab ainult mõõtmiskohta.</p>
+     <p class="fineprint road-temperature-note" id="road-temperature-note" translate="no">Miinuses teekate üksi ei tõenda libedust.</p>
     </article>
     <article class="panel"><div class="panel-title"><div><h3>Teeilmajaamad telefonis</h3><p>Telefonis avaneb mõõtmiste kaardivaade</p></div><input type="search" id="station-filter" class="station-search" placeholder="Otsi jaama…" aria-label="Otsi teeilmajaama"></div>
      <div id="station-list" class="station-grid road-mobile-cards"></div>
@@ -840,6 +852,7 @@ details.info p{font-size:11px;color:var(--muted)}
 <script src="./i18n-main.js?v=20261203-warnings"></script>
 <script src="./i18n-radar.js?v=20261129-ux-fixes"></script>
 <script src="./temperature-summary.js?v=1"></script>
+<script src="./model-range.js?v=20261203-1"></script>
 <script>
 'use strict';
 const stationNames=['Audru','Häädemeeste','Ikla','Kanaküla','Lihula','Nurme','Papiniidu','Reiu','Ristiküla','Ünnaste','Võiste'];
@@ -1401,6 +1414,19 @@ function renderForecastAccuracy(place){
   }
  }
 }
+function renderModelRange(){
+ const place=$('okf-place').value,language=globalThis.WeatherI18n?.language,en=language==='en';
+ const names=en?['Air temperature','Mean wind','Wind gusts','Hourly precipitation']:['Õhutemperatuur','Keskmine tuul','Tuulepuhangud','Tunnisadu'];
+ [...$('model-range-metric').options].forEach((option,i)=>{if(option.textContent!==names[i])option.textContent=names[i]});
+ put('model-range-title',en?'Model comparison':'Mudelivõrdlus');
+ put('model-range-jump',en?'Model comparison ↓':'Mudelivõrdlus ↓');
+ put('model-range-metric-label',en?'Metric':'Näit');
+ put('model-range-toggle-label',en?'Show model range':'Näita mudelite vahemikku');
+ put('model-range-hour-label',en?'Explore an hour':'Vaata valitud tundi');
+ put('model-range-note',en?'The shaded band shows the lowest and highest fresh model values for each hour when at least two are available. It is not a probability range.':'Hele riba näitab iga tunni väikseimat ja suurimat värsket mudelinäitu, kui neid on vähemalt kaks. See ei ole tõenäosusvahemik.');
+ const models=modelOrder.map(id=>{const m=forecastModel(place,id);return m&&m.retained_previous!==true?{...m,name:modelNames[id]}:null});
+ globalThis.ModelRange?.render(document,models,$('model-range-metric').value,language);
+}
 function renderForecast(){
  const place=$('okf-place').value,selected=$('okf-model').value;
  const {model,hours}=upcoming(place,selected,48);
@@ -1423,10 +1449,11 @@ function renderForecast(){
  }
  if(!count)el(alerts,'p','okf-subtle',model?'Kinnitatud sisendväljade põhjal tähelepanulävesid ei ületatud. See ei tõenda ohutust.':'Värske prognoosi puudumise tõttu ei ole tähelepanumärke.');
  okfSelectedModelInfo(place);
- renderForecastAccuracy(place);
+ renderForecastAccuracy(place);renderModelRange();
 }
 
 function renderRoads(){
+ put('road-temperature-note',globalThis.WeatherI18n?.language==='en'?'A below-freezing road surface alone does not confirm slippery conditions.':'Miinuses teekate üksi ei tõenda libedust.');
  const r=roads(),all=r?r.stations:[],count=all.filter(stationFresh).length;
  put('roads-summary',r?'Värskeid mõõtmisi '+count+' / 11':'Värskeid mõõtmisi pole kinnitatud');
  put('roads-time',r?'Allika kontroll: '+local(r.checked_at_utc):'DATEX II kontroll: värskeid andmeid pole');
@@ -1441,9 +1468,13 @@ function renderRoads(){
   el(head,'h3','',name);
   const badge=el(head,'span','station-badge'+(!valid?' missing':danger?' risk':''),!valid?'Värske näit puudub':danger?'⚠ '+road.text:road.text);
   badge.setAttribute('aria-label',danger?'Ettevaatust: '+road.text:!valid?'Värske mõõtmine puudub':'Teekatte seisund: '+road.text);
-  el(card,'div','station-temp',valid?temp(v.road_temp_c):'—');el(card,'div','station-sub','Teekatte temperatuur');
+  const temps=el(card,'div','road-temperature-pair');
+  for(const [name,value] of [['Teekatte temperatuur',v.road_temp_c],['Õhutemperatuur',v.air_temp_c]]){
+   const tile=el(temps,'div','road-temperature-tile');
+   el(tile,'span','station-sub',name);el(tile,'strong','station-temp',temp(value));
+  }
   const grid=el(card,'div','station-values');
-  [['Teekate',valid?road.text:'—'],['Õhutemperatuur',valid?temp(v.air_temp_c):'—'],['Tuul',valid?wind(v.wind_ms):'—'],['Nähtavus',valid&&numeric(v.visibility_m)?(v.visibility_m>=1000?fmt(v.visibility_m/1000)+' km':fmt(v.visibility_m,0)+' m'):'—']].forEach(pair=>{const c=el(grid,'div');el(c,'span','',pair[0]);el(c,'strong','',pair[1])});
+  [['Teekate',valid?road.text:'—'],['Tuul',valid?wind(v.wind_ms):'—'],['Nähtavus',valid&&numeric(v.visibility_m)?(v.visibility_m>=1000?fmt(v.visibility_m/1000)+' km':fmt(v.visibility_m,0)+' m'):'—']].forEach(pair=>{const c=el(grid,'div');el(c,'span','',pair[0]);el(c,'strong','',pair[1])});
   const foot=el(card,'div','station-footer'),time=el(foot,'time','',valid?'Mõõdetud '+local(s.measured_at_utc):'Värske mõõtmine puudub');
   if(valid&&timestamp(s.measured_at_utc)!==null)time.dateTime=new Date(timestamp(s.measured_at_utc)).toISOString();
   if(s&&numeric(s.lat)&&numeric(s.lon)&&s.lat>57&&s.lat<60&&s.lon>22&&s.lon<27){
@@ -1495,8 +1526,8 @@ function renderFamilyRoadTable(r){
   const sdate=station?.measured_at_utc?local(station.measured_at_utc):'—';
   const rain=good&&numeric(v.precipitation_mm_h)?fmt(v.precipitation_mm_h)+' mm/h':'—';
   const visible=good&&numeric(v.visibility_m)?fmt(v.visibility_m,0)+' m':'—';
-  const cells=[name,good?fmt(v.road_temp_c):'—',good?(hazard?'⚠ ':'')+road.text:'—',good?fmt(v.air_temp_c):'—',rain,visible,good?wind(v.wind_ms):'—'];
-  for(const value of cells)el(row,'td','',value);
+  const cells=[name,good?fmt(v.road_temp_c):'—',good?fmt(v.air_temp_c):'—',good?(hazard?'⚠ ':'')+road.text:'—',rain,visible,good?wind(v.wind_ms):'—'];
+  for(const [index,value] of cells.entries())el(row,'td',index===3?'road-state':index===1||index===2?'road-temperature-cell':'',value);
   const td=el(row,'td');
   if(station&&numeric(station.lat)&&numeric(station.lon)&&station.lat>57&&station.lat<60&&station.lon>22&&station.lon<27){
    const link=el(td,'a','','Kaardil ↗');link.href='https://www.openstreetmap.org/?mlat='+station.lat+'&mlon='+station.lon+'#map=13/'+station.lat+'/'+station.lon;link.target='_blank';link.rel='noopener noreferrer';
@@ -1782,6 +1813,16 @@ window.addEventListener('hashchange',restoreSection);window.addEventListener('po
 $('okf-place').addEventListener('change',renderForecast);
 $('okf-model').addEventListener('change',renderForecast);
 $('okf-hours').addEventListener('change',renderForecast);
+$('model-range-jump').addEventListener('click',()=>{
+ const target=$('model-compare');target.scrollIntoView({block:'start'});target.focus({preventScroll:true});
+});
+for(const id of ['model-range-metric','model-range-toggle','model-range-hour'])$(id).addEventListener('input',renderModelRange);
+let modelChartWidth=0;
+if(typeof ResizeObserver==='function')new ResizeObserver(([entry])=>{
+ const width=entry.contentRect.width;
+ if(width>0&&width!==modelChartWidth){modelChartWidth=width;renderModelRange()}
+}).observe($('model-range-chart'));
+
 $('sea-history-details').addEventListener('toggle',renderSeaHistory);
 $('station-filter').addEventListener('input',renderRoads);
 function tickClock(){put('clock',new Intl.DateTimeFormat((globalThis.WeatherI18n?.locale||'et-EE'),{timeZone:'Europe/Tallinn',hour12:false,hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'}).format(new Date()))}
