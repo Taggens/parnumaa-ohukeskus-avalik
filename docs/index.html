@@ -447,7 +447,7 @@ details.info p{font-size:11px;color:var(--muted)}
 </style><style>#ka-station{max-width:100%;padding:.4em .7em;border:1px solid #486979;border-radius:7px;background:#112c40;color:#eefaff}#ka-wind-bay-svg .airport-scene,#ka-wind-bay-svg.airport .coastal-scene{display:none}#ka-wind-bay-svg.airport .airport-scene{display:inline}
 #live .bay-map .airport-speed{display:none}
 @media(max-width:760px){#live #ka-wind-bay-svg.airport .airport-speed{display:block;font-size:30px;font-weight:700;fill:white;stroke:#183039;stroke-width:6px;paint-order:stroke}}.situation-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.situation-grid h3{margin:0;font-size:14px}.situation-reading{display:flex;flex-wrap:wrap;gap:0 18px;align-items:flex-start}.situation-reading>div:first-child{flex:1 1 125px;min-width:0}.situation-limits{margin:13px 0 10px;padding-left:10px;border-left:2px solid #426477;max-width:160px;font-size:11px;line-height:1.7}.situation-limits span,.situation-limits small,.situation-limits strong{display:block}.situation-limits span,.situation-limits small{color:var(--muted);font-size:10px}.situation-limits .sea-level-watch{color:#f2d577}.situation-limits .sea-level-high{color:#ffb276}.situation-limits .sea-level-severe{color:#f6a2a5}.situation-limits-note{margin:-5px 0 20px}.situation-value{display:block;font-size:30px;line-height:1.3;margin-top:12px;font-variant-numeric:tabular-nums}.power-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.power-grid>div{border:1px solid var(--border);border-radius:9px;padding:12px}.power-grid span{display:block;color:var(--muted);font-size:11px;min-height:36px}.power-grid strong{display:block;font-size:25px;font-variant-numeric:tabular-nums}.power-area-summary{margin-top:14px;padding:12px 14px;border:1px solid var(--border);border-radius:9px}.power-area-summary h4{font-size:12px;margin:0}.power-areas{padding-left:20px;margin:7px 0 0;font-size:12px;line-height:1.8}.warning-count{margin-left:auto;border-radius:10px;background:#f0af55;color:#211700;font-size:11px;padding:1px 7px}.situation-links{margin-bottom:18px}#situation .subtle-button{display:inline-block;max-width:100%;white-space:normal}@media(max-width:1000px){.power-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:1100px){.situation-grid{grid-template-columns:minmax(0,1fr)}}
-</style><link rel="stylesheet" href="./live-glance.css?v=20261203-1"></head>
+</style><link rel="stylesheet" href="./live-glance.css?v=20261203-2"></head>
 <body>
 <div id="app" class="app-shell">
  <aside id="sidebar" class="sidebar" aria-label="Põhimenüü">
@@ -480,34 +480,8 @@ details.info p{font-size:11px;color:var(--muted)}
 
    <section id="live" class="screen active" aria-label="Pärnu ilmajaamade mõõtmised">
      <aside id="live-official-warnings" class="live-official-warnings" role="status" aria-live="polite" translate="no" hidden></aside>
-     <section id="live-glance" aria-labelledby="glance-title" translate="no">
-      <h2 class="live-glance-title" id="glance-title">Pärnu hetkeilm</h2>
-      <div class="live-glance-grid">
-       <article class="live-glance-card">
-        <h3 id="glance-temp-label">Temperatuur</h3>
-        <div class="live-glance-reading"><strong class="live-glance-value"><span id="glance-temp-value">—</span> <small id="glance-temp-unit" hidden>°C</small></strong></div>
-        <p class="live-glance-meta"><span id="glance-temp-source">Värske näit puudub</span><time class="live-glance-source-date" id="glance-temp-time" hidden></time></p>
-       </article>
-       <article class="live-glance-card">
-        <h3 id="glance-wind-label">Keskmine tuul</h3>
-        <div class="live-glance-reading"><strong class="live-glance-value"><span id="glance-wind-value">—</span> <small id="glance-wind-unit" hidden>m/s</small></strong>
-         <svg id="glance-compass" class="live-glance-compass" viewBox="0 0 24 24" aria-hidden="true" focusable="false" hidden><circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" opacity=".6"/><path id="glance-compass-arrow" d="M12 4 16.3 16 12 13.7 7.7 16z" fill="currentColor"/></svg>
-        </div><span class="live-glance-detail" id="glance-direction" hidden></span>
-        <p class="live-glance-meta"><span id="glance-wind-source">Värske näit puudub</span><time class="live-glance-source-date" id="glance-wind-time" hidden></time></p>
-       </article>
-       <article class="live-glance-card live-glance-sea">
-        <div><h3 id="glance-sea-label">Meretase</h3>
-         <div class="live-glance-reading"><strong class="live-glance-value"><span id="glance-sea-value">—</span> <small id="glance-sea-unit" hidden>cm</small></strong></div>
-         <p class="live-glance-meta"><span id="glance-sea-source">Värske näit puudub</span><time class="live-glance-source-date" id="glance-sea-time" hidden></time></p>
-        </div><div class="live-glance-trend">
-         <svg id="glance-sea-arrow" viewBox="0 0 66 20" aria-hidden="true" focusable="false" hidden><path id="glance-sea-line"/></svg>
-         <span class="live-glance-detail" id="glance-sea-change"></span>
-        </div>
-       </article>
-      </div>
-     </section>
     <div class="station-comparison">
-    <article class="panel live-panel">
+    <article class="panel live-panel" id="taltech-station-panel">
      <div class="panel-title"><div><h3>TalTechi sadamajaama mõõtmised</h3><p id="live-time">Jaama mõõtmisaja kontroll on ootel…</p></div></div>
      <div class="live-banner" id="live-banner" role="status">TalTechi mõõteandmete kontroll on ootel.</div>
       <div class="weather-measurements-grid" aria-label="Muud sadamajaama mõõtmised">
@@ -550,13 +524,25 @@ details.info p{font-size:11px;color:var(--muted)}
         </svg>
        </div>
        <div>
-        <div class="bay-bearing"><strong id="bay-bearing">—</strong><span id="bay-cardinal">Suund ootel</span></div>
-        <div class="bay-stats"><div><small>Tuule kiirus</small><strong id="bay-speed">—</strong></div><div><small>Puhangud</small><strong id="bay-gust">—</strong></div></div>
+        <div class="bay-bearing"><svg id="glance-compass" class="live-glance-compass" viewBox="0 0 24 24" aria-hidden="true" focusable="false" hidden><circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" opacity=".6"/><path id="glance-compass-arrow" d="M12 4 16.3 16 12 13.7 7.7 16z" fill="currentColor"/></svg><strong id="bay-bearing">—</strong><span id="bay-cardinal">Suund ootel</span></div>
+        <div class="bay-stats"><div><small>Keskmine tuulekiirus</small><strong id="bay-speed">—</strong></div><div><small>Puhangud</small><strong id="bay-gust">—</strong></div></div>
         <p id="bay-age" class="bay-age">Mõõteaja kontroll ootel</p>
         <details class="bay-help"><summary>Tuulenäidu selgitus</summary><p>TalTechi sadamajaama lehel on tuule keskmistamise periood täpsustamata.</p><p>Punane nool näitab, kuhu tuul puhub. Lahe kaart on lihtsustatud.</p></details>
        </div>
       </div>
      </section>
+     <article class="live-glance-card live-glance-sea" id="sea-risk-card">
+      <div class="live-glance-sea-grid">
+       <div><h3>Meretase · Pärnu</h3><strong class="stat-value" id="marine-value">—</strong>
+        <p class="live-glance-meta">EH2000</p>
+        <p class="observation-stamp live-glance-meta" id="marine-freshness">Mõõtmisaeg kontrollimata</p>
+       </div>
+       <div class="live-glance-trend"><svg id="glance-sea-arrow" viewBox="0 0 66 20" aria-hidden="true" focusable="false" hidden><path id="glance-sea-line"/></svg>
+        <p class="reading-trend" id="marine-trend">Tunnimuutus: kinnitamata</p>
+       </div>
+      </div>
+      <details class="reading-details"><summary>Piirid, allikas ja selgitus</summary><p class="sea-local-levels">Kohalikud tähelepanupiirid: <span class="sea-level-watch">+100 cm kollane</span> · <span class="sea-level-high">+150 cm oranž</span> · <span class="sea-level-severe">+180 cm punane</span>. Need ei ole ametlikud hoiatusastmed.</p><p id="marine-meta">Kontrollin mõõtmisaega ja EH2000 kõrgussüsteemi.</p><p><a href="https://on-line.msi.ttu.ee/meretase/graph.php?jaam=parnu" target="_blank" rel="noopener noreferrer">Ava Pärnu meretaseme mõõtegraafik ↗</a></p></details>
+     </article>
     </article>
     <article class="panel live-panel">
      <div class="panel-title"><div><h3>Keskkonnaagentuuri mõõtmised</h3><label for="ka-station">Mõõtekoht </label><select id="ka-station"><option value="coast">Pärnu rannikujaam</option><option value="airport">Pärnu lennujaam · EEPU</option></select><p id="ka-time">Jaama andmevoo kontroll on ootel…</p></div></div>
@@ -641,13 +627,6 @@ details.info p{font-size:11px;color:var(--muted)}
       <p class="observation-stamp" id="hourly-rain-freshness">Mõõtmisaeg kontrollimata</p>
       <p class="reading-subline" id="hourly-rain-time">Kinnitatud tunnivaatlus ootel.</p>
       <details class="reading-details"><summary>Allikas ja mõõteperiood</summary><p>Keskkonnaagentuuri Pärnu jaam. Täistunni mõõteperiood ja sajukogus peavad olema kinnitatud. Teejaama sajuintensiivsus ei asenda tunni kogust.</p><p><a href="https://www.ilmateenistus.ee/ilm/ilmavaatlused/vaatlusandmed/tunniandmed/" target="_blank" rel="noopener noreferrer">Ava tunnivaatlused ↗</a></p></details>
-     </article>
-     <article class="panel priority-reading" id="sea-risk-card">
-      <div class="priority-heading"><h3>Meretase · Pärnu</h3><span class="reading-source">EH2000</span></div>
-      <strong class="stat-value" id="marine-value">—</strong>
-      <p class="observation-stamp" id="marine-freshness">Mõõtmisaeg kontrollimata</p>
-      <p class="reading-trend" id="marine-trend">Tunnimuutus: kinnitamata</p>
-      <details class="reading-details"><summary>Piirid, allikas ja selgitus</summary><p class="sea-local-levels">Kohalikud tähelepanupiirid: <span class="sea-level-watch">+100 cm kollane</span> · <span class="sea-level-high">+150 cm oranž</span> · <span class="sea-level-severe">+180 cm punane</span>. Need ei ole ametlikud hoiatusastmed.</p><p id="marine-meta">Kontrollin mõõtmisaega ja EH2000 kõrgussüsteemi.</p><p><a href="https://on-line.msi.ttu.ee/meretase/graph.php?jaam=parnu" target="_blank" rel="noopener noreferrer">Ava Pärnu meretaseme mõõtegraafik ↗</a></p></details>
      </article>
     </div>
     <details class="panel compact-details"><summary>Mõõdetud ilma kohalikud tähelepanupiirid</summary><div id="live-risk-summary" role="status">Kohalike piiride kontroll ootel.</div></details>
@@ -840,7 +819,7 @@ details.info p{font-size:11px;color:var(--muted)}
   </main>
  </div>
 </div>
-<script src="./live-glance.js?v=20261203-1"></script>
+<script src="./live-glance.js?v=20261203-2"></script>
 <script src="./i18n.js?v=20261129-concise"></script>
 <script src="./i18n-static.js?v=20261129-concise"></script>
 <script src="./i18n-main.js?v=20261203-warnings"></script>
@@ -951,10 +930,11 @@ function renderBayCompass(prefix,a,hasDirection,isAirStale,hasWind,hasGust,airSt
  const write=(id,value)=>put(prefix+id,value);
  initBayScale(part('wind-bay-scale'));
  const arrow=part('wind-bay-arrow'),svg=part('wind-bay-svg');
+ if(prefix==='')globalThis.LiveGlance?.renderWind(document,!isAirStale&&hasDirection&&hasWind?a:null);
  write('bay-speed',hasWind?wind(a.wind_ms):'—');
  write('bay-gust',hasGust?wind(a.gust_ms):airport&&a?'Teates puudub':'—');
  if(airport)put('ka-compass-speed',hasWind?wind(a.wind_ms):'—');
- write('bay-age',a?'':'Tuulevaatlus puudub');
+ write('bay-age',a?(prefix===''&&(hasWind||hasGust||hasDirection)?airStamp:''):'Tuulevaatlus puudub');
  if(airport)part('bay-svg-help').textContent='Punane nool näitab, kuhu tuul lennujaamas puhub.';
  else if(prefix==='ka-')part('bay-svg-help').textContent='Punane nool näitab, kuhu tuul puhub. Lahe kaart on lihtsustatud.';
  if(!hasDirection){
@@ -1008,7 +988,7 @@ function renderLive(){
     Math.abs(s.change_last_hour_cm)<=1100&&trendGap!==null&&trendGap>=50&&trendGap<=70;
  put('marine-trend',isSeaStale?'Tunnimuutus: vananenud mõõtmise põhjal ei kuvata':confirmedTrend?(s.change_last_hour_cm>0?'↑ ':s.change_last_hour_cm<0?'↓ ':'→ ')+(s.change_last_hour_cm>0?'+':'')+fmt(s.change_last_hour_cm,1)+' cm / '+Math.round(trendGap)+' min':'Tunnimuutus: võrreldavad mõõtmised puuduvad');
  put('marine-meta',hasSea?(isSeaStale?'Viimane kontrollitud mõõtmine '+local(s.observed_at_utc)+'. Kõrgussüsteem '+s.vertical_datum+'. See on varasem näit, mitte hetketase, ja seda ei kasutata ohu tähelepanupiiride kontrolliks.':'Mõõtmine '+local(s.observed_at_utc)+'. Kõrgussüsteem '+s.vertical_datum+'.'+(confirmedTrend?' Tunnimuutus võrreldud sama jaama mõõtmisega '+local(s.comparison_time_utc)+'.':' Tunnimuutust ei ole kinnitatud.')):'Meretaseme värske mõõtmine puudub või on aegunud.');
- globalThis.LiveGlance?.render(document,freshAir,freshSea,confirmedTrend,globalThis.WeatherI18n?.language);
+ globalThis.LiveGlance?.renderSea(document,confirmedTrend?s.change_last_hour_cm:null);
  const level=hasSea&&!isSeaStale?s.level_cm:null;
  const marineCard=$('sea-risk-card');
  marineCard.classList.remove('risk-watch','risk-high','risk-severe');

@@ -1,26 +1,28 @@
-/* Mobile quick readings only; the detailed station view stays unchanged. */
-#live-glance{display:none}
-@media(max-width:760px){
- #live-glance{display:block;margin:0 0 16px}
- .live-glance-title{margin:0 0 8px;font-size:.92rem;color:#deeff5;letter-spacing:.015em}
- .live-glance-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
- .live-glance-card{min-width:0;border:1px solid #33586a;border-radius:13px;padding:10px 11px;background:linear-gradient(145deg,#153a4a,#102a3a 75%);color:#eaf7fa;position:relative}
- .live-glance-card h3{margin:0;font-size:.77rem;font-weight:650;line-height:1.26;color:#c9e6ed;overflow-wrap:anywhere}
- .live-glance-value{font-size:clamp(1.43rem,6.6vw,1.95rem);font-weight:770;letter-spacing:-.04em;font-variant-numeric:tabular-nums;line-height:1.13}
- .live-glance-value small{font-size:.46em;letter-spacing:normal;color:#c4e0ea}
- .live-glance-reading{margin:6px 0 3px;display:flex;align-items:center;gap:6px;min-height:32px}
- .live-glance-meta,.live-glance-detail{display:block;margin:0;font-size:.72rem;line-height:1.32;color:#bcd8e4;overflow-wrap:anywhere}
- .live-glance-meta time{display:inline-block;font-variant-numeric:tabular-nums}
- .live-glance-detail{margin:3px 0 4px;color:#dcf2f6}
- .live-glance-sea{grid-column:1 / -1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:10px;align-items:center}
- .live-glance-trend{min-width:0;display:grid;gap:3px;justify-items:end;text-align:right}
- .live-glance-trend svg{width:62px;height:20px;fill:none;stroke:#9bdae2;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
- .live-glance-trend svg[hidden],.live-glance-compass[hidden],.live-glance-detail[hidden],.live-glance-source-date[hidden]{display:none}
- .live-glance-compass{width:24px;height:24px;flex:none;color:#bcebf0}
- .live-glance-compass path{transform-origin:12px 12px}
- .live-glance-source-date{display:block}
+/* Compact figures inside the existing TalTech station panel. */
+#live #sea-risk-card{
+ min-width:0;margin-top:12px;border:1px solid #33586a;border-radius:13px;
+ padding:12px 14px;background:linear-gradient(145deg,#153a4a,#102a3a 75%);color:#eaf7fa
 }
+#live #sea-risk-card.risk-watch{border-color:#b18c34;background:linear-gradient(155deg,#493b17,#252512)}
+#live #sea-risk-card.risk-high{border-color:#cb7946;background:linear-gradient(155deg,#563019,#2d221b)}
+#live #sea-risk-card.risk-severe{border-color:#c45066;background:linear-gradient(155deg,#55232e,#301b27)}
+#live #sea-risk-card h3{margin:0;font-size:.86rem;color:#c9e6ed}
+#live #sea-risk-card .stat-value{
+ display:block;margin:4px 0;font-size:clamp(1.43rem,6.6vw,1.95rem);
+ font-weight:770;letter-spacing:-.04em;font-variant-numeric:tabular-nums;line-height:1.13
+}
+.live-glance-sea-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:10px;align-items:center}
+#live .live-glance-meta,#live .live-glance-trend .reading-trend{
+ margin:2px 0;font-size:.74rem;line-height:1.36;overflow-wrap:anywhere
+}
+#live .live-glance-meta{color:#bcd8e4}
+.live-glance-trend{min-width:0;display:grid;gap:3px;justify-items:end;text-align:right}
+.live-glance-trend svg{width:62px;height:20px;fill:none;stroke:#9bdae2;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.live-glance-trend svg[hidden],.live-glance-compass[hidden]{display:none}
+.live-glance-compass{width:24px;height:24px;flex:none;color:#bcebf0;align-self:center}
+.live-glance-compass path{transform-origin:12px 12px}
+#live .live-priority-grid>.priority-reading:only-child{grid-column:1/-1}
 @media(max-width:360px){
- .live-glance-card{padding:9px 8px}
+ #live #sea-risk-card{padding:10px 9px}
  .live-glance-compass{width:20px;height:20px}
 }

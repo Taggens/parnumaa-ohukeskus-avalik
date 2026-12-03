@@ -50,24 +50,37 @@ for(const clock of ['2026-11-28T12:00:00Z','2026-11-28T12:30:00Z','2026-11-28T12
  assert.equal(ctx.okfHourDays([],'et-EE').length,0);
  assertions+=12;
 }
-// Quick mobile tiles use the same validated inputs as the detailed Live view.
+// TalTech has one reading per metric, with direction and change graphics integrated.
 {
- const {readings}=createRequire(import.meta.url)('../docs/live-glance.js');
- const air={observed_at_utc:'2026-12-03T19:55:00Z',temperature_c:0,wind_ms:4.5,wind_direction_deg:315};
- const sea={observed_at_utc:'2026-12-03T19:50:00Z',comparison_time_utc:'2026-12-03T19:00:00Z',
-  vertical_datum:'EH2000',level_cm:5,trend_verified:true,change_last_hour_cm:-6};
- const sample=readings(air,sea,true);
- assert.equal(sample.temperature,0);assert.equal(sample.wind,4.5);
- assert.equal(sample.direction,'loodest');assert.equal(sample.heading,135);
- assert.equal(sample.change,-6);assert.equal(sample.minutes,50);
- assert.equal(readings({...air,wind_ms:0},sea,true).direction,null);
- assert.equal(readings({...air,wind_direction_deg:null},sea,true).heading,null);
- assert.equal(readings(air,{...sea,trend_verified:false},true).change,null);
- assert.equal(readings(air,sea,false).change,null);
- assert.equal(readings(air,{...sea,vertical_datum:'unknown'},true).level,null);
- assert.equal(readings(null,null,false).temperature,null);
- assert.match(html,/id="live-official-warnings"[^>]*><\/aside>\s*<section id="live-glance"/);
- assertions+=13;
+ const {windHeading,seaPath,renderWind,renderSea}=createRequire(import.meta.url)('../docs/live-glance.js');
+ const air={wind_ms:4.5,wind_direction_deg:315};
+ assert.equal(windHeading(air),135);
+ assert.equal(windHeading({...air,wind_ms:0}),null);
+ assert.equal(windHeading({...air,wind_direction_deg:null}),null);
+ assert.equal(windHeading(null),null);
+ assert.equal(windHeading({...air,wind_direction_deg:360}),180);
+ assert.equal(seaPath(null),null);
+ assert.equal(seaPath(-6),'M2 3 L64 17');
+ assert.equal(seaPath(0),'M2 10 L64 10');
+ assert.equal(seaPath(6),'M2 17 L64 3');
+ const nodes=new Map();
+ const doc={getElementById(id){
+  if(!nodes.has(id))nodes.set(id,{style:{},toggleAttribute(k,v){this[k]=v},setAttribute(k,v){this[k]=v}});
+  return nodes.get(id);
+ }};
+ renderWind(doc,air);renderSea(doc,-6);
+ assert.equal(nodes.get('glance-compass-arrow').style.transform,'rotate(135deg)');
+ assert.equal(nodes.get('glance-sea-line').d,'M2 3 L64 17');
+ renderWind(doc,null);renderSea(doc,null);
+ assert.equal(nodes.get('glance-compass').hidden,true);
+ assert.equal(nodes.get('glance-sea-arrow').hidden,true);
+ assert.match(html,/id="live-official-warnings"[^>]*><\/aside>\s*<div class="station-comparison">/);
+ assert.match(html,/id="taltech-station-panel"[\s\S]*id="live-temperature"[\s\S]*id="glance-compass"[\s\S]*id="bay-speed"[\s\S]*id="sea-risk-card"[\s\S]*id="marine-value"[\s\S]*<\/article>\s*<article[^>]*>\s*<div class="panel-title"><div><h3>Keskkonnaagentuuri/);
+ for(const id of ['live-temperature','bay-speed','marine-value','sea-risk-card']){
+  assert.equal(html.split('id="'+id+'"').length,2);
+ }
+ assert.doesNotMatch(html,/id="live-glance"|id="glance-temp-value"|id="glance-wind-value"|id="glance-sea-value"/);
+ assertions+=20;
 }
 // Run the real radar refresh function with a fetch that cannot complete until
 // its AbortSignal is triggered, then prove the next request can succeed.
