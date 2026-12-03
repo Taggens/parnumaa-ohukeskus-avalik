@@ -82,6 +82,33 @@ for(const clock of ['2026-11-28T12:00:00Z','2026-11-28T12:30:00Z','2026-11-28T12
  assert.doesNotMatch(html,/id="live-glance"|id="glance-temp-value"|id="glance-wind-value"|id="glance-sea-value"/);
  assertions+=20;
 }
+// Trends are station-specific, use real timestamps, and never use wind chill or kastepunkt.
+{
+ const {metricChange,freshnessLabel}=createRequire(import.meta.url)('../docs/live-glance.js');
+ const air={temperature:4.2,pressure:1022,humidity:86,time:'2026-12-03T20:30:00Z'};
+ const now=Date.parse('2026-12-03T20:45:00Z');
+ const sample={time:'2026-12-03T19:30:00Z',temperature:3.9,pressure:1023,humidity:81};
+ const history={schema:'parnu-observation-history-v1',stations:{
+  taltech:[{...sample,time:'2026-12-03T19:15:00Z'},sample,{...sample,time:'2026-12-03T20:00:00Z'}],
+  coast:[{...sample,humidity:88}],airport:[sample]
+ }};
+ assert.deepEqual(metricChange('taltech','temperature',air,history,now),{minutes:60,change:.3});
+ assert.equal(metricChange('taltech','temperature',air,history,now+900001),null);
+ assert.equal(metricChange('unknown','temperature',air,history,now),null);
+ assert.deepEqual(metricChange('coast','humidity',air,history,now),{minutes:60,change:-2});
+ assert.deepEqual(metricChange('airport','pressure',air,history,now),{minutes:60,change:-1});
+ assert.equal(metricChange('airport','humidity',air,history,now),null);
+ assert.equal(metricChange('taltech','humidity',{...air,humidity:101},history,now),null);
+ assert.equal(metricChange('coast','pressure',air,{...history,stations:{taltech:[sample]}},now),null);
+ assert.equal(freshnessLabel('fresh',10),'');
+ assert.equal(freshnessLabel('earlier',42.9),'Varasem näit, mitte hetkenäit · viimati mõõdetud 42 min tagasi');
+ assert.equal(freshnessLabel('missing',null),'Värske näit puudub');
+ assert.match(freshnessLabel('missing',64,'en'),/1 h 4 min ago/);
+ for(const prefix of ['live','ka'])for(const metric of ['temperature','pressure','humidity'])
+  assert.match(html,new RegExp('id="'+prefix+'-'+metric+'-trend"'));
+ assert.doesNotMatch(html,/id="(?:live|ka)-windchill-trend"/);
+ assertions+=19;
+}
 // Run the real radar refresh function with a fetch that cannot complete until
 // its AbortSignal is triggered, then prove the next request can succeed.
 let time=100000,attempts=0,timerId=0;

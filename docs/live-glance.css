@@ -26,3 +26,15 @@
  #live #sea-risk-card{padding:10px 9px}
  .live-glance-compass{width:20px;height:20px}
 }
+
+#live .live-metric-row{display:flex;align-items:center;justify-content:space-between;gap:4px;flex-wrap:wrap}
+#live .live-metric-row>.live-metric-trend{margin-inline-start:auto}
+#live .live-metric-trend{font-size:.68rem;color:#c5e9ef;white-space:nowrap;line-height:1.2}
+#live .live-metric-trend[hidden],#live .live-reading-status[hidden],#live #live-banner[hidden]{display:none}
+#live .live-metric-trend svg{width:48px;height:15px}
+#live .live-reading-status,#live #live-banner:not([hidden]){
+ margin:0 0 8px;padding:7px 9px;border:1px solid #8c6835;border-radius:8px;
+ background:#3a3020;color:#ffe0a6;font-size:.76rem;line-height:1.35;font-weight:650
+}
+#live [data-observation-state="earlier"] :is(.weather-measurements-grid .live-tile strong,.bay-stats strong){color:#b5cbd6}
+#live [data-observation-state="earlier"] .bay-age{color:#f0c882}

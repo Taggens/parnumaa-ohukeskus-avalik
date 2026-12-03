@@ -5,6 +5,8 @@ on:
     paths:
       - '.github/workflows/marine-monitor.yml'
       - 'scripts/update_marine.py'
+      - 'scripts/update_observation_history.py'
+      - 'scripts/test_observation_history.py'
       - 'scripts/test_marine_public.py'
       - 'docs/index.html'
       - 'docs/data/state.json'
@@ -34,13 +36,18 @@ jobs:
         run: python scripts/test_marine_public.py
       - name: Read official coastal XML without false measurement timestamps
         run: python scripts/update_marine.py --output docs/data/marine.json
+      - name: Gather past station observations from the public snapshots
+        continue-on-error: true
+        run: |
+          python3 -m unittest discover -s scripts -p test_observation_history.py &&
+          python3 scripts/update_observation_history.py
       - name: Commit public monitoring data
         shell: bash
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- docs/data/marine.json
+          git add -- docs/data/marine.json docs/data/observation-history.json
           if git diff --cached --quiet; then
             echo "No change in marine data"
             exit 0

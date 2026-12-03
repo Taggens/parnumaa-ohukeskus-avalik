@@ -447,7 +447,7 @@ details.info p{font-size:11px;color:var(--muted)}
 </style><style>#ka-station{max-width:100%;padding:.4em .7em;border:1px solid #486979;border-radius:7px;background:#112c40;color:#eefaff}#ka-wind-bay-svg .airport-scene,#ka-wind-bay-svg.airport .coastal-scene{display:none}#ka-wind-bay-svg.airport .airport-scene{display:inline}
 #live .bay-map .airport-speed{display:none}
 @media(max-width:760px){#live #ka-wind-bay-svg.airport .airport-speed{display:block;font-size:30px;font-weight:700;fill:white;stroke:#183039;stroke-width:6px;paint-order:stroke}}.situation-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.situation-grid h3{margin:0;font-size:14px}.situation-reading{display:flex;flex-wrap:wrap;gap:0 18px;align-items:flex-start}.situation-reading>div:first-child{flex:1 1 125px;min-width:0}.situation-limits{margin:13px 0 10px;padding-left:10px;border-left:2px solid #426477;max-width:160px;font-size:11px;line-height:1.7}.situation-limits span,.situation-limits small,.situation-limits strong{display:block}.situation-limits span,.situation-limits small{color:var(--muted);font-size:10px}.situation-limits .sea-level-watch{color:#f2d577}.situation-limits .sea-level-high{color:#ffb276}.situation-limits .sea-level-severe{color:#f6a2a5}.situation-limits-note{margin:-5px 0 20px}.situation-value{display:block;font-size:30px;line-height:1.3;margin-top:12px;font-variant-numeric:tabular-nums}.power-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.power-grid>div{border:1px solid var(--border);border-radius:9px;padding:12px}.power-grid span{display:block;color:var(--muted);font-size:11px;min-height:36px}.power-grid strong{display:block;font-size:25px;font-variant-numeric:tabular-nums}.power-area-summary{margin-top:14px;padding:12px 14px;border:1px solid var(--border);border-radius:9px}.power-area-summary h4{font-size:12px;margin:0}.power-areas{padding-left:20px;margin:7px 0 0;font-size:12px;line-height:1.8}.warning-count{margin-left:auto;border-radius:10px;background:#f0af55;color:#211700;font-size:11px;padding:1px 7px}.situation-links{margin-bottom:18px}#situation .subtle-button{display:inline-block;max-width:100%;white-space:normal}@media(max-width:1000px){.power-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:1100px){.situation-grid{grid-template-columns:minmax(0,1fr)}}
-</style><link rel="stylesheet" href="./live-glance.css?v=20261203-2"></head>
+</style><link rel="stylesheet" href="./live-glance.css?v=20261203-3"></head>
 <body>
 <div id="app" class="app-shell">
  <aside id="sidebar" class="sidebar" aria-label="Põhimenüü">
@@ -483,13 +483,16 @@ details.info p{font-size:11px;color:var(--muted)}
     <div class="station-comparison">
     <article class="panel live-panel" id="taltech-station-panel">
      <div class="panel-title"><div><h3>TalTechi sadamajaama mõõtmised</h3><p id="live-time">Jaama mõõtmisaja kontroll on ootel…</p></div></div>
-     <div class="live-banner" id="live-banner" role="status">TalTechi mõõteandmete kontroll on ootel.</div>
+     <div class="live-banner" id="live-banner" role="status" translate="no">TalTechi mõõteandmete kontroll on ootel.</div>
       <div class="weather-measurements-grid" aria-label="Muud sadamajaama mõõtmised">
-      <div class="live-tile" id="live-temperature-tile"><div class="live-label">Õhutemperatuur</div><strong id="live-temperature">—</strong><small id="live-temperature-age" class="observation-stamp">Mõõtmine ootel</small><small id="live-temperature-note">Temperatuuriolek ootel</small>
+      <div class="live-tile" id="live-temperature-tile"><div class="live-label">Õhutemperatuur</div><div class="live-metric-row"><strong id="live-temperature">—</strong>
+       <span id="live-temperature-trend" class="live-glance-trend live-metric-trend" role="img" translate="no" hidden><svg viewBox="0 0 66 20" aria-hidden="true" focusable="false"><path id="live-temperature-trend-line"/></svg><span id="live-temperature-trend-text"></span></span></div><small id="live-temperature-age" class="observation-stamp">Mõõtmine ootel</small><small id="live-temperature-note">Temperatuuriolek ootel</small>
        <div class="live-secondary" id="live-windchill-tile"><div class="live-label">❄ Tuulekülm (arvutatud)</div><strong id="live-windchill">—</strong><small id="live-windchill-age" class="observation-stamp">Mõõtmine ootel</small><details class="reading-details"><summary>Arvutuse selgitus</summary><p id="live-windchill-note">Arvutatud õhutemperatuurist ja keskmisest tuulest. Ei ole eraldi mõõdetud.</p></details></div>
       </div>
-      <div class="live-tile weather-pressure-tile"><div class="live-label">Õhurõhk</div><strong id="live-pressure">—</strong><small id="live-pressure-age" class="observation-stamp">Mõõtmine ootel</small></div>
-      <div class="live-tile weather-humidity-tile"><div class="live-label">Õhuniiskus</div><strong id="live-humidity">—</strong><small id="live-humidity-age" class="observation-stamp">Mõõtmine ootel</small></div>
+      <div class="live-tile weather-pressure-tile"><div class="live-label">Õhurõhk</div><div class="live-metric-row"><strong id="live-pressure">—</strong>
+       <span id="live-pressure-trend" class="live-glance-trend live-metric-trend" role="img" translate="no" hidden><svg viewBox="0 0 66 20" aria-hidden="true" focusable="false"><path id="live-pressure-trend-line"/></svg><span id="live-pressure-trend-text"></span></span></div><small id="live-pressure-age" class="observation-stamp">Mõõtmine ootel</small></div>
+      <div class="live-tile weather-humidity-tile"><div class="live-label">Õhuniiskus</div><div class="live-metric-row"><strong id="live-humidity">—</strong>
+       <span id="live-humidity-trend" class="live-glance-trend live-metric-trend" role="img" translate="no" hidden><svg viewBox="0 0 66 20" aria-hidden="true" focusable="false"><path id="live-humidity-trend-line"/></svg><span id="live-humidity-trend-text"></span></span></div><small id="live-humidity-age" class="observation-stamp">Mõõtmine ootel</small></div>
       </div>
      <section class="bay-compass" aria-labelledby="bay-compass-title">
       <header><h4 id="bay-compass-title">🌬️ Tuul Pärnu lahel · TalTechi sadamajaam</h4></header>
@@ -532,6 +535,7 @@ details.info p{font-size:11px;color:var(--muted)}
       </div>
      </section>
      <article class="live-glance-card live-glance-sea" id="sea-risk-card">
+      <p class="live-reading-status" id="live-sea-status" role="status" translate="no" hidden></p>
       <div class="live-glance-sea-grid">
        <div><h3>Meretase · Pärnu</h3><strong class="stat-value" id="marine-value">—</strong>
         <p class="live-glance-meta">EH2000</p>
@@ -548,11 +552,14 @@ details.info p{font-size:11px;color:var(--muted)}
      <div class="panel-title"><div><h3>Keskkonnaagentuuri mõõtmised</h3><label for="ka-station">Mõõtekoht </label><select id="ka-station"><option value="coast">Pärnu rannikujaam</option><option value="airport">Pärnu lennujaam · EEPU</option></select><p id="ka-time">Jaama andmevoo kontroll on ootel…</p></div></div>
      <div class="live-banner" id="ka-banner" role="status">Keskkonnaagentuuri mõõteandmete kontroll on ootel.</div>
       <div class="weather-measurements-grid" aria-label="Pärnu jaama mõõtmised">
-      <div class="live-tile" id="ka-temperature-tile"><div class="live-label">Õhutemperatuur</div><strong id="ka-temperature">—</strong><small id="ka-temperature-age" class="observation-stamp">Mõõtmine ootel</small><small id="ka-temperature-note">Temperatuuriolek ootel</small>
+      <div class="live-tile" id="ka-temperature-tile"><div class="live-label">Õhutemperatuur</div><div class="live-metric-row"><strong id="ka-temperature">—</strong>
+       <span id="ka-temperature-trend" class="live-glance-trend live-metric-trend" role="img" translate="no" hidden><svg viewBox="0 0 66 20" aria-hidden="true" focusable="false"><path id="ka-temperature-trend-line"/></svg><span id="ka-temperature-trend-text"></span></span></div><small id="ka-temperature-age" class="observation-stamp">Mõõtmine ootel</small><small id="ka-temperature-note">Temperatuuriolek ootel</small>
        <div class="live-secondary" id="ka-windchill-tile"><div class="live-label">❄ Tuulekülm (arvutatud)</div><strong id="ka-windchill">—</strong><small id="ka-windchill-age" class="observation-stamp">Mõõtmine ootel</small><details class="reading-details"><summary>Arvutuse selgitus</summary><p id="ka-windchill-note">Arvutatud õhutemperatuurist ja keskmisest tuulest. Ei ole eraldi mõõdetud.</p></details></div>
       </div>
-      <div class="live-tile weather-pressure-tile"><div class="live-label"><span id="ka-pressure-label">Õhurõhk</span></div><strong id="ka-pressure">—</strong><small id="ka-pressure-age" class="observation-stamp">Mõõtmine ootel</small></div>
-      <div class="live-tile weather-humidity-tile"><div class="live-label"><span id="ka-moisture-label">Õhuniiskus</span></div><strong id="ka-humidity">—</strong><small id="ka-humidity-age" class="observation-stamp">Mõõtmine ootel</small></div>
+      <div class="live-tile weather-pressure-tile"><div class="live-label"><span id="ka-pressure-label">Õhurõhk</span></div><div class="live-metric-row"><strong id="ka-pressure">—</strong>
+       <span id="ka-pressure-trend" class="live-glance-trend live-metric-trend" role="img" translate="no" hidden><svg viewBox="0 0 66 20" aria-hidden="true" focusable="false"><path id="ka-pressure-trend-line"/></svg><span id="ka-pressure-trend-text"></span></span></div><small id="ka-pressure-age" class="observation-stamp">Mõõtmine ootel</small></div>
+      <div class="live-tile weather-humidity-tile"><div class="live-label"><span id="ka-moisture-label">Õhuniiskus</span></div><div class="live-metric-row"><strong id="ka-humidity">—</strong>
+       <span id="ka-humidity-trend" class="live-glance-trend live-metric-trend" role="img" translate="no" hidden><svg viewBox="0 0 66 20" aria-hidden="true" focusable="false"><path id="ka-humidity-trend-line"/></svg><span id="ka-humidity-trend-text"></span></span></div><small id="ka-humidity-age" class="observation-stamp">Mõõtmine ootel</small></div>
       </div>
      <section class="bay-compass" aria-labelledby="ka-bay-compass-title">
       <header><h4 id="ka-bay-compass-title">🌬️ Tuul Pärnu lahel · Keskkonnaagentuuri Pärnu jaam</h4></header>
@@ -819,7 +826,7 @@ details.info p{font-size:11px;color:var(--muted)}
   </main>
  </div>
 </div>
-<script src="./live-glance.js?v=20261203-2"></script>
+<script src="./live-glance.js?v=20261203-3"></script>
 <script src="./i18n.js?v=20261129-concise"></script>
 <script src="./i18n-static.js?v=20261129-concise"></script>
 <script src="./i18n-main.js?v=20261203-warnings"></script>
@@ -842,7 +849,7 @@ const fresh=(v,minutes)=>{const t=timestamp(v),diff=t===null?Infinity:Date.now()
 const local=v=>{const t=timestamp(v);return t===null?'—':new Intl.DateTimeFormat((globalThis.WeatherI18n?.locale||'et-EE'),{timeZone:'Europe/Tallinn',hour12:false,day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}).format(new Date(t))};
 const temp=v=>numeric(v)?fmt(v)+' °C':'—';
 const wind=v=>numeric(v)?fmt(v)+' m/s':'—';
-let state=null,loading=false;
+let state=null,loading=false,observationHistory=null;
 function active(){return !!(state&&state.schema===1&&state.weather&&state.roads&&fresh(state.published_at_utc,30))}
 function weather(){return active()?state.weather:{}}
 function roads(){const r=active()?state.roads:null;return r&&r.available===true&&fresh(r.checked_at_utc,40)&&Array.isArray(r.stations)?r:null}
@@ -948,6 +955,20 @@ function renderBayCompass(prefix,a,hasDirection,isAirStale,hasWind,hasGust,airSt
  arrow.style.display='';arrow.setAttribute('transform','translate(260 260) rotate('+heading+')');
  svg.setAttribute('aria-label','Tuulekompass: tuul '+point[1]+' '+fmt(degrees,0)+' kraadi, nool näitab liikumissuunda '+fmt(heading,0)+' kraadi.');
 }
+function renderStationTrends(prefix,station,site,time,temperature){
+ const current=site?{time,temperature,pressure:site.pressure_hpa,humidity:site.humidity_pct}:null;
+ globalThis.LiveGlance?.renderMetrics(document,prefix,station,current,observationHistory,globalThis.WeatherI18n?.language);
+}
+function renderTalTechTrends(site=air()){
+ const verified=site?.station==='Pärnu sadam'?site:null;
+ renderStationTrends('live','taltech',verified,verified?.observed_at_utc,verified?.temperature_c);
+}
+function applyLiveStatus(id,status,stamp){
+ const ms=timestamp(stamp),now=Date.now(),language=globalThis.WeatherI18n?.language;
+ const el=$(id),label=globalThis.LiveGlance?.freshnessLabel(status,ms===null||ms>now?null:(now-ms)/60000,language);
+ el.hidden=status==='fresh';
+ if(label!==undefined&&el.textContent!==label)el.textContent=label;
+}
 function renderLive(){
  // Keep current-risk checks on fresh observations. Up to 60-minute-old verified
  // readings may be shown as historical, never as current conditions or alerts.
@@ -964,10 +985,14 @@ function renderLive(){
  const hasHumidity=!!(a&&numeric(a.humidity_pct)&&a.humidity_pct>=0&&a.humidity_pct<=100);
  const hasDirection=!!(a&&numeric(a.wind_direction_deg)&&a.wind_direction_deg>=0&&a.wind_direction_deg<=360);
  const hasSea=!!(s&&numeric(s.level_cm));
- const airStamp=a?(isAirStale?'⚠ Varasem mõõtmine ':'Mõõdetud ')+local(a.observed_at_utc)+' (Eesti aeg)'+(isAirStale?' · '+sourceAgeLabel(a.observed_at_utc)+' · MITTE HETKEILM':''):'Värske jaamamõõtmine puudub';
+ const airStamp=a?(isAirStale?'Varasem mõõtmine ':'Mõõdetud ')+local(a.observed_at_utc)+' (Eesti aeg)':'Värske jaamamõõtmine puudub';
  const label=(id,available)=>put(id,available?'':'Värske mõõtmine puudub');
  const lastAir=state?.weather?.live?.observed_at_utc;
- put('live-time',a?(isAirStale?'Varasem mõõtmine ':'Mõõdetud ')+local(a.observed_at_utc)+' (Eesti aeg) · '+sourceAgeLabel(a.observed_at_utc):fresh(lastAir,1440)?'Viimane teadaolev mõõtmine '+local(lastAir)+' · '+sourceAgeLabel(lastAir):'Mõõtmisaeg puudub');
+ const taltechStatus=freshAir?'fresh':isAirStale?'earlier':'missing';
+ $('taltech-station-panel').dataset.observationState=taltechStatus;
+ applyLiveStatus('live-banner',taltechStatus,lastAir);
+ put('live-time',a?airStamp:fresh(lastAir,1440)?'Viimane teadaolev mõõtmine '+local(lastAir)+' (Eesti aeg)':'Mõõtmisaeg puudub');
+ renderTalTechTrends(freshAir);
  put('live-temperature',hasTemp?temp(a.temperature_c):'—');label('live-temperature-age',hasTemp);
  setTemperatureClass('live-temperature-tile',hasTemp?a.temperature_c:null);
  put('live-temperature-note',!hasTemp?'⚠ Mõõtmine aegunud või kinnitamata':isAirStale?'⚠ Varasem mõõtmine, mitte hetkeilm':a.temperature_c<=-20?'❄ −20 °C või külmem':a.temperature_c<=-10?'❄ −10 °C või külmem':a.temperature_c<0?'❄ Miinuskraadid':'TalTechi mõõdetud õhutemperatuur');
@@ -978,9 +1003,12 @@ function renderLive(){
  put('live-windchill-age',chill!==null?'':hasTemp&&hasWind?'Arvutus pole antud oludes rakendatav': 'Mõõtmised puuduvad või aegunud');
  put('live-windchill-note',!hasTemp||!hasWind?'Mõõtmisaeg aegunud või kinnitamata':isAirStale?'⚠ Arvutatud varasema mõõtmise põhjal, mitte hetkeilm':chill===null?'Arvutus vajab temperatuuri kuni +10 °C ja keskmist tuult vähemalt 1,4 m/s':'Arvutus: mõõdetud temperatuur + keskmine tuul; mitte eraldi mõõtmine.');
  setTemperatureClass('live-windchill-tile',chill);
- renderBayCompass('',a,hasDirection,isAirStale,hasWind,hasGust,airStamp);
+ renderBayCompass('',a,hasDirection&&!isAirStale,isAirStale,hasWind,hasGust,airStamp);
  put('marine-value',hasSea?(s.level_cm>=0?'+':'')+fmt(s.level_cm,0)+' cm':'—');
- put('marine-freshness',hasSea?(isSeaStale?'⚠ Varasem mõõtmine '+local(s.observed_at_utc)+' (Eesti aeg) · '+sourceAgeLabel(s.observed_at_utc)+' · MITTE HETKETASE':'Mõõdetud '+local(s.observed_at_utc)+' (Eesti aeg)'):state?.weather?.sea?.vertical_datum==='EH2000' && numeric(state.weather.sea.level_cm) && timestamp(state.weather.sea.observed_at_utc)!==null && timestamp(state.weather.sea.observed_at_utc)<=Date.now()?'Viimane kinnitatud meretase '+fmt(state.weather.sea.level_cm,0)+' cm · '+local(state.weather.sea.observed_at_utc)+' (Eesti aeg). Uuem mõõtmine puudub.':'Kinnitatud EH2000 mõõtmine puudub');
+ const lastSea=state?.weather?.sea;
+ const knownSea=lastSea?.vertical_datum==='EH2000'&&numeric(lastSea.level_cm)?lastSea.observed_at_utc:null;
+ applyLiveStatus('live-sea-status',hasSea?(isSeaStale?'earlier':'fresh'):'missing',knownSea);
+ put('marine-freshness',hasSea?(isSeaStale?'Varasem mõõtmine ':'Mõõdetud ')+local(s.observed_at_utc)+' (Eesti aeg)':timestamp(knownSea)!==null&&timestamp(knownSea)<=Date.now()?'Viimane teadaolev mõõtmine '+local(knownSea)+' (Eesti aeg)':'Mõõtmisaeg puudub');
  const comparisonTime=hasSea?timestamp(s.comparison_time_utc):null;
  const measuredTime=hasSea?timestamp(s.observed_at_utc):null;
  const trendGap=comparisonTime!==null&&measuredTime!==null?(measuredTime-comparisonTime)/60000:null;
@@ -1007,10 +1035,7 @@ function renderLive(){
  put('hourly-rain-value',rain?fmt(rain.value_mm,1)+' mm':'—');
  put('hourly-rain-freshness',rain?(rain.retained_previous===true?'⚠ Varasem kinnitatud mõõtmine ':'Mõõdetud ')+local(rain.observed_at_utc)+' (Eesti aeg)':'Kinnitatud täistunni mõõtmine puudub');
  put('hourly-rain-time',rain?'Mõõteperiood: '+local(rain.period_start_utc)+' – '+local(rain.observed_at_utc)+' (Eesti aeg).'+(rain.retained_previous===true?' Uue täistunni mõõtmine on ootel; see ei ole hetkesadu.':''):'Tunnisadu ei ole avalikus andmevoos praegu kinnitatud.');
- const banner=$('live-banner');
- banner.classList.toggle('stale',!freshAir);
- banner.hidden=!!freshAir;
- banner.textContent=isAirStale?'Näidud pärinevad varasemast vaatlusest.':!active()?'Avalik andmefail puudub või on aegunud.':'Sadamajaama värske vaatlus puudub.';
+
  const missing=[];
  if(isAirStale)missing.push('värsked sadamajaama mõõtmised');
  else {
@@ -1522,6 +1547,7 @@ function renderLocalStations(){
  put('ka-bay-compass-title',airport?'Tuul Pärnu lennujaamas · EEPU':'Tuul Pärnu lahel · Pärnu rannikujaam');
  $('ka-wind-bay-svg').classList.toggle('airport',airport);
  const siteTime=airport?report?.observed_at_utc:obs?.feed_timestamp_utc;
+ renderStationTrends('ka',airport?'airport':'coast',site,siteTime,site?.air_temperature_c);
  put('ka-time',site?stamp+' · '+sourceAgeLabel(siteTime):fresh(siteTime,1440)?(airport?'Viimase METAR-vaatluse aeg ':'Viimase XML-voo aeg ')+local(siteTime)+' · '+sourceAgeLabel(siteTime):stamp);
  put('ka-banner',airport?(site?'Lennujaama METAR-vaatlus · NOAA Aviation Weather Center':'Viimase tunni EEPU vaatlus puudub.'):site?'Üksikjaama mõõtmise täpne aeg on kinnitamata.':'Jaama värsked andmed puuduvad.');
  $('ka-banner').classList.toggle('stale',!site);
@@ -1745,9 +1771,20 @@ $('okf-model').addEventListener('change',renderForecast);
 $('okf-hours').addEventListener('change',renderForecast);
 $('station-filter').addEventListener('input',renderRoads);
 function tickClock(){put('clock',new Intl.DateTimeFormat((globalThis.WeatherI18n?.locale||'et-EE'),{timeZone:'Europe/Tallinn',hour12:false,hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'}).format(new Date()))}
+async function loadObservationHistory(signal){
+ try{
+  const response=await fetch('./data/observation-history.json?v='+Date.now(),{cache:'no-store',credentials:'omit',signal});
+  if(!response.ok)throw Error('observation history HTTP');
+  const data=await response.json();
+  observationHistory=data?.schema==='parnu-observation-history-v1'?data:null;
+  renderTalTechTrends();renderLocalStations();
+ }catch(e){/* Existing comparisons are still validated against the current observation. */}
+}
 async function load(){
  if(loading)return;loading=true;$('refresh').disabled=true;
  const ctrl=new AbortController(),timeout=setTimeout(()=>ctrl.abort(),12000);
+ const historyCtrl=new AbortController(),historyTimeout=setTimeout(()=>historyCtrl.abort(),12000);
+ void loadObservationHistory(historyCtrl.signal).finally(()=>clearTimeout(historyTimeout));
  try{
   const response=await fetch('./data/state.json?v='+Date.now(),{cache:'no-store',credentials:'omit',signal:ctrl.signal});
   if(!response.ok)throw Error('public data HTTP');
