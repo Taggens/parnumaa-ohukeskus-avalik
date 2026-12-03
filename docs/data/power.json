@@ -1,21 +1,21 @@
 {
   "schema": "power-monitor-v1",
-  "attempted_at_utc": "2026-12-03T09:01:12+00:00",
+  "attempted_at_utc": "2026-12-03T09:16:14+00:00",
   "status": "ok",
   "source": "https://rikkekaart.elektrilevi.ee/geoserver-api/GetApplicationData",
   "map": "https://elektrilevi.ee/et/katkestused/katkestuste-kaart",
   "county": {
     "name": "Pärnu maakond",
-    "faults": 1,
-    "fault_customers": 53,
+    "faults": 0,
+    "fault_customers": 0,
     "planned": 3,
     "planned_customers": 172
   },
   "municipalities": [
     {
       "name": "Pärnu linn",
-      "faults": 1,
-      "fault_customers": 53,
+      "faults": 0,
+      "fault_customers": 0,
       "planned": 1,
       "planned_customers": 113
     },
@@ -62,5 +62,5 @@
       "planned_customers": 0
     }
   ],
-  "checked_at_utc": "2026-12-03T09:01:13+00:00"
+  "checked_at_utc": "2026-12-03T09:16:15+00:00"
 }
