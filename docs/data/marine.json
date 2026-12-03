@@ -1,9 +1,9 @@
 {
   "schema": "marine-monitor-v1",
-  "generated_at_utc": "2026-12-03T15:01:15Z",
+  "generated_at_utc": "2026-12-03T15:06:10Z",
   "official_observations": {
     "source_status": "ok",
-    "feed_timestamp_utc": "2026-12-03T15:01:16Z",
+    "feed_timestamp_utc": "2026-12-03T15:06:11Z",
     "station_measurement_time_verified": false,
     "stations": [
       {
@@ -12,11 +12,11 @@
         "kind": "coast",
         "station_measurement_time_verified": false,
         "sea_level_eh2000_cm": 25.0,
-        "water_temperature_c": 1.9,
+        "water_temperature_c": 2.0,
         "air_temperature_c": 4.6,
-        "wind_ms": 4.0,
-        "gust_ms": 6.6,
-        "wind_direction_deg": 268.0
+        "wind_ms": 3.9,
+        "gust_ms": 6.3,
+        "wind_direction_deg": 271.0
       },
       {
         "code": "86031",
@@ -26,16 +26,16 @@
         "sea_level_eh2000_cm": 38.0,
         "water_temperature_c": 5.7,
         "air_temperature_c": 5.3,
-        "wind_ms": 6.1,
-        "gust_ms": 8.3,
-        "wind_direction_deg": 292.0
+        "wind_ms": 6.6,
+        "gust_ms": 8.5,
+        "wind_direction_deg": 291.0
       },
       {
         "code": "26128",
         "name": "Virtsu",
         "kind": "coast",
         "station_measurement_time_verified": false,
-        "sea_level_eh2000_cm": 32.0,
+        "sea_level_eh2000_cm": 34.0,
         "water_temperature_c": 3.9,
         "air_temperature_c": 5.3,
         "wind_ms": 4.8,
@@ -57,11 +57,11 @@
     ],
     "local_weather_stations": [
       {
-        "water_temperature_c": 1.9,
+        "water_temperature_c": 2.0,
         "air_temperature_c": 4.6,
-        "wind_ms": 4.0,
-        "gust_ms": 6.6,
-        "wind_direction_deg": 268.0,
+        "wind_ms": 3.9,
+        "gust_ms": 6.3,
+        "wind_direction_deg": 271.0,
         "pressure_hpa": 1023.9,
         "humidity_pct": 84.7,
         "code": "41803",
@@ -79,8 +79,8 @@
         "name": "Nurme"
       },
       {
-        "water_temperature_c": null,
-        "air_temperature_c": null,
+        "water_temperature_c": 4.4,
+        "air_temperature_c": 3.4,
         "wind_ms": null,
         "gust_ms": null,
         "wind_direction_deg": null,
@@ -90,7 +90,7 @@
         "name": "Audru"
       },
       {
-        "water_temperature_c": 2.7,
+        "water_temperature_c": 2.8,
         "air_temperature_c": 4.1,
         "wind_ms": null,
         "gust_ms": null,
@@ -110,7 +110,7 @@
   },
   "automatic_alerts": false,
   "warnings": {
-    "checked": "2026-12-03T15:01:17Z",
+    "checked": "2026-12-03T15:06:13Z",
     "items": [
       {
         "area": "Peipsi järv",
@@ -130,5 +130,14 @@
       }
     ]
   },
-  "airport": null
+  "airport": {
+    "code": "EEPU",
+    "observed_at_utc": "2026-12-03T14:50:00Z",
+    "air_temperature_c": 5.0,
+    "dewpoint_c": 3.0,
+    "wind_ms": 4.12,
+    "gust_ms": null,
+    "wind_direction_deg": 280.0,
+    "pressure_hpa": 1023.0
+  }
 }
