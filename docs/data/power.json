@@ -1,6 +1,6 @@
 {
   "schema": "power-monitor-v1",
-  "attempted_at_utc": "2026-12-03T10:16:12+00:00",
+  "attempted_at_utc": "2026-12-03T10:31:13+00:00",
   "status": "ok",
   "source": "https://rikkekaart.elektrilevi.ee/geoserver-api/GetApplicationData",
   "map": "https://elektrilevi.ee/et/katkestused/katkestuste-kaart",
@@ -9,7 +9,7 @@
     "faults": 0,
     "fault_customers": 0,
     "planned": 3,
-    "planned_customers": 172
+    "planned_customers": 170
   },
   "municipalities": [
     {
@@ -45,7 +45,7 @@
       "faults": 0,
       "fault_customers": 0,
       "planned": 2,
-      "planned_customers": 59
+      "planned_customers": 57
     },
     {
       "name": "Saarde vald",
@@ -62,5 +62,5 @@
       "planned_customers": 0
     }
   ],
-  "checked_at_utc": "2026-12-03T10:16:13+00:00"
+  "checked_at_utc": "2026-12-03T10:31:14+00:00"
 }
