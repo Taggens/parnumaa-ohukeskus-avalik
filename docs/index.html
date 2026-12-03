@@ -220,11 +220,17 @@ details.info p{font-size:11px;color:var(--muted)}
 .okf-title-line h3{margin:0}
 .okf-title-line .okf-subtle{margin:4px 0 0}
 .okf-scroll{overflow-x:auto;padding:0 1px;scrollbar-color:#266479 #081b2b}
-.okf-hour-table{border-collapse:separate;border-spacing:0;min-width:960px;width:100%;table-layout:fixed}
-.okf-hour-table th,.okf-hour-table td{border-top:1px solid #183d4e;border-right:1px solid #153444;text-align:center;padding:11px 6px;min-width:85px;font-size:.82rem;vertical-align:middle;color:#e9f6fb;overflow-wrap:anywhere}
+.okf-hour-table{--okf-label-width:120px;--okf-hour-width:96px;border-collapse:separate;border-spacing:0;min-width:calc(var(--okf-label-width) + var(--okf-hour-count,1) * var(--okf-hour-width));width:100%;table-layout:fixed}
+.okf-hour-label-col{width:var(--okf-label-width)}
+.okf-hour-time-col{width:var(--okf-hour-width)}
+.okf-hour-table th,.okf-hour-table td{border-top:1px solid #183d4e;border-right:1px solid #153444;text-align:center;padding:11px 6px;font-size:.82rem;vertical-align:middle;color:#e9f6fb;overflow-wrap:anywhere}
 .okf-hour-table thead th{background:#123349;color:#cce9f4;font-weight:750;white-space:nowrap}
-.okf-hour-table th:first-child{position:sticky;left:0;z-index:1;min-width:120px;width:120px;background:#0d293a;text-align:left;padding-left:14px}
-.okf-hour-table thead th:first-child{z-index:2;background:#16364b}
+.okf-hour-table .okf-hour-row-label{position:sticky;left:0;z-index:2;background:#0d293a;text-align:left;padding-left:14px}
+.okf-hour-table thead .okf-hour-row-label{z-index:3;background:#16364b}
+.okf-hour-table thead .okf-hour-day{text-align:left;padding:5px 6px;background:#16364b;color:#b9ebe8}
+.okf-hour-day-label{position:sticky;left:calc(var(--okf-label-width) + 10px);display:inline-block}
+.okf-hour-table .okf-hour-day-start{border-inline-start:2px solid #4d788a}
+@media(max-width:520px){.okf-hour-table{--okf-label-width:108px}.okf-hour-table .okf-hour-row-label{padding-left:8px}}
 .okf-hour-table tbody tr:nth-child(even) td{background:#0c2233b0}
 .okf-weather-symbol{display:block;font-size:1.65rem;line-height:1.4}
 .okf-small{display:block;color:var(--okf-muted);font-size:.68rem;line-height:1.3;margin-top:3px}
@@ -255,7 +261,6 @@ details.info p{font-size:11px;color:var(--muted)}
 .okf-weather-icon{display:block;width:36px;height:36px;margin:0 auto;flex-shrink:0;overflow:visible}
 .okf-weather-icon.okf-icon-large{width:70px;height:70px}
 .okf-hour-table .okf-small{max-width:95px;margin:6px auto 0;line-height:1.35;font-size:.71rem;overflow-wrap:normal;hyphens:auto}
-.okf-hour-table td{min-width:92px}
 .okf-fog-summary{margin:12px 0 8px;color:#b7d8e2;font-size:.8rem;line-height:1.55}
 .okf-fog-summary strong{color:#eaf8fd;font-weight:750}
 .okf-fog-times{display:flex;gap:7px;flex-wrap:wrap;margin:7px 0}
@@ -1199,14 +1204,55 @@ function okfRenderFogSummary(place){
  if(records.length>6)el(target,'span','','Lisaks '+(records.length-6)+' prognoositundi.');
  el(target,'small','okf-subtle','Arvestatud ainult sama tunni kehtiva ilmakoodiga mudeleid; ilma ilmakoodita mudel ei tähenda udu puudumist. Mudelid ei ole alati sõltumatud. See pole kinnitatud nähtavus ega ametlik hoiatus.');
 }
+function okfHourDays(hours,locale){
+ const timeZone='Europe/Tallinn';
+ const dayFormat=new Intl.DateTimeFormat(locale,{timeZone,day:'2-digit',month:'2-digit'});
+ const timeFormat=new Intl.DateTimeFormat(locale,{timeZone,hourCycle:'h23',hour:'2-digit',minute:'2-digit'});
+ const dateTimeFormat=new Intl.DateTimeFormat(locale,{timeZone,weekday:'long',year:'numeric',month:'long',day:'numeric',hourCycle:'h23',hour:'2-digit',minute:'2-digit'});
+ const days=[];
+ for(const h of hours){
+  const instant=new Date(h.t*1000),day=dayFormat.format(instant);
+  if(days.at(-1)?.day!==day)days.push({day,hours:[]});
+  days.at(-1).hours.push({value:h,iso:instant.toISOString(),time:timeFormat.format(instant),label:dateTimeFormat.format(instant)});
+ }
+ return days;
+}
 function okfHourTable(hours,place){
  put('okf-flag-detail','Puuduta tingmärki, et lugeda selle selgitust. Märgid on mudelipõhised tähelepanutasemed. 0 °C ei kinnita teede jäätumist; puuduv märk ei tõenda ohutust.');
  const root=$('okf-hour-table');root.replaceChildren();
  const selected=Number($('okf-hours').value),list=hours.slice(0,selected);
- const head=el(root,'thead'),tr=el(head,'tr');el(tr,'th','','Aeg');
- for(const h of list)el(tr,'th','',new Intl.DateTimeFormat((globalThis.WeatherI18n?.locale||'et-EE'),{timeZone:'Europe/Tallinn',hour12:false,hour:'2-digit',minute:'2-digit'}).format(new Date(h.t*1000)));
+ const days=okfHourDays(list,globalThis.WeatherI18n?.locale||'et-EE');
+ root.style.setProperty('--okf-hour-count',String(Math.max(1,list.length)));
+ el(el(root,'colgroup'),'col','okf-hour-label-col');
+ for(const day of days)el(el(root,'colgroup'),'col','okf-hour-time-col').span=day.hours.length;
+ if(!list.length)el(el(root,'colgroup'),'col','okf-hour-time-col');
+ const head=el(root,'thead'),dateRow=el(head,'tr');
+ const axis=el(dateRow,'th','okf-hour-row-label','Aeg');
+ const starts=new Set();
+ if(days.length){
+  axis.rowSpan=2;
+  const timeRow=el(head,'tr');
+  days.forEach(({day,hours},dayIndex)=>{
+   const date=el(dateRow,'th','okf-hour-day');
+   date.scope='colgroup';date.colSpan=hours.length;
+   el(date,'span','okf-hour-day-label',day);
+   hours.forEach(({value,iso,time,label},hourIndex)=>{
+    const startsDay=dayIndex>0&&hourIndex===0;
+    if(startsDay)starts.add(value);
+    const cell=el(timeRow,'th',startsDay?'okf-hour-day-start':'');
+    cell.scope='col';
+    const displayed=el(cell,'time','',time);
+    displayed.dateTime=iso;
+    displayed.title=label;
+    displayed.setAttribute('aria-label',label);
+   });
+  });
+ }else axis.colSpan=2;
  const body=el(root,'tbody');
- const build=(label,renderer)=>{const row=el(body,'tr');el(row,'th','',label);for(const h of list){const td=el(row,'td');renderer(h,td)}};
+ const build=(label,renderer)=>{
+  const row=el(body,'tr');el(row,'th','okf-hour-row-label',label).scope='row';
+  for(const h of list){const td=el(row,'td',starts.has(h)?'okf-hour-day-start':'');renderer(h,td)}
+ };
  build('Ilm',(h,td)=>{const w=okfWeatherAtTime(h,place);const holder=el(td,'span','okf-weather-symbol');okfSvgIcon(holder,w);el(td,'small','okf-small',w.kind==='unknown'?'Andmed puuduvad':w.label)});
  build('Temperatuur',(h,td)=>{td.textContent=numeric(h.temp)?fmt(h.temp,0)+' °C':'—'});
  build('Sadu (1 h)',(h,td)=>{td.textContent=numeric(h.precip)?fmt(h.precip)+' mm':'—'});

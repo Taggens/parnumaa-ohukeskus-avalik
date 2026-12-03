@@ -28,6 +28,27 @@ for(const clock of ['2026-11-28T12:00:00Z','2026-11-28T12:30:00Z','2026-11-28T12
   assert.equal(ctx.okfPeriod({hours:[{...rows[0],t:first-3600},...rows,{...rows.at(-1),t:first+period*3600}]},period).rain,good.rain);assertions++;
  }
 }
+// The hourly headers follow Tallinn dates, even around midnight and DST.
+{
+ const ctx=vm.createContext({});
+ vm.runInContext(slice(html,'function okfHourDays(','function okfHourTable('),ctx);
+ const entries=(...times)=>times.map(time=>({t:Date.parse(time)/1000}));
+ const days=ctx.okfHourDays(entries('2026-12-03T21:00:00Z','2026-12-03T22:00:00Z','2026-12-03T23:00:00Z'),'et-EE');
+ assert.equal(days.length,2);
+ assert.equal(days[0].day,'03.12');
+ assert.equal(days[1].day,'04.12');
+ assert.equal(days[0].hours[0].time,'23:00');
+ assert.equal(days[1].hours[0].time,'00:00');
+ assert.equal(days[1].hours[0].iso,'2026-12-03T22:00:00.000Z');
+ assert.match(days[1].hours[0].label,/4.*detsember/i);
+ const dst=ctx.okfHourDays(entries('2026-10-25T00:00:00Z','2026-10-25T01:00:00Z'),'en-GB');
+ assert.equal(dst.length,1);
+ assert.equal(dst[0].hours[0].time,'03:00');
+ assert.equal(dst[0].hours[1].time,'03:00');
+ assert.notEqual(dst[0].hours[0].iso,dst[0].hours[1].iso);
+ assert.equal(ctx.okfHourDays([],'et-EE').length,0);
+ assertions+=12;
+}
 // Run the real radar refresh function with a fetch that cannot complete until
 // its AbortSignal is triggered, then prove the next request can succeed.
 let time=100000,attempts=0,timerId=0;
