@@ -231,14 +231,15 @@
         "temperature": 3.6,
         "pressure": 1026.4,
         "humidity": 87.4
+      },
+      {
+        "time": "2026-12-03T21:16:18Z",
+        "temperature": 3.6,
+        "pressure": 1026.4,
+        "humidity": 87.4
       }
     ],
     "airport": [
-      {
-        "time": "2026-12-03T17:20:00Z",
-        "temperature": 3.0,
-        "pressure": 1025.0
-      },
       {
         "time": "2026-12-03T17:50:00Z",
         "temperature": 3.0,
@@ -276,10 +277,6 @@
       }
     ],
     "sea": [
-      {
-        "time": "2026-12-03T14:20:00Z",
-        "level": 28.0
-      },
       {
         "time": "2026-12-03T14:30:00Z",
         "level": 26.0

@@ -1,9 +1,9 @@
 {
   "schema": "marine-monitor-v1",
-  "generated_at_utc": "2026-12-03T21:16:16Z",
+  "generated_at_utc": "2026-12-03T21:21:45Z",
   "official_observations": {
     "source_status": "ok",
-    "feed_timestamp_utc": "2026-12-03T21:16:18Z",
+    "feed_timestamp_utc": "2026-12-03T21:21:46Z",
     "station_measurement_time_verified": false,
     "stations": [
       {
@@ -111,12 +111,12 @@
   "automatic_alerts": false,
   "airport": {
     "code": "EEPU",
-    "observed_at_utc": "2026-12-03T20:50:00Z",
+    "observed_at_utc": "2026-12-03T21:20:00Z",
     "air_temperature_c": 3.0,
     "dewpoint_c": 2.0,
-    "wind_ms": 4.12,
+    "wind_ms": 3.09,
     "gust_ms": null,
-    "wind_direction_deg": 270.0,
+    "wind_direction_deg": 280.0,
     "pressure_hpa": 1026.0
   }
 }
