@@ -1,9 +1,9 @@
 {
   "schema": "marine-monitor-v1",
-  "generated_at_utc": "2026-12-03T19:55:35Z",
+  "generated_at_utc": "2026-12-03T20:01:19Z",
   "official_observations": {
     "source_status": "ok",
-    "feed_timestamp_utc": "2026-12-03T19:55:37Z",
+    "feed_timestamp_utc": "2026-12-03T20:01:20Z",
     "station_measurement_time_verified": false,
     "stations": [
       {
