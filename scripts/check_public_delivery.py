@@ -7,7 +7,7 @@ from pathlib import Path
 from urllib.request import Request, urlopen
 
 BASE = 'https://taggens.github.io/parnumaa-ohukeskus-avalik/data/'
-FILES = ('state', 'radar', 'marine', 'rivers', 'power')
+FILES = ('state', 'radar', 'marine', 'rivers', 'power', 'warnings')
 MAX_WAIT_SECONDS = 8 * 60
 POLL_SECONDS = 30
 

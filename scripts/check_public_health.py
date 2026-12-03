@@ -21,7 +21,7 @@ import time
 from urllib.request import Request, urlopen
 
 BASE = 'https://taggens.github.io/parnumaa-ohukeskus-avalik/data/'
-FILES = ('state', 'radar', 'marine', 'rivers', 'power')
+FILES = ('state', 'radar', 'marine', 'rivers', 'power', 'warnings')
 PLACES = ('parnu', 'haademeeste', 'tostamaa', 'sindi')
 MODELS = ('icon_eu', 'gfs_global', 'ecmwf_ifs025', 'metno_nordic',
           'dmi_harmonie_arome_europe', 'fmi_meps')
@@ -208,16 +208,20 @@ def assess(snapshots, now):
         if not any(any(finite(mapping(row).get(k)) for k in ('sea_level_eh2000_cm', 'air_temperature_c', 'wind_ms')) for row in rows(obs.get('stations'))):
             problems.append(('Rannikujaamade näidud puuduvad', False))
         c.add('marine.xml', 'Rannikujaamade XML-voog', problems)
-        warnings = mapping(marine.get('warnings'))
-        problems = c.age(warnings.get('checked'), 30, 90)
-        if not isinstance(warnings.get('items'), list) or any(not isinstance(row, dict) or not all(isinstance(row.get(k), str) and row[k].strip() for k in ('area', 'message')) for row in rows(warnings.get('items'))):
-            problems.append(('Ametlikku hoiatusseisu ei õnnestunud kontrollida', False))
-        c.add('warnings', 'Ilmateenistuse hoiatusvoog', problems)
         airport = mapping(marine.get('airport'))
         if airport:
             c.add('airport', 'EEPU METAR (valikuline)', c.age(airport.get('observed_at_utc'), 60, math.inf), optional=True)
         else:
             c.add('airport', 'EEPU METAR (valikuline)', detail='Teadet pole; lennuväli ei avalda seda ööpäevaringselt')
+
+    warnings = mapping(snapshots.get('warnings'))
+    problems = c.age(warnings.get('checked_at_utc'), 35, 90, future_allowance=60)
+    if (warnings.get('schema') != 'official-warnings-v1' or warnings.get('status') != 'ok'
+            or not isinstance(warnings.get('items'), list)
+            or any(not isinstance(row, dict) or not all(isinstance(row.get(k), str) and row[k].strip()
+                       for k in ('area', 'message')) for row in rows(warnings.get('items')))):
+        problems.append(('Ametlikku hoiatusseisu ei õnnestunud kontrollida', False))
+    c.add('warnings', 'Ilmateenistuse hoiatusvoog', problems)
 
     river = mapping(snapshots.get('rivers'))
     if river:
@@ -372,7 +376,7 @@ def main(argv=None):
         previous = json.loads(args.state_file.read_text(encoding='utf-8'))
     except (OSError, ValueError):
         previous = {}
-    with ThreadPoolExecutor(max_workers=5) as pool:
+    with ThreadPoolExecutor(max_workers=len(FILES)) as pool:
         futures = {name: pool.submit(download, name) for name in FILES}
         snapshots = {}
         for name, future in futures.items():

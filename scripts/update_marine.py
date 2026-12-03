@@ -7,6 +7,7 @@ Ei loo merevee ega tormi teavitusi. Ei puuduta olemasolevaid meretaseme hoiatusi
 """
 from __future__ import annotations
 from datetime import datetime, timezone, timedelta
+from http.client import HTTPException
 from pathlib import Path
 from urllib.request import Request, urlopen
 import argparse
@@ -185,26 +186,6 @@ def main():
     args=p.parse_args()
     if args.selftest: selftest();return
     d=build(now_utc())
-    try:
-        from http.client import HTTPException
-        raw = request("https://ilmateenistus.ee/ilma_andmed/xml/hoiatus.php")
-        if b"<!DOCTYPE" in raw.upper() or b"<!ENTITY" in raw.upper():
-            raise ValueError("Ootamatu XML")
-        root = ET.fromstring(raw)
-        if root.tag != "warnings":
-            raise ValueError("Tundmatu hoiatusvoog")
-        items = []
-        for node in root:
-            area = (node.findtext("area_est") or "").strip()
-            message = (node.findtext("content_est") or "").strip()
-            if node.tag != "warning" or not area or not message:
-                raise ValueError("Puudulik hoiatus")
-            items.append({"area":area,"message":message})
-        if len(json.dumps(items,ensure_ascii=False).encode())>30000:
-            raise ValueError("Hoiatuste maht")
-        d["warnings"] = {"checked":stamp(now_utc()),"items":items}
-    except (HTTPException,OSError,ValueError,ET.ParseError):
-        d["warnings"] = None
     try:
         d["airport"] = airport_observation(request(AIRPORT_SOURCE), now_utc())
     except (HTTPException, OSError, ValueError):

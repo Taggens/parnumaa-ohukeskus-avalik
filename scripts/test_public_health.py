@@ -40,7 +40,8 @@ def fixtures(now=NOW):
         'marine': {'schema': 'marine-monitor-v1', 'generated_at_utc': t,
                    'official_observations': {'source_status': 'ok', 'feed_timestamp_utc': t,
                                              'stations': [{'code': '41803', 'sea_level_eh2000_cm': 10}]},
-                   'warnings': {'checked': t, 'items': []}, 'airport': None},
+                   'airport': None},
+        'warnings': {'schema': 'official-warnings-v1', 'status': 'ok', 'checked_at_utc': t, 'items': []},
         'rivers': {'schema': 'river-monitor-v1', 'generated_at_utc': t,
                    'observations': {'source_status': 'ok', 'feed_timestamp_utc': t,
                                     'stations': [{'code': '41140', 'cm': 100}]},
@@ -57,7 +58,7 @@ def fixtures(now=NOW):
 def failed_sources(now=NOW):
     data = fixtures(now)
     data['marine']['official_observations'] = {'source_status': 'error', 'feed_timestamp_utc': None, 'stations': []}
-    data['marine']['warnings'] = None
+    data['warnings'].update(status='unavailable', items=None)
     data['rivers']['observations'] = {'source_status': 'error', 'feed_timestamp_utc': None, 'stations': []}
     return data
 
@@ -106,7 +107,7 @@ class HealthTests(unittest.TestCase):
                  ('state', 'weather', 'sea', 'observed_at_utc'), ('state', 'weather', 'hourly_rain', 'period_start_utc'),
                  ('state', 'weather', 'hourly_rain', 'source_received_at_utc'), ('state', 'roads', 'checked_at_utc'),
                  ('state', 'roads', 'stations', 0, 'measured_at_utc'), ('marine', 'generated_at_utc'),
-                 ('marine', 'official_observations', 'feed_timestamp_utc'), ('marine', 'warnings', 'checked'),
+                 ('marine', 'official_observations', 'feed_timestamp_utc'), ('warnings', 'checked_at_utc'),
                  ('rivers', 'generated_at_utc'), ('rivers', 'observations', 'feed_timestamp_utc'),
                  ('rivers', 'history', 'generated_at_utc'), ('rivers', 'history', 'stations', 0, 'generated_at_utc'),
                  ('rivers', 'history', 'stations', 0, 'hours', 0, 't'), ('power', 'checked_at_utc'), ('power', 'attempted_at_utc'),

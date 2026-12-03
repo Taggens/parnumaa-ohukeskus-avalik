@@ -1,0 +1,45 @@
+name: Keskkonnaagentuuri ametlikud hoiatused
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/official-warnings.yml'
+      - 'scripts/update_official_warnings.py'
+      - 'scripts/test_official_warnings.py'
+      - 'docs/data/state.json'
+  schedule:
+    - cron: '9,24,39,54 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: parnu-official-warnings
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python -B -m unittest discover -s scripts -p test_official_warnings.py
+      - run: python scripts/update_official_warnings.py
+      - name: Publish warning status
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- docs/data/warnings.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Uuenda Keskkonnaagentuuri ametlikke hoiatusi"
+          for attempt in 1 2 3 4; do
+            git pull --rebase origin main
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 3
+          done
+          exit 1

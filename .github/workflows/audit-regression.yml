@@ -10,6 +10,11 @@ on:
       - 'docs/precip-start.js'
       - 'docs/weather-ux.js'
       - 'docs/situation.js'
+      - 'docs/official-warnings.js'
+      - 'scripts/update_official_warnings.py'
+      - 'scripts/test_official_warnings.py'
+      - 'scripts/test_official_warnings_ui.mjs'
+      - '.github/workflows/official-warnings.yml'
       - 'scripts/update_power.py'
       - 'scripts/test_power.py'
       - 'scripts/test_situation.mjs'
@@ -55,6 +60,8 @@ jobs:
       - run: node scripts/test_precip_start.mjs
       - run: node scripts/test_i18n.mjs
       - run: node scripts/test_situation.mjs
+      - run: node scripts/test_official_warnings_ui.mjs
+      - run: python -B -m unittest discover -s scripts -p test_official_warnings.py
       - run: node scripts/test_navigation.mjs
       - run: node scripts/test_statistics.mjs
       - run: node scripts/test_radar_ui.mjs

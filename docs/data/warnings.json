@@ -1,0 +1,39 @@
+{
+  "schema": "official-warnings-v1",
+  "status": "ok",
+  "checked_at_utc": "2026-12-03T19:54:39+00:00",
+  "items": [
+    {
+      "area": "Peipsi järv",
+      "message": "Loodetuul 8, puhanguti kuni 12 m/s. Laine kõrgus 0,5-1,1 m.  2026-12-03 13:00 - 2026-12-04 07:00",
+      "area_en": "Lake Peipus",
+      "message_en": "Northwest 8, in gusts to 12 m/s. Wave height 0.5-1.1 m.  2026-12-03 13:00 - 2026-12-04 07:00",
+      "starts_at_utc": "2026-12-03T11:00:00+00:00",
+      "ends_at_utc": "2026-12-04T05:00:00+00:00"
+    },
+    {
+      "area": "Soome lahe idaosa",
+      "message": "Loodetuul puhanguti 15 m/s. Laine kõrgus 1-2 m.  2026-12-03 12:00 - 2026-12-04 02:00",
+      "area_en": "Eastern Gulf of Finland",
+      "message_en": "Northwest wind in gusts to 15 m/s. Wave height 1-2 m.  2026-12-03 12:00 - 2026-12-04 02:00",
+      "starts_at_utc": "2026-12-03T10:00:00+00:00",
+      "ends_at_utc": "2026-12-04T00:00:00+00:00"
+    },
+    {
+      "area": "Soome lahe lääneosa",
+      "message": "Loodetuul puhanguti  kuni 16 m/s. Laine kõrgus 1-2 m.  2026-12-03 06:00 - 2026-12-03 23:00",
+      "area_en": "Western Gulf of Finland",
+      "message_en": "Northwest in gusts to 16 m/s. Wave height 1-2 m.  2026-12-03 06:00 - 2026-12-03 23:00",
+      "starts_at_utc": "2026-12-03T04:00:00+00:00",
+      "ends_at_utc": "2026-12-03T21:00:00+00:00"
+    },
+    {
+      "area": "Läänemere põhjaosa",
+      "message": "Loodetuul puhanguti 16 m/s. Laine kõrgus 1-2 m.  2026-12-03 08:00 - 2026-12-03 23:00",
+      "area_en": "Northern Baltic Sea",
+      "message_en": "Northwest in gusts 16 m/s. Wave height 1-2 m.  2026-12-03 08:00 - 2026-12-03 23:00",
+      "starts_at_utc": "2026-12-03T06:00:00+00:00",
+      "ends_at_utc": "2026-12-03T21:00:00+00:00"
+    }
+  ]
+}
