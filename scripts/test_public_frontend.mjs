@@ -3,6 +3,7 @@ import path from 'node:path';
 import vm from 'node:vm';
 import assert from 'node:assert/strict';
 import {fileURLToPath} from 'node:url';
+import {createRequire} from 'node:module';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const html=fs.readFileSync(path.join(root,'docs/index.html'),'utf8');
 const radar=fs.readFileSync(path.join(root,'docs/radar.js'),'utf8');
@@ -48,6 +49,25 @@ for(const clock of ['2026-11-28T12:00:00Z','2026-11-28T12:30:00Z','2026-11-28T12
  assert.notEqual(dst[0].hours[0].iso,dst[0].hours[1].iso);
  assert.equal(ctx.okfHourDays([],'et-EE').length,0);
  assertions+=12;
+}
+// Quick mobile tiles use the same validated inputs as the detailed Live view.
+{
+ const {readings}=createRequire(import.meta.url)('../docs/live-glance.js');
+ const air={observed_at_utc:'2026-12-03T19:55:00Z',temperature_c:0,wind_ms:4.5,wind_direction_deg:315};
+ const sea={observed_at_utc:'2026-12-03T19:50:00Z',comparison_time_utc:'2026-12-03T19:00:00Z',
+  vertical_datum:'EH2000',level_cm:5,trend_verified:true,change_last_hour_cm:-6};
+ const sample=readings(air,sea,true);
+ assert.equal(sample.temperature,0);assert.equal(sample.wind,4.5);
+ assert.equal(sample.direction,'loodest');assert.equal(sample.heading,135);
+ assert.equal(sample.change,-6);assert.equal(sample.minutes,50);
+ assert.equal(readings({...air,wind_ms:0},sea,true).direction,null);
+ assert.equal(readings({...air,wind_direction_deg:null},sea,true).heading,null);
+ assert.equal(readings(air,{...sea,trend_verified:false},true).change,null);
+ assert.equal(readings(air,sea,false).change,null);
+ assert.equal(readings(air,{...sea,vertical_datum:'unknown'},true).level,null);
+ assert.equal(readings(null,null,false).temperature,null);
+ assert.match(html,/id="live-official-warnings"[^>]*><\/aside>\s*<section id="live-glance"/);
+ assertions+=13;
 }
 // Run the real radar refresh function with a fetch that cannot complete until
 // its AbortSignal is triggered, then prove the next request can succeed.
