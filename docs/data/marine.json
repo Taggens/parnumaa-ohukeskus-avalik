@@ -1,9 +1,9 @@
 {
   "schema": "marine-monitor-v1",
-  "generated_at_utc": "2026-12-03T20:46:14Z",
+  "generated_at_utc": "2026-12-03T20:57:36Z",
   "official_observations": {
     "source_status": "ok",
-    "feed_timestamp_utc": "2026-12-03T20:46:15Z",
+    "feed_timestamp_utc": "2026-12-03T20:57:37Z",
     "station_measurement_time_verified": false,
     "stations": [
       {
@@ -11,11 +11,11 @@
         "name": "Pärnu",
         "kind": "coast",
         "station_measurement_time_verified": false,
-        "sea_level_eh2000_cm": 32.0,
+        "sea_level_eh2000_cm": 33.0,
         "water_temperature_c": 1.9,
-        "air_temperature_c": 3.7,
+        "air_temperature_c": 3.5,
         "wind_ms": 4.8,
-        "gust_ms": 8.0,
+        "gust_ms": 7.6,
         "wind_direction_deg": 264.0
       },
       {
@@ -25,22 +25,22 @@
         "station_measurement_time_verified": false,
         "sea_level_eh2000_cm": 41.0,
         "water_temperature_c": 5.8,
-        "air_temperature_c": 4.3,
+        "air_temperature_c": 4.4,
         "wind_ms": 5.8,
-        "gust_ms": 7.0,
-        "wind_direction_deg": 305.0
+        "gust_ms": 7.1,
+        "wind_direction_deg": 302.0
       },
       {
         "code": "26128",
         "name": "Virtsu",
         "kind": "coast",
         "station_measurement_time_verified": false,
-        "sea_level_eh2000_cm": 35.0,
+        "sea_level_eh2000_cm": 34.0,
         "water_temperature_c": 3.8,
-        "air_temperature_c": 4.0,
-        "wind_ms": 2.7,
-        "gust_ms": 4.2,
-        "wind_direction_deg": 295.0
+        "air_temperature_c": 4.1,
+        "wind_ms": 3.6,
+        "gust_ms": 5.1,
+        "wind_direction_deg": 298.0
       },
       {
         "code": "26226",
@@ -50,20 +50,20 @@
         "sea_level_eh2000_cm": null,
         "water_temperature_c": null,
         "air_temperature_c": 5.8,
-        "wind_ms": 4.9,
-        "gust_ms": 8.5,
-        "wind_direction_deg": 281.0
+        "wind_ms": 4.7,
+        "gust_ms": 7.1,
+        "wind_direction_deg": 286.0
       }
     ],
     "local_weather_stations": [
       {
         "water_temperature_c": 1.9,
-        "air_temperature_c": 3.7,
+        "air_temperature_c": 3.5,
         "wind_ms": 4.8,
-        "gust_ms": 8.0,
+        "gust_ms": 7.6,
         "wind_direction_deg": 264.0,
-        "pressure_hpa": 1026.4,
-        "humidity_pct": 86.7,
+        "pressure_hpa": 1026.3,
+        "humidity_pct": 87.0,
         "code": "41803",
         "name": "Pärnu"
       },
@@ -111,7 +111,7 @@
   "automatic_alerts": false,
   "airport": {
     "code": "EEPU",
-    "observed_at_utc": "2026-12-03T20:20:00Z",
+    "observed_at_utc": "2026-12-03T20:50:00Z",
     "air_temperature_c": 3.0,
     "dewpoint_c": 2.0,
     "wind_ms": 4.12,
