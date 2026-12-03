@@ -160,8 +160,11 @@ for(const clock of ['2026-11-28T12:00:00Z','2026-11-28T12:30:00Z','2026-11-28T12
  assert.equal(build(Array.from({length:25},(_,i)=>row(i,100)),end).change,0);
  assert.equal(build([row(0,100),row(24,80)],end).change,null);
  assert.equal(build([row(0,Infinity)],end).latest,null);
- assert.match(html,/id="rivers-observed"[\s\S]*id="rivers-history"/);
- assertions+=12;
+ assert.doesNotMatch(html,/id="rivers-observed"/);
+ assert.match(html,/id="rivers-history"/);
+ assert.match(html,/river-xml-reading[\s\S]*river-history-label/);
+ assert.match(html,/xmlAvailable=feedGood&&numeric/);
+ assertions+=15;
 }
 // Run the real radar refresh function with a fetch that cannot complete until
 // its AbortSignal is triggered, then prove the next request can succeed.
