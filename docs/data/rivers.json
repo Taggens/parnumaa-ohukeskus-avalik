@@ -1,23 +1,23 @@
 {
  "schema": "river-monitor-v1",
- "generated_at_utc": "2026-12-03T07:16:12Z",
+ "generated_at_utc": "2026-12-03T08:16:13Z",
  "observations": {
   "source": "https://ilmateenistus.ee/ilma_andmed/xml/observations.php",
   "source_status": "ok",
-  "feed_timestamp_utc": "2026-12-03T07:16:13Z",
+  "feed_timestamp_utc": "2026-12-03T08:16:15Z",
   "station_measurement_time_verified": false,
   "datum_note": "Sisevete waterlevel: cm Amsterdami nulli suhtes, üksikjaama mõõtmishetk kinnitamata",
   "stations": [
    {
     "code": "41137",
     "name": "Aesoo",
-    "cm": 57.0,
+    "cm": 58.0,
     "station_time_verified": false
    },
    {
     "code": "41183",
     "name": "Audru",
-    "cm": 144.0,
+    "cm": 146.0,
     "station_time_verified": false
    },
    {
@@ -29,19 +29,19 @@
    {
     "code": "41197",
     "name": "Laadi",
-    "cm": 110.0,
+    "cm": 111.0,
     "station_time_verified": false
    },
    {
     "code": "41198",
     "name": "Nurme",
-    "cm": 139.0,
+    "cm": 144.0,
     "station_time_verified": false
    },
    {
     "code": "41127",
     "name": "Oore",
-    "cm": 88.0,
+    "cm": 89.0,
     "station_time_verified": false
    },
    {
