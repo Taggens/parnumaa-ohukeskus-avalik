@@ -15,9 +15,27 @@
   if(valid.length)return valid.slice().sort((a,b)=>a.frame-b.frame);
   return Number.isFinite(data?.frame)&&typeof data?.image==='string'?[{frame:data.frame,image:data.image}]:[];
  }
+ function renderMapArrival(historical,now=Date.now()/1000){
+  const element=document.getElementById('radar-parnu-arrival');
+  if(!element)return;
+  const en=globalThis.WeatherI18n?.language==='en',frame=data?.frame;
+  const title=en?'Pärnu city · ':'Pärnu linn · ';
+  let line;
+  if(historical)line=en?'Viewing an older frame; return to the latest for arrival info.':'Vaatad varasemat kaadrit. Saabumisinfo jaoks naase viimasele kaadrile.';
+  else if(!Number.isFinite(frame)||now-frame< -120||now-frame>900)line=en?'A fresh frame is needed for an arrival estimate.':'Saabumisaja hindamiseks on vaja värsket kaadrit.';
+  else{
+   const outlook=globalThis.PrecipStart.estimate(data,typeof state==='object'?state:null,'Pärnu linn',now);
+   if(outlook.kind==='ongoing')line=en?'Radar echo nearby; precipitation may have started.':'Radaril on sajukaja lähedal, sadu võib olla alanud.';
+   else if(outlook.kind==='radar'&&Number.isFinite(outlook.start)&&Number.isFinite(outlook.end)&&outlook.end>now)
+    line=(en?'Possible arrival ': 'Võimalik saabumine ')+(outlook.start<=now?(en?'from now':'praegusest hetkest'):clock(outlook.start))+'–'+clock(outlook.end)+' '+(en?'(radar estimate)':'(radarihinnang)');
+   else line=en?'Radar cannot estimate an arrival time.':'Radarist ei saa praegu saabumisaega hinnata.';
+  }
+  if(element.textContent!==title+line)element.textContent=title+line;
+ }
  function renderHistory(){
   const frames=history(),slider=document.getElementById('radar-history');
   if(!frames.length){
+   renderMapArrival(false);
    slider.disabled=true;slider.max='0';slider.value='0';
    slider.setAttribute('aria-valuetext',globalThis.WeatherI18n?.translate?.('Kaadrid puuduvad')??'Kaadrid puuduvad');
    document.getElementById('radar-history-time').textContent='Kaadrid puuduvad';
@@ -28,6 +46,7 @@
   if(index<0){index=frames.length-1;selectedFrame=frames[index].frame;}
   slider.max=String(frames.length-1);slider.value=String(index);slider.disabled=frames.length<2;
   const historical=index!==frames.length-1;
+  renderMapArrival(historical);
   document.getElementById('radar-history-mode').hidden=!historical;
   document.getElementById('radar-history-mode').textContent=historical?'AJALUGU · '+clock(selectedFrame):'';
   document.getElementById('radar-return-live').hidden=!historical;

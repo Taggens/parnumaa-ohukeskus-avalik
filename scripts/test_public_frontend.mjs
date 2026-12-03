@@ -109,6 +109,21 @@ for(const clock of ['2026-11-28T12:00:00Z','2026-11-28T12:30:00Z','2026-11-28T12
  assert.doesNotMatch(html,/id="(?:live|ka)-windchill-trend"/);
  assertions+=19;
 }
+// The chart uses only six hours of confirmed Pärnu harbour levels and does not bridge outages.
+{
+ const {build}=createRequire(import.meta.url)('../docs/sea-history.js');
+ const now=Date.parse('2026-12-03T20:45:00Z');
+ const row=(time,level)=>({time:'2026-12-03T'+time+':00Z',level});
+ const rows=[row('14:44',2),row('14:45',10),row('15:00',11),row('19:30',21),row('20:05',20),row('20:46',22),row('20:10','23')];
+ const live={station:'Pärnu',vertical_datum:'EH2000',observed_at_utc:'2026-12-03T20:05:00Z',level_cm:19};
+ const shape=build(rows,live,now);
+ assert.deepEqual(shape.runs.map(run=>run.map(x=>x.level)),[[10,11],[21,19]]);
+ assert.equal(build(rows,{...live,vertical_datum:'other'},now).points.at(-1).level,20);
+ assert.equal(build([],null,now).points.length,0);
+ assert.match(html,/id="sea-risk-card"[\s\S]*id="sea-history-details"/);
+ assert.match(html,/id="radar-parnu-arrival"[\s\S]*id="radar-map"[\s\S]*id="radar-history"/);
+ assertions+=5;
+}
 // Run the real radar refresh function with a fetch that cannot complete until
 // its AbortSignal is triggered, then prove the next request can succeed.
 let time=100000,attempts=0,timerId=0;

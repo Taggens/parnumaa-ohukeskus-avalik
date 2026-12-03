@@ -31,6 +31,16 @@ class ObservationHistory(unittest.TestCase):
         self.assertEqual(actual['coast'], {'time': '2026-12-03T20:10:00Z', 'humidity': 79})
         self.assertEqual(actual['airport'], {'time': '2026-12-03T20:00:00Z', 'temperature': 3})
 
+    def test_only_verified_datum_and_station_enter_sea_series(self):
+        state = self.air()
+        sea = {'station': 'Pärnu', 'vertical_datum': 'EH2000',
+               'observed_at_utc': '2026-12-03T14:40:00Z', 'level_cm': -15}
+        state['weather']['sea'] = sea
+        self.assertEqual(observations(state, AIR, self.now)['sea'],
+                         {'time': '2026-12-03T14:40:00Z', 'level': -15})
+        sea['vertical_datum'] = None
+        self.assertNotIn('sea', observations(state, AIR, self.now))
+
     def test_same_timestamp_uses_latest_revision(self):
         replies = ['newest\nolder\nold\n', json.dumps(self.air(degrees=4)),
                    json.dumps(self.air(degrees=5)),

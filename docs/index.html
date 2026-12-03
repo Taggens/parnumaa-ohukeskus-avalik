@@ -397,7 +397,7 @@ details.info p{font-size:11px;color:var(--muted)}
  #roads .station-search{flex:1 1 100%;width:100%}
 }
 /* Radar map and compact onset list share the desktop viewport. */
-.radar-layout{display:grid;grid-template-columns:minmax(290px,.85fr) minmax(0,1.15fr);gap:18px;align-items:start}
+.radar-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(290px,.85fr);gap:18px;align-items:start}
 .radar-layout>*{min-width:0}
 #radar-cards{display:grid;gap:8px}
 #radar-cards .panel{padding:10px 12px;border-radius:11px;margin:0;min-height:0}
@@ -408,6 +408,8 @@ details.info p{font-size:11px;color:var(--muted)}
 #radar-cards details{font-size:11px;line-height:1.35}#radar-cards details p{margin:6px 0}
 .radar-map-panel{padding:14px;position:sticky;top:12px}.radar-history-box{margin:10px 0;padding:9px 11px;border-radius:9px;background:var(--surface2)}
 #radar-map{height:370px;border-radius:10px;background:#dae4eb;isolation:isolate}
+.radar-map-summary{padding:9px 10px 8px;margin-bottom:8px;border:1px solid #33586a;border-radius:10px;background:#102b3b;overflow-wrap:anywhere}
+.radar-map-summary p{margin:4px 0 0;color:#c5e9ef;font-size:.81rem;line-height:1.4}
 .radar-method-note,.radar-type-note{font-size:11px;line-height:1.5;margin:9px 0}
 .radar-place-label{font:11px/1.3 system-ui;color:#153144;background:#f5fcffff;border:1px solid #79979f;border-radius:5px;box-shadow:0 1px 4px #0002;max-width:140px;white-space:normal}
 @media(max-width:1050px){.radar-layout{grid-template-columns:1fr}.radar-map-panel{position:static}#radar-cards{grid-template-columns:repeat(2,minmax(0,1fr))}#radar-map{height:330px}}
@@ -447,7 +449,7 @@ details.info p{font-size:11px;color:var(--muted)}
 </style><style>#ka-station{max-width:100%;padding:.4em .7em;border:1px solid #486979;border-radius:7px;background:#112c40;color:#eefaff}#ka-wind-bay-svg .airport-scene,#ka-wind-bay-svg.airport .coastal-scene{display:none}#ka-wind-bay-svg.airport .airport-scene{display:inline}
 #live .bay-map .airport-speed{display:none}
 @media(max-width:760px){#live #ka-wind-bay-svg.airport .airport-speed{display:block;font-size:30px;font-weight:700;fill:white;stroke:#183039;stroke-width:6px;paint-order:stroke}}.situation-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.situation-grid h3{margin:0;font-size:14px}.situation-reading{display:flex;flex-wrap:wrap;gap:0 18px;align-items:flex-start}.situation-reading>div:first-child{flex:1 1 125px;min-width:0}.situation-limits{margin:13px 0 10px;padding-left:10px;border-left:2px solid #426477;max-width:160px;font-size:11px;line-height:1.7}.situation-limits span,.situation-limits small,.situation-limits strong{display:block}.situation-limits span,.situation-limits small{color:var(--muted);font-size:10px}.situation-limits .sea-level-watch{color:#f2d577}.situation-limits .sea-level-high{color:#ffb276}.situation-limits .sea-level-severe{color:#f6a2a5}.situation-limits-note{margin:-5px 0 20px}.situation-value{display:block;font-size:30px;line-height:1.3;margin-top:12px;font-variant-numeric:tabular-nums}.power-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.power-grid>div{border:1px solid var(--border);border-radius:9px;padding:12px}.power-grid span{display:block;color:var(--muted);font-size:11px;min-height:36px}.power-grid strong{display:block;font-size:25px;font-variant-numeric:tabular-nums}.power-area-summary{margin-top:14px;padding:12px 14px;border:1px solid var(--border);border-radius:9px}.power-area-summary h4{font-size:12px;margin:0}.power-areas{padding-left:20px;margin:7px 0 0;font-size:12px;line-height:1.8}.warning-count{margin-left:auto;border-radius:10px;background:#f0af55;color:#211700;font-size:11px;padding:1px 7px}.situation-links{margin-bottom:18px}#situation .subtle-button{display:inline-block;max-width:100%;white-space:normal}@media(max-width:1000px){.power-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:1100px){.situation-grid{grid-template-columns:minmax(0,1fr)}}
-</style><link rel="stylesheet" href="./live-glance.css?v=20261203-3"></head>
+</style><link rel="stylesheet" href="./live-glance.css?v=20261203-4"></head>
 <body>
 <div id="app" class="app-shell">
  <aside id="sidebar" class="sidebar" aria-label="Põhimenüü">
@@ -545,6 +547,10 @@ details.info p{font-size:11px;color:var(--muted)}
         <p class="reading-trend" id="marine-trend">Tunnimuutus: kinnitamata</p>
        </div>
       </div>
+      <details id="sea-history-details" class="reading-details" translate="no"><summary id="sea-history-title">Viimase 6 tunni mõõtegraafik</summary>
+       <div id="sea-history-chart"></div>
+       <p id="sea-history-note">Mõõtmiste laadimine…</p>
+      </details>
       <details class="reading-details"><summary>Piirid, allikas ja selgitus</summary><p class="sea-local-levels">Kohalikud tähelepanupiirid: <span class="sea-level-watch">+100 cm kollane</span> · <span class="sea-level-high">+150 cm oranž</span> · <span class="sea-level-severe">+180 cm punane</span>. Need ei ole ametlikud hoiatusastmed.</p><p id="marine-meta">Kontrollin mõõtmisaega ja EH2000 kõrgussüsteemi.</p><p><a href="https://on-line.msi.ttu.ee/meretase/graph.php?jaam=parnu" target="_blank" rel="noopener noreferrer">Ava Pärnu meretaseme mõõtegraafik ↗</a></p></details>
      </article>
     </article>
@@ -731,17 +737,18 @@ details.info p{font-size:11px;color:var(--muted)}
     <div class="section-header"><div><h2 id="radar-heading">Millal sadu algab?</h2><p>Radari lähihinnang ja ilmamudelite 24 tunni algusprognoos</p></div></div>
     <article class="panel rain-outlook"><h3>Sadu järgmise 12 tunni jooksul</h3><p id="rain-timeline-source" class="fineprint">Kontrollin prognoosi…</p><div id="rain-timeline" tabindex="0" aria-label="Saju tunniprognoos, vajadusel keri horisontaalselt"></div></article>
     <div class="radar-layout">
-    <div class="radar-outlooks"><div id="radar-cards" aria-live="polite"></div>
-    <p class="fineprint radar-method-note">Radar: kuni 90 min. Mudelid: kuni 24 h. Sajuliik on mudelihinnang, mitte radari mõõtmine.</p></div>
-    <article class="panel radar-map-panel"><strong id="radar-time">Radarikaadri laadimine…</strong><div><strong id="radar-history-mode" hidden></strong> <button id="radar-return-live" type="button" hidden>Tagasi viimasele kaadrile</button></div><div class="radar-history-box">
+    <article class="panel radar-map-panel"><div class="radar-map-summary"><strong id="radar-time">Radarikaadri laadimine…</strong><p id="radar-parnu-arrival" translate="no" role="status">Pärnu linn · kontrollin sajuala</p></div><div><strong id="radar-history-mode" hidden></strong> <button id="radar-return-live" type="button" hidden>Tagasi viimasele kaadrile</button></div>
+    <div id="radar-map" aria-label="Pärnumaa sajuradari kaart"></div>
+<div class="radar-history-box">
      <label for="radar-history" style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:650">🕒 Radarikaadrite ajalugu <span id="radar-history-time">Kaadrite laadimine…</span></label>
      <input id="radar-history" type="range" min="0" max="0" value="0" step="1" disabled aria-label="Vali varasem radarikaader" style="display:block;width:100%;margin:12px 0 4px;accent-color:var(--teal)">
      <div style="display:flex;justify-content:space-between;gap:10px;font-size:11px;color:var(--muted)"><span id="radar-history-start">Vanem kaader</span><span id="radar-history-end">Viimane kaader</span></div>
      <p id="radar-history-note" class="fineprint" style="margin:7px 0 0">Ajalugu näitab ainult päriselt avaldatud radarikaadreid.</p>
     </div>
-    <div id="radar-map" aria-label="Pärnumaa sajuradari kaart"></div>
     <p class="fineprint radar-type-note">Kaardi asukohasildil on sajuliigi mudeliprognoos. Radari värv näitab ainult intensiivsust.</p>
     <div class="radar-scale"><strong>Saju intensiivsus (mm/h)</strong><div><span style="--rate:#8eddf3">0,05</span><span style="--rate:#55bbf0">0,1</span><span style="--rate:#3493da">0,3</span><span style="--rate:#1e6cc7">0,5</span><span style="--rate:#26a68b">1</span><span style="--rate:#4bbc56">2</span><span style="--rate:#e3d43d">4</span><span style="--rate:#fd9c30">8</span><span style="--rate:#ec413d">16</span><span style="--rate:#b839ab">50+</span></div></div></article>
+    <div class="radar-outlooks"><div id="radar-cards" aria-live="polite"></div>
+    <p class="fineprint radar-method-note">Radar: kuni 90 min. Mudelid: kuni 24 h. Sajuliik on mudelihinnang, mitte radari mõõtmine.</p></div>
     </div>
    </section>
    <section id="rivers" class="screen" aria-labelledby="rivers-heading">
@@ -827,6 +834,7 @@ details.info p{font-size:11px;color:var(--muted)}
  </div>
 </div>
 <script src="./live-glance.js?v=20261203-3"></script>
+<script src="./sea-history.js?v=20261203-4"></script>
 <script src="./i18n.js?v=20261129-concise"></script>
 <script src="./i18n-static.js?v=20261129-concise"></script>
 <script src="./i18n-main.js?v=20261203-warnings"></script>
@@ -962,6 +970,11 @@ function renderStationTrends(prefix,station,site,time,temperature){
 function renderTalTechTrends(site=air()){
  const verified=site?.station==='Pärnu sadam'?site:null;
  renderStationTrends('live','taltech',verified,verified?.observed_at_utc,verified?.temperature_c);
+}
+function renderSeaHistory(){
+ const details=$('sea-history-details'),lang=globalThis.WeatherI18n?.language;
+ put('sea-history-title',lang==='en'?'Sea level over the last 6 hours':'Viimase 6 tunni mõõtegraafik');
+ if(details.open)globalThis.SeaHistory?.render(document,observationHistory?.stations?.sea,state?.weather?.sea,lang);
 }
 function applyLiveStatus(id,status,stamp){
  const ms=timestamp(stamp),now=Date.now(),language=globalThis.WeatherI18n?.language;
@@ -1698,7 +1711,7 @@ function show(){
  const first=$('data-message').querySelector('strong'),detail=$('data-message').querySelector('p');
  first.textContent=ok?'Avalik andmeedastus on ajakohane':'Avalik andmeedastus puudub või on aegunud';
  detail.textContent=ok?'Ilmamõõtmiste, mudelite ja teeilmajaamade värskus on eraldi kontrollitud.':'Ära tõlgenda puuduvaid või aegunud näite ohutute oludena. Vaata ametlikke allikaid.';
- renderLive();renderForecast();renderRoads();renderSources();renderFamilyExtras();renderMarine();
+ renderLive();renderSeaHistory();renderForecast();renderRoads();renderSources();renderFamilyExtras();renderMarine();
  document.dispatchEvent(new Event('weather-data-updated'));
 }
 const sections=Object.keys(titles);
@@ -1769,6 +1782,7 @@ window.addEventListener('hashchange',restoreSection);window.addEventListener('po
 $('okf-place').addEventListener('change',renderForecast);
 $('okf-model').addEventListener('change',renderForecast);
 $('okf-hours').addEventListener('change',renderForecast);
+$('sea-history-details').addEventListener('toggle',renderSeaHistory);
 $('station-filter').addEventListener('input',renderRoads);
 function tickClock(){put('clock',new Intl.DateTimeFormat((globalThis.WeatherI18n?.locale||'et-EE'),{timeZone:'Europe/Tallinn',hour12:false,hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'}).format(new Date()))}
 async function loadObservationHistory(signal){
@@ -1777,7 +1791,7 @@ async function loadObservationHistory(signal){
   if(!response.ok)throw Error('observation history HTTP');
   const data=await response.json();
   observationHistory=data?.schema==='parnu-observation-history-v1'?data:null;
-  renderTalTechTrends();renderLocalStations();
+  renderTalTechTrends();renderLocalStations();renderSeaHistory();
  }catch(e){/* Existing comparisons are still validated against the current observation. */}
 }
 async function load(){
@@ -1811,7 +1825,7 @@ setInterval(tickClock,60000);setInterval(()=>{if(!document.hidden)load()},120000
 </script>
 <script src="./precip-start.js?v=20261128-compact-type"></script>
 <script src="./weather-ux.js?v=20261129-ux-fixes"></script>
-<script src="./radar.js?v=20261201-loading-race-fix"></script>
+<script src="./radar.js?v=20261203-map-summary"></script>
 <script src="./situation.js?v=20261129-visible-areas"></script>
 <script>
 document.addEventListener('weather-language-changed',()=>{

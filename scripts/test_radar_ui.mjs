@@ -57,7 +57,7 @@ function harness(initial){
  const document={hidden:false,listeners:new Map(),createElement(tag){return new Element(tag,this)},getElementById:id=>ids.get(id)??null,addEventListener:Element.prototype.addEventListener,dispatchEvent(event){events.push(event);return Element.prototype.dispatchEvent.call(this,event)}};
  document.documentElement=document.createElement('html');document.head=document.createElement('head');document.body=document.createElement('body');
  document.documentElement.append(document.head,document.body);document.activeElement=document.body;
- for(const id of ['radar','radar-cards','radar-history','radar-history-time','radar-history-note','radar-history-mode','radar-return-live','radar-history-start','radar-history-end','radar-map','radar-time','refresh']){
+ for(const id of ['radar','radar-cards','radar-history','radar-history-time','radar-history-note','radar-history-mode','radar-return-live','radar-history-start','radar-history-end','radar-map','radar-time','radar-parnu-arrival','refresh']){
   const element=document.createElement(id==='radar-history'?'input':'div');ids.set(id,element);document.body.append(element);
  }
  ids.get('radar').className='active';
@@ -82,6 +82,7 @@ const initialCards=[...panel.children];
 assert.equal(h.get('radar-time').textContent,'Radarikaadri laadimine…','the first render must not claim that a frame is missing while fetch is pending');
 await h.settle();
 assert.equal(initialCards.length,5);
+assert.match(h.get('radar-parnu-arrival').textContent,/ei saa praegu saabumisaega hinnata/);
 const sameCards=()=>{
  assert.equal(panel.children.length,initialCards.length);
  panel.children.forEach((card,index)=>assert.ok(card===initialCards[index],'the same card node must survive every render'));
@@ -107,6 +108,7 @@ for(let i=0;i<names.length;i++){
 }
 assert.strictEqual(h.document.activeElement,summaries[0],'the same focused summary survives both refresh renders');
 assert.match(initialCards[0].children.find(node=>node.tagName==='STRONG').textContent,/Võimalik algus: /);
+assert.match(h.get('radar-parnu-arrival').textContent,/Võimalik saabumine.*radarihinnang/);
 assert.equal(initialCards[0].children.find(node=>node.className==='radar-source').textContent,'Uus radar');
 assert.equal(details[0].children[1].textContent,unsafe);
 assert.equal(details[0].children[2].textContent,'<script>alert(2)</script>');

@@ -8,10 +8,10 @@ import subprocess
 
 AIR = 'docs/data/state.json'
 COAST = 'docs/data/marine.json'
-LIMITS = {'temperature': (-70, 60), 'pressure': (800, 1100), 'humidity': (0, 100)}
+LIMITS = {'temperature': (-70, 60), 'pressure': (800, 1100), 'humidity': (0, 100), 'level': (-500, 1100)}
 
 
-def sample(row, time, values, now):
+def sample(row, time, values, now, hours=4):
     if not isinstance(row, dict):
         return None
     try:
@@ -21,7 +21,7 @@ def sample(row, time, values, now):
         stamp = stamp.astimezone(timezone.utc)
     except (TypeError, ValueError):
         return None
-    if not now - timedelta(hours=4) <= stamp <= now:
+    if not now - timedelta(hours=hours) <= stamp <= now:
         return None
     result = {'time': stamp.isoformat(timespec='seconds').replace('+00:00', 'Z')}
     for metric, field in values.items():
@@ -35,10 +35,18 @@ def observations(data, path, now):
     if not isinstance(data, dict):
         return {}
     if path == AIR and data.get('schema') == 1:
-        row = (data.get('weather') or {}).get('live')
+        weather = data.get('weather')
+        if not isinstance(weather, dict):
+            return {}
+        result = {}
+        row = weather.get('live')
         if isinstance(row, dict) and row.get('station') == 'Pärnu sadam':
-            return {'taltech': sample(row, row.get('observed_at_utc'),
-                    {'temperature': 'temperature_c', 'pressure': 'pressure_hpa', 'humidity': 'humidity_pct'}, now)}
+            result['taltech'] = sample(row, row.get('observed_at_utc'),
+                    {'temperature': 'temperature_c', 'pressure': 'pressure_hpa', 'humidity': 'humidity_pct'}, now)
+        row = weather.get('sea')
+        if isinstance(row, dict) and row.get('station') == 'Pärnu' and row.get('vertical_datum') == 'EH2000':
+            result['sea'] = sample(row, row.get('observed_at_utc'), {'level': 'level_cm'}, now, hours=7)
+        return result
     if path == COAST and data.get('schema') == 'marine-monitor-v1':
         result = {}
         coast = data.get('official_observations') or {}
@@ -61,9 +69,10 @@ def git(*args):
 
 
 def collect(now, rev):
-    rows = {key: {} for key in ('taltech', 'coast', 'airport')}
+    rows = {key: {} for key in ('taltech', 'coast', 'airport', 'sea')}
     for path in (AIR, COAST):
-        refs = git('log', '-n', '32', '--since=5 hours ago', '--format=%H', rev, '--', path).splitlines()
+        period = '8 hours ago' if path == AIR else '5 hours ago'
+        refs = git('log', '-n', '70', '--since='+period, '--format=%H', rev, '--', path).splitlines()
         for ref in dict.fromkeys([rev, *refs]):
             try:
                 state = json.loads(git('show', f'{ref}:{path}'))
