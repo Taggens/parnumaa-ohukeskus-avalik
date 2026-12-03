@@ -142,6 +142,27 @@ for(const clock of ['2026-11-28T12:00:00Z','2026-11-28T12:30:00Z','2026-11-28T12
  assert.match(html,/id="model-range-toggle" type="checkbox"/);
  assertions+=9;
 }
+// River chart time slots, quiet/old states and comparisons all use the separate hourly means.
+{
+ const {build}=createRequire(import.meta.url)('../docs/river-trend.js');
+ const end=Date.parse('2026-12-03T08:00:00Z'),hour=3600000;
+ const row=(i,cm)=>({t:new Date(end-i*hour).toISOString(),cm});
+ const series=Array.from({length:75},(_,i)=>row(i,100-i/2)).filter((_,i)=>i!==5&&i!==43);
+ const graph=build([...series,row(-1,500),row(29,999),row(15,NaN)],end);
+ assert.equal(graph.latest.cm,100);
+ assert.equal(graph.start,end-71*hour);
+ assert.equal(graph.points.length,69);
+ assert.equal(graph.runs.length,4);
+ assert.equal(graph.change,12);
+ assert.equal(build(series.filter(p=>p.t!==row(24,0).t),end).change,null);
+ assert.equal(build(series,end+49*hour).old,true);
+ assert.equal(build(series,end+49*hour).change,null);
+ assert.equal(build(Array.from({length:25},(_,i)=>row(i,100)),end).change,0);
+ assert.equal(build([row(0,100),row(24,80)],end).change,null);
+ assert.equal(build([row(0,Infinity)],end).latest,null);
+ assert.match(html,/id="rivers-observed"[\s\S]*id="rivers-history"/);
+ assertions+=12;
+}
 // Run the real radar refresh function with a fetch that cannot complete until
 // its AbortSignal is triggered, then prove the next request can succeed.
 let time=100000,attempts=0,timerId=0;
