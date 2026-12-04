@@ -1,10 +1,10 @@
 {
  "schema": "river-monitor-v1",
- "generated_at_utc": "2026-12-04T06:16:11Z",
+ "generated_at_utc": "2026-12-04T07:16:15Z",
  "observations": {
   "source": "https://ilmateenistus.ee/ilma_andmed/xml/observations.php",
   "source_status": "ok",
-  "feed_timestamp_utc": "2026-12-04T06:16:13Z",
+  "feed_timestamp_utc": "2026-12-04T07:16:16Z",
   "station_measurement_time_verified": false,
   "datum_note": "Sisevete waterlevel: cm Amsterdami nulli suhtes, üksikjaama mõõtmishetk kinnitamata",
   "stations": [
@@ -17,7 +17,7 @@
    {
     "code": "41183",
     "name": "Audru",
-    "cm": 176.0,
+    "cm": 175.0,
     "station_time_verified": false
    },
    {
@@ -29,7 +29,7 @@
    {
     "code": "41197",
     "name": "Laadi",
-    "cm": 127.0,
+    "cm": 128.0,
     "station_time_verified": false
    },
    {
@@ -41,13 +41,13 @@
    {
     "code": "41127",
     "name": "Oore",
-    "cm": 110.0,
+    "cm": 111.0,
     "station_time_verified": false
    },
    {
     "code": "41140",
     "name": "Riisa",
-    "cm": 96.0,
+    "cm": 97.0,
     "station_time_verified": false
    },
    {
@@ -60,8 +60,8 @@
  },
  "history": {
   "source": "https://keskkonnaandmed.envir.ee/f_hydroseire",
-  "generated_at_utc": "2026-12-03T18:16:22Z",
-  "last_attempt_at_utc": "2026-12-03T18:16:22Z",
+  "generated_at_utc": "2026-12-04T07:16:15Z",
+  "last_attempt_at_utc": "2026-12-04T07:16:15Z",
   "last_attempt_status": "ok",
   "retained_previous": false,
   "unit": "cm",
@@ -363,8 +363,8 @@
      }
     ],
     "status": "ok",
-    "generated_at_utc": "2026-12-03T18:16:22Z",
-    "last_attempt_at_utc": "2026-12-03T18:16:22Z",
+    "generated_at_utc": "2026-12-04T07:16:15Z",
+    "last_attempt_at_utc": "2026-12-04T07:16:15Z",
     "last_attempt_status": "ok",
     "retained_previous": false
    },
@@ -663,8 +663,8 @@
      }
     ],
     "status": "ok",
-    "generated_at_utc": "2026-12-03T18:16:22Z",
-    "last_attempt_at_utc": "2026-12-03T18:16:22Z",
+    "generated_at_utc": "2026-12-04T07:16:15Z",
+    "last_attempt_at_utc": "2026-12-04T07:16:15Z",
     "last_attempt_status": "ok",
     "retained_previous": false
    },
@@ -963,8 +963,8 @@
      }
     ],
     "status": "ok",
-    "generated_at_utc": "2026-12-03T18:16:22Z",
-    "last_attempt_at_utc": "2026-12-03T18:16:22Z",
+    "generated_at_utc": "2026-12-04T07:16:15Z",
+    "last_attempt_at_utc": "2026-12-04T07:16:15Z",
     "last_attempt_status": "ok",
     "retained_previous": false
    },
@@ -1263,8 +1263,8 @@
      }
     ],
     "status": "ok",
-    "generated_at_utc": "2026-12-03T18:16:22Z",
-    "last_attempt_at_utc": "2026-12-03T18:16:22Z",
+    "generated_at_utc": "2026-12-04T07:16:15Z",
+    "last_attempt_at_utc": "2026-12-04T07:16:15Z",
     "last_attempt_status": "ok",
     "retained_previous": false
    },
@@ -1563,8 +1563,8 @@
      }
     ],
     "status": "ok",
-    "generated_at_utc": "2026-12-03T18:16:22Z",
-    "last_attempt_at_utc": "2026-12-03T18:16:22Z",
+    "generated_at_utc": "2026-12-04T07:16:15Z",
+    "last_attempt_at_utc": "2026-12-04T07:16:15Z",
     "last_attempt_status": "ok",
     "retained_previous": false
    },
@@ -1863,8 +1863,8 @@
      }
     ],
     "status": "ok",
-    "generated_at_utc": "2026-12-03T18:16:22Z",
-    "last_attempt_at_utc": "2026-12-03T18:16:22Z",
+    "generated_at_utc": "2026-12-04T07:16:15Z",
+    "last_attempt_at_utc": "2026-12-04T07:16:15Z",
     "last_attempt_status": "ok",
     "retained_previous": false
    },
@@ -2163,8 +2163,8 @@
      }
     ],
     "status": "ok",
-    "generated_at_utc": "2026-12-03T18:16:22Z",
-    "last_attempt_at_utc": "2026-12-03T18:16:22Z",
+    "generated_at_utc": "2026-12-04T07:16:15Z",
+    "last_attempt_at_utc": "2026-12-04T07:16:15Z",
     "last_attempt_status": "ok",
     "retained_previous": false
    },
@@ -2463,8 +2463,8 @@
      }
     ],
     "status": "ok",
-    "generated_at_utc": "2026-12-03T18:16:22Z",
-    "last_attempt_at_utc": "2026-12-03T18:16:22Z",
+    "generated_at_utc": "2026-12-04T07:16:15Z",
+    "last_attempt_at_utc": "2026-12-04T07:16:15Z",
     "last_attempt_status": "ok",
     "retained_previous": false
    }
