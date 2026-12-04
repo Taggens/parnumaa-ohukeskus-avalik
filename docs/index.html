@@ -793,7 +793,7 @@ details.info p{font-size:11px;color:var(--muted)}
 
    <section id="marine" class="screen" aria-labelledby="marine-heading">
     <div class="section-header"><div><h2 id="marine-heading">⚓ Pärnumaa mereseire</h2><p>Pärnu, Häädemeeste ja Virtsu meretasemed ning Kihnu rannikujaama ilm.</p></div><span class="kicker">KESKKONNAAGENTUUR · TALTECH</span></div>
-    <p class="fineprint" id="marine-status">Mereseire andmefaili kontroll…</p>
+    <details class="panel"><summary>Pärnu laht ühe pilguga</summary><h3>Pärnu sadama mõõtmised</h3><p id="bay-measured"></p><a href="#sea-history-details">Meretaseme 6 tunni graafik</a><h3>Pärnu tuuleprognoos</h3><p id="bay-outlook"></p><h3>Liivi lahe põhjaosa ametlikud hoiatused</h3><div id="bay-warnings">Kontrollin hoiatusvoogu…</div><a href="https://www.ilmateenistus.ee/ilm/prognoosid/hoiatused/">Ametlik hoiatuskaart ↗</a></details><p class="fineprint" id="marine-status">Mereseire andmefaili kontroll…</p>
     <h3 class="marine-subtitle">Meretasemed · Pärnumaa rannik</h3>
     <div id="marine-levels" class="marine-grid" aria-label="Rannikujaamade meretasemed"></div>
     <details class="panel reading-details water-guide"><summary>Kuidas näitu lugeda?</summary>
@@ -1795,7 +1795,12 @@ function show(){
  const first=$('data-message').querySelector('strong'),detail=$('data-message').querySelector('p');
  first.textContent=ok?'Avalik andmeedastus on ajakohane':'Avalik andmeedastus puudub või on aegunud';
  detail.textContent=ok?'Ilmamõõtmiste, mudelite ja teeilmajaamade värskus on eraldi kontrollitud.':'Ära tõlgenda puuduvaid või aegunud näite ohutute oludena. Vaata ametlikke allikaid.';
- renderLive();renderSeaHistory();renderForecast();renderRoads();renderSources();renderFamilyExtras();renderMarine();
+ renderLive();
+ const wind=a&&numeric(a.wind_ms)?fmt(a.wind_ms)+' m/s · '+local(a.observed_at_utc):'värske mõõtmine puudub';
+ put('bay-measured','Tuul '+wind+' · Meretase '+$('marine-value').textContent+' EH2000 · '+$('marine-freshness').textContent);
+ const outlook=upcoming('parnu','auto',3).hours;
+ put('bay-outlook',outlook.length?outlook.map(h=>local(h.t)+' · '+(numeric(h.wind)?fmt(h.wind)+' m/s':'—')).join(' | '):'Värske prognoos puudub');
+ renderSeaHistory();renderForecast();renderRoads();renderSources();renderFamilyExtras();renderMarine();
  document.dispatchEvent(new Event('weather-data-updated'));
 }
 const sections=Object.keys(titles);
@@ -1933,7 +1938,7 @@ document.addEventListener('weather-language-changed',()=>{
 });
 WeatherI18n.start();
 </script>
-<script src="./official-warnings.js?v=20261203-1"></script>
+<script src="./official-warnings.js?v=20261204-bay"></script>
 <script src="./visit-statistics.js?v=20261201-consent-v2"></script>
 </body>
 </html>
