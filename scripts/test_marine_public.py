@@ -30,9 +30,11 @@ def main():
     expected={"live","forecast","roads","rivers","marine","sources","radar","feedback","situation"}
     assert set(p.buttons)==expected and set(p.screens)==expected
     assert len(p.buttons)==len(expected) and len(p.screens)==len(expected)
-    for id in ["marine-heading","marine-status","marine-feed-time","marine-levels","marine-weather"]:
+    for id in ["marine-heading","marine-status","marine-feed-time","marine-levels"]:
         assert id in p.ids, "marine DOM ID missing: "+id
-    for text in ["function renderMarine()","function marineEligible()",
+    assert "marine-weather" not in p.ids, "Weather belongs on the station cards"
+    for text in ["cards.set(code,card)", "cards.get(code)||el(levels,",
+                 "el(card,'div','').id='marine-history-chart'", "function renderMarine()","function marineEligible()",
                  "function loadMarine()","renderMarine();",
                  "loadMarine();","fresh(m.generated_at_utc,90)",
                  "sourceVerified&&cm>=100",
@@ -52,7 +54,7 @@ def main():
         js.write_text("\n;\n".join(scripts),encoding="utf-8")
         result=run(["node","--check",str(js)],text=True,capture_output=True)
         assert result.returncode==0, result.stdout+result.stderr
-    print("OK: 14 marine UI assertions + JS syntax + unique DOM IDs + nine menus")
+    print("OK: marine station-card checks + JS syntax + unique DOM IDs + nine menus")
 if __name__=="__main__":
     main()
 
