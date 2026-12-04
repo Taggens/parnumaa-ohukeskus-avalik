@@ -1,9 +1,9 @@
 {
   "schema": "marine-monitor-v1",
-  "generated_at_utc": "2026-12-04T18:25:24Z",
+  "generated_at_utc": "2026-12-04T18:31:20Z",
   "official_observations": {
     "source_status": "ok",
-    "feed_timestamp_utc": "2026-12-04T18:25:25Z",
+    "feed_timestamp_utc": "2026-12-04T18:31:22Z",
     "station_measurement_time_verified": false,
     "stations": [
       {
@@ -68,8 +68,8 @@
         "name": "Pärnu"
       },
       {
-        "water_temperature_c": 2.9,
-        "air_temperature_c": -0.3,
+        "water_temperature_c": null,
+        "air_temperature_c": null,
         "wind_ms": null,
         "gust_ms": null,
         "wind_direction_deg": null,
@@ -79,8 +79,8 @@
         "name": "Nurme"
       },
       {
-        "water_temperature_c": 3.3,
-        "air_temperature_c": 0.4,
+        "water_temperature_c": null,
+        "air_temperature_c": null,
         "wind_ms": null,
         "gust_ms": null,
         "wind_direction_deg": null,
@@ -111,10 +111,6 @@
   "automatic_alerts": false,
   "published_levels": {
     "86031": [
-      {
-        "time": "2026-12-04T12:31:15Z",
-        "level": 31
-      },
       {
         "time": "2026-12-04T12:46:14Z",
         "level": 30
@@ -234,13 +230,13 @@
       {
         "time": "2026-12-04T18:25:25Z",
         "level": 30.0
+      },
+      {
+        "time": "2026-12-04T18:31:22Z",
+        "level": 30.0
       }
     ],
     "26128": [
-      {
-        "time": "2026-12-04T12:31:15Z",
-        "level": 26
-      },
       {
         "time": "2026-12-04T12:46:14Z",
         "level": 25
@@ -359,6 +355,10 @@
       },
       {
         "time": "2026-12-04T18:25:25Z",
+        "level": 25.0
+      },
+      {
+        "time": "2026-12-04T18:31:22Z",
         "level": 25.0
       }
     ]
