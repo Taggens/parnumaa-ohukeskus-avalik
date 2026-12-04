@@ -74,7 +74,7 @@ for(const clock of ['2026-11-28T12:00:00Z','2026-11-28T12:30:00Z','2026-11-28T12
  renderWind(doc,null);renderSea(doc,null);
  assert.equal(nodes.get('glance-compass').hidden,true);
  assert.equal(nodes.get('glance-sea-arrow').hidden,true);
- assert.match(html,/id="live-official-warnings"[^>]*><\/aside>\s*<div class="station-comparison">/);
+ assert.match(html,/<section id="live"[^>]*>\s*<div class="station-comparison">/);
  assert.match(html,/id="taltech-station-panel"[\s\S]*id="live-temperature"[\s\S]*id="glance-compass"[\s\S]*id="bay-speed"[\s\S]*id="sea-risk-card"[\s\S]*id="marine-value"[\s\S]*<\/article>\s*<article[^>]*>\s*<div class="panel-title"><div><h3>Keskkonnaagentuuri/);
  for(const id of ['live-temperature','bay-speed','marine-value','sea-risk-card']){
   assert.equal(html.split('id="'+id+'"').length,2);
