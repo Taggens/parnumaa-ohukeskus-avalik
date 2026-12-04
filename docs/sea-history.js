@@ -61,6 +61,9 @@
     dot.append(svg('title',{},clock(p.t)+' · '+fmt(p.level)+' cm'));fig.append(dot);
    }
   }
+  const levelLabel=(last.level>0?'+':'')+fmt(last.level)+' cm';
+  const alignLeft=x(last.t)>240;
+  fig.append(svg('text',{x:x(last.t)+(alignLeft?-5:5),y:y(last.level)-7,'text-anchor':alignLeft?'end':'start',class:'sea-axis','paint-order':'stroke',stroke:'#102234','stroke-width':3},levelLabel));
   chart.replaceChildren(fig);
  }
  return {build,render};
