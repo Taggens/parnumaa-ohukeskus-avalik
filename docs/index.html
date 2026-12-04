@@ -745,6 +745,7 @@ details.info p{font-size:11px;color:var(--muted)}
   <article class="okf-card okf-accuracy" aria-labelledby="okf-accuracy-title">
     <h3 id="okf-accuracy-title">📊 Prognoosi täpsus · Pärnu</h3>
     <p id="okf-accuracy-status" class="okf-subtle okf-accuracy-status" role="status">Täpsusajaloo andmed ootel.</p>
+    <label class="okf-hour-choice"><span id="okf-sort-label">Järjesta täpsuse järgi</span> <select id="okf-accuracy-sort"><option value="temp_mae_c">Temperatuur</option><option value="wind_mae_ms">Tuulekiirus</option></select></label>
     <div id="okf-accuracy-body"></div>
     <p class="okf-subtle">Võrdlus kasutab Pärnu sadama kontrollitud temperatuuri- ja tuulemõõtmisi. MAE on keskmine absoluutviga: väiksem on parem. Võrreldakse meie salvestushetkel ligikaudu 24 tunni kaugusele ulatunud prognoose, mitte kinnitatud mudelijooksu vanust. See ei ole kogu Pärnumaa täpsushinnang.</p>
   </article>
@@ -1423,7 +1424,12 @@ function okfSelectedModelInfo(place){
  const note=!model?(raw?'Selle mudeli viimane andmepakett võeti vastu '+local(raw.source_received_at_utc)+' ('+sourceAgeLabel(raw.source_received_at_utc)+'). Uuendatud prognoosi pole kinnitatud; proovi Automaatset valikut.':'Valitud mudeli värskeid prognoosiandmeid ei ole.'):model.related_meps===true?'Mudeli seos: MEPS-perekond. See ei ole teisest sõltumatu kinnitav prognoos.':'Mudeli vastuvõtuaeg ja tegelik lähtejooks võivad erineda.';
  put('okf-model-note',note+(choice==='auto'?' Automaatvalik eelistab viimase 30 minuti kõige värskemat andmepaketi rühma.':''));
 }
+$('okf-accuracy-sort').addEventListener('change',()=>renderForecastAccuracy($('okf-place').value));
 function renderForecastAccuracy(place){
+ const picker=$('okf-accuracy-sort'),english=globalThis.WeatherI18n?.language==='en';
+ put('okf-sort-label',english?'Sort by accuracy':'Järjesta täpsuse järgi');
+ picker.options[0].textContent=english?'Temperature':'Temperatuur';
+ picker.options[1].textContent=english?'Wind speed':'Tuulekiirus';
  const body=$('okf-accuracy-body');body.replaceChildren();
  const status=$('okf-accuracy-status');
  if(place!=='parnu'){status.textContent='Praegu kogume täpsuse võrdlusandmeid ainult Pärnu jaoks.';return}
@@ -1445,8 +1451,10 @@ function renderForecastAccuracy(place){
   const head=el(table,'thead'),hdr=el(head,'tr');
   for(const col of ['Mudel','Võrdlusi','Temp. viga','Tuule viga'])el(hdr,'th','',col);
   const tb=el(table,'tbody');
-  for(const m of p.models){
-   if(!m||!modelNames[m.id]||!numeric(m.n)||m.n<12||!numeric(m.temp_mae_c)||!numeric(m.wind_mae_ms))continue;
+  const models=p.models.filter(m=>m&&modelNames[m.id]&&numeric(m.n)&&m.n>=12&&numeric(m.temp_mae_c)&&numeric(m.wind_mae_ms));
+  models.sort((a,b)=>a[picker.value]-b[picker.value]);
+  hdr.children[picker.value==='wind_mae_ms'?3:2].setAttribute('aria-sort','ascending');
+  for(const m of models){
    const tr=el(tb,'tr');
    for(const val of [modelNames[m.id],String(m.n),fmt(m.temp_mae_c,2)+' °C',fmt(m.wind_mae_ms,2)+' m/s'])el(tr,'td','',val);
   }
