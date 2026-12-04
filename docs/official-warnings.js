@@ -77,6 +77,17 @@
     node(card,'p','official-warning-status',l[item.status]+(item.status==='unknown'?'':' · '+fmt(item.start)+' – '+fmt(item.end)+' ('+l.eet+')'));
     node(card,'p','official-warning-message',value.message).lang=value.lang;
    }
+   const bay=$('bay-warnings');
+   if(bay){
+    bay.replaceChildren();
+    if(next.status==='loading'||next.status==='stale')node(bay,'p','',l[next.status]);
+    else{
+     const items=next.local.filter(item=>/liivi lah(?:t|e)|eesti tervikuna|kogu eesti|^eesti$/iu.test(item.area)&&!/lõunaosa/iu.test(item.area));
+     node(bay,'p','fineprint',l.checked+' '+fmt(next.checked)+' ('+l.eet+').');
+     if(!items.length)node(bay,'p','',english?'No matching marine warning in the feed.':'Voos puudub selle mereala hoiatus.');
+     items.forEach(item=>renderCard(bay,item,false));
+    }
+   }
    if(next.status==='loading'||next.status==='stale'){
     node(box,'p','official-warning-status',l[next.status]);
    }else{
