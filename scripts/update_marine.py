@@ -131,6 +131,25 @@ def save(path,data):
         os.replace(tmp,path)
     finally:
         if tmp.exists():tmp.unlink()
+def coastal_history(previous, current, now):
+    start = stamp(now - timedelta(hours=6))
+    end = stamp(now + timedelta(minutes=1))
+    result = {}
+    for code in ("86031", "26128"):
+        points = {p["time"]: p["level"] for p in previous.get("published_levels", {}).get(code, [])
+                  if start <= p["time"] <= end}
+        for snapshot in (previous, current):
+            feed = snapshot.get("official_observations", {})
+            time = feed.get("feed_timestamp_utc") or ""
+            if feed.get("source_status") != "ok" or not start <= time <= end:
+                continue
+            for station in feed.get("stations", []):
+                level = station.get("sea_level_eh2000_cm")
+                if station.get("code") == code and level is not None:
+                    points[time] = level
+        result[code] = [{"time": t, "level": points[t]} for t in sorted(points)]
+    return result
+
 def selftest():
     n=datetime(2026,11,24,19,tzinfo=UTC)
     row=lambda code,name,sea,wind:"<station><wmocode>"+code+"</wmocode><name>"+name+"</name><waterlevel_eh2000>"+sea+"</waterlevel_eh2000><windspeed>"+wind+"</windspeed><windspeedmax>8</windspeedmax><airtemperature>2</airtemperature></station>"
@@ -185,16 +204,18 @@ def main():
     p.add_argument("--selftest",action="store_true")
     args=p.parse_args()
     if args.selftest: selftest();return
-    d=build(now_utc())
+    now = now_utc()
+    d = build(now)
+    try:
+        previous = json.loads(Path(args.output).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        previous = {}
+    d["published_levels"] = coastal_history(previous, d, now)
     try:
         d["airport"] = airport_observation(request(AIRPORT_SOURCE), now_utc())
     except (HTTPException, OSError, ValueError):
         # Keep the observation's original time during a transient source outage.
-        try:
-            previous = json.loads(Path(args.output).read_text(encoding="utf-8"))
-            d["airport"] = previous.get("airport") if isinstance(previous, dict) else None
-        except (OSError, ValueError):
-            d["airport"] = None
+        d["airport"] = previous.get("airport")
     save(args.output,d)
     print("Mereseire XML:",d["official_observations"]["source_status"],
           "jaamu",len(d["official_observations"]["stations"]),
