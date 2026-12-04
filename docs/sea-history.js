@@ -22,8 +22,8 @@
   }
   return {start:now-6*HOUR,end:now,points,runs};
  }
- function render(doc,rows,live,language='et',now=Date.now()){
-  const chart=doc.getElementById('sea-history-chart'),note=doc.getElementById('sea-history-note');
+ function render(doc,rows,live,language='et',now=Date.now(),target='sea-history'){
+  const chart=doc.getElementById(target+'-chart'),note=doc.getElementById(target+'-note');
   const data=build(rows,live,now),en=language==='en',locale=en?'en-GB':'et-EE';
   const last=data.points.at(-1),first=data.points[0];
   const clock=t=>new Intl.DateTimeFormat(locale,{timeZone:'Europe/Tallinn',hourCycle:'h23',hour:'2-digit',minute:'2-digit'}).format(t);
