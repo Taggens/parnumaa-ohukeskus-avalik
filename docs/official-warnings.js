@@ -100,11 +100,11 @@
      next.other.forEach(item=>renderCard(other,item,true));
     }
    }
-   const first=next.local.find(item=>item.status==='active')||next.local.find(item=>item.status==='unknown');
+   const first=next.local[0];
    if(first){
     const value=displayText(first,english);
     strip.hidden=false;strip.dataset.warningState=first.status;
-    node(strip,'strong','',l.localTitle+' · '+value.area+' · '+l[first.status]+(first.status==='active'?' · '+l.until+' '+fmt(first.end):''));
+    node(strip,'strong','',l.localTitle+' · '+value.area+' · '+l[first.status]+(first.status==='active'?' · '+l.until+' '+fmt(first.end):first.status==='future'?' · '+fmt(first.start):''));
     const excerpt=value.message.length>155?value.message.slice(0,152).trimEnd()+'…':value.message;
     node(strip,'p','official-warning-preview',excerpt).lang=value.lang;
     node(strip,'a','',l.more).href='#situation';

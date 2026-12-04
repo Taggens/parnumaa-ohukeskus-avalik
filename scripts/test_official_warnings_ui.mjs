@@ -29,7 +29,7 @@ assert.equal(displayText(mixed.local[0],false).message,'Tugev tuul.');
 assert.match(displayText(mixed.local[2],false).message,/2026-12-03/);
 assert.equal(displayText({...mixed.local[0],area_en:'Northern Gulf of Riga',message_en:'Strong winds'},true).lang,'en');
 const html=fs.readFileSync(new URL('../docs/index.html',import.meta.url),'utf8');
-assert.match(html,/<section id="live"[^>]*>\s*<aside id="live-official-warnings"/);
+assert.match(html,/<main class="content">\s*<aside id="live-official-warnings"/);
 assert.match(html,/src="\.\/official-warnings\.js\?/);
 assert.doesNotMatch(html,/marineState\?\.warnings/);
 console.log('PASS: independent official warning feed, timing, grouping and placement');

@@ -493,11 +493,12 @@ details.info p{font-size:11px;color:var(--muted)}
    <button type="button" id="refresh" class="refresh-button">↻ <span class="text">Uuenda andmeid</span></button>
   </div></header>
   <main class="content">
+   <aside id="live-official-warnings" class="live-official-warnings" role="status" aria-live="polite" translate="no" hidden></aside>
    <div id="offline-banner" class="banner" hidden>Võrguühendus puudub. Viimaseid tulemusi ei esitata hetkeolukorrana.</div>
    <div id="data-message" class="banner" role="status"><strong>Kontrollin andmeid…</strong><p>Andmefaili laadimine ja värskuskontroll.</p></div>
 
    <section id="live" class="screen active" aria-label="Pärnu ilmajaamade mõõtmised">
-     <aside id="live-official-warnings" class="live-official-warnings" role="status" aria-live="polite" translate="no" hidden></aside>
+     
     <div class="station-comparison">
     <article class="panel live-panel" id="taltech-station-panel">
      <div class="panel-title"><div><h3>TalTechi sadamajaama mõõtmised</h3><p id="live-time">Jaama mõõtmisaja kontroll on ootel…</p></div></div>
@@ -1950,7 +1951,7 @@ document.addEventListener('weather-language-changed',()=>{
 });
 WeatherI18n.start();
 </script>
-<script src="./official-warnings.js?v=20261204-bay"></script>
+<script src="./official-warnings.js?v=20261204-global"></script>
 <script src="./visit-statistics.js?v=20261201-consent-v2"></script>
 </body>
 </html>
