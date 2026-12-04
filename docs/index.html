@@ -564,7 +564,7 @@ details.info p{font-size:11px;color:var(--muted)}
        </div>
       </div>
       <details id="sea-history-details" class="reading-details" translate="no"><summary id="sea-history-title">Viimase 6 tunni mõõtegraafik</summary>
-       <div id="sea-history-chart"></div>
+       <div id="sea-history-chart"></div><a href="#sea-history-details">Otselink 6 tunni graafikule</a>
        <p id="sea-history-note">Mõõtmiste laadimine…</p>
       </details>
       <details class="reading-details"><summary>Piirid, allikas ja selgitus</summary><p class="sea-local-levels">Kohalikud tähelepanupiirid: <span class="sea-level-watch">+100 cm kollane</span> · <span class="sea-level-high">+150 cm oranž</span> · <span class="sea-level-severe">+180 cm punane</span>. Need ei ole ametlikud hoiatusastmed.</p><p id="marine-meta">Kontrollin mõõtmisaega ja EH2000 kõrgussüsteemi.</p><p><a href="https://on-line.msi.ttu.ee/meretase/graph.php?jaam=parnu" target="_blank" rel="noopener noreferrer">Ava Pärnu meretaseme mõõtegraafik ↗</a></p></details>
@@ -719,7 +719,7 @@ details.info p{font-size:11px;color:var(--muted)}
     <p class="okf-guide-note">Pärnu Ilmakeskus on informatiivne ilmaveeb. Ametlikke ilmahoiatusi vaata <a href="https://www.ilmateenistus.ee/ilm/prognoosid/hoiatused/" target="_blank" rel="noopener noreferrer">Ilmateenistusest</a>.</p>
    </div>
   </details>
-  <article class="okf-card okf-hour-card"><div class="okf-title-line"><div><h3>◷ Tunniprognoos</h3><p class="okf-subtle">Valitud mudel · Eesti aeg · vasakule ja paremale keritav</p></div><label class="okf-hour-choice">Näita<select id="okf-hours"><option value="6">6 tundi</option><option value="12" selected>12 tundi</option><option value="24">24 tundi</option></select></label></div><div class="okf-scroll" tabindex="0" aria-label="Tunniprognoosi tabel, vajadusel keri horisontaalselt"><table id="okf-hour-table" class="okf-hour-table"><tbody><tr><td>Ootan prognoosi…</td></tr></tbody></table></div>
+  <article class="okf-card okf-hour-card"><details class="reading-details"><summary>Mis kell rattaga minna?</summary><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem"><div><label>Esimene väljumine <select id="ride-a"></select></label><p id="ride-a-result"></p></div><div><label>Teine väljumine <select id="ride-b"></select></label><p id="ride-b-result"></p></div></div></details><div class="okf-title-line"><div><h3>◷ Tunniprognoos</h3><p class="okf-subtle">Valitud mudel · Eesti aeg · vasakule ja paremale keritav</p></div><label class="okf-hour-choice">Näita<select id="okf-hours"><option value="6">6 tundi</option><option value="12" selected>12 tundi</option><option value="24">24 tundi</option></select></label></div><div class="okf-scroll" tabindex="0" aria-label="Tunniprognoosi tabel, vajadusel keri horisontaalselt"><table id="okf-hour-table" class="okf-hour-table"><tbody><tr><td>Ootan prognoosi…</td></tr></tbody></table></div>
   <p id="okf-extremes" class="okf-subtle" aria-live="polite"></p>
   <div id="okf-fog-summary" class="okf-fog-summary" role="status" aria-live="polite">Kontrollin mudelite uduprognoosi…</div>
   <p id="okf-visibility-note" class="okf-subtle">Mudelite nähtavuskauguse prognoos pole praeguses andmevoos saadaval.</p>
@@ -751,7 +751,7 @@ details.info p{font-size:11px;color:var(--muted)}
 </section>
    <section id="roads" class="screen" aria-labelledby="roads-heading">
     <div class="section-header"><div><h2 id="roads-heading">Teeolud Pärnumaal</h2><p>DATEX II teeilmajaamade mõõtmised samasuguse tabelivaatega nagu perelehel.</p></div><span class="kicker">TRANSPORDIAMET · DATEX II</span></div>
-    <article class="panel"><div class="panel-title"><div><h3>11 Pärnumaa teeilmajaama</h3><p id="roads-time">Viimane allikakontroll ootel</p></div><span id="roads-summary" class="kicker">Kontrollin mõõtmisi…</span></div>
+    <details class="panel"><summary>Kogukonna tähelepanek · näidis</summary><p><strong>Papiniidu rattatee</strong> · Kontrollimata kogukonnateade</p><p>„Rattatee varjulises lõigus oli kohati libe.“</p><small>Väljamõeldud näidisteade modereeritud vaate proovimiseks. Praeguste teeolude kohta vaata jaamade mõõtmisi ja ametlikku teeinfot.</small></details><article class="panel"><div class="panel-title"><div><h3>11 Pärnumaa teeilmajaama</h3><p id="roads-time">Viimane allikakontroll ootel</p></div><span id="roads-summary" class="kicker">Kontrollin mõõtmisi…</span></div>
      <div class="road-table-desktop table-scroll" tabindex="0" aria-label="Teeilmajaamade tabel, vajadusel keri horisontaalselt"><table class="road-table"><thead><tr><th>Jaam</th><th>Teekate °C</th><th>Õhk °C</th><th>Teekatte seisund</th><th>Sademed</th><th>Nähtavus</th><th>Tuul</th><th>Kaart</th><th>Andmete seis</th><th>Mõõdetud (Eesti aeg)</th></tr></thead><tbody id="road-table-body"><tr><td colspan="10">Ootan mõõtmisi…</td></tr></tbody></table></div>
      <p class="fineprint">Jaamad on kinnitatud Pärnumaa maakonnapiiri järgi. Mõõtmiste värskuse piir on 50 minutit ning allika enda kontrolli aeg eraldi kuni 40 minutit. Punakas tabelirida ja ⚠ tähistavad värskel jaamamõõtmisel märgitud jääd või libedust. Teeilmajaama näit kirjeldab ainult mõõtmiskohta.</p>
      <p class="fineprint road-temperature-note" id="road-temperature-note" translate="no">Miinuses teekate üksi ei tõenda libedust.</p>
@@ -793,7 +793,7 @@ details.info p{font-size:11px;color:var(--muted)}
 
    <section id="marine" class="screen" aria-labelledby="marine-heading">
     <div class="section-header"><div><h2 id="marine-heading">⚓ Pärnumaa mereseire</h2><p>Pärnu, Häädemeeste ja Virtsu meretasemed ning Kihnu rannikujaama ilm.</p></div><span class="kicker">KESKKONNAAGENTUUR · TALTECH</span></div>
-    <p class="fineprint" id="marine-status">Mereseire andmefaili kontroll…</p>
+    <details class="panel"><summary>Pärnu laht ühe pilguga</summary><h3>Pärnu sadama mõõtmised</h3><p id="bay-measured"></p><a href="#sea-history-details">Meretaseme 6 tunni graafik</a><h3>Pärnu tuuleprognoos</h3><p id="bay-outlook"></p><h3>Liivi lahe põhjaosa ametlikud hoiatused</h3><div id="bay-warnings">Kontrollin hoiatusvoogu…</div><a href="https://www.ilmateenistus.ee/ilm/prognoosid/hoiatused/">Ametlik hoiatuskaart ↗</a></details><p class="fineprint" id="marine-status">Mereseire andmefaili kontroll…</p>
     <h3 class="marine-subtitle">Meretasemed · Pärnumaa rannik</h3>
     <div id="marine-levels" class="marine-grid" aria-label="Rannikujaamade meretasemed"></div>
     <details class="panel reading-details water-guide"><summary>Kuidas näitu lugeda?</summary>
@@ -1010,7 +1010,9 @@ function applyLiveStatus(id,status,stamp){
  const ms=timestamp(stamp),now=Date.now(),language=globalThis.WeatherI18n?.language;
  const el=$(id),label=globalThis.LiveGlance?.freshnessLabel(status,ms===null||ms>now?null:(now-ms)/60000,language);
  el.hidden=status==='fresh';
- if(label!==undefined&&el.textContent!==label)el.textContent=label;
+ const delayed=status!=='fresh'&&Number.isFinite(ms)&&ms<=now;
+ const message=delayed?(language==='en'?'Last measured '+local(stamp)+'. Awaiting the next reading.':'Viimati mõõdetud '+local(stamp)+'. Uus mõõtmine pole veel saabunud.') : label;
+ if(message!==undefined&&el.textContent!==message)el.textContent=message;
 }
 function renderLive(){
  // Keep current-risk checks on fresh observations. Up to 60-minute-old verified
@@ -1303,7 +1305,23 @@ function okfHourDays(hours,locale){
  }
  return days;
 }
+function renderDepartures(hours){
+ const choices=hours.slice(0,24);
+ for(const [id,index] of [['ride-a',0],['ride-b',2]]){
+  const select=$(id),previous=select.value;
+  select.replaceChildren(...choices.map(h=>new Option(local(h.t),String(h.t))));
+  select.value=choices.some(h=>String(h.t)===previous)?previous:String(choices[Math.min(index,choices.length-1)]?.t);
+  select.disabled=!choices.length;
+  select.onchange=()=>{
+   const h=choices.find(h=>String(h.t)===select.value);
+   const reading=(v,unit)=>numeric(v)?fmt(v)+' '+unit:'—';
+   put(id+'-result',h?'Sadu '+reading(h.precip,'mm')+' · Tuul '+reading(h.wind,'m/s')+' · Puhangud '+reading(h.gust,'m/s'):'Prognoos puudub');
+  };
+  select.onchange();
+ }
+}
 function okfHourTable(hours,place){
+ renderDepartures(hours);
  put('okf-flag-detail','Puuduta tingmärki, et lugeda selle selgitust. Märgid on mudelipõhised tähelepanutasemed. 0 °C ei kinnita teede jäätumist; puuduv märk ei tõenda ohutust.');
  const root=$('okf-hour-table');root.replaceChildren();
  const selected=Number($('okf-hours').value),list=hours.slice(0,selected);
@@ -1777,7 +1795,12 @@ function show(){
  const first=$('data-message').querySelector('strong'),detail=$('data-message').querySelector('p');
  first.textContent=ok?'Avalik andmeedastus on ajakohane':'Avalik andmeedastus puudub või on aegunud';
  detail.textContent=ok?'Ilmamõõtmiste, mudelite ja teeilmajaamade värskus on eraldi kontrollitud.':'Ära tõlgenda puuduvaid või aegunud näite ohutute oludena. Vaata ametlikke allikaid.';
- renderLive();renderSeaHistory();renderForecast();renderRoads();renderSources();renderFamilyExtras();renderMarine();
+ renderLive();
+ const wind=a&&numeric(a.wind_ms)?fmt(a.wind_ms)+' m/s · '+local(a.observed_at_utc):'värske mõõtmine puudub';
+ put('bay-measured','Tuul '+wind+' · Meretase '+$('marine-value').textContent+' EH2000 · '+$('marine-freshness').textContent);
+ const outlook=upcoming('parnu','auto',3).hours;
+ put('bay-outlook',outlook.length?outlook.map(h=>local(h.t)+' · '+(numeric(h.wind)?fmt(h.wind)+' m/s':'—')).join(' | '):'Värske prognoos puudub');
+ renderSeaHistory();renderForecast();renderRoads();renderSources();renderFamilyExtras();renderMarine();
  document.dispatchEvent(new Event('weather-data-updated'));
 }
 const sections=Object.keys(titles);
@@ -1843,7 +1866,12 @@ document.addEventListener('keydown',event=>{
 });
 mobileNavigation.addEventListener('change',()=>closeMenu(false));
 syncMenuAccessibility();
-function restoreSection(){const section=location.hash.slice(1);selectSection(sections.includes(section)?section:'live',false)}
+function openSeaGraph(){
+ selectSection('live',false);
+ const graph=$('sea-history-details');graph.open=true;
+ requestAnimationFrame(()=>graph.scrollIntoView({block:'start'}));
+}
+function restoreSection(){if(location.hash==='#sea-history-details'){openSeaGraph();return}const section=location.hash.slice(1);selectSection(sections.includes(section)?section:'live',false)}
 window.addEventListener('hashchange',restoreSection);window.addEventListener('popstate',restoreSection);
 $('okf-place').addEventListener('change',renderForecast);
 $('okf-model').addEventListener('change',renderForecast);
@@ -1894,7 +1922,7 @@ positionHourly();phoneForecast.addEventListener('change',positionHourly);
 const originalHash=location.hash.slice(1);
 let preferredView='live';try{const saved=localStorage.getItem('parnu-view');if(sections.includes(saved))preferredView=saved}catch{}
 const initialView=sections.includes(originalHash)?originalHash:preferredView;
-selectSection(initialView,false);if(!sections.includes(originalHash))history.replaceState(null,'','#'+initialView);
+if(originalHash==='sea-history-details')openSeaGraph();else {selectSection(initialView,false);if(!sections.includes(originalHash))history.replaceState(null,'','#'+initialView);}
 function updateOnline(){ $('offline-banner').hidden=navigator.onLine!==false }
 window.addEventListener('online',updateOnline);window.addEventListener('offline',updateOnline);updateOnline();
 tickClock();load();loadRivers();loadMarine();
@@ -1910,7 +1938,7 @@ document.addEventListener('weather-language-changed',()=>{
 });
 WeatherI18n.start();
 </script>
-<script src="./official-warnings.js?v=20261203-1"></script>
+<script src="./official-warnings.js?v=20261204-bay"></script>
 <script src="./visit-statistics.js?v=20261201-consent-v2"></script>
 </body>
 </html>
