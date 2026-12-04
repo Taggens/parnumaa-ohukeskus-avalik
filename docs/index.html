@@ -1010,7 +1010,9 @@ function applyLiveStatus(id,status,stamp){
  const ms=timestamp(stamp),now=Date.now(),language=globalThis.WeatherI18n?.language;
  const el=$(id),label=globalThis.LiveGlance?.freshnessLabel(status,ms===null||ms>now?null:(now-ms)/60000,language);
  el.hidden=status==='fresh';
- if(label!==undefined&&el.textContent!==label)el.textContent=label;
+ const delayed=status!=='fresh'&&Number.isFinite(ms)&&ms<=now;
+ const message=delayed?(language==='en'?'Last measured '+local(stamp)+'. Awaiting the next reading.':'Viimati mõõdetud '+local(stamp)+'. Uus mõõtmine pole veel saabunud.') : label;
+ if(message!==undefined&&el.textContent!==message)el.textContent=message;
 }
 function renderLive(){
  // Keep current-risk checks on fresh observations. Up to 60-minute-old verified
