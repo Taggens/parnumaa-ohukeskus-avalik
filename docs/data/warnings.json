@@ -1,15 +1,6 @@
 {
   "schema": "official-warnings-v1",
   "status": "ok",
-  "checked_at_utc": "2026-12-04T03:16:14+00:00",
-  "items": [
-    {
-      "area": "Peipsi järv",
-      "message": "Loodetuul 8, puhanguti kuni 12 m/s. Laine kõrgus 0,5-1,1 m.  2026-12-03 13:00 - 2026-12-04 07:00",
-      "area_en": "Lake Peipus",
-      "message_en": "Northwest 8, in gusts to 12 m/s. Wave height 0.5-1.1 m.  2026-12-03 13:00 - 2026-12-04 07:00",
-      "starts_at_utc": "2026-12-03T11:00:00+00:00",
-      "ends_at_utc": "2026-12-04T05:00:00+00:00"
-    }
-  ]
+  "checked_at_utc": "2026-12-04T03:31:12+00:00",
+  "items": []
 }
