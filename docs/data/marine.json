@@ -1,9 +1,9 @@
 {
   "schema": "marine-monitor-v1",
-  "generated_at_utc": "2026-12-04T05:16:11Z",
+  "generated_at_utc": "2026-12-04T05:31:16Z",
   "official_observations": {
     "source_status": "ok",
-    "feed_timestamp_utc": "2026-12-04T05:16:12Z",
+    "feed_timestamp_utc": "2026-12-04T05:31:19Z",
     "station_measurement_time_verified": false,
     "stations": [
       {
@@ -13,10 +13,10 @@
         "station_measurement_time_verified": false,
         "sea_level_eh2000_cm": 33.0,
         "water_temperature_c": 2.3,
-        "air_temperature_c": 3.2,
-        "wind_ms": 2.2,
-        "gust_ms": 4.2,
-        "wind_direction_deg": 280.0
+        "air_temperature_c": 3.1,
+        "wind_ms": 2.1,
+        "gust_ms": 4.5,
+        "wind_direction_deg": 283.0
       },
       {
         "code": "86031",
@@ -25,9 +25,9 @@
         "station_measurement_time_verified": false,
         "sea_level_eh2000_cm": 42.0,
         "water_temperature_c": 5.7,
-        "air_temperature_c": 3.7,
-        "wind_ms": 4.6,
-        "gust_ms": 5.9,
+        "air_temperature_c": 3.8,
+        "wind_ms": 5.4,
+        "gust_ms": 7.0,
         "wind_direction_deg": 315.0
       },
       {
@@ -35,12 +35,12 @@
         "name": "Virtsu",
         "kind": "coast",
         "station_measurement_time_verified": false,
-        "sea_level_eh2000_cm": 36.0,
+        "sea_level_eh2000_cm": 37.0,
         "water_temperature_c": 3.7,
-        "air_temperature_c": 3.7,
-        "wind_ms": 1.8,
-        "gust_ms": 2.6,
-        "wind_direction_deg": 294.0
+        "air_temperature_c": 3.8,
+        "wind_ms": 3.3,
+        "gust_ms": 4.9,
+        "wind_direction_deg": 298.0
       },
       {
         "code": "26226",
@@ -51,17 +51,17 @@
         "water_temperature_c": null,
         "air_temperature_c": 5.2,
         "wind_ms": 3.3,
-        "gust_ms": 6.1,
-        "wind_direction_deg": 317.0
+        "gust_ms": 6.4,
+        "wind_direction_deg": 328.0
       }
     ],
     "local_weather_stations": [
       {
         "water_temperature_c": 2.3,
-        "air_temperature_c": 3.2,
-        "wind_ms": 2.2,
-        "gust_ms": 4.2,
-        "wind_direction_deg": 280.0,
+        "air_temperature_c": 3.1,
+        "wind_ms": 2.1,
+        "gust_ms": 4.5,
+        "wind_direction_deg": 283.0,
         "pressure_hpa": 1028.0,
         "humidity_pct": 89.8,
         "code": "41803",
