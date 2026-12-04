@@ -564,7 +564,7 @@ details.info p{font-size:11px;color:var(--muted)}
        </div>
       </div>
       <details id="sea-history-details" class="reading-details" translate="no"><summary id="sea-history-title">Viimase 6 tunni mõõtegraafik</summary>
-       <div id="sea-history-chart"></div>
+       <div id="sea-history-chart"></div><a href="#sea-history-details">Otselink 6 tunni graafikule</a>
        <p id="sea-history-note">Mõõtmiste laadimine…</p>
       </details>
       <details class="reading-details"><summary>Piirid, allikas ja selgitus</summary><p class="sea-local-levels">Kohalikud tähelepanupiirid: <span class="sea-level-watch">+100 cm kollane</span> · <span class="sea-level-high">+150 cm oranž</span> · <span class="sea-level-severe">+180 cm punane</span>. Need ei ole ametlikud hoiatusastmed.</p><p id="marine-meta">Kontrollin mõõtmisaega ja EH2000 kõrgussüsteemi.</p><p><a href="https://on-line.msi.ttu.ee/meretase/graph.php?jaam=parnu" target="_blank" rel="noopener noreferrer">Ava Pärnu meretaseme mõõtegraafik ↗</a></p></details>
@@ -1845,7 +1845,12 @@ document.addEventListener('keydown',event=>{
 });
 mobileNavigation.addEventListener('change',()=>closeMenu(false));
 syncMenuAccessibility();
-function restoreSection(){const section=location.hash.slice(1);selectSection(sections.includes(section)?section:'live',false)}
+function openSeaGraph(){
+ selectSection('live',false);
+ const graph=$('sea-history-details');graph.open=true;
+ requestAnimationFrame(()=>graph.scrollIntoView({block:'start'}));
+}
+function restoreSection(){if(location.hash==='#sea-history-details'){openSeaGraph();return}const section=location.hash.slice(1);selectSection(sections.includes(section)?section:'live',false)}
 window.addEventListener('hashchange',restoreSection);window.addEventListener('popstate',restoreSection);
 $('okf-place').addEventListener('change',renderForecast);
 $('okf-model').addEventListener('change',renderForecast);
@@ -1896,7 +1901,7 @@ positionHourly();phoneForecast.addEventListener('change',positionHourly);
 const originalHash=location.hash.slice(1);
 let preferredView='live';try{const saved=localStorage.getItem('parnu-view');if(sections.includes(saved))preferredView=saved}catch{}
 const initialView=sections.includes(originalHash)?originalHash:preferredView;
-selectSection(initialView,false);if(!sections.includes(originalHash))history.replaceState(null,'','#'+initialView);
+if(originalHash==='sea-history-details')openSeaGraph();else {selectSection(initialView,false);if(!sections.includes(originalHash))history.replaceState(null,'','#'+initialView);}
 function updateOnline(){ $('offline-banner').hidden=navigator.onLine!==false }
 window.addEventListener('online',updateOnline);window.addEventListener('offline',updateOnline);updateOnline();
 tickClock();load();loadRivers();loadMarine();
