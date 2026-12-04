@@ -1,13 +1,13 @@
 {
   "schema": "official-warnings-v1",
   "status": "ok",
-  "checked_at_utc": "2026-12-04T10:12:32+00:00",
+  "checked_at_utc": "2026-12-04T10:16:12+00:00",
   "items": [
     {
       "area": "Harju maakond",
       "message": "Udu 2026-12-04 21:00 - 2026-12-05 23:00",
       "area_en": "Harju County",
-      "message_en": "Udu 2026-12-04 21:00 - 2026-12-05 23:00",
+      "message_en": "Fog 2026-12-04 21:00 - 2026-12-05 23:00",
       "starts_at_utc": "2026-12-04T19:00:00+00:00",
       "ends_at_utc": "2026-12-05T21:00:00+00:00"
     },
@@ -15,7 +15,7 @@
       "area": "Hiiu maakond",
       "message": "Udu 2026-12-04 21:00 - 2026-12-05 23:00",
       "area_en": "Hiiu County",
-      "message_en": "Udu 2026-12-04 21:00 - 2026-12-05 23:00",
+      "message_en": "Fog 2026-12-04 21:00 - 2026-12-05 23:00",
       "starts_at_utc": "2026-12-04T19:00:00+00:00",
       "ends_at_utc": "2026-12-05T21:00:00+00:00"
     },
@@ -23,7 +23,7 @@
       "area": "Ida-Viru maakond",
       "message": "Udu 2026-12-04 21:00 - 2026-12-05 23:00",
       "area_en": "Ida-Viru County",
-      "message_en": "Udu 2026-12-04 21:00 - 2026-12-05 23:00",
+      "message_en": "Fog 2026-12-04 21:00 - 2026-12-05 23:00",
       "starts_at_utc": "2026-12-04T19:00:00+00:00",
       "ends_at_utc": "2026-12-05T21:00:00+00:00"
     },
@@ -31,7 +31,7 @@
       "area": "Jõgeva maakond",
       "message": "Udu 2026-12-04 21:00 - 2026-12-05 23:00",
       "area_en": "Jõgeva County",
-      "message_en": "Udu 2026-12-04 21:00 - 2026-12-05 23:00",
+      "message_en": "Fog 2026-12-04 21:00 - 2026-12-05 23:00",
       "starts_at_utc": "2026-12-04T19:00:00+00:00",
       "ends_at_utc": "2026-12-05T21:00:00+00:00"
     },
@@ -39,7 +39,7 @@
       "area": "Järva maakond",
       "message": "Udu 2026-12-04 21:00 - 2026-12-05 23:00",
       "area_en": "Järva County",
-      "message_en": "Udu 2026-12-04 21:00 - 2026-12-05 23:00",
+      "message_en": "Fog 2026-12-04 21:00 - 2026-12-05 23:00",
       "starts_at_utc": "2026-12-04T19:00:00+00:00",
       "ends_at_utc": "2026-12-05T21:00:00+00:00"
     },
@@ -47,7 +47,7 @@
       "area": "Lääne maakond",
       "message": "Udu 2026-12-04 21:00 - 2026-12-05 23:00",
       "area_en": "Lääne County",
-      "message_en": "Udu 2026-12-04 21:00 - 2026-12-05 23:00",
+      "message_en": "Fog 2026-12-04 21:00 - 2026-12-05 23:00",
       "starts_at_utc": "2026-12-04T19:00:00+00:00",
       "ends_at_utc": "2026-12-05T21:00:00+00:00"
     },
@@ -55,7 +55,7 @@
       "area": "Lääne-Viru maakond",
       "message": "Udu 2026-12-04 21:00 - 2026-12-05 23:00",
       "area_en": "Lääne-Viru County",
-      "message_en": "Udu 2026-12-04 21:00 - 2026-12-05 23:00",
+      "message_en": "Fog 2026-12-04 21:00 - 2026-12-05 23:00",
       "starts_at_utc": "2026-12-04T19:00:00+00:00",
       "ends_at_utc": "2026-12-05T21:00:00+00:00"
     },
@@ -63,7 +63,7 @@
       "area": "Põlva maakond",
       "message": "Udu 2026-12-04 21:00 - 2026-12-05 23:00",
       "area_en": "Põlva County",
-      "message_en": "Udu 2026-12-04 21:00 - 2026-12-05 23:00",
+      "message_en": "Fog 2026-12-04 21:00 - 2026-12-05 23:00",
       "starts_at_utc": "2026-12-04T19:00:00+00:00",
       "ends_at_utc": "2026-12-05T21:00:00+00:00"
     },
@@ -71,7 +71,7 @@
       "area": "Pärnu maakond",
       "message": "Udu 2026-12-04 21:00 - 2026-12-05 23:00",
       "area_en": "Pärnu County",
-      "message_en": "Udu 2026-12-04 21:00 - 2026-12-05 23:00",
+      "message_en": "Fog 2026-12-04 21:00 - 2026-12-05 23:00",
       "starts_at_utc": "2026-12-04T19:00:00+00:00",
       "ends_at_utc": "2026-12-05T21:00:00+00:00"
     },
@@ -79,7 +79,7 @@
       "area": "Rapla maakond",
       "message": "Udu 2026-12-04 21:00 - 2026-12-05 23:00",
       "area_en": "Rapla County",
-      "message_en": "Udu 2026-12-04 21:00 - 2026-12-05 23:00",
+      "message_en": "Fog 2026-12-04 21:00 - 2026-12-05 23:00",
       "starts_at_utc": "2026-12-04T19:00:00+00:00",
       "ends_at_utc": "2026-12-05T21:00:00+00:00"
     },
@@ -87,7 +87,7 @@
       "area": "Saare maakond",
       "message": "Udu 2026-12-04 21:00 - 2026-12-05 23:00",
       "area_en": "Saare County",
-      "message_en": "Udu 2026-12-04 21:00 - 2026-12-05 23:00",
+      "message_en": "Fog 2026-12-04 21:00 - 2026-12-05 23:00",
       "starts_at_utc": "2026-12-04T19:00:00+00:00",
       "ends_at_utc": "2026-12-05T21:00:00+00:00"
     },
@@ -95,7 +95,7 @@
       "area": "Tartu maakond",
       "message": "Udu 2026-12-04 21:00 - 2026-12-05 23:00",
       "area_en": "Tartu County",
-      "message_en": "Udu 2026-12-04 21:00 - 2026-12-05 23:00",
+      "message_en": "Fog 2026-12-04 21:00 - 2026-12-05 23:00",
       "starts_at_utc": "2026-12-04T19:00:00+00:00",
       "ends_at_utc": "2026-12-05T21:00:00+00:00"
     },
@@ -103,7 +103,7 @@
       "area": "Valga maakond",
       "message": "Udu 2026-12-04 21:00 - 2026-12-05 23:00",
       "area_en": "Valga County",
-      "message_en": "Udu 2026-12-04 21:00 - 2026-12-05 23:00",
+      "message_en": "Fog 2026-12-04 21:00 - 2026-12-05 23:00",
       "starts_at_utc": "2026-12-04T19:00:00+00:00",
       "ends_at_utc": "2026-12-05T21:00:00+00:00"
     },
@@ -111,7 +111,7 @@
       "area": "Viljandi maakond",
       "message": "Udu 2026-12-04 21:00 - 2026-12-05 23:00",
       "area_en": "Viljandi County",
-      "message_en": "Udu 2026-12-04 21:00 - 2026-12-05 23:00",
+      "message_en": "Fog 2026-12-04 21:00 - 2026-12-05 23:00",
       "starts_at_utc": "2026-12-04T19:00:00+00:00",
       "ends_at_utc": "2026-12-05T21:00:00+00:00"
     },
@@ -119,7 +119,7 @@
       "area": "Võru maakond",
       "message": "Udu 2026-12-04 21:00 - 2026-12-05 23:00",
       "area_en": "Võru County",
-      "message_en": "Udu 2026-12-04 21:00 - 2026-12-05 23:00",
+      "message_en": "Fog 2026-12-04 21:00 - 2026-12-05 23:00",
       "starts_at_utc": "2026-12-04T19:00:00+00:00",
       "ends_at_utc": "2026-12-05T21:00:00+00:00"
     }
