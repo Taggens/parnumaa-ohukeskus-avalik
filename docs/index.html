@@ -793,7 +793,8 @@ details.info p{font-size:11px;color:var(--muted)}
 
    <section id="marine" class="screen" aria-labelledby="marine-heading">
     <div class="section-header"><div><h2 id="marine-heading">⚓ Pärnumaa mereseire</h2><p>Pärnu, Häädemeeste ja Virtsu meretasemed ning Kihnu rannikujaama ilm.</p></div><span class="kicker">KESKKONNAAGENTUUR · TALTECH</span></div>
-    <details class="panel"><summary>Pärnu laht ühe pilguga</summary><h3>Pärnu sadama mõõtmised</h3><p id="bay-measured"></p><a href="#sea-history-details">Meretaseme 6 tunni graafik</a><h3>Pärnu tuuleprognoos</h3><p id="bay-outlook"></p><h3>Liivi lahe põhjaosa ametlikud hoiatused</h3><div id="bay-warnings">Kontrollin hoiatusvoogu…</div><a href="https://www.ilmateenistus.ee/ilm/prognoosid/hoiatused/">Ametlik hoiatuskaart ↗</a></details><p class="fineprint" id="marine-status">Mereseire andmefaili kontroll…</p>
+    <article class="panel" translate="no"><h3 id="marine-history-title">Pärnu sadama meretase · viimased 6 tundi</h3><div id="marine-history-chart" style="max-width:42rem"></div><p id="marine-history-note">Mõõtmiste laadimine…</p></article>
+    <details class="panel"><summary>Pärnu laht ühe pilguga</summary><h3>Pärnu sadama mõõtmised</h3><p id="bay-measured"></p><h3>Pärnu tuuleprognoos</h3><p id="bay-outlook"></p><h3>Liivi lahe põhjaosa ametlikud hoiatused</h3><div id="bay-warnings">Kontrollin hoiatusvoogu…</div><a href="https://www.ilmateenistus.ee/ilm/prognoosid/hoiatused/">Ametlik hoiatuskaart ↗</a></details><p class="fineprint" id="marine-status">Mereseire andmefaili kontroll…</p>
     <h3 class="marine-subtitle">Meretasemed · Pärnumaa rannik</h3>
     <div id="marine-levels" class="marine-grid" aria-label="Rannikujaamade meretasemed"></div>
     <details class="panel reading-details water-guide"><summary>Kuidas näitu lugeda?</summary>
@@ -862,7 +863,7 @@ details.info p{font-size:11px;color:var(--muted)}
  </div>
 </div>
 <script src="./live-glance.js?v=20261203-3"></script>
-<script src="./sea-history.js?v=20261203-4"></script>
+<script src="./sea-history.js?v=20261204-marine"></script>
 <script src="./river-trend.js?v=20261203-1"></script>
 <script src="./i18n.js?v=20261129-concise"></script>
 <script src="./i18n-static.js?v=20261129-concise"></script>
@@ -1004,6 +1005,8 @@ function renderTalTechTrends(site=air()){
 function renderSeaHistory(){
  const details=$('sea-history-details'),lang=globalThis.WeatherI18n?.language;
  put('sea-history-title',lang==='en'?'Sea level over the last 6 hours':'Viimase 6 tunni mõõtegraafik');
+ put('marine-history-title',lang==='en'?'Pärnu harbour sea level · last 6 hours':'Pärnu sadama meretase · viimased 6 tundi');
+ globalThis.SeaHistory?.render(document,observationHistory?.stations?.sea,state?.weather?.sea,lang,Date.now(),'marine-history');
  if(details.open)globalThis.SeaHistory?.render(document,observationHistory?.stations?.sea,state?.weather?.sea,lang);
 }
 function applyLiveStatus(id,status,stamp){
