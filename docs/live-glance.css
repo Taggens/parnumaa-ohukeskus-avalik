@@ -38,9 +38,9 @@
 }
 #live [data-observation-state="earlier"] :is(.weather-measurements-grid .live-tile strong,.bay-stats strong){color:#b5cbd6}
 #live [data-observation-state="earlier"] .bay-age{color:#f0c882}
-#sea-history-chart svg{display:block;width:100%;height:auto;margin:8px 0 2px;color:#c5e4ed}
-#sea-history-chart .sea-axis{fill:currentColor;font:10px system-ui,sans-serif}
-#sea-history-chart .sea-grid{stroke:#648794;stroke-width:.7;opacity:.65}
-#sea-history-chart .sea-series{stroke:#a8e8f1;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
-#sea-history-chart .sea-point{fill:#bdf2fb}
-#sea-history-note{overflow-wrap:anywhere}
+:is(#sea-history-chart,#marine-history-chart) svg{display:block;width:100%;height:auto;margin:8px 0 2px;color:#c5e4ed}
+:is(#sea-history-chart,#marine-history-chart) .sea-axis{fill:currentColor;font:10px system-ui,sans-serif}
+:is(#sea-history-chart,#marine-history-chart) .sea-grid{stroke:#648794;stroke-width:.7;opacity:.65}
+:is(#sea-history-chart,#marine-history-chart) .sea-series{stroke:#a8e8f1;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+:is(#sea-history-chart,#marine-history-chart) .sea-point{fill:#bdf2fb}
+:is(#sea-history-note,#marine-history-note){overflow-wrap:anywhere}
