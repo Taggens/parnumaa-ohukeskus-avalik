@@ -22,14 +22,14 @@
   }
   return {start:now-6*HOUR,end:now,points,runs};
  }
- function render(doc,rows,live,language='et',now=Date.now(),target='sea-history'){
+ function render(doc,rows,live,language='et',now=Date.now(),target='sea-history',published=false){
   const chart=doc.getElementById(target+'-chart'),note=doc.getElementById(target+'-note');
   const data=build(rows,live,now),en=language==='en',locale=en?'en-GB':'et-EE';
   const last=data.points.at(-1),first=data.points[0];
   const clock=t=>new Intl.DateTimeFormat(locale,{timeZone:'Europe/Tallinn',hourCycle:'h23',hour:'2-digit',minute:'2-digit'}).format(t);
   const fmt=v=>new Intl.NumberFormat(locale,{maximumFractionDigits:1}).format(v);
   if(!last){
-   note.textContent=en?'No verified Pärnu harbour observations in the last six hours.':'Viimase 6 tunni kontrollitud Pärnu sadama mõõtmised puuduvad.';
+   note.textContent=published?(en?'No published levels in the last six hours.':'Viimase 6 tunni avaldatud näidud puuduvad.'):en?'No verified Pärnu harbour observations in the last six hours.':'Viimase 6 tunni kontrollitud Pärnu sadama mõõtmised puuduvad.';
    chart.replaceChildren();return;
   }
   const low=Math.min(...data.points.map(p=>p.level)),high=Math.max(...data.points.map(p=>p.level));
@@ -42,10 +42,12 @@
    if(text!==undefined)node.textContent=text;
    return node;
   };
-  const lastLine=(en?'Last observation ':'Viimane mõõtmine ')+clock(last.t)+' · '+fmt(last.level)+' cm EH2000';
+  const lastLine=(published?(en?'Last published ':'Viimati avaldatud '):en?'Last observation ':'Viimane mõõtmine ')+clock(last.t)+' · '+fmt(last.level)+' cm EH2000';
   const range=first===last?(en?'One observation; no trend yet.':'Üks mõõtmine, trendi veel ei näita.'):
    clock(first.t)+'–'+clock(last.t)+' · '+fmt(low)+'…'+fmt(high)+' cm · '+data.points.length+(en?' observations':' mõõtmist');
-  note.textContent=lastLine+'. '+range;
+  const change=last.level-first.level;
+  const direction=change>0?(en?'Rise':'Tõus'):change<0?(en?'Fall':'Langus'):(en?'No net change':'Muutus');
+  note.textContent=published?lastLine+'. '+(first===last?(en?'One published value.':'Üks avaldatud näit.'):direction+' '+fmt(Math.abs(change))+' cm ('+clock(first.t)+'–'+clock(last.t)+').') :lastLine+'. '+range;
   const fig=svg('svg',{viewBox:'0 0 338 126',role:'img','aria-label':note.textContent});
   for(const level of [min,(min+max)/2,max]){
    const yy=y(level);
