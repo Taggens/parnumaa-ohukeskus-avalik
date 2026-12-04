@@ -173,6 +173,15 @@ def selftest():
     assert build(n,reader=lambda: b"<invalid/>")["official_observations"]["source_status"]=="error"
     assert build(n,reader=lambda: wrap(row("26128","Virtsu","46","4")).encode())["automatic_alerts"] is False
     assert all(s["station_measurement_time_verified"] is False for s in a["stations"])
+    metar = {"icaoId":"EEPU", "metarType":"METAR", "obsTime":int(n.timestamp())}
+    def report(wx, **changes):
+        return airport_observation(json.dumps([metar | {"wxString":wx} | changes]),n)
+    assert report("FZFG")["reported_fog"] == "FZFG"
+    assert report("RA BCFG")["reported_fog"] == "BCFG"
+    assert report("BR")["reported_fog"] is None
+    assert report("FG", icaoId="EETN") is None
+    assert report("FG", obsTime=int(n.timestamp())-3601) is None
+    print("OK: METAR-i udukoodid, lennujaam ja värskus")
     print("OK: 15 rannikujaama XML-kontrolli (aeg, jaama identiteet, duplikaat, ühik, null, väärnäit, Kihnu, veaolek, teavitused)")
 AIRPORT_SOURCE = "https://aviationweather.gov/api/data/metar?ids=EEPU&format=json&hours=3"
 
@@ -192,11 +201,14 @@ def airport_observation(raw, now):
         knots = field(key, 0, 200)
         return None if knots is None else round(knots * 1852 / 3600, 2)
     speed = wind("wspd")
+    weather = r.get("wxString")
+    groups = set(weather.split()) if isinstance(weather, str) else set()
+    fog = next((group for group in ("FZFG", "FG", "BCFG", "PRFG", "MIFG", "VCFG") if group in groups), None)
     return {"code":"EEPU", "observed_at_utc":stamp(datetime.fromtimestamp(r["obsTime"], UTC)),
             "air_temperature_c":field("temp", -70, 60), "dewpoint_c":field("dewp", -80, 50),
             "wind_ms":speed, "gust_ms":wind("wgst"),
             "wind_direction_deg":field("wdir", 0, 360) if speed else None,
-            "pressure_hpa":field("altim", 850, 1100)}
+            "pressure_hpa":field("altim", 850, 1100), "reported_fog":fog}
 
 def main():
     p=argparse.ArgumentParser()

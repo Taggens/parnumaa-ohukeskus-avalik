@@ -25,30 +25,99 @@ function officialCoastWind(data, now=Date.now()) {
  const valid=value=>typeof value==='number'&&Number.isFinite(value)&&value>=0&&value<=100?value:null;
  return {wind_ms:valid(matches[0].wind_ms),gust_ms:valid(matches[0].gust_ms),feed_time:obs.feed_timestamp_utc};
 }
+const SITUATION_FOG_CODES=['FZFG','FG','BCFG','PRFG','MIFG','VCFG'];
+// A measured distance below 1 km is a local visibility indicator, not a fog diagnosis.
+const SITUATION_VISIBILITY_M=1000;
+function situationSignals({air,sea,coast,airport,stations=[],now=Date.now()}){
+ const within=(value,min,max)=>typeof value==='number'&&Number.isFinite(value)&&value>=min&&value<=max;
+ const fresh=(value,minutes)=>{
+  const age=typeof value==='string'?now-Date.parse(value):NaN;
+  return Number.isFinite(age)&&age>=0&&age<=minutes*60000;
+ };
+ const signals=[];
+ const airChecked=fresh(air?.observed_at_utc,30)&&within(air.wind_ms,0,100);
+ const seaChecked=sea?.vertical_datum==='EH2000'&&fresh(sea?.observed_at_utc,40)&&within(sea.level_cm,-500,600);
+ if(seaChecked&&sea.level_cm>=100)signals.push({kind:'sea',value:sea.level_cm,time:sea.observed_at_utc});
+ if(airChecked&&air.wind_ms>=15)signals.push({kind:'wind',value:air.wind_ms,time:air.observed_at_utc});
+ if(fresh(coast?.feed_time,110)&&within(coast.wind_ms,15,100))
+  signals.push({kind:'coast',value:coast.wind_ms,time:coast.feed_time});
+ if(airport?.code==='EEPU'&&fresh(airport.observed_at_utc,60)&&SITUATION_FOG_CODES.includes(airport.reported_fog))
+  signals.push({kind:'fog',code:airport.reported_fog,time:airport.observed_at_utc});
+ const poor=stations.filter(station=>station?.status==='varske'&&typeof station.name==='string'&&station.name.trim()&&
+  fresh(station.measured_at_utc,50)&&within(station.values?.visibility_m,0,SITUATION_VISIBILITY_M)&&station.values.visibility_m<SITUATION_VISIBILITY_M)
+  .sort((a,b)=>a.values.visibility_m-b.values.visibility_m);
+ for(const station of poor)signals.push({kind:'visibility',station:station.name,value:station.values.visibility_m,time:station.measured_at_utc});
+ return {signals,localChecked:airChecked&&seaChecked};
+}
+function situationView(warning,{signals,localChecked}){
+ const quiet=warning==='none'&&!signals.length&&localChecked;
+ return {quiet,showLocal:signals.length>0,showOfficial:warning!=='none',
+  showStatus:quiet||(warning==='none'&&!localChecked),
+  order:warning==='active'?'official':signals.length?'local':warning==='none'?'status':'official'};
+}
 (() => {
  'use strict';
  let power=null,pending=false,transportFailed=false;
  const tr=(et,en)=>globalThis.WeatherI18n?.language==='en'?en:et;
  const node=(tag,text)=>{const item=document.createElement(tag);if(text!==undefined)item.textContent=text;return item;};
  const set=(id,text)=>{document.getElementById(id).textContent=text;};
+ let lastSituation='';
+ function renderSituation(){
+  const official=document.getElementById('official-warnings'),warning=official.dataset.situationWarning||'loading';
+  const wrapper=document.getElementById('situation-priority'),localPanel=document.getElementById('situation-local');
+  const status=document.getElementById('situation-empty');
+  const english=globalThis.WeatherI18n?.language==='en';
+  const input=situationSignals({air:air(),sea:sea(),coast:officialCoastWind(marineState),
+   airport:marineState?.airport,stations:roads()?.stations||[]});
+  const key=JSON.stringify([warning,input,english]);
+  if(key===lastSituation)return;
+  lastSituation=key;
+  const view=situationView(warning,input);
+  const nav=document.querySelector('[data-section="situation"]');
+  if(view.quiet&&document.activeElement===nav)document.querySelector('[data-section="live"]')?.focus({preventScroll:true});
+  nav.hidden=view.quiet;
+  localPanel.hidden=!view.showLocal;
+  status.hidden=!view.showStatus;
+  official.hidden=!view.showOfficial;
+  const first={official,local:localPanel,status}[view.order];
+  if(wrapper.firstElementChild!==first)wrapper.prepend(first);
+  status.replaceChildren(
+   node('strong',view.quiet?tr('Aktiivseid olukordi pole','No active situations'):
+    tr('Kohalike näitude seis on osaliselt kontrollimata','Some local readings could not be verified')),
+   node('p',tr('Puuduv näit ega hoiatuse puudumine ei tähenda ohutut olukorda.',
+    'Missing data or the absence of a warning does not mean conditions are safe.')));
+  set('situation-local-title',tr('Kohalikud tähelepanekud','Local observations'));
+  set('situation-local-note',tr('Need mõõtmised ei ole ametlikud hoiatused.','These observations are not official warnings.'));
+  const fogLabel={
+   FZFG:tr('Jäätuv udu','Freezing fog'),FG:tr('Udu','Fog'),BCFG:tr('Udu laiguti','Patches of fog'),
+   PRFG:tr('Udu osal lennuväljast','Partial fog'),MIFG:tr('Madal udu','Shallow fog'),VCFG:tr('Udu lennujaama ümbruses','Fog in the vicinity of the airport')
+  };
+  const reasons=document.getElementById('situation-local-reasons');
+  reasons.replaceChildren();
+  for(const signal of input.signals){
+   const {kind,value,time,code,station}=signal;
+   const seaLimit=value>=180?180:value>=150?150:100;
+   const title={
+    sea:()=>tr('Meretase · Pärnu','Sea level · Pärnu')+' '+(value>0?'+':'')+fmt(value,0)+' cm EH2000',
+    wind:()=>tr('Keskmine tuul · Pärnu sadam ','Mean wind · Pärnu Harbour ')+wind(value),
+    coast:()=>tr('Keskmine tuul · Pärnu rannikujaam ','Mean wind · Pärnu coastal station ')+wind(value),
+    fog:()=>fogLabel[code]+(code==='VCFG'?'':tr(' · Pärnu lennujaam',' · Pärnu Airport')),
+    visibility:()=>station+' · '+tr('nähtavus ','visibility ')+fmt(value,0)+' m'
+   }[kind]();
+   const detail={
+    sea:()=>tr('Kohalik tähelepanupiir +','Local threshold +')+seaLimit+' cm · TalTech',
+    wind:()=>tr('Kohalik tähelepanupiir 15 m/s · TalTech','Local threshold 15 m/s · TalTech'),
+    coast:()=>tr('Kohalik tähelepanupiir 15 m/s · Keskkonnaagentuur','Local threshold 15 m/s · Environment Agency'),
+    fog:()=>tr('Lennujaama vaatlus · METAR','Airport observation · METAR'),
+    visibility:()=>tr('Kohalik tähelepanupiir: alla 1 km · Transpordiamet','Local indicator: below 1 km · Transport Administration')
+   }[kind]();
+   const card=node('article');card.className='situation-local-item';
+   const stamp=(kind==='coast'?tr('XML-andmevoog ','XML feed '):tr('Mõõdetud ','Observed '))+local(time);
+   card.append(node('h4',title),node('p',stamp),node('p',detail));reasons.append(card);
+  }
+ }
  function render(){
-  const a=air(),s=sea();
-  const gust=a&&numeric(a.gust_ms)&&a.gust_ms>=0&&a.gust_ms<=100?a.gust_ms:null;
-  set('situation-gust',gust===null?'—':wind(gust));
-  set('situation-wind-time',gust===null?tr('Värske mõõtmine puudub.','No recent observation available.'):
-   tr('Mõõdetud ','Observed ')+local(a.observed_at_utc));
-  set('situation-wind-mean',a&&numeric(a.wind_ms)&&a.wind_ms>=0&&a.wind_ms<=100?
-   tr('Keskmine tuul ','Mean wind ')+wind(a.wind_ms):tr('Keskmise tuule näit puudub.','Mean wind unavailable.'));
-  const coast=officialCoastWind(marineState);
-  set('situation-ka-gust',wind(coast?.gust_ms));
-  set('situation-ka-mean',coast?.wind_ms!==null&&coast?.wind_ms!==undefined?
-   tr('Keskmine tuul ','Mean wind ')+wind(coast.wind_ms):tr('Keskmise tuule näit puudub.','Mean wind unavailable.'));
-  set('situation-ka-time',coast?tr('XML-andmevoog ','XML feed ')+local(coast.feed_time):
-   tr('Jaama värsked andmed puuduvad.','Recent station data is unavailable.'));
-  set('situation-sea',s&&numeric(s.level_cm)?(s.level_cm>0?'+':'')+fmt(s.level_cm,0)+' cm':'—');
-  set('situation-sea-time',s&&numeric(s.level_cm)?tr('Mõõdetud ','Observed ')+local(s.observed_at_utc):
-   tr('Värske kinnitatud mõõtmine puudub.','No recent verified observation available.'));
-  set('situation-sea-trend',document.getElementById('marine-trend').textContent);
+  renderSituation();
   const data=transportFailed?null:powerSummary(power),old=power?.checked_at_utc;
   set('power-status',data?tr('Elektrilevi võrgu teadaolevad katkestused.','Known outages on the Elektrilevi network.'):
    tr('Katkestuste värske seis on kinnitamata. Vaata Elektrilevi kaarti.','The current outage situation is unverified. Check the Elektrilevi map.'));
@@ -81,6 +150,7 @@ function officialCoastWind(data, now=Date.now()) {
   }catch{transportFailed=true; /* Never show retained counts as a verified current situation. */ }
   finally{pending=false;clearTimeout(timer);render();}
  }
+ document.addEventListener('situation-warning-updated',renderSituation);
  document.addEventListener('weather-data-updated',render);
  document.addEventListener('marine-data-updated',render);
  document.addEventListener('weather-language-changed',render);

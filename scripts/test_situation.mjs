@@ -54,3 +54,30 @@ assert.ok(section?.includes('id="official-warnings"'),'official warnings stay in
 assert.equal((html.match(/id="official-warnings"/g)||[]).length,1);checks++;
 assert.ok(!html.includes("hasLocalWarning?'data-message':'page-footer'"),'warnings must not be moved outside the screen');checks++;
 console.log(`Situation: ${checks} assertions passed.`);
+const timestamp=new Date(now).toISOString();
+const normal={air:{wind_ms:4,observed_at_utc:timestamp},sea:{vertical_datum:'EH2000',level_cm:9,observed_at_utc:timestamp},now};
+const pap={name:'Papiniidu',status:'varske',measured_at_utc:timestamp,values:{visibility_m:300}};
+function classify(input,warning){
+ context.input={...normal,...input};context.warning=warning;
+ return JSON.parse(JSON.stringify(vm.runInContext('({ ...situationView(warning,situationSignals(input)), signals:situationSignals(input).signals })',context)));
+}
+assert.equal(classify({},'none').quiet,true);
+assert.equal(classify({},'stale').quiet,false);
+assert.equal(classify({},'loading').quiet,false);
+assert.equal(classify({},'future').order,'official');
+assert.equal(classify({sea:null},'none').quiet,false);
+assert.equal(classify({sea:null},'none').showStatus,true);
+assert.equal(classify({air:{...normal.air,wind_ms:14.99,gust_ms:40}},'none').quiet,true);
+assert.equal(classify({air:{...normal.air,wind_ms:15}},'none').signals[0].kind,'wind');
+assert.equal(classify({sea:{...normal.sea,level_cm:100}},'none').signals[0].kind,'sea');
+assert.equal(classify({sea:{...normal.sea,level_cm:180,vertical_datum:'other'}},'none').signals.length,0);
+assert.deepEqual(classify({stations:[pap]},'none').signals,[{kind:'visibility',station:'Papiniidu',value:300,time:timestamp}]);
+assert.equal(classify({stations:[pap]},'none').order,'local');
+assert.equal(classify({stations:[pap]},'future').order,'local');
+assert.equal(classify({stations:[pap]},'active').order,'official');
+assert.equal(classify({stations:[{...pap,values:{visibility_m:1000}}]},'none').quiet,true);
+assert.equal(classify({stations:[{...pap,measured_at_utc:new Date(now-51*60000).toISOString()}]},'none').quiet,true);
+assert.equal(classify({airport:{code:'EEPU',reported_fog:'FZFG',observed_at_utc:timestamp}},'none').signals[0].kind,'fog');
+assert.equal(classify({airport:{code:'EEPU',reported_fog:'BR',observed_at_utc:timestamp}},'none').quiet,true);
+assert.equal(classify({airport:{code:'EEPU',reported_fog:'FZFG',observed_at_utc:new Date(now-61*60000).toISOString()}},'none').quiet,true);
+console.log('Situation triggers, freshness and display priority passed.');

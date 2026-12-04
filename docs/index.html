@@ -28,6 +28,7 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{ou
 .brand-title{font-size:17px;font-weight:800;letter-spacing:0}
 .brand-sub{font-size:12px;color:#b1c9cc;margin:0 0 3px}
 .nav{display:grid;gap:4px;padding:0 11px}
+.nav-link[hidden]{display:none}
 .nav-link{display:flex;align-items:center;gap:14px;text-align:left;border:none;color:#9cb1c1;background:none;border-radius:7px;padding:13px 16px;font-weight:550;min-height:46px;width:100%}
 .nav-link .nav-icon{font-size:21px;width:25px;text-align:center}
 .nav-link.active{color:#effffb;background:#244449}
@@ -465,7 +466,7 @@ details.info p{font-size:11px;color:var(--muted)}
 
 </style><style>#ka-station{max-width:100%;padding:.4em .7em;border:1px solid #486979;border-radius:7px;background:#112c40;color:#eefaff}#ka-wind-bay-svg .airport-scene,#ka-wind-bay-svg.airport .coastal-scene{display:none}#ka-wind-bay-svg.airport .airport-scene{display:inline}
 #live .bay-map .airport-speed{display:none}
-@media(max-width:760px){#live #ka-wind-bay-svg.airport .airport-speed{display:block;font-size:30px;font-weight:700;fill:white;stroke:#183039;stroke-width:6px;paint-order:stroke}}.situation-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.situation-grid h3{margin:0;font-size:14px}.situation-reading{display:flex;flex-wrap:wrap;gap:0 18px;align-items:flex-start}.situation-reading>div:first-child{flex:1 1 125px;min-width:0}.situation-limits{margin:13px 0 10px;padding-left:10px;border-left:2px solid #426477;max-width:160px;font-size:11px;line-height:1.7}.situation-limits span,.situation-limits small,.situation-limits strong{display:block}.situation-limits span,.situation-limits small{color:var(--muted);font-size:10px}.situation-limits .sea-level-watch{color:#f2d577}.situation-limits .sea-level-high{color:#ffb276}.situation-limits .sea-level-severe{color:#f6a2a5}.situation-limits-note{margin:-5px 0 20px}.situation-value{display:block;font-size:30px;line-height:1.3;margin-top:12px;font-variant-numeric:tabular-nums}.power-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.power-grid>div{border:1px solid var(--border);border-radius:9px;padding:12px}.power-grid span{display:block;color:var(--muted);font-size:11px;min-height:36px}.power-grid strong{display:block;font-size:25px;font-variant-numeric:tabular-nums}.power-area-summary{margin-top:14px;padding:12px 14px;border:1px solid var(--border);border-radius:9px}.power-area-summary h4{font-size:12px;margin:0}.power-areas{padding-left:20px;margin:7px 0 0;font-size:12px;line-height:1.8}.warning-count{margin-left:auto;border-radius:10px;background:#f0af55;color:#211700;font-size:11px;padding:1px 7px}.situation-links{margin-bottom:18px}#situation .subtle-button{display:inline-block;max-width:100%;white-space:normal}@media(max-width:1000px){.power-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:1100px){.situation-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){#live #ka-wind-bay-svg.airport .airport-speed{display:block;font-size:30px;font-weight:700;fill:white;stroke:#183039;stroke-width:6px;paint-order:stroke}}.situation-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.situation-grid h3{margin:0;font-size:14px}.situation-reading{display:flex;flex-wrap:wrap;gap:0 18px;align-items:flex-start}.situation-reading>div:first-child{flex:1 1 125px;min-width:0}.situation-limits{margin:13px 0 10px;padding-left:10px;border-left:2px solid #426477;max-width:160px;font-size:11px;line-height:1.7}.situation-limits span,.situation-limits small,.situation-limits strong{display:block}.situation-limits span,.situation-limits small{color:var(--muted);font-size:10px}.situation-limits .sea-level-watch{color:#f2d577}.situation-limits .sea-level-high{color:#ffb276}.situation-limits .sea-level-severe{color:#f6a2a5}.situation-limits-note{margin:-5px 0 20px}.situation-value{display:block;font-size:30px;line-height:1.3;margin-top:12px;font-variant-numeric:tabular-nums}.power-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.power-grid>div{border:1px solid var(--border);border-radius:9px;padding:12px}.power-grid span{display:block;color:var(--muted);font-size:11px;min-height:36px}.power-grid strong{display:block;font-size:25px;font-variant-numeric:tabular-nums}.power-area-summary{margin-top:14px;padding:12px 14px;border:1px solid var(--border);border-radius:9px}.power-area-summary h4{font-size:12px;margin:0}.power-areas{padding-left:20px;margin:7px 0 0;font-size:12px;line-height:1.8}.warning-count{margin-left:auto;border-radius:10px;background:#f0af55;color:#211700;font-size:11px;padding:1px 7px}.situation-links{margin-bottom:18px}#situation-priority>[hidden]{display:none}.situation-local-item{padding:14px;border:1px solid #456174;border-inline-start:3px solid #f0af55;border-radius:10px;background:#142b3c;min-width:0;overflow-wrap:anywhere}.situation-local-item h4{margin:0}.situation-local-item p{margin:6px 0 0;color:#bdcfdc;font-size:.81rem}#situation .subtle-button{display:inline-block;max-width:100%;white-space:normal}@media(max-width:1000px){.power-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:1100px){.situation-grid{grid-template-columns:minmax(0,1fr)}}
 </style><link rel="stylesheet" href="./live-glance.css?v=20261204-coastal"><link rel="stylesheet" href="./model-roads.css?v=20261203-1"></head>
 <body>
 <div id="app" class="app-shell">
@@ -811,16 +812,19 @@ details.info p{font-size:11px;color:var(--muted)}
     <p class="fineprint">Allikad: <a href="https://www.ilmateenistus.ee/teenused/ilmainfo/eesti-vaatlusandmed-xml/" target="_blank" rel="noopener noreferrer">Keskkonnaagentuuri XML-dokumentatsioon</a>, <a href="https://on-line.msi.ttu.ee/meretase/graph.php?jaam=parnu" target="_blank" rel="noopener noreferrer">Pärnu meretaseme allikas</a> ja olemasolev TalTechi sadamajaama mõõtevoog. Puuduv või aegunud näit ei tähenda ohutut olukorda. Ametlikud hoiatused: <a href="https://www.ilmateenistus.ee/ilm/prognoosid/hoiatused/" target="_blank" rel="noopener noreferrer">Ilmateenistus</a>.</p>
    </section>
    <section id="situation" class="screen" aria-labelledby="situation-heading">
-    <div class="section-header"><div><h2 id="situation-heading">Olukord ja hoiatused</h2><p>Ametlikud hoiatused, olulisemad mõõtmised ja elektrikatkestused.</p></div></div>
+    <div class="section-header"><div><h2 id="situation-heading">Olukord ja hoiatused</h2></div></div>
+    <div id="situation-priority">
+     <article id="situation-empty" class="panel" translate="no" aria-live="polite" hidden></article>
+     <div id="situation-local" role="region" class="panel" aria-labelledby="situation-local-title" translate="no" hidden>
+      <h3 id="situation-local-title">Kohalikud tähelepanekud</h3>
+      <div id="situation-local-reasons" class="situation-grid"></div>
+      <p id="situation-local-note" class="fineprint">Need mõõtmised ei ole ametlikud hoiatused.</p>
+     </div>
    <aside id="official-warnings" class="panel" aria-labelledby="official-warning-title" translate="no"><strong id="official-warning-title">Keskkonnaagentuuri ametlikud hoiatused</strong><div id="official-warning-list" aria-live="polite">Kontrollin hoiatusvoogu…</div><a id="official-warning-link" href="https://www.ilmateenistus.ee/ilm/prognoosid/hoiatused/" target="_blank" rel="noopener noreferrer">Ametlik hoiatuskaart ↗</a></aside>
-    <div class="situation-grid">
-     <article class="panel"><h3>Tuulepuhangud · Pärnu sadam</h3><div class="situation-reading"><div><strong id="situation-gust" class="situation-value" translate="no">—</strong><p id="situation-wind-mean" translate="no"></p></div><div class="situation-limits"><span>Meie tähelepanupiir</span><strong>Keskmine tuul ≥ 15 m/s</strong><small>Piir kehtib keskmisele tuulele.</small></div></div><p id="situation-wind-time" class="fineprint" translate="no"></p><p class="fineprint">Allikas: TalTechi sadamajaam. Näit ei kirjelda kogu maakonna tugevaimat puhangut.</p><button type="button" class="subtle-button" data-goto="live">Vaata tuulemõõtmisi →</button></article>
-     <article class="panel"><h3>Tuulepuhangud · Pärnu rannikujaam</h3><div class="situation-reading"><div><strong id="situation-ka-gust" class="situation-value" translate="no">—</strong><p id="situation-ka-mean" translate="no"></p></div><div class="situation-limits"><span>Meie tähelepanupiir</span><strong>Keskmine tuul ≥ 15 m/s</strong><small>Piir kehtib keskmisele tuulele.</small></div></div><p id="situation-ka-time" class="fineprint" translate="no"></p><p class="fineprint">Allikas: Keskkonnaagentuur. Andmevoo aeg ei kinnita jaama täpset mõõtmisaega.</p><button type="button" class="subtle-button" data-goto="live">Vaata tuulemõõtmisi →</button></article>
-     <article class="panel"><h3>Meretase · Pärnu</h3><div class="situation-reading"><div><strong id="situation-sea" class="situation-value" translate="no">—</strong><span class="fineprint"> EH2000</span><p id="situation-sea-trend"></p></div><div class="situation-limits"><span>Meie tähelepanupiirid · EH2000</span><strong class="sea-level-watch">≥ +100 cm · kollane</strong><strong class="sea-level-high">≥ +150 cm · oranž</strong><strong class="sea-level-severe">≥ +180 cm · punane</strong></div></div><p id="situation-sea-time" class="fineprint" translate="no"></p><button type="button" class="subtle-button" data-goto="marine">Vaata mereseiret →</button></article>
     </div>
-    <p class="fineprint situation-limits-note">Meie kohalikud tähelepanupiirid ei ole ametlikud hoiatusastmed. Puuduvad või aegunud näidud ei kinnita ohutut olukorda.</p>
-    <article class="panel" aria-labelledby="power-heading">
-     <div class="panel-title"><div><h3 id="power-heading">Elektrikatkestused Pärnumaal</h3><p id="power-status" role="status" translate="no">Kontrollin Elektrilevi andmeid…</p></div></div>
+    <details class="panel reading-details" aria-labelledby="power-heading">
+     <summary id="power-heading">Elektrikatkestused Pärnumaal</summary>
+     <div class="panel-title"><div><p id="power-status" role="status" translate="no">Kontrollin Elektrilevi andmeid…</p></div></div>
      <div class="power-grid">
       <div><span>Rikkekatkestusi</span><strong id="power-faults" translate="no">—</strong></div><div><span>Rikke tõttu elektrita kliente</span><strong id="power-customers" translate="no">—</strong></div>
       <div><span>Käimasolevaid plaanilisi katkestusi</span><strong id="power-planned" translate="no">—</strong></div><div><span>Plaanilise katkestusega kliente</span><strong id="power-planned-customers" translate="no">—</strong></div>
@@ -829,7 +833,7 @@ details.info p{font-size:11px;color:var(--muted)}
      <p id="power-checked" class="fineprint" translate="no"></p>
      <p class="fineprint">Allikas: Elektrilevi. Ülevaade hõlmab Elektrilevi võrku. Katkestuste asukohad ja hinnangulised taastamisajad leiad ametlikult kaardilt.</p>
      <a class="subtle-button" id="power-map-link" href="https://elektrilevi.ee/et/katkestused/katkestuste-kaart" target="_blank" rel="noopener noreferrer">Vaata Elektrilevi katkestuste kaarti ↗</a>
-    </article>
+    </details>
     <div class="action-row situation-links"><button type="button" class="subtle-button" data-goto="roads">Vaata teeolusid →</button><button type="button" class="subtle-button" data-goto="rivers">Vaata jõeseiret →</button></div>
    </section>
    <section id="sources" class="screen" aria-labelledby="sources-heading">
@@ -1871,7 +1875,7 @@ function closeMenu(restoreFocus=true){
 function openMenu(){
  $('sidebar').classList.add('open');$('drawer-scrim').classList.add('open');$('menu-toggle').setAttribute('aria-expanded','true');
  syncMenuAccessibility();
- document.querySelector('#nav [aria-current="page"]')?.focus({preventScroll:true});
+ (document.querySelector('#nav [aria-current="page"]:not([hidden])')||document.querySelector('#nav .nav-link:not([hidden])'))?.focus({preventScroll:true});
 }
 document.querySelectorAll('[data-section]').forEach(b=>b.addEventListener('click',()=>selectSection(b.dataset.section)));
 document.querySelectorAll('[data-goto]').forEach(b=>b.addEventListener('click',()=>selectSection(b.dataset.goto)));
@@ -1881,7 +1885,7 @@ document.addEventListener('keydown',event=>{
  if(!mobileNavigation.matches||!$('sidebar').classList.contains('open'))return;
  if(event.key==='Escape'){event.preventDefault();closeMenu();return;}
  if(event.key!=='Tab')return;
- const buttons=[...document.querySelectorAll('#nav .nav-link')],first=buttons[0],last=buttons.at(-1);
+ const buttons=[...document.querySelectorAll('#nav .nav-link:not([hidden])')],first=buttons[0],last=buttons.at(-1);
  if(!first)return;
  if(event.shiftKey&&(document.activeElement===first||!$('sidebar').contains(document.activeElement))){event.preventDefault();last.focus();}
  else if(!event.shiftKey&&(document.activeElement===last||!$('sidebar').contains(document.activeElement))){event.preventDefault();first.focus();}
@@ -1953,14 +1957,14 @@ setInterval(tickClock,60000);setInterval(()=>{if(!document.hidden)load()},120000
 <script src="./precip-start.js?v=20261128-compact-type"></script>
 <script src="./weather-ux.js?v=20261129-ux-fixes"></script>
 <script src="./radar.js?v=20261203-map-summary"></script>
-<script src="./situation.js?v=20261129-visible-areas"></script>
+<script src="./situation.js?v=20261204-context"></script>
 <script>
 document.addEventListener('weather-language-changed',()=>{
  show();renderRivers();tickClock();
 });
 WeatherI18n.start();
 </script>
-<script src="./official-warnings.js?v=20261204-global"></script>
+<script src="./official-warnings.js?v=20261204-context"></script>
 <script src="./visit-statistics.js?v=20261201-consent-v2"></script>
 </body>
 </html>

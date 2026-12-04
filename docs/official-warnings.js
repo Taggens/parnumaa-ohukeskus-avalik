@@ -58,6 +58,7 @@
    const key=JSON.stringify([english,next.status,next.checked,next.local,next.other]);
    if(previous===key)return;
    previous=key;
+   section.dataset.situationWarning=next.status;
    const fmt=ts=>new Intl.DateTimeFormat(english?'en-GB':'et-EE',{timeZone:'Europe/Tallinn',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(ts);
    const source=SOURCE+(english?'?lang=en':'');
    $('official-warning-title').textContent=l.panel;
@@ -91,9 +92,9 @@
    if(next.status==='loading'||next.status==='stale'){
     node(box,'p','official-warning-status',l[next.status]);
    }else{
-    node(box,'p','fineprint',l.checked+' '+fmt(next.checked)+' ('+l.eet+').');
-    if(next.status==='none')node(box,'p','official-warning-status',l.none+' '+l.noSafety);
     next.local.forEach(item=>renderCard(box,item,false));
+    if(next.status==='none')node(box,'p','official-warning-status',l.none+' '+l.noSafety);
+    node(box,'p','fineprint',l.checked+' '+fmt(next.checked)+' ('+l.eet+').');
     if(next.other.length){
      const other=node(box,'details','official-warning-other');
      node(other,'summary','',l.other);
@@ -114,6 +115,7 @@
     const link=node(strip,'a','',l.unknownLink);
     link.href=source;link.target='_blank';link.rel='noopener noreferrer';
    }
+   doc.dispatchEvent(new Event('situation-warning-updated'));
   }
   async function load(){
    if(pending)return;
