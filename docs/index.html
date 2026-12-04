@@ -719,7 +719,7 @@ details.info p{font-size:11px;color:var(--muted)}
     <p class="okf-guide-note">Pärnu Ilmakeskus on informatiivne ilmaveeb. Ametlikke ilmahoiatusi vaata <a href="https://www.ilmateenistus.ee/ilm/prognoosid/hoiatused/" target="_blank" rel="noopener noreferrer">Ilmateenistusest</a>.</p>
    </div>
   </details>
-  <article class="okf-card okf-hour-card"><div class="okf-title-line"><div><h3>◷ Tunniprognoos</h3><p class="okf-subtle">Valitud mudel · Eesti aeg · vasakule ja paremale keritav</p></div><label class="okf-hour-choice">Näita<select id="okf-hours"><option value="6">6 tundi</option><option value="12" selected>12 tundi</option><option value="24">24 tundi</option></select></label></div><div class="okf-scroll" tabindex="0" aria-label="Tunniprognoosi tabel, vajadusel keri horisontaalselt"><table id="okf-hour-table" class="okf-hour-table"><tbody><tr><td>Ootan prognoosi…</td></tr></tbody></table></div>
+  <article class="okf-card okf-hour-card"><details class="reading-details"><summary>Mis kell rattaga minna?</summary><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem"><div><label>Esimene väljumine <select id="ride-a"></select></label><p id="ride-a-result"></p></div><div><label>Teine väljumine <select id="ride-b"></select></label><p id="ride-b-result"></p></div></div></details><div class="okf-title-line"><div><h3>◷ Tunniprognoos</h3><p class="okf-subtle">Valitud mudel · Eesti aeg · vasakule ja paremale keritav</p></div><label class="okf-hour-choice">Näita<select id="okf-hours"><option value="6">6 tundi</option><option value="12" selected>12 tundi</option><option value="24">24 tundi</option></select></label></div><div class="okf-scroll" tabindex="0" aria-label="Tunniprognoosi tabel, vajadusel keri horisontaalselt"><table id="okf-hour-table" class="okf-hour-table"><tbody><tr><td>Ootan prognoosi…</td></tr></tbody></table></div>
   <p id="okf-extremes" class="okf-subtle" aria-live="polite"></p>
   <div id="okf-fog-summary" class="okf-fog-summary" role="status" aria-live="polite">Kontrollin mudelite uduprognoosi…</div>
   <p id="okf-visibility-note" class="okf-subtle">Mudelite nähtavuskauguse prognoos pole praeguses andmevoos saadaval.</p>
@@ -1305,7 +1305,23 @@ function okfHourDays(hours,locale){
  }
  return days;
 }
+function renderDepartures(hours){
+ const choices=hours.slice(0,24);
+ for(const [id,index] of [['ride-a',0],['ride-b',2]]){
+  const select=$(id),previous=select.value;
+  select.replaceChildren(...choices.map(h=>new Option(local(h.t),String(h.t))));
+  select.value=choices.some(h=>String(h.t)===previous)?previous:String(choices[Math.min(index,choices.length-1)]?.t);
+  select.disabled=!choices.length;
+  select.onchange=()=>{
+   const h=choices.find(h=>String(h.t)===select.value);
+   const reading=(v,unit)=>numeric(v)?fmt(v)+' '+unit:'—';
+   put(id+'-result',h?'Sadu '+reading(h.precip,'mm')+' · Tuul '+reading(h.wind,'m/s')+' · Puhangud '+reading(h.gust,'m/s'):'Prognoos puudub');
+  };
+  select.onchange();
+ }
+}
 function okfHourTable(hours,place){
+ renderDepartures(hours);
  put('okf-flag-detail','Puuduta tingmärki, et lugeda selle selgitust. Märgid on mudelipõhised tähelepanutasemed. 0 °C ei kinnita teede jäätumist; puuduv märk ei tõenda ohutust.');
  const root=$('okf-hour-table');root.replaceChildren();
  const selected=Number($('okf-hours').value),list=hours.slice(0,selected);
