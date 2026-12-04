@@ -793,17 +793,14 @@ details.info p{font-size:11px;color:var(--muted)}
 
    <section id="marine" class="screen" aria-labelledby="marine-heading">
     <div class="section-header"><div><h2 id="marine-heading">⚓ Pärnumaa mereseire</h2><p>Pärnu, Häädemeeste ja Virtsu meretasemed ning Kihnu rannikujaama ilm.</p></div><span class="kicker">KESKKONNAAGENTUUR · TALTECH</span></div>
-    <article class="panel" translate="no"><h3 id="marine-history-title">Pärnu sadama meretase · viimased 6 tundi</h3><div id="marine-history-chart" style="max-width:42rem"></div><p id="marine-history-note">Mõõtmiste laadimine…</p></article>
-    <details class="panel"><summary>Pärnu laht ühe pilguga</summary><h3>Pärnu sadama mõõtmised</h3><p id="bay-measured"></p><h3>Pärnu tuuleprognoos</h3><p id="bay-outlook"></p><h3>Liivi lahe põhjaosa ametlikud hoiatused</h3><div id="bay-warnings">Kontrollin hoiatusvoogu…</div><a href="https://www.ilmateenistus.ee/ilm/prognoosid/hoiatused/">Ametlik hoiatuskaart ↗</a></details><p class="fineprint" id="marine-status">Mereseire andmefaili kontroll…</p>
-    <h3 class="marine-subtitle">Meretasemed · Pärnumaa rannik</h3>
-    <div id="marine-levels" class="marine-grid" aria-label="Rannikujaamade meretasemed"></div>
+    <p class="fineprint" id="marine-status">Mereseire andmefaili kontroll…</p>
+    <h3 class="marine-subtitle">Rannikujaamade mõõtmised</h3>
+    <div id="marine-levels" class="marine-grid" aria-label="Rannikujaamade mõõtmised"></div>
     <details class="panel reading-details water-guide"><summary>Kuidas näitu lugeda?</summary>
      <p id="marine-feed-time" class="fineprint">Ametliku rannikujaamade XML-voo aeg kontrollimisel…</p>
      <p class="fineprint"><strong>Pärnu</strong> põhijaama kinnitatud meretaseme mõõtmisaeg tuleb olemasolevast seirest. <strong>Häädemeeste ja Virtsu</strong> andmed tulevad Keskkonnaagentuuri XML-ist, kus <strong>andmevoo aeg ei kinnita üksikjaama mõõtmishetke</strong>. Pärnu XML-näit on ainult varuvariant, mitte automaatse hoiatuse alus. Kihnu puhul kasutame ilmajaama tuulenäite, mitte kinnitamata sadama meretaset. Kõik mereveetasemed on märgitud EH2000 sentimeetrites.</p>
      <p class="fineprint">Kohalikud meretaseme tähelepanupiirid (+100 / +150 / +180 cm) kehtivad meie süsteemis <strong>ainult Pärnu värske ja kontrollitud mõõtmise kohta</strong>. Need ei ole ametlikud hoiatusastmed. Mereseire jaotis ei saada telefoniteavitusi.</p>
     </details>
-    <h3 class="marine-subtitle">Sadamad ja rannikujaamad · ilm</h3>
-    <div id="marine-weather" class="marine-grid" aria-label="Rannikujaamade ilmavaatlused"></div>
     <article class="panel" style="margin-top:18px"><div class="panel-title"><div><h3>Mereprognoosid ja lisasadamad</h3><p>Katsetamine pooleli</p></div></div>
      <p class="fineprint"><strong>NEMO meretasemeprognoosi</strong> ja <strong>SWAN laineprognoosi</strong> ei kuvata enne, kui NetCDF muutujad, Pärnu lahe mudelivõrk, ajatemplid ja kõrgussüsteem on kontrollitud. <strong>Munalaiu</strong> sadama mõõteandmete automaatset liidest pole veel kinnitatud. Kihnu ilmajaam ei võrdu kinnitatud Munalaiu sadamajaamaga.</p><p><a href="https://on-line.msi.ttu.ee/munalaid/" target="_blank" rel="noopener noreferrer">TalTech · Munalaiu sadam ↗</a> · <a href="https://on-line.msi.ttu.ee/kihnu/" target="_blank" rel="noopener noreferrer">TalTech · Kihnu sadam ↗</a> (nende lehtede näite me veel automaatselt ei avalda).</p>
      <p><a href="https://www.ilmateenistus.ee/meri/vaatlusandmed/kogu-rannik/andmed-tabelis/" target="_blank" rel="noopener noreferrer">Keskkonnaagentuuri rannikuvaatlused ↗</a> · <a href="https://keskkonnaportaal.ee/et/avaandmed/ilma-mudelprognoosid" target="_blank" rel="noopener noreferrer">NEMO ja SWAN andmeallikad ↗</a></p>
@@ -1005,8 +1002,10 @@ function renderTalTechTrends(site=air()){
 function renderSeaHistory(){
  const details=$('sea-history-details'),lang=globalThis.WeatherI18n?.language;
  put('sea-history-title',lang==='en'?'Sea level over the last 6 hours':'Viimase 6 tunni mõõtegraafik');
+ if($('marine-history-chart')){
  put('marine-history-title',lang==='en'?'Pärnu harbour sea level · last 6 hours':'Pärnu sadama meretase · viimased 6 tundi');
  globalThis.SeaHistory?.render(document,observationHistory?.stations?.sea,state?.weather?.sea,lang,Date.now(),'marine-history');
+ }
  if(details.open)globalThis.SeaHistory?.render(document,observationHistory?.stations?.sea,state?.weather?.sea,lang);
 }
 function applyLiveStatus(id,status,stamp){
@@ -1651,8 +1650,8 @@ function renderLocalStations(){
 
 }
 function renderMarine(){renderLocalStations();
- const levels=$('marine-levels'),weatherCards=$('marine-weather');
- levels.replaceChildren();weatherCards.replaceChildren();
+ const levels=$('marine-levels'),cards=new Map();
+ levels.replaceChildren();
  const good=marineEligible(),obs=marineState?.official_observations||{};
  const dataAge=sourceAgeLabel(marineState?.generated_at_utc),feedAge=sourceAgeLabel(obs.feed_timestamp_utc);
  put('marine-status',marineState?.schema==='marine-monitor-v1'?
@@ -1686,6 +1685,12 @@ function renderMarine(){renderLocalStations();
    el(card,'p','marine-meta','Jaama mõõtmise täpne aeg: kinnitamata. '+(has?'See on viimati avaldatud XML-näit, mitte kontrollitud hetketase.':'Värske või sobiv väärtus puudub.'));
    el(card,'p','marine-meta','XML-voo aeg: '+marineDate(obs.feed_timestamp_utc));
   }
+  cards.set(code,card);
+  if(isP){
+   el(card,'h4','','').id='marine-history-title';
+   el(card,'div','').id='marine-history-chart';
+   el(card,'p','fineprint').id='marine-history-note';
+  }
   if(isP&&sourceVerified&&cm>=100)el(card,'p','marine-meta','Kohalik Pärnu tähelepanupiir ületatud · mitte ametlik hoiatus.');
  }
  for(const [code,name,sub] of [...coastStations,['26226','Kihnu','Kihnu ilmajaam (mitte sadama meretase)']]){
@@ -1694,8 +1699,8 @@ function renderMarine(){renderLocalStations();
   const trusted=!!(isP&&a),v=trusted?a:xml||{},avail=!!(trusted||xml);
   const windValue=trusted?v.wind_ms:v.wind_ms,gustValue=trusted?v.gust_ms:v.gust_ms,tempValue=trusted?v.temperature_c:v.air_temperature_c;
   const valid=avail&&(numeric(windValue)||numeric(gustValue)||numeric(tempValue));
-  const card=el(weatherCards,'article','panel marine-card'),top=el(card,'div','marine-card-head');
-  const left=el(top,'div');el(left,'strong','',name);el(left,'p','fineprint',trusted?'TalTechi Pärnu sadamajaam':isP?'Keskkonnaagentuuri Pärnu rannikujaam':sub);
+  const card=cards.get(code)||el(levels,'article','panel marine-card'),top=el(card,'div','marine-card-head');
+  const left=el(top,'div');el(left,'strong','',cards.has(code)?'Ilm':name);el(left,'p','fineprint',trusted?'TalTechi Pärnu sadamajaam':isP?'Keskkonnaagentuuri Pärnu rannikujaam':sub);
   el(top,'span',valid?'marine-tag':'marine-tag missing',trusted?'Mõõtmisaeg kinnitatud':valid?'XML viimati avaldatud':'Puudub / aegunud');
   const metrics=el(card,'div','marine-metrics');
   el(metrics,'span','','Tuul '+(numeric(windValue)?fmt(windValue,1)+' m/s':'—'));
@@ -1706,6 +1711,7 @@ function renderMarine(){renderLocalStations();
   el(card,'p','marine-meta',trusted?'Mõõdetud: '+marineDate(a.observed_at_utc):'Jaamapõhine mõõtmisaeg: kinnitamata. XML-voo aeg: '+marineDate(obs.feed_timestamp_utc));
   if(isP&&!trusted&&xml)el(card,'p','marine-meta','Pärnu varuandmed pärinevad XML-ist, mitte TalTechi kinnitatud mõõtmisajaga sadamajaamast.');
  }
+ renderSeaHistory();
 }
 let loadMarinePending=false;
 async function loadMarine(){
@@ -1799,11 +1805,7 @@ function show(){
  first.textContent=ok?'Avalik andmeedastus on ajakohane':'Avalik andmeedastus puudub või on aegunud';
  detail.textContent=ok?'Ilmamõõtmiste, mudelite ja teeilmajaamade värskus on eraldi kontrollitud.':'Ära tõlgenda puuduvaid või aegunud näite ohutute oludena. Vaata ametlikke allikaid.';
  renderLive();
- const wind=a&&numeric(a.wind_ms)?fmt(a.wind_ms)+' m/s · '+local(a.observed_at_utc):'värske mõõtmine puudub';
- put('bay-measured','Tuul '+wind+' · Meretase '+$('marine-value').textContent+' EH2000 · '+$('marine-freshness').textContent);
- const outlook=upcoming('parnu','auto',3).hours;
- put('bay-outlook',outlook.length?outlook.map(h=>local(h.t)+' · '+(numeric(h.wind)?fmt(h.wind)+' m/s':'—')).join(' | '):'Värske prognoos puudub');
- renderSeaHistory();renderForecast();renderRoads();renderSources();renderFamilyExtras();renderMarine();
+ renderForecast();renderRoads();renderSources();renderFamilyExtras();renderMarine();
  document.dispatchEvent(new Event('weather-data-updated'));
 }
 const sections=Object.keys(titles);
