@@ -55,11 +55,14 @@ assert.equal((html.match(/id="official-warnings"/g)||[]).length,1);checks++;
 assert.ok(!html.includes("hasLocalWarning?'data-message':'page-footer'"),'warnings must not be moved outside the screen');checks++;
 console.log(`Situation: ${checks} assertions passed.`);
 const timestamp=new Date(now).toISOString();
-const normal={air:{wind_ms:4,observed_at_utc:timestamp},sea:{vertical_datum:'EH2000',level_cm:9,observed_at_utc:timestamp},now};
 const pap={name:'Papiniidu',status:'varske',measured_at_utc:timestamp,values:{visibility_m:300}};
+const road=name=>({...pap,name,values:{visibility_m:2000}});
+const normal={air:{wind_ms:4,observed_at_utc:timestamp},sea:{vertical_datum:'EH2000',level_cm:9,observed_at_utc:timestamp},
+ coast:{wind_ms:4,feed_time:timestamp},airport:{code:'EEPU',reported_fog:null,observed_at_utc:timestamp},
+ expectedRoadNames:['Papiniidu','Nurme'],stations:[road('Papiniidu'),road('Nurme')],now};
 function classify(input,warning){
  context.input={...normal,...input};context.warning=warning;
- return JSON.parse(JSON.stringify(vm.runInContext('({ ...situationView(warning,situationSignals(input)), signals:situationSignals(input).signals })',context)));
+ return JSON.parse(JSON.stringify(vm.runInContext('(() => {const result=situationSignals(input);return {...situationView(warning,result),...result}})()',context)));
 }
 assert.equal(classify({},'none').quiet,true);
 assert.equal(classify({},'stale').quiet,false);
@@ -75,9 +78,19 @@ assert.deepEqual(classify({stations:[pap]},'none').signals,[{kind:'visibility',s
 assert.equal(classify({stations:[pap]},'none').order,'local');
 assert.equal(classify({stations:[pap]},'future').order,'local');
 assert.equal(classify({stations:[pap]},'active').order,'official');
-assert.equal(classify({stations:[{...pap,values:{visibility_m:1000}}]},'none').quiet,true);
-assert.equal(classify({stations:[{...pap,measured_at_utc:new Date(now-51*60000).toISOString()}]},'none').quiet,true);
-assert.equal(classify({airport:{code:'EEPU',reported_fog:'FZFG',observed_at_utc:timestamp}},'none').signals[0].kind,'fog');
-assert.equal(classify({airport:{code:'EEPU',reported_fog:'BR',observed_at_utc:timestamp}},'none').quiet,true);
-assert.equal(classify({airport:{code:'EEPU',reported_fog:'FZFG',observed_at_utc:new Date(now-61*60000).toISOString()}},'none').quiet,true);
-console.log('Situation triggers, freshness and display priority passed.');
+assert.equal(classify({stations:[pap]},'active').showStatus,true);
+assert.equal(classify({stations:[{...pap,values:{visibility_m:1000}},road('Nurme')]},'none').quiet,true);
+const past={...pap,measured_at_utc:new Date(now-51*60000).toISOString()};
+assert.deepEqual(classify({stations:[past,road('Nurme')]},'none').missingRoads,['Papiniidu']);
+assert.deepEqual(classify({stations:[past,road('Nurme')]},'none').signals,[]);
+assert.deepEqual(classify({stations:[road('Papiniidu'),road('Papiniidu'),road('Nurme')]},'none').missingRoads,['Papiniidu']);
+assert.equal(classify({airport:{...normal.airport,reported_fog:'FZFG'}},'none').signals[0].kind,'fog');
+assert.deepEqual(classify({airport:{...normal.airport,reported_fog:'invalid'}},'none').missing,['airport']);
+assert.deepEqual(classify({airport:{code:'EEPU',observed_at_utc:timestamp}},'none').missing,['airport']);
+assert.deepEqual(classify({airport:{...normal.airport,reported_fog:'FZFG',observed_at_utc:new Date(now-61*60000).toISOString()}},'none').signals,[]);
+const partial=classify({coast:null,airport:null,stations:[]},'none');
+assert.equal(partial.quiet,false);
+assert.deepEqual(partial.missing,['coast','airport','roads']);
+assert.equal(partial.order,'status');
+assert.equal(classify({coast:null,airport:null,stations:[]},'stale').order,'official');
+console.log('Situation triggers, freshness, incomplete coverage and display priority passed.');

@@ -28,31 +28,41 @@ function officialCoastWind(data, now=Date.now()) {
 const SITUATION_FOG_CODES=['FZFG','FG','BCFG','PRFG','MIFG','VCFG'];
 // A measured distance below 1 km is a local visibility indicator, not a fog diagnosis.
 const SITUATION_VISIBILITY_M=1000;
-function situationSignals({air,sea,coast,airport,stations=[],now=Date.now()}){
+function situationSignals({air,sea,coast,airport,stations=[],expectedRoadNames=[],now=Date.now()}){
  const within=(value,min,max)=>typeof value==='number'&&Number.isFinite(value)&&value>=min&&value<=max;
  const fresh=(value,minutes)=>{
   const age=typeof value==='string'?now-Date.parse(value):NaN;
   return Number.isFinite(age)&&age>=0&&age<=minutes*60000;
  };
- const signals=[];
+ const signals=[],missing=[];
  const airChecked=fresh(air?.observed_at_utc,30)&&within(air.wind_ms,0,100);
  const seaChecked=sea?.vertical_datum==='EH2000'&&fresh(sea?.observed_at_utc,40)&&within(sea.level_cm,-500,600);
  if(seaChecked&&sea.level_cm>=100)signals.push({kind:'sea',value:sea.level_cm,time:sea.observed_at_utc});
  if(airChecked&&air.wind_ms>=15)signals.push({kind:'wind',value:air.wind_ms,time:air.observed_at_utc});
- if(fresh(coast?.feed_time,110)&&within(coast.wind_ms,15,100))
+ const coastChecked=fresh(coast?.feed_time,110)&&within(coast.wind_ms,0,100);
+ if(coastChecked&&coast.wind_ms>=15)
   signals.push({kind:'coast',value:coast.wind_ms,time:coast.feed_time});
- if(airport?.code==='EEPU'&&fresh(airport.observed_at_utc,60)&&SITUATION_FOG_CODES.includes(airport.reported_fog))
+ const airportChecked=airport?.code==='EEPU'&&fresh(airport.observed_at_utc,60)&&
+  (airport.reported_fog===null||SITUATION_FOG_CODES.includes(airport.reported_fog));
+ if(airportChecked&&airport.reported_fog!==null)
   signals.push({kind:'fog',code:airport.reported_fog,time:airport.observed_at_utc});
- const poor=stations.filter(station=>station?.status==='varske'&&typeof station.name==='string'&&station.name.trim()&&
-  fresh(station.measured_at_utc,50)&&within(station.values?.visibility_m,0,SITUATION_VISIBILITY_M)&&station.values.visibility_m<SITUATION_VISIBILITY_M)
+ const reports=stations.filter(station=>station?.status==='varske'&&expectedRoadNames.includes(station.name)&&
+  fresh(station.measured_at_utc,50)&&within(station.values?.visibility_m,0,100000));
+ const missingRoads=expectedRoadNames.filter(name=>reports.filter(station=>station.name===name).length!==1);
+ const poor=reports.filter(station=>!missingRoads.includes(station.name)&&station.values.visibility_m<SITUATION_VISIBILITY_M)
   .sort((a,b)=>a.values.visibility_m-b.values.visibility_m);
  for(const station of poor)signals.push({kind:'visibility',station:station.name,value:station.values.visibility_m,time:station.measured_at_utc});
- return {signals,localChecked:airChecked&&seaChecked};
+ if(!airChecked)missing.push('wind');
+ if(!seaChecked)missing.push('sea');
+ if(!coastChecked)missing.push('coast');
+ if(!airportChecked)missing.push('airport');
+ if(!expectedRoadNames.length||missingRoads.length)missing.push('roads');
+ return {signals,missing,missingRoads,roadTotal:expectedRoadNames.length,localChecked:missing.length===0};
 }
 function situationView(warning,{signals,localChecked}){
  const quiet=warning==='none'&&!signals.length&&localChecked;
  return {quiet,showLocal:signals.length>0,showOfficial:warning!=='none',
-  showStatus:quiet||(warning==='none'&&!localChecked),
+  showStatus:quiet||!localChecked,
   order:warning==='active'?'official':signals.length?'local':warning==='none'?'status':'official'};
 }
 (() => {
@@ -68,7 +78,7 @@ function situationView(warning,{signals,localChecked}){
   const status=document.getElementById('situation-empty');
   const english=globalThis.WeatherI18n?.language==='en';
   const input=situationSignals({air:air(),sea:sea(),coast:officialCoastWind(marineState),
-   airport:marineState?.airport,stations:roads()?.stations||[]});
+   airport:marineState?.airport,stations:roads()?.stations||[],expectedRoadNames:stationNames});
   const key=JSON.stringify([warning,input,english]);
   if(key===lastSituation)return;
   lastSituation=key;
@@ -81,9 +91,19 @@ function situationView(warning,{signals,localChecked}){
   official.hidden=!view.showOfficial;
   const first={official,local:localPanel,status}[view.order];
   if(wrapper.firstElementChild!==first)wrapper.prepend(first);
+  if(!view.quiet&&first!==status&&wrapper.lastElementChild!==status)wrapper.append(status);
+  const roadCount=(input.roadTotal-input.missingRoads.length)+'/'+input.roadTotal;
+  const labels={
+   wind:tr('Pärnu sadama tuul','Pärnu Harbour wind'), sea:tr('Pärnu meretase','Pärnu sea level'),
+   coast:tr('Pärnu rannikujaama tuul','Pärnu coastal station wind'),
+   airport:tr('Pärnu lennujaama uduvaatlus','Pärnu Airport fog observation'),
+   roads:input.roadTotal?tr('teejaamade nähtavus ('+roadCount+' värsket näitu)','road station visibility ('+roadCount+' recent readings)'):
+    tr('teejaamade nähtavus','road station visibility')
+  };
   status.replaceChildren(
    node('strong',view.quiet?tr('Aktiivseid olukordi pole','No active situations'):
-    tr('Kohalike näitude seis on osaliselt kontrollimata','Some local readings could not be verified')),
+    tr('Osa kohalikke näite on kontrollimata','Some local readings could not be verified')),
+   ...(view.quiet?[]:[node('p',tr('Puuduvad või aegunud: ','Missing or stale: ')+input.missing.map(k=>labels[k]).join('; ')+'.')]),
    node('p',tr('Puuduv näit ega hoiatuse puudumine ei tähenda ohutut olukorda.',
     'Missing data or the absence of a warning does not mean conditions are safe.')));
   set('situation-local-title',tr('Kohalikud tähelepanekud','Local observations'));
