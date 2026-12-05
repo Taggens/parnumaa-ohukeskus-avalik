@@ -107,3 +107,20 @@ console.log(`Navigation: ${checks} assertions passed.`);
  equal(camera.cameraFrame('Unknown',{},now),null);
  console.log('Road camera identity, URL, distance and freshness checks passed.');
 }
+{
+ const start=html.indexOf('function roadSearchKey');
+ const stop=html.indexOf('function renderRoadStationViews',start);
+ const context=vm.createContext({names:['Audru','Häädemeeste','Papiniidu','Reiu','Ünnaste','Võiste']});
+ vm.runInContext(html.slice(start,stop),context);
+ function search(query){
+  context.query=query;
+  return Array.from(vm.runInContext('matchingRoadStations(names,query)',context));
+ }
+ assert.deepEqual(search('  PÄRNU '),['Papiniidu']);
+ assert.deepEqual(search('Parnu linn'),['Papiniidu']);
+ assert.deepEqual(search('unnaste'),['Ünnaste']);
+ assert.deepEqual(search('Reiu'),['Reiu']);
+ assert.deepEqual(search('Tallinn'),[]);
+ assert.equal(search('  ').length,6);
+ console.log('Road station search aliases, diacritics and no-result case passed.');
+}

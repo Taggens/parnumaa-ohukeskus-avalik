@@ -176,7 +176,7 @@ details.info p{font-size:11px;color:var(--muted)}
 .forecast-summary-grid strong{display:block;font-size:21px;margin-top:8px}
 .forecast-hour-picker{display:flex;align-items:center;gap:8px;font-size:11px;color:#a7c3cd}
 .forecast-hour-picker select{min-width:93px}
-.road-coverage-note{border-inline-start:3px solid #d5ac6c;padding:7px 10px;margin:6px 0 14px;color:#edce9b;background:#2c2a27;border-radius:4px;font-size:.84rem}.road-camera-detail{display:block;color:var(--muted);font-size:.76rem}.road-table .road-station-cell{text-align:left}.road-station-map{display:block;font-size:.76rem;font-weight:400}.station-head .road-station-map{margin-top:3px}.road-camera-mobile{display:block;margin-top:8px;font-size:.86rem}.road-table th{white-space:nowrap}.road-table td{white-space:nowrap}.road-table td:first-child{font-weight:700}
+.road-search-panel{display:grid;grid-template-columns:minmax(0,320px) auto;align-items:end;justify-content:start;gap:6px 12px;margin:12px 0 16px}.road-search-panel label{display:grid;gap:4px;font-weight:650}.road-search-panel .station-search{width:100%}.road-search-panel button{min-height:43px}#roads [hidden]{display:none}.road-search-status{grid-column:1/-1;margin:0;color:var(--muted);font-size:.84rem;min-height:1.55em}.road-search-status.no-match{color:#f5d399}.road-coverage-note{border-inline-start:3px solid #d5ac6c;padding:7px 10px;margin:6px 0 14px;color:#edce9b;background:#2c2a27;border-radius:4px;font-size:.84rem}.road-camera-detail{display:block;color:var(--muted);font-size:.76rem}.road-table .road-station-cell{text-align:left}.road-station-map{display:block;font-size:.76rem;font-weight:400}.station-head .road-station-map{margin-top:3px}.road-camera-mobile{display:block;margin-top:8px;font-size:.86rem}.road-table th{white-space:nowrap}.road-table td{white-space:nowrap}.road-table td:first-child{font-weight:700}
 /* Arvuti tabel: jää ja libedus ainult värske kinnitatud teeilmajaama näidu korral. */
 .road-table tbody tr.road-hazard :is(th,td){background:#3b2630;border-bottom-color:#7f5056;color:#f1d9e2}
 .road-table tbody tr.road-hazard td.road-state{color:#ffd5c5;font-weight:800}
@@ -758,14 +758,17 @@ details.info p{font-size:11px;color:var(--muted)}
     <div class="section-header"><div><h2 id="roads-heading">Teeolud Pärnumaal</h2><p>DATEX II teeilmajaamade mõõtmised samasuguse tabelivaatega nagu perelehel.</p></div><span class="kicker">TRANSPORDIAMET · DATEX II</span></div>
     <details class="panel"><summary>Kogukonna tähelepanek · näidis</summary><p><strong>Papiniidu rattatee</strong> · Kontrollimata kogukonnateade</p><p>„Rattatee varjulises lõigus oli kohati libe.“</p><small>Väljamõeldud näidisteade modereeritud vaate proovimiseks. Praeguste teeolude kohta vaata jaamade mõõtmisi ja ametlikku teeinfot.</small></details><article class="panel"><div class="panel-title"><div><h3>11 Pärnumaa teeilmajaama</h3><p id="roads-time">Viimane allikakontroll ootel</p></div><span id="roads-summary" class="kicker">Kontrollin mõõtmisi…</span></div>
      <p id="road-coverage-note" class="road-coverage-note" role="status" translate="no" hidden></p>
+     <div class="road-search-panel" role="search" aria-label="Teeilmajaamade otsing" id="road-search" translate="no">
+      <label for="station-filter"><span id="road-search-label">Otsi teeilmajaama</span><input type="search" id="station-filter" class="station-search" placeholder="Näiteks Papiniidu või Pärnu" enterkeyhint="search" aria-controls="road-table-body station-list"></label>
+      <button id="road-search-clear" type="button" class="subtle-button" hidden>Tühjenda</button>
+      <p class="road-search-status" id="road-search-status" role="status"></p>
+     </div>
      <div class="road-table-desktop table-scroll" tabindex="0" aria-label="Teeilmajaamade tabel, vajadusel keri horisontaalselt"><table class="road-table"><thead><tr><th>Jaam</th><th>Teekate °C</th><th>Õhk °C</th><th>Teekatte seisund</th><th>Sademed</th><th>Nähtavus</th><th>Tuul</th><th id="road-camera-column" translate="no">Kaamera</th><th>Andmete seis</th><th>Mõõdetud (Eesti aeg)</th></tr></thead><tbody id="road-table-body"><tr><td colspan="10">Ootan mõõtmisi…</td></tr></tbody></table></div>
+     <div id="station-list" class="station-grid road-mobile-cards"></div>
      <p class="fineprint">Jaamad on kinnitatud Pärnumaa maakonnapiiri järgi. Mõõtmiste värskuse piir on 50 minutit ning allika enda kontrolli aeg eraldi kuni 40 minutit. Punakas tabelirida ja ⚠ tähistavad värskel jaamamõõtmisel märgitud jääd või libedust. Teeilmajaama näit kirjeldab ainult mõõtmiskohta.</p>
      <p class="fineprint" id="road-camera-note" translate="no"></p>
      <p class="fineprint"><a href="https://tik.teeilm.ee/allpics" target="_blank" rel="noopener noreferrer" translate="no">TIK · Kaamerapildid ↗</a></p>
      <p class="fineprint road-temperature-note" id="road-temperature-note" translate="no">Miinuses teekate üksi ei tõenda libedust.</p>
-    </article>
-    <article class="panel"><div class="panel-title"><div><h3>Teeilmajaamad telefonis</h3><p>Telefonis avaneb mõõtmiste kaardivaade</p></div><input type="search" id="station-filter" class="station-search" placeholder="Otsi jaama…" aria-label="Otsi teeilmajaama"></div>
-     <div id="station-list" class="station-grid road-mobile-cards"></div>
      <p class="fineprint">Puuduv või vananenud mõõtmine ei tähenda ohutut teeolukorda. Liiklussündmusi avalikus vaates ei kuvata.</p>
     </article>
    </section>
@@ -1544,19 +1547,45 @@ document.addEventListener('road-cameras-updated',()=>{
  document.querySelectorAll('[data-road-camera]').forEach(node=>addRoadCamera(node,node.dataset.roadCamera));
 });
 document.addEventListener('weather-section-changed',e=>{
- if(e.detail==='roads'){renderRoads();renderFamilyRoadTable(roads());globalThis.RoadCameras?.refresh();}
+ if(e.detail==='roads'){renderRoadStationViews();globalThis.RoadCameras?.refresh();}
 });
 function refreshVisibleRoadCameras(){
  if(!document.hidden&&$('roads').classList.contains('active'))globalThis.RoadCameras?.refresh();
 }
 document.addEventListener('visibilitychange',refreshVisibleRoadCameras);
 setInterval(refreshVisibleRoadCameras,60000);
-function renderRoads(){
+function roadSearchKey(text){
+ return text.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').trim().replace(/\s+/gu,' ');
+}
+function matchingRoadStations(names,query){
+ const key=roadSearchKey(query);
+ if(!key)return names;
+ return names.filter(name=>[roadSearchKey(name),...(name==='Papiniidu'?['parnu','parnu linn','parnu papiniidu','papiniidu parnu']:[])].some(label=>label.includes(key)));
+}
+function renderRoadStationViews(r=roads()){
+ const input=$('station-filter'),query=input.value.trim(),names=matchingRoadStations(stationNames,query);
+ $('road-search').setAttribute('aria-label',roadText('Teeilmajaamade otsing','Road weather station search'));
+ put('road-search-label',roadText('Otsi teeilmajaama','Find a road weather station'));
+ input.placeholder=roadText('Näiteks Papiniidu või Pärnu','For example, Papiniidu or Pärnu');
+ const clear=$('road-search-clear');clear.hidden=!input.value;
+ put('road-search-clear',roadText('Tühjenda','Clear'));
+ const status=$('road-search-status');
+ const text=!names.length?roadText('Ühtegi jaama ei leitud. Proovi näiteks „Papiniidu“ või tühjenda otsing.',
+  'No stations found. Try “Papiniidu” or clear the search.'):query?roadText('Leitud jaamu: '+names.length,'Stations found: '+names.length):
+  roadText('Kuvatud kõik '+stationNames.length+' jaama.','Showing all '+stationNames.length+' stations.');
+ if(status.textContent!==text)status.textContent=text;
+ status.classList.toggle('no-match',!names.length);
+ document.querySelector('.road-table-desktop').hidden=!names.length;
+ $('station-list').hidden=!names.length;
+ renderRoads(r,names);
+ renderFamilyRoadTable(r,names);
+}
+function renderRoads(r,names){
  put('road-camera-column',roadText('Kaamera','Camera'));
  put('road-camera-note',roadText('Kaamerapildi aeg on mõõtmisajast eraldi. Lähedal asuva kaamera kaugus on eraldi märgitud.',
  'Image time is shown separately from the weather reading. Nearby cameras are marked with their distance.'));
  put('road-temperature-note',globalThis.WeatherI18n?.language==='en'?'A below-freezing road surface alone does not confirm slippery conditions.':'Miinuses teekate üksi ei tõenda libedust.');
- const r=roads(),all=r?r.stations:[],count=all.filter(stationFresh).length;
+ const all=r?r.stations:[],count=all.filter(stationFresh).length;
  const coverage=$('road-coverage-note');
  const coverageText=!publicDataAttempted&&!r?roadText('Kontrollin teeilma andmeid. Jaamaread on juba nähtaval.', 'Checking road weather. Station rows are already shown.'):
   !count?roadText('Praegu pole ühegi jaama värsket näitu kinnitatud. Kaamerapildid võivad siiski olla saadaval.', 'No recent station readings are verified. Camera images may still be available.'):
@@ -1566,10 +1595,7 @@ function renderRoads(){
  if(coverage.textContent!==coverageText)coverage.textContent=coverageText;
  put('roads-summary',r?'Värskeid mõõtmisi '+count+' / '+stationNames.length:!publicDataAttempted?'Kontrollin mõõtmisi…':'Värskeid mõõtmisi pole kinnitatud');
  put('roads-time',r?'Allika kontroll: '+local(r.checked_at_utc):!publicDataAttempted?'Ootan DATEX II andmeid':'DATEX II kontroll: värskeid andmeid pole');
- const query=$('station-filter').value.trim().toLocaleLowerCase((globalThis.WeatherI18n?.locale||'et-EE')),root=$('station-list');
- const focused=document.activeElement?.id;root.replaceChildren();
- let names=stationNames.filter(n=>n.toLocaleLowerCase((globalThis.WeatherI18n?.locale||'et-EE')).includes(query));
- if(!names.length){el(root,'div','empty','Sellise nimega teeilmajaama ei ole.');return}
+ const root=$('station-list'),focused=document.activeElement?.id;root.replaceChildren();
  names.forEach(name=>{
   const s=all.find(x=>x&&x.name===name),valid=stationFresh(s),v=valid?s.values:{};
   const road=valid?roadStateInfo(v.road_status):null;
@@ -1623,10 +1649,10 @@ function restoreRoadFocus(id,prefix){
  const target=$(id);if(!target?.getClientRects().length)return;
  target.tabIndex=-1;target.focus({preventScroll:true});
 }
-function renderFamilyRoadTable(r){
+function renderFamilyRoadTable(r,names){
  const focused=document.activeElement?.id,root=$('road-table-body');root.replaceChildren();
  const arr=r?r.stations:[];
- for(const name of stationNames){
+ for(const name of names){
   const station=arr.find(s=>s&&s.name===name);
   const good=stationFresh(station),v=good?station.values:{};
   const road=good?roadStateInfo(v.road_status):null;
@@ -1891,7 +1917,7 @@ function show(){
  const first=$('data-message').querySelector('strong'),detail=$('data-message').querySelector('p');
  first.textContent=ok?'Avalik andmeedastus on ajakohane':'Avalik andmeedastus puudub või on aegunud';
  detail.textContent=ok?'Ilmamõõtmiste, mudelite ja teeilmajaamade värskus on eraldi kontrollitud.':'Ära tõlgenda puuduvaid või aegunud näite ohutute oludena. Vaata ametlikke allikaid.';
- renderRoads();renderFamilyRoadTable(r);
+ renderRoadStationViews(r);
  renderLive();renderForecast();renderSources();renderFamilySources(weather());renderMarine();
  document.dispatchEvent(new Event('weather-data-updated'));
 }
@@ -1977,10 +2003,9 @@ function openMeasurement(hash){
   let name;try{name=decodeURIComponent(hash.slice(7));}catch{return false;}
   if(!stationNames.includes(name))return false;
   selectSection('roads',false);
-  if(!$('road-card-'+name)){
-   $('station-filter').value='';renderRoads();
+  if(!$('road-card-'+name)||!$('road-row-'+name)){
+   $('station-filter').value='';renderRoadStationViews();
   }
-  if(!$('road-row-'+name))renderFamilyRoadTable(roads());
   getTarget=()=>[$('road-row-'+name),$('road-card-'+name)].find(node=>node?.getClientRects().length);
  }else return false;
  requestAnimationFrame(()=>{
@@ -2010,7 +2035,8 @@ if(typeof ResizeObserver==='function')new ResizeObserver(([entry])=>{
 }).observe($('model-range-chart'));
 
 $('sea-history-details').addEventListener('toggle',renderSeaHistory);
-$('station-filter').addEventListener('input',renderRoads);
+$('station-filter').addEventListener('input',()=>renderRoadStationViews());
+$('road-search-clear').addEventListener('click',()=>{$('station-filter').value='';renderRoadStationViews();$('station-filter').focus();});
 
 function tickClock(){put('clock',new Intl.DateTimeFormat((globalThis.WeatherI18n?.locale||'et-EE'),{timeZone:'Europe/Tallinn',hour12:false,hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'}).format(new Date()))}
 async function loadObservationHistory(signal){
