@@ -176,7 +176,7 @@ details.info p{font-size:11px;color:var(--muted)}
 .forecast-summary-grid strong{display:block;font-size:21px;margin-top:8px}
 .forecast-hour-picker{display:flex;align-items:center;gap:8px;font-size:11px;color:#a7c3cd}
 .forecast-hour-picker select{min-width:93px}
-.road-camera-detail{display:block;color:var(--muted);font-size:.76rem}.road-table .road-station-cell{text-align:left}.road-station-map{display:block;font-size:.76rem;font-weight:400}.station-head .road-station-map{margin-top:3px}.road-camera-mobile{display:block;margin-top:8px;font-size:.86rem}.road-table th{white-space:nowrap}.road-table td{white-space:nowrap}.road-table td:first-child{font-weight:700}
+.road-coverage-note{border-inline-start:3px solid #d5ac6c;padding:7px 10px;margin:6px 0 14px;color:#edce9b;background:#2c2a27;border-radius:4px;font-size:.84rem}.road-camera-detail{display:block;color:var(--muted);font-size:.76rem}.road-table .road-station-cell{text-align:left}.road-station-map{display:block;font-size:.76rem;font-weight:400}.station-head .road-station-map{margin-top:3px}.road-camera-mobile{display:block;margin-top:8px;font-size:.86rem}.road-table th{white-space:nowrap}.road-table td{white-space:nowrap}.road-table td:first-child{font-weight:700}
 /* Arvuti tabel: jää ja libedus ainult värske kinnitatud teeilmajaama näidu korral. */
 .road-table tbody tr.road-hazard :is(th,td){background:#3b2630;border-bottom-color:#7f5056;color:#f1d9e2}
 .road-table tbody tr.road-hazard td.road-state{color:#ffd5c5;font-weight:800}
@@ -757,6 +757,7 @@ details.info p{font-size:11px;color:var(--muted)}
    <section id="roads" class="screen" aria-labelledby="roads-heading">
     <div class="section-header"><div><h2 id="roads-heading">Teeolud Pärnumaal</h2><p>DATEX II teeilmajaamade mõõtmised samasuguse tabelivaatega nagu perelehel.</p></div><span class="kicker">TRANSPORDIAMET · DATEX II</span></div>
     <details class="panel"><summary>Kogukonna tähelepanek · näidis</summary><p><strong>Papiniidu rattatee</strong> · Kontrollimata kogukonnateade</p><p>„Rattatee varjulises lõigus oli kohati libe.“</p><small>Väljamõeldud näidisteade modereeritud vaate proovimiseks. Praeguste teeolude kohta vaata jaamade mõõtmisi ja ametlikku teeinfot.</small></details><article class="panel"><div class="panel-title"><div><h3>11 Pärnumaa teeilmajaama</h3><p id="roads-time">Viimane allikakontroll ootel</p></div><span id="roads-summary" class="kicker">Kontrollin mõõtmisi…</span></div>
+     <p id="road-coverage-note" class="road-coverage-note" role="status" translate="no" hidden></p>
      <div class="road-table-desktop table-scroll" tabindex="0" aria-label="Teeilmajaamade tabel, vajadusel keri horisontaalselt"><table class="road-table"><thead><tr><th>Jaam</th><th>Teekate °C</th><th>Õhk °C</th><th>Teekatte seisund</th><th>Sademed</th><th>Nähtavus</th><th>Tuul</th><th id="road-camera-column" translate="no">Kaamera</th><th>Andmete seis</th><th>Mõõdetud (Eesti aeg)</th></tr></thead><tbody id="road-table-body"><tr><td colspan="10">Ootan mõõtmisi…</td></tr></tbody></table></div>
      <p class="fineprint">Jaamad on kinnitatud Pärnumaa maakonnapiiri järgi. Mõõtmiste värskuse piir on 50 minutit ning allika enda kontrolli aeg eraldi kuni 40 minutit. Punakas tabelirida ja ⚠ tähistavad värskel jaamamõõtmisel märgitud jääd või libedust. Teeilmajaama näit kirjeldab ainult mõõtmiskohta.</p>
      <p class="fineprint" id="road-camera-note" translate="no"></p>
@@ -896,7 +897,7 @@ const fresh=(v,minutes)=>{const t=timestamp(v),diff=t===null?Infinity:Date.now()
 const local=v=>{const t=timestamp(v);return t===null?'—':new Intl.DateTimeFormat((globalThis.WeatherI18n?.locale||'et-EE'),{timeZone:'Europe/Tallinn',hour12:false,day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}).format(new Date(t))};
 const temp=v=>numeric(v)?fmt(v)+' °C':'—';
 const wind=v=>numeric(v)?fmt(v)+' m/s':'—';
-let state=null,loading=false,observationHistory=null;
+let state=null,loading=false,observationHistory=null,publicDataAttempted=false;
 function active(){return !!(state&&state.schema===1&&state.weather&&state.roads&&fresh(state.published_at_utc,30))}
 function weather(){return active()?state.weather:{}}
 function roads(){const r=active()?state.roads:null;return r&&r.available===true&&fresh(r.checked_at_utc,40)&&Array.isArray(r.stations)?r:null}
@@ -1543,7 +1544,7 @@ document.addEventListener('road-cameras-updated',()=>{
  document.querySelectorAll('[data-road-camera]').forEach(node=>addRoadCamera(node,node.dataset.roadCamera));
 });
 document.addEventListener('weather-section-changed',e=>{
- if(e.detail==='roads')globalThis.RoadCameras?.refresh();
+ if(e.detail==='roads'){renderRoads();renderFamilyRoadTable(roads());globalThis.RoadCameras?.refresh();}
 });
 function refreshVisibleRoadCameras(){
  if(!document.hidden&&$('roads').classList.contains('active'))globalThis.RoadCameras?.refresh();
@@ -1556,8 +1557,15 @@ function renderRoads(){
  'Image time is shown separately from the weather reading. Nearby cameras are marked with their distance.'));
  put('road-temperature-note',globalThis.WeatherI18n?.language==='en'?'A below-freezing road surface alone does not confirm slippery conditions.':'Miinuses teekate üksi ei tõenda libedust.');
  const r=roads(),all=r?r.stations:[],count=all.filter(stationFresh).length;
- put('roads-summary',r?'Värskeid mõõtmisi '+count+' / 11':'Värskeid mõõtmisi pole kinnitatud');
- put('roads-time',r?'Allika kontroll: '+local(r.checked_at_utc):'DATEX II kontroll: värskeid andmeid pole');
+ const coverage=$('road-coverage-note');
+ const coverageText=!publicDataAttempted&&!r?roadText('Kontrollin teeilma andmeid. Jaamaread on juba nähtaval.', 'Checking road weather. Station rows are already shown.'):
+  !count?roadText('Praegu pole ühegi jaama värsket näitu kinnitatud. Kaamerapildid võivad siiski olla saadaval.', 'No recent station readings are verified. Camera images may still be available.'):
+  count<stationNames.length?roadText('Värsked näidud on olemas '+count+'/'+stationNames.length+' jaamal. Kriips tähendab, et värsket näitu pole.',
+   'Recent readings are available at '+count+'/'+stationNames.length+' stations. A dash means no recent reading is available.'):'';
+ coverage.hidden=!coverageText;
+ if(coverage.textContent!==coverageText)coverage.textContent=coverageText;
+ put('roads-summary',r?'Värskeid mõõtmisi '+count+' / '+stationNames.length:!publicDataAttempted?'Kontrollin mõõtmisi…':'Värskeid mõõtmisi pole kinnitatud');
+ put('roads-time',r?'Allika kontroll: '+local(r.checked_at_utc):!publicDataAttempted?'Ootan DATEX II andmeid':'DATEX II kontroll: värskeid andmeid pole');
  const query=$('station-filter').value.trim().toLocaleLowerCase((globalThis.WeatherI18n?.locale||'et-EE')),root=$('station-list');
  const focused=document.activeElement?.id;root.replaceChildren();
  let names=stationNames.filter(n=>n.toLocaleLowerCase((globalThis.WeatherI18n?.locale||'et-EE')).includes(query));
@@ -1609,11 +1617,6 @@ function roadStateInfo(value){
 }
 function detailRoadStatus(v){
  return roadStateInfo(v).text;
-}
-function renderFamilyExtras(){
- const w=weather(),r=roads();
- renderFamilyRoadTable(r);
- renderFamilySources(w);
 }
 function restoreRoadFocus(id,prefix){
  if(!id?.startsWith(prefix))return;
@@ -1888,8 +1891,8 @@ function show(){
  const first=$('data-message').querySelector('strong'),detail=$('data-message').querySelector('p');
  first.textContent=ok?'Avalik andmeedastus on ajakohane':'Avalik andmeedastus puudub või on aegunud';
  detail.textContent=ok?'Ilmamõõtmiste, mudelite ja teeilmajaamade värskus on eraldi kontrollitud.':'Ära tõlgenda puuduvaid või aegunud näite ohutute oludena. Vaata ametlikke allikaid.';
- renderLive();
- renderForecast();renderRoads();renderSources();renderFamilyExtras();renderMarine();
+ renderRoads();renderFamilyRoadTable(r);
+ renderLive();renderForecast();renderSources();renderFamilySources(weather());renderMarine();
  document.dispatchEvent(new Event('weather-data-updated'));
 }
 const sections=Object.keys(titles);
@@ -2028,7 +2031,7 @@ async function load(){
   const response=await fetch('./data/state.json?v='+Date.now(),{cache:'no-store',credentials:'omit',signal:ctrl.signal});
   if(!response.ok)throw Error('public data HTTP');
   const raw=await response.json();state=raw&&raw.schema===1?raw:null;
- }catch(e){/* Existing age checks expire the last successful response. */}finally{clearTimeout(timeout);loading=false;$('refresh').disabled=false;show()}
+ }catch(e){/* Existing age checks expire the last successful response. */}finally{clearTimeout(timeout);loading=false;publicDataAttempted=true;$('refresh').disabled=false;show()}
 }
 function refreshPublicData(){
  if($('roads').classList.contains('active'))globalThis.RoadCameras?.refresh();load();loadRivers();loadMarine();document.dispatchEvent(new Event('public-data-refresh'))}
