@@ -1,9 +1,9 @@
 {
   "schema": "marine-monitor-v1",
-  "generated_at_utc": "2026-12-05T18:01:13Z",
+  "generated_at_utc": "2026-12-05T18:16:13Z",
   "official_observations": {
     "source_status": "ok",
-    "feed_timestamp_utc": "2026-12-05T18:01:14Z",
+    "feed_timestamp_utc": "2026-12-05T18:16:15Z",
     "station_measurement_time_verified": false,
     "stations": [
       {
@@ -14,9 +14,9 @@
         "sea_level_eh2000_cm": 32.0,
         "water_temperature_c": 2.1,
         "air_temperature_c": 2.9,
-        "wind_ms": 4.1,
-        "gust_ms": 7.9,
-        "wind_direction_deg": 179.0
+        "wind_ms": 3.6,
+        "gust_ms": 6.8,
+        "wind_direction_deg": 181.0
       },
       {
         "code": "86031",
@@ -25,9 +25,9 @@
         "station_measurement_time_verified": false,
         "sea_level_eh2000_cm": 36.0,
         "water_temperature_c": 5.7,
-        "air_temperature_c": 3.3,
-        "wind_ms": 6.7,
-        "gust_ms": 9.1,
+        "air_temperature_c": 3.4,
+        "wind_ms": 7.2,
+        "gust_ms": 9.6,
         "wind_direction_deg": 218.0
       },
       {
@@ -37,10 +37,10 @@
         "station_measurement_time_verified": false,
         "sea_level_eh2000_cm": 32.0,
         "water_temperature_c": 3.9,
-        "air_temperature_c": 3.3,
-        "wind_ms": 3.9,
+        "air_temperature_c": 3.4,
+        "wind_ms": 3.0,
         "gust_ms": 6.7,
-        "wind_direction_deg": 221.0
+        "wind_direction_deg": 236.0
       },
       {
         "code": "26226",
@@ -50,26 +50,26 @@
         "sea_level_eh2000_cm": null,
         "water_temperature_c": null,
         "air_temperature_c": 4.1,
-        "wind_ms": 6.4,
-        "gust_ms": 8.2,
-        "wind_direction_deg": 226.0
+        "wind_ms": 6.7,
+        "gust_ms": 8.1,
+        "wind_direction_deg": 220.0
       }
     ],
     "local_weather_stations": [
       {
         "water_temperature_c": 2.1,
         "air_temperature_c": 2.9,
-        "wind_ms": 4.1,
-        "gust_ms": 7.9,
-        "wind_direction_deg": 179.0,
+        "wind_ms": 3.6,
+        "gust_ms": 6.8,
+        "wind_direction_deg": 181.0,
         "pressure_hpa": 1032.1,
-        "humidity_pct": 99.5,
+        "humidity_pct": 100.0,
         "code": "41803",
         "name": "Pärnu"
       },
       {
-        "water_temperature_c": 2.5,
-        "air_temperature_c": 3.9,
+        "water_temperature_c": 2.6,
+        "air_temperature_c": 3.3,
         "wind_ms": null,
         "gust_ms": null,
         "wind_direction_deg": null,
@@ -79,8 +79,8 @@
         "name": "Nurme"
       },
       {
-        "water_temperature_c": null,
-        "air_temperature_c": null,
+        "water_temperature_c": 2.6,
+        "air_temperature_c": 3.7,
         "wind_ms": null,
         "gust_ms": null,
         "wind_direction_deg": null,
@@ -90,8 +90,8 @@
         "name": "Audru"
       },
       {
-        "water_temperature_c": 1.9,
-        "air_temperature_c": 3.6,
+        "water_temperature_c": 2.0,
+        "air_temperature_c": 3.2,
         "wind_ms": null,
         "gust_ms": null,
         "wind_direction_deg": null,
@@ -111,14 +111,6 @@
   "automatic_alerts": false,
   "published_levels": {
     "86031": [
-      {
-        "time": "2026-12-05T12:01:16Z",
-        "level": 27.0
-      },
-      {
-        "time": "2026-12-05T12:13:30Z",
-        "level": 28.0
-      },
       {
         "time": "2026-12-05T12:16:14Z",
         "level": 28.0
@@ -246,17 +238,13 @@
       {
         "time": "2026-12-05T18:01:14Z",
         "level": 36.0
+      },
+      {
+        "time": "2026-12-05T18:16:15Z",
+        "level": 36.0
       }
     ],
     "26128": [
-      {
-        "time": "2026-12-05T12:01:16Z",
-        "level": 24.0
-      },
-      {
-        "time": "2026-12-05T12:13:30Z",
-        "level": 24.0
-      },
       {
         "time": "2026-12-05T12:16:14Z",
         "level": 24.0
@@ -383,6 +371,10 @@
       },
       {
         "time": "2026-12-05T18:01:14Z",
+        "level": 32.0
+      },
+      {
+        "time": "2026-12-05T18:16:15Z",
         "level": 32.0
       }
     ]
