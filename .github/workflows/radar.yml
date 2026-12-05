@@ -7,6 +7,16 @@ on:
     # and leaves the job in a rebase conflict. The five-minute schedule below
     # already refreshes radar independently.
     paths: ['scripts/update_public_radar.py', 'scripts/test_audit_backend.py', '.github/workflows/radar.yml']
+  # Catch a missed individual cron when another trusted scheduled monitor runs.
+  # Scheduled source runs only: do not chain a Pages deployment back into itself.
+  workflow_run:
+    workflows:
+      - Avalike andmeallikate tervisekontroll
+      - Parnu river monitor
+      - Parnu coastal marine monitor
+      - Pärnumaa elektrikatkestuste ülevaade
+    types: [completed]
+    branches: [main]
   schedule:
     - cron: '3-59/5 * * * *'
   workflow_dispatch:
@@ -17,20 +27,41 @@ concurrency:
   cancel-in-progress: false
 jobs:
   radar:
+    if: >-
+      github.event_name != 'workflow_run' ||
+      (github.event.workflow_run.event == 'schedule' &&
+       github.event.workflow_run.head_repository.full_name == github.repository)
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v6
         with:
           ref: main
+      - name: Kontrolli, kas ajastuse varukäivitust on vaja
+        id: recovery
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          needed=true
+          if [ "$EVENT" = workflow_run ]; then
+            needed="$(python3 scripts/check_refresh_fallback.py radar docs/data/radar.json)"
+          fi
+          echo "needed=$needed" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-python@v6
+        if: steps.recovery.outputs.needed == 'true'
         with:
           python-version: '3.12'
-      - run: python -m pip install numpy h5py Pillow pyproj
+      - if: steps.recovery.outputs.needed == 'true'
+        run: python -B -m unittest discover -s scripts -p test_refresh_fallback.py
+      - if: steps.recovery.outputs.needed == 'true'
+        run: python -m pip install numpy h5py Pillow pyproj
       - name: Test radar ambiguity and river source recovery
+        if: steps.recovery.outputs.needed == 'true'
         run: python -B -m unittest discover -s scripts -p test_audit_backend.py -v
-      - run: python scripts/update_public_radar.py docs/data/radar.json
+      - if: steps.recovery.outputs.needed == 'true'
+        run: python scripts/update_public_radar.py docs/data/radar.json
       - name: Publish radar frame
+        if: steps.recovery.outputs.needed == 'true'
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'

@@ -7,6 +7,16 @@ on:
       - 'scripts/update_official_warnings.py'
       - 'scripts/test_official_warnings.py'
       - 'docs/data/state.json'
+  # Catch a missed individual cron when another trusted scheduled monitor runs.
+  # Scheduled source runs only: do not chain a Pages deployment back into itself.
+  workflow_run:
+    workflows:
+      - Avalike andmeallikate tervisekontroll
+      - Parnu river monitor
+      - Parnu coastal marine monitor
+      - Pärnumaa elektrikatkestuste ülevaade
+    types: [completed]
+    branches: [main]
   schedule:
     - cron: '9,24,39,54 * * * *'
   workflow_dispatch:
@@ -17,6 +27,10 @@ concurrency:
   cancel-in-progress: false
 jobs:
   publish:
+    if: >-
+      github.event_name != 'workflow_run' ||
+      (github.event.workflow_run.event == 'schedule' &&
+       github.event.workflow_run.head_repository.full_name == github.repository)
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -24,12 +38,28 @@ jobs:
         with:
           ref: main
           fetch-depth: 0
+      - name: Kontrolli, kas ajastuse varukäivitust on vaja
+        id: recovery
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          needed=true
+          if [ "$EVENT" = workflow_run ]; then
+            needed="$(python3 scripts/check_refresh_fallback.py warnings docs/data/warnings.json)"
+          fi
+          echo "needed=$needed" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-python@v6
+        if: steps.recovery.outputs.needed == 'true'
         with:
           python-version: '3.12'
-      - run: python -B -m unittest discover -s scripts -p test_official_warnings.py
-      - run: python scripts/update_official_warnings.py
+      - if: steps.recovery.outputs.needed == 'true'
+        run: python -B -m unittest discover -s scripts -p test_refresh_fallback.py
+      - if: steps.recovery.outputs.needed == 'true'
+        run: python -B -m unittest discover -s scripts -p test_official_warnings.py
+      - if: steps.recovery.outputs.needed == 'true'
+        run: python scripts/update_official_warnings.py
       - name: Publish warning status
+        if: steps.recovery.outputs.needed == 'true'
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
