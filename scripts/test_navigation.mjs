@@ -88,3 +88,22 @@ function setup(mobile=false){
  }
 }
 console.log(`Navigation: ${checks} assertions passed.`);
+{
+ const cameraContext=vm.createContext({URL});
+ vm.runInContext(fs.readFileSync(path.join(root,'docs/road-cameras.js'),'utf8'),cameraContext);
+ const camera=cameraContext.RoadCameras;
+ const ts=1796473877,now=ts*1000+120000;
+ const row={site:286,sitename:'Papiniidu',lastpicture:ts,picture_url:'https://pildid.teeilm.ee/2026/12_05/cam/ee/cam_286_'+ts+'.jpg'};
+ const frame=(patch,when=now)=>camera.cameraFrame('Papiniidu',{286:{...row,...patch}},when);
+ equal(frame({}).url,row.picture_url,'camera link matches exact station and frame');
+ equal(frame({sitename:'Reiu'}).url,undefined,'different evidence cannot masquerade as Papiniidu');
+ equal(frame({sitename:1}).url,undefined,'malformed provider label rejected');
+ equal(frame({site:87}).url,undefined,'wrong camera id rejected');
+ equal(frame({picture_url:row.picture_url.replace('286','87')}).url,undefined);
+ equal(frame({picture_url:row.picture_url.replace('pildid.teeilm.ee','example.com')}).url,undefined);
+ equal(frame({},ts*1000+3600001).old,true,'old frame is not linked');
+ equal(frame({},ts*1000-301000).url,undefined,'far-future frame is not linked');
+ equal(camera.cameraFrame('Nurme',{},now).distanceKm,3.6,'nearby camera is not represented as the measurement point');
+ equal(camera.cameraFrame('Unknown',{},now),null);
+ console.log('Road camera identity, URL, distance and freshness checks passed.');
+}
