@@ -1,9 +1,9 @@
 {
   "schema": "marine-monitor-v1",
-  "generated_at_utc": "2026-12-05T14:31:16Z",
+  "generated_at_utc": "2026-12-05T14:46:13Z",
   "official_observations": {
     "source_status": "ok",
-    "feed_timestamp_utc": "2026-12-05T14:31:17Z",
+    "feed_timestamp_utc": "2026-12-05T14:46:14Z",
     "station_measurement_time_verified": false,
     "stations": [
       {
@@ -13,34 +13,34 @@
         "station_measurement_time_verified": false,
         "sea_level_eh2000_cm": 25.0,
         "water_temperature_c": 2.1,
-        "air_temperature_c": 3.3,
-        "wind_ms": 3.0,
-        "gust_ms": 5.8,
-        "wind_direction_deg": 183.0
+        "air_temperature_c": 3.4,
+        "wind_ms": 3.5,
+        "gust_ms": 7.0,
+        "wind_direction_deg": 199.0
       },
       {
         "code": "86031",
         "name": "Häädemeeste",
         "kind": "coast",
         "station_measurement_time_verified": false,
-        "sea_level_eh2000_cm": 30.0,
+        "sea_level_eh2000_cm": 29.0,
         "water_temperature_c": 5.5,
-        "air_temperature_c": 4.2,
-        "wind_ms": 4.3,
-        "gust_ms": 5.7,
-        "wind_direction_deg": 218.0
+        "air_temperature_c": 4.3,
+        "wind_ms": 5.7,
+        "gust_ms": 7.9,
+        "wind_direction_deg": 236.0
       },
       {
         "code": "26128",
         "name": "Virtsu",
         "kind": "coast",
         "station_measurement_time_verified": false,
-        "sea_level_eh2000_cm": 27.0,
+        "sea_level_eh2000_cm": 28.0,
         "water_temperature_c": 3.8,
-        "air_temperature_c": 2.5,
-        "wind_ms": 2.1,
-        "gust_ms": 2.8,
-        "wind_direction_deg": 222.0
+        "air_temperature_c": 2.6,
+        "wind_ms": 2.7,
+        "gust_ms": 4.1,
+        "wind_direction_deg": 236.0
       },
       {
         "code": "26226",
@@ -49,19 +49,19 @@
         "station_measurement_time_verified": false,
         "sea_level_eh2000_cm": null,
         "water_temperature_c": null,
-        "air_temperature_c": 4.6,
+        "air_temperature_c": 4.4,
         "wind_ms": 6.7,
-        "gust_ms": 8.2,
-        "wind_direction_deg": 226.0
+        "gust_ms": 8.5,
+        "wind_direction_deg": 224.0
       }
     ],
     "local_weather_stations": [
       {
         "water_temperature_c": 2.1,
-        "air_temperature_c": 3.3,
-        "wind_ms": 3.0,
-        "gust_ms": 5.8,
-        "wind_direction_deg": 183.0,
+        "air_temperature_c": 3.4,
+        "wind_ms": 3.5,
+        "gust_ms": 7.0,
+        "wind_direction_deg": 199.0,
         "pressure_hpa": 1032.8,
         "humidity_pct": 100.0,
         "code": "41803",
@@ -234,6 +234,10 @@
       {
         "time": "2026-12-05T14:31:17Z",
         "level": 30.0
+      },
+      {
+        "time": "2026-12-05T14:46:14Z",
+        "level": 29.0
       }
     ],
     "26128": [
@@ -360,6 +364,10 @@
       {
         "time": "2026-12-05T14:31:17Z",
         "level": 27.0
+      },
+      {
+        "time": "2026-12-05T14:46:14Z",
+        "level": 28.0
       }
     ]
   },
