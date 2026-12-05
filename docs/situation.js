@@ -59,6 +59,16 @@ function situationSignals({air,sea,coast,airport,stations=[],expectedRoadNames=[
  if(!expectedRoadNames.length||missingRoads.length)missing.push('roads');
  return {signals,missing,missingRoads,roadTotal:expectedRoadNames.length,localChecked:missing.length===0};
 }
+const SITUATION_ICON_PATHS={
+ sea:'M2 8c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M2 13c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M2 18c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2',
+ wind:'M3 8h12a3 3 0 1 0-3-3M2 12h17a2.5 2.5 0 1 0-2.5-2.5M4 16h10a3 3 0 1 1-3 3',
+ fog:'M6 13a4 4 0 1 1 1-7 5 5 0 0 1 9 2 3 3 0 0 1 2 5M3 16h18M5 20h14',
+ visibility:'M2 12s4-6 10-6 10 6 10 6-4 6-10 6S2 12 2 12Z M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z'
+};
+function situationDestination({kind,station}){
+ return {sea:'#live/sea',wind:'#live/harbour-wind',coast:'#live/coast',fog:'#live/airport',
+  visibility:station?'#roads/'+encodeURIComponent(station):'#roads'}[kind];
+}
 function situationView(warning,{signals,localChecked}){
  const quiet=warning==='none'&&!signals.length&&localChecked;
  return {quiet,showLocal:signals.length>0,showOfficial:warning!=='none',
@@ -108,10 +118,6 @@ function situationView(warning,{signals,localChecked}){
     'Missing data or the absence of a warning does not mean conditions are safe.')));
   set('situation-local-title',tr('Kohalikud tähelepanekud','Local observations'));
   set('situation-local-note',tr('Need mõõtmised ei ole ametlikud hoiatused.','These observations are not official warnings.'));
-  const fogLabel={
-   FZFG:tr('Jäätuv udu','Freezing fog'),FG:tr('Udu','Fog'),BCFG:tr('Udu laiguti','Patches of fog'),
-   PRFG:tr('Udu osal lennuväljast','Partial fog'),MIFG:tr('Madal udu','Shallow fog'),VCFG:tr('Udu lennujaama ümbruses','Fog in the vicinity of the airport')
-  };
   const reasons=document.getElementById('situation-local-reasons');
   reasons.replaceChildren();
   for(const signal of input.signals){
@@ -121,7 +127,7 @@ function situationView(warning,{signals,localChecked}){
     sea:()=>tr('Meretase · Pärnu','Sea level · Pärnu')+' '+(value>0?'+':'')+fmt(value,0)+' cm EH2000',
     wind:()=>tr('Keskmine tuul · Pärnu sadam ','Mean wind · Pärnu Harbour ')+wind(value),
     coast:()=>tr('Keskmine tuul · Pärnu rannikujaam ','Mean wind · Pärnu coastal station ')+wind(value),
-    fog:()=>fogLabel[code]+(code==='VCFG'?'':tr(' · Pärnu lennujaam',' · Pärnu Airport')),
+    fog:()=>airportFogLabel(code)+(code==='VCFG'?'':tr(' · Pärnu lennujaam',' · Pärnu Airport')),
     visibility:()=>station+' · '+tr('nähtavus ','visibility ')+fmt(value,0)+' m'
    }[kind]();
    const detail={
@@ -131,9 +137,18 @@ function situationView(warning,{signals,localChecked}){
     fog:()=>tr('Lennujaama vaatlus · METAR','Airport observation · METAR'),
     visibility:()=>tr('Kohalik tähelepanupiir: alla 1 km · Transpordiamet','Local indicator: below 1 km · Transport Administration')
    }[kind]();
-   const card=node('article');card.className='situation-local-item';
+   const card=node('a');card.className='situation-local-item';card.href=situationDestination(signal);
+   const icon=document.createElementNS('http://www.w3.org/2000/svg','svg');
+   icon.setAttribute('viewBox','0 0 24 24');icon.setAttribute('aria-hidden','true');icon.setAttribute('focusable','false');
+   const path=document.createElementNS(icon.namespaceURI,'path');
+   path.setAttribute('d',SITUATION_ICON_PATHS[kind==='coast'?'wind':kind]);icon.append(path);
    const stamp=(kind==='coast'?tr('XML-andmevoog ','XML feed '):tr('Mõõdetud ','Observed '))+local(time);
-   card.append(node('h4',title),node('p',stamp),node('p',detail));reasons.append(card);
+   const body=node('div');body.className='situation-local-body';
+   const linkText=node('span',kind==='visibility'?tr('Vaata Teeoludest','View road conditions'):tr('Vaata Hetkeilmast','View current weather'));
+   linkText.className='situation-local-link';linkText.append(node('span',' ›'));
+   linkText.lastChild.setAttribute('aria-hidden','true');
+   body.append(node('h4',title),node('p',stamp),node('p',detail),linkText);
+   card.append(icon,body);reasons.append(card);
   }
  }
  function render(){

@@ -94,3 +94,12 @@ assert.deepEqual(partial.missing,['coast','airport','roads']);
 assert.equal(partial.order,'status');
 assert.equal(classify({coast:null,airport:null,stations:[]},'stale').order,'official');
 console.log('Situation triggers, freshness, incomplete coverage and display priority passed.');
+
+for(const [kind,station,dest] of [
+ ['visibility','Papiniidu','#roads/Papiniidu'],['visibility','Ünnaste','#roads/%C3%9Cnnaste'],
+ ['sea',null,'#live/sea'],['wind',null,'#live/harbour-wind'],['coast',null,'#live/coast'],['fog',null,'#live/airport']
+]){
+ context.linkSignal={kind,station};
+ assert.equal(vm.runInContext('situationDestination(linkSignal)',context),dest);
+}
+console.log('Situation links target their source measurements.');

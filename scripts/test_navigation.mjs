@@ -20,6 +20,8 @@ function setup(mobile=false){
   addEventListener(name,cb){this.listeners[name]=cb;}
   contains(node){return node===this||this.children.includes(node);}
   focus(){document.activeElement=this;}
+  getClientRects(){return this.hidden?[]:[{}];}
+  scrollIntoView(options){this.scrollOptions=options;}
   click(){this.listeners.click?.();}
  }
  const titles={live:'Live',situation:'Situation',forecast:'Forecast',radar:'Radar',roads:'Roads',rivers:'Rivers',marine:'Marine',sources:'Sources',feedback:'Feedback'};
@@ -35,7 +37,7 @@ function setup(mobile=false){
  const media={matches:mobile,addEventListener(_name,cb){this.change=cb;}};
  const location={hash:'#live'},history={calls:[],pushState(_s,_t,url){this.calls.push(url);location.hash=url;}};
  const window={scrollY:600,listeners:{},matchMedia:()=>media,scrollTo(options){this.scrollY=options.top;},addEventListener(name,cb){this.listeners[name]=cb;}};
- const context=vm.createContext({CustomEvent,document,window,location,history,titles,sections,$,put:(id,text)=>{$(id).textContent=text;},localStorage:{setItem(){}}});
+ const context=vm.createContext({CustomEvent,document,window,location,history,titles,sections,$,stationNames:['Papiniidu','Ünnaste'],renderLocalStations:()=>{},requestAnimationFrame:cb=>cb(),put:(id,text)=>{$(id).textContent=text;},localStorage:{setItem(){}}});
  vm.runInContext(source,context);
  return {context,document,window,media,location,history,$,buttons,shortcut,call:code=>vm.runInContext(code,context),key(key,shiftKey=false){let prevented=false;document.listeners.keydown({key,shiftKey,preventDefault(){prevented=true;}});return prevented;}};
 }
@@ -64,5 +66,25 @@ function setup(mobile=false){
  a.$('menu-toggle').click();a.$('drawer-scrim').click();equal(a.document.activeElement,a.$('menu-toggle'));equal(a.$('sidebar').inert,true);
  a.media.matches=false;a.media.change();equal(a.$('sidebar').inert,false,'desktop menu stays available after resize');equal(a.$('sidebar').getAttribute('aria-hidden'),null);
  a.media.matches=true;a.media.change();equal(a.$('sidebar').inert,true);
+}
+{
+ const a=setup();
+ a.location.hash='#roads/Papiniidu';a.window.listeners.hashchange();
+ equal(a.$('roads').classList.contains('active'),true);
+ equal(a.document.activeElement.id,'road-row-Papiniidu');
+ a.$('road-row-Ünnaste').hidden=true;
+ a.location.hash='#roads/%C3%9Cnnaste';a.window.listeners.hashchange();
+ equal(a.document.activeElement.id,'road-card-Ünnaste','mobile target when desktop row is hidden');
+ a.location.hash='#live/airport';a.window.listeners.hashchange();
+ equal(a.$('ka-station').value,'airport');equal(a.document.activeElement.id,'agency-station-measurement');
+ a.location.hash='#live/coast';a.window.listeners.hashchange();
+ equal(a.$('ka-station').value,'coast');
+ a.location.hash='#live/harbour-wind';a.window.listeners.hashchange();
+ equal(a.document.activeElement.id,'harbour-wind-measurement');
+ a.location.hash='#live/sea';a.window.listeners.hashchange();
+ equal(a.document.activeElement.id,'sea-risk-card');
+ for(const hash of ['#roads/%','#roads/Unknown']){
+  a.location.hash=hash;equal(a.call('openMeasurement(location.hash)'),false);
+ }
 }
 console.log(`Navigation: ${checks} assertions passed.`);
