@@ -1938,7 +1938,7 @@ function openMeasurement(hash){
  requestAnimationFrame(()=>{
   if(location.hash!==hash)return;
   const target=getTarget();if(!target)return;
-  target.tabIndex=-1;target.focus({preventScroll:true});target.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'});
+  target.tabIndex=-1;target.focus({preventScroll:true});target.scrollIntoView({block:hash.startsWith('#roads/')?'center':'start',inline:'nearest',behavior:'instant'});
  });
  return true;
 }
