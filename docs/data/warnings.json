@@ -1,119 +1,119 @@
 {
   "schema": "official-warnings-v1",
   "status": "ok",
-  "checked_at_utc": "2026-12-05T17:01:14+00:00",
+  "checked_at_utc": "2026-12-05T17:16:20+00:00",
   "items": [
     {
       "area": "Harju maakond",
-      "message": "Udu 2026-12-05 12:00 - 2026-12-06 10:00",
+      "message": "Udu 2026-12-05 12:00 - 2026-12-06 00:00",
       "area_en": "Harju County",
-      "message_en": "Fog 2026-12-05 12:00 - 2026-12-06 10:00",
+      "message_en": "Fog 2026-12-05 12:00 - 2026-12-06 00:00",
       "starts_at_utc": "2026-12-05T10:00:00+00:00",
-      "ends_at_utc": "2026-12-06T08:00:00+00:00"
+      "ends_at_utc": "2026-12-05T22:00:00+00:00"
     },
     {
       "area": "Ida-Viru maakond",
-      "message": "Udu 2026-12-05 12:00 - 2026-12-06 10:00",
+      "message": "Udu 2026-12-05 13:00 - 2026-12-06 03:00",
       "area_en": "Ida-Viru County",
-      "message_en": "Fog 2026-12-05 12:00 - 2026-12-06 10:00",
-      "starts_at_utc": "2026-12-05T10:00:00+00:00",
-      "ends_at_utc": "2026-12-06T08:00:00+00:00"
+      "message_en": "Fog 2026-12-05 13:00 - 2026-12-06 03:00",
+      "starts_at_utc": "2026-12-05T11:00:00+00:00",
+      "ends_at_utc": "2026-12-06T01:00:00+00:00"
     },
     {
       "area": "Jõgeva maakond",
-      "message": "Udu 2026-12-05 12:00 - 2026-12-06 10:00",
+      "message": "Udu 2026-12-05 13:00 - 2026-12-06 03:00",
       "area_en": "Jõgeva County",
-      "message_en": "Fog 2026-12-05 12:00 - 2026-12-06 10:00",
-      "starts_at_utc": "2026-12-05T10:00:00+00:00",
-      "ends_at_utc": "2026-12-06T08:00:00+00:00"
+      "message_en": "Fog 2026-12-05 13:00 - 2026-12-06 03:00",
+      "starts_at_utc": "2026-12-05T11:00:00+00:00",
+      "ends_at_utc": "2026-12-06T01:00:00+00:00"
     },
     {
       "area": "Järva maakond",
-      "message": "Udu 2026-12-05 12:00 - 2026-12-06 10:00",
+      "message": "Udu 2026-12-05 13:00 - 2026-12-06 03:00",
       "area_en": "Järva County",
-      "message_en": "Fog 2026-12-05 12:00 - 2026-12-06 10:00",
-      "starts_at_utc": "2026-12-05T10:00:00+00:00",
-      "ends_at_utc": "2026-12-06T08:00:00+00:00"
+      "message_en": "Fog 2026-12-05 13:00 - 2026-12-06 03:00",
+      "starts_at_utc": "2026-12-05T11:00:00+00:00",
+      "ends_at_utc": "2026-12-06T01:00:00+00:00"
     },
     {
       "area": "Lääne maakond",
-      "message": "Udu 2026-12-05 12:00 - 2026-12-06 10:00",
+      "message": "Udu 2026-12-05 12:00 - 2026-12-06 00:00",
       "area_en": "Lääne County",
-      "message_en": "Fog 2026-12-05 12:00 - 2026-12-06 10:00",
+      "message_en": "Fog 2026-12-05 12:00 - 2026-12-06 00:00",
       "starts_at_utc": "2026-12-05T10:00:00+00:00",
-      "ends_at_utc": "2026-12-06T08:00:00+00:00"
+      "ends_at_utc": "2026-12-05T22:00:00+00:00"
     },
     {
       "area": "Lääne-Viru maakond",
-      "message": "Udu 2026-12-05 12:00 - 2026-12-06 10:00",
+      "message": "Udu 2026-12-05 13:00 - 2026-12-06 03:00",
       "area_en": "Lääne-Viru County",
-      "message_en": "Fog 2026-12-05 12:00 - 2026-12-06 10:00",
-      "starts_at_utc": "2026-12-05T10:00:00+00:00",
-      "ends_at_utc": "2026-12-06T08:00:00+00:00"
+      "message_en": "Fog 2026-12-05 13:00 - 2026-12-06 03:00",
+      "starts_at_utc": "2026-12-05T11:00:00+00:00",
+      "ends_at_utc": "2026-12-06T01:00:00+00:00"
     },
     {
       "area": "Põlva maakond",
-      "message": "Udu 2026-12-05 12:00 - 2026-12-06 10:00",
+      "message": "Udu 2026-12-05 12:00 - 2026-12-06 07:00",
       "area_en": "Põlva County",
-      "message_en": "Fog 2026-12-05 12:00 - 2026-12-06 10:00",
+      "message_en": "Fog 2026-12-05 12:00 - 2026-12-06 07:00",
       "starts_at_utc": "2026-12-05T10:00:00+00:00",
-      "ends_at_utc": "2026-12-06T08:00:00+00:00"
+      "ends_at_utc": "2026-12-06T05:00:00+00:00"
     },
     {
       "area": "Pärnu maakond",
-      "message": "Udu 2026-12-05 12:00 - 2026-12-06 10:00",
+      "message": "Udu 2026-12-05 12:00 - 2026-12-06 00:00",
       "area_en": "Pärnu County",
-      "message_en": "Fog 2026-12-05 12:00 - 2026-12-06 10:00",
+      "message_en": "Fog 2026-12-05 12:00 - 2026-12-06 00:00",
       "starts_at_utc": "2026-12-05T10:00:00+00:00",
-      "ends_at_utc": "2026-12-06T08:00:00+00:00"
+      "ends_at_utc": "2026-12-05T22:00:00+00:00"
     },
     {
       "area": "Rapla maakond",
-      "message": "Udu 2026-12-05 12:00 - 2026-12-06 10:00",
+      "message": "Udu 2026-12-05 12:00 - 2026-12-06 00:00",
       "area_en": "Rapla County",
-      "message_en": "Fog 2026-12-05 12:00 - 2026-12-06 10:00",
+      "message_en": "Fog 2026-12-05 12:00 - 2026-12-06 00:00",
       "starts_at_utc": "2026-12-05T10:00:00+00:00",
-      "ends_at_utc": "2026-12-06T08:00:00+00:00"
+      "ends_at_utc": "2026-12-05T22:00:00+00:00"
     },
     {
       "area": "Tartu maakond",
-      "message": "Udu 2026-12-05 12:00 - 2026-12-06 10:00",
+      "message": "Udu 2026-12-05 12:00 - 2026-12-06 07:00",
       "area_en": "Tartu County",
-      "message_en": "Fog 2026-12-05 12:00 - 2026-12-06 10:00",
+      "message_en": "Fog 2026-12-05 12:00 - 2026-12-06 07:00",
       "starts_at_utc": "2026-12-05T10:00:00+00:00",
-      "ends_at_utc": "2026-12-06T08:00:00+00:00"
+      "ends_at_utc": "2026-12-06T05:00:00+00:00"
     },
     {
       "area": "Valga maakond",
-      "message": "Udu 2026-12-05 12:00 - 2026-12-06 10:00",
+      "message": "Udu 2026-12-05 12:00 - 2026-12-06 07:00",
       "area_en": "Valga County",
-      "message_en": "Fog 2026-12-05 12:00 - 2026-12-06 10:00",
+      "message_en": "Fog 2026-12-05 12:00 - 2026-12-06 07:00",
       "starts_at_utc": "2026-12-05T10:00:00+00:00",
-      "ends_at_utc": "2026-12-06T08:00:00+00:00"
+      "ends_at_utc": "2026-12-06T05:00:00+00:00"
     },
     {
       "area": "Viljandi maakond",
-      "message": "Udu 2026-12-05 12:00 - 2026-12-06 10:00",
+      "message": "Udu 2026-12-05 13:00 - 2026-12-06 03:00",
       "area_en": "Viljandi County",
-      "message_en": "Fog 2026-12-05 12:00 - 2026-12-06 10:00",
-      "starts_at_utc": "2026-12-05T10:00:00+00:00",
-      "ends_at_utc": "2026-12-06T08:00:00+00:00"
+      "message_en": "Fog 2026-12-05 13:00 - 2026-12-06 03:00",
+      "starts_at_utc": "2026-12-05T11:00:00+00:00",
+      "ends_at_utc": "2026-12-06T01:00:00+00:00"
     },
     {
       "area": "Võru maakond",
-      "message": "Udu 2026-12-05 12:00 - 2026-12-06 10:00",
+      "message": "Udu 2026-12-05 12:00 - 2026-12-06 07:00",
       "area_en": "Võru County",
-      "message_en": "Fog 2026-12-05 12:00 - 2026-12-06 10:00",
+      "message_en": "Fog 2026-12-05 12:00 - 2026-12-06 07:00",
       "starts_at_utc": "2026-12-05T10:00:00+00:00",
-      "ends_at_utc": "2026-12-06T08:00:00+00:00"
+      "ends_at_utc": "2026-12-06T05:00:00+00:00"
     },
     {
       "area": "Soome lahe idaosa",
-      "message": "Edela- ja läänetuul 13, puhanguti 18 m/s. Laine kõrgus 1-2,5 m. 2026-12-05 21:00 - 2026-12-06 10:00",
+      "message": "Lääne- ja loodetuul puhanguti 16 m/s. Laine kõrgus 1-2 m.  2026-12-06 10:00 - 2026-12-07 07:00",
       "area_en": "Eastern Gulf of Finland",
-      "message_en": "Southwest, west 13, in gusts 18 m/s. Wave height 1-2.5 m. 2026-12-05 21:00 - 2026-12-06 10:00",
-      "starts_at_utc": "2026-12-05T19:00:00+00:00",
-      "ends_at_utc": "2026-12-06T08:00:00+00:00"
+      "message_en": "West, northwest wind in gusts to 16 m/s. Wave height 1- 2 m.     2026-12-06 10:00 - 2026-12-07 07:00",
+      "starts_at_utc": "2026-12-06T08:00:00+00:00",
+      "ends_at_utc": "2026-12-07T05:00:00+00:00"
     },
     {
       "area": "Soome lahe lääneosa",
@@ -125,11 +125,11 @@
     },
     {
       "area": "Läänemere põhjaosa",
-      "message": "Edela- ja läänetuul puhanguti 16 m/s. Laine kõrgus 1-2,5 m.  2026-12-05 21:00 - 2026-12-06 05:00",
+      "message": "Lääne- ja loodetuul puhanguti 16 m/s. Laine kõrgus 1-2,5 m.  2026-12-06 05:00 - 2026-12-06 16:00",
       "area_en": "Northern Baltic Sea",
-      "message_en": "Southwest, west wind in gusts to 16 m/s. Wave height 1-2.5 m.  2026-12-05 21:00 - 2026-12-06 05:00",
-      "starts_at_utc": "2026-12-05T19:00:00+00:00",
-      "ends_at_utc": "2026-12-06T03:00:00+00:00"
+      "message_en": "West, northwest wind in gusts to 16 m/s. Wave height 1-2.5 m.  2026-12-06 05:00 - 2026-12-06 16:00",
+      "starts_at_utc": "2026-12-06T03:00:00+00:00",
+      "ends_at_utc": "2026-12-06T14:00:00+00:00"
     }
   ]
 }
