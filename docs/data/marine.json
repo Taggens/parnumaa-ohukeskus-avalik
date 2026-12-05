@@ -1,9 +1,9 @@
 {
   "schema": "marine-monitor-v1",
-  "generated_at_utc": "2026-12-05T12:46:13Z",
+  "generated_at_utc": "2026-12-05T12:50:17Z",
   "official_observations": {
     "source_status": "ok",
-    "feed_timestamp_utc": "2026-12-05T12:46:15Z",
+    "feed_timestamp_utc": "2026-12-05T12:50:18Z",
     "station_measurement_time_verified": false,
     "stations": [
       {
@@ -194,6 +194,10 @@
       {
         "time": "2026-12-05T12:46:15Z",
         "level": 29.0
+      },
+      {
+        "time": "2026-12-05T12:50:18Z",
+        "level": 29.0
       }
     ],
     "26128": [
@@ -279,6 +283,10 @@
       },
       {
         "time": "2026-12-05T12:46:15Z",
+        "level": 25.0
+      },
+      {
+        "time": "2026-12-05T12:50:18Z",
         "level": 25.0
       }
     ]
