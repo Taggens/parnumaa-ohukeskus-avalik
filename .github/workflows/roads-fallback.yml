@@ -1,0 +1,41 @@
+name: Pärnumaa teeilma varuallikas
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/data/state.json'
+      - '.github/workflows/roads-fallback.yml'
+      - 'scripts/update_roads_fallback.py'
+      - 'scripts/test_roads_fallback.py'
+  schedule:
+    - cron: '6,21,36,51 * * * *'
+permissions:
+  contents: write
+concurrency:
+  group: parnu-roads-fallback
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          fetch-depth: 0
+      - run: python3 -B -m unittest discover -s scripts -p test_roads_fallback.py
+      - run: python3 -B scripts/update_roads_fallback.py
+      - name: Avalda ainult teeilma varuandmed
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- docs/data/roads-fallback.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Uuenda Tark Tee varunäite"
+          for attempt in 1 2 3 4; do
+            git pull --rebase origin main
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 3
+          done
+          exit 1
