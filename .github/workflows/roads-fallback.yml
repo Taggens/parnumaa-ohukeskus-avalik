@@ -7,6 +7,11 @@ on:
       - '.github/workflows/roads-fallback.yml'
       - 'scripts/update_roads_fallback.py'
       - 'scripts/test_roads_fallback.py'
+  workflow_dispatch:
+  workflow_run:
+    workflows: ['Avalike andmeallikate tervisekontroll']
+    types: [completed]
+    branches: [main]
   schedule:
     - cron: '6,21,36,51 * * * *'
 permissions:
@@ -16,6 +21,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   publish:
+    if: github.event_name != 'workflow_run' || (github.event.workflow_run.head_repository.full_name == github.repository && github.event.workflow_run.event == 'schedule')
     runs-on: ubuntu-latest
     timeout-minutes: 4
     steps:
@@ -23,9 +29,32 @@ jobs:
         with:
           ref: main
           fetch-depth: 0
-      - run: python3 -B -m unittest discover -s scripts -p test_roads_fallback.py
-      - run: python3 -B scripts/update_roads_fallback.py
+      - name: Kontrolli viimase teeilmapäringu aega
+        id: freshness
+        env:
+          TRIGGER: ${{ github.event_name }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from datetime import datetime, timezone
+          from pathlib import Path
+          fresh = False
+          if os.environ['TRIGGER'] == 'workflow_run':
+              try:
+                  stamp = json.loads(Path('docs/data/roads-fallback.json').read_text())['checked_at_utc']
+                  age = (datetime.now(timezone.utc) - datetime.fromisoformat(stamp)).total_seconds()
+                  fresh = 0 <= age < 15 * 60
+              except (OSError, ValueError, KeyError, TypeError):
+                  pass
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
+              print('update=' + str(not fresh).lower(), file=out)
+          PY
+      - if: steps.freshness.outputs.update == 'true'
+        run: python3 -B -m unittest discover -s scripts -p test_roads_fallback.py
+      - if: steps.freshness.outputs.update == 'true'
+        run: python3 -B scripts/update_roads_fallback.py
       - name: Avalda ainult teeilma varuandmed
+        if: steps.freshness.outputs.update == 'true'
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
