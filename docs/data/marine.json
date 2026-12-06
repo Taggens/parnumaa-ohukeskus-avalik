@@ -1,9 +1,9 @@
 {
   "schema": "marine-monitor-v1",
-  "generated_at_utc": "2026-12-06T12:25:38Z",
+  "generated_at_utc": "2026-12-06T12:31:12Z",
   "official_observations": {
     "source_status": "ok",
-    "feed_timestamp_utc": "2026-12-06T12:25:40Z",
+    "feed_timestamp_utc": "2026-12-06T12:31:13Z",
     "station_measurement_time_verified": false,
     "stations": [
       {
@@ -90,8 +90,8 @@
         "name": "Audru"
       },
       {
-        "water_temperature_c": 2.6,
-        "air_temperature_c": 5.4,
+        "water_temperature_c": null,
+        "air_temperature_c": null,
         "wind_ms": null,
         "gust_ms": null,
         "wind_direction_deg": null,
@@ -210,6 +210,10 @@
       {
         "time": "2026-12-06T12:25:40Z",
         "level": 38.0
+      },
+      {
+        "time": "2026-12-06T12:31:13Z",
+        "level": 38.0
       }
     ],
     "26128": [
@@ -311,6 +315,10 @@
       },
       {
         "time": "2026-12-06T12:25:40Z",
+        "level": 31.0
+      },
+      {
+        "time": "2026-12-06T12:31:13Z",
         "level": 31.0
       }
     ]
