@@ -944,7 +944,7 @@ async function loadRoadsFallback(){
   const data=await response.json();
   if(data?.schema==='tark-tee-roads-v1'&&Array.isArray(data.stations))roadsFallback=data;
  }catch(e){/* Existing measurement and source timestamps expire independently. */}
- finally{roadsFallbackPending=false;renderRoadStationViews();renderSources();renderFamilySources(weather());}
+ finally{roadsFallbackPending=false;renderRoadStationViews();renderSources();renderFamilySources(weather());document.dispatchEvent(new Event('road-observations-updated'));}
 }
 
 function air(){const w=weather();return w.live&&fresh(w.live.observed_at_utc,30)?w.live:null}
@@ -1590,7 +1590,7 @@ document.addEventListener('road-cameras-updated',()=>{
 });
 document.addEventListener('weather-section-changed',e=>{
  if(e.detail==='roads'){renderRoadStationViews();globalThis.RoadCameras?.refresh();}
- if(e.detail==='roads'||e.detail==='sources')void loadRoadsFallback();
+ if(['roads','sources','situation'].includes(e.detail))void loadRoadsFallback();
 });
 function refreshVisibleRoadCameras(){
  if(!document.hidden&&$('roads').classList.contains('active'))globalThis.RoadCameras?.refresh();
@@ -2161,7 +2161,7 @@ async function load(){
  }catch(e){/* Existing age checks expire the last successful response. */}finally{clearTimeout(timeout);loading=false;publicDataAttempted=true;$('refresh').disabled=false;show()}
 }
 function refreshPublicData(){
- if($('roads').classList.contains('active')||$('sources').classList.contains('active'))void loadRoadsFallback();
+ void loadRoadsFallback();
  if($('roads').classList.contains('active'))globalThis.RoadCameras?.refresh();load();loadRivers();loadMarine();document.dispatchEvent(new Event('public-data-refresh'))}
 $('refresh').addEventListener('click',refreshPublicData);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshPublicData()});
@@ -2177,13 +2177,13 @@ const initialView=sections.includes(originalHash)?originalHash:preferredView;
 if(originalHash==='feedback/roads')restoreSection();else if(originalHash==='sea-history-details')openSeaGraph();else if(!openMeasurement(location.hash)){selectSection(initialView,false);if(!sections.includes(originalHash))history.replaceState(null,'','#'+initialView);}
 function updateOnline(){ $('offline-banner').hidden=navigator.onLine!==false }
 window.addEventListener('online',updateOnline);window.addEventListener('offline',updateOnline);updateOnline();
-tickClock();load();loadRivers();loadMarine();
-setInterval(tickClock,60000);setInterval(()=>{if(!document.hidden){load();if($('roads').classList.contains('active')||$('sources').classList.contains('active'))void loadRoadsFallback();}},120000);setInterval(show,60000);setInterval(()=>{if(!document.hidden)loadRivers()},600000);setInterval(()=>{if(!document.hidden)loadMarine()},300000);
+tickClock();load();loadRivers();loadMarine();void loadRoadsFallback();
+setInterval(tickClock,60000);setInterval(()=>{if(!document.hidden){load();void loadRoadsFallback();}},120000);setInterval(show,60000);setInterval(()=>{if(!document.hidden)loadRivers()},600000);setInterval(()=>{if(!document.hidden)loadMarine()},300000);
 </script>
 <script src="./precip-start.js?v=20261128-compact-type"></script>
 <script src="./weather-ux.js?v=20261129-ux-fixes"></script>
 <script src="./radar.js?v=20261203-map-summary"></script>
-<script src="./situation.js?v=20261205-links"></script>
+<script src="./situation.js?v=20261206-road-visibility"></script>
 <script>
 document.addEventListener('weather-language-changed',()=>{
  show();renderRivers();tickClock();
