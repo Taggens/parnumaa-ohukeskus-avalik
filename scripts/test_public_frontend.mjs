@@ -138,7 +138,7 @@ for(const clock of ['2026-11-28T12:00:00Z','2026-11-28T12:30:00Z','2026-11-28T12
  assert.equal(data.span[5],null);
  assert.equal(data.bands.length,2);
  assert.deepEqual(data.bands.map(b=>b.map(p=>p.i)),[[0,1],[4]]);
- assert.match(html,/<th>Teekate °C<\/th><th>Õhk °C<\/th><th>Teekatte seisund<\/th>/);
+ assert.match(html,/<th>Teekate °C<\/th><th>Nähtavus<\/th><th>Õhk °C<\/th><th>Teekatte seisund<\/th>/);
  assert.match(html,/id="model-range-toggle" type="checkbox"/);
  assertions+=9;
 }

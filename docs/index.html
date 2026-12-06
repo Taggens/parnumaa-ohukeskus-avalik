@@ -180,6 +180,29 @@ details.info p{font-size:11px;color:var(--muted)}
 /* Arvuti tabel: jää ja libedus ainult värske kinnitatud teeilmajaama näidu korral. */
 .road-table tbody tr.road-hazard :is(th,td){background:#3b2630;border-bottom-color:#7f5056;color:#f1d9e2}
 .road-table tbody tr.road-hazard td.road-state{color:#ffd5c5;font-weight:800}
+/* Teeolud: olulised näidud eespool; jaam ja kaamera jäävad kerides nähtavale. */
+.road-table{border-collapse:separate;border-spacing:0}
+.road-table thead th:first-child,.road-table .road-station-cell{position:sticky;left:0;z-index:1;background:#102234;box-shadow:1px 0 #355065}
+.road-table .road-station-cell{min-width:118px;vertical-align:top}
+.road-table .road-station-cell .road-camera-detail{white-space:normal;max-width:135px}
+.road-table .road-station-cell .road-station-map{margin-top:4px}
+.road-table .road-station-cell .road-camera-mobile{font-weight:400}
+.road-table .road-station-cell .road-camera-link{font-weight:650}
+.road-table tbody tr.road-hazard .road-station-cell{background:#3b2630}
+.road-camera-icon{margin-inline-end:4px}
+#roads .station-card{padding:13px 15px}
+#roads .station-head{align-items:center;flex-wrap:wrap;gap:4px 8px}
+.road-quick-reading{font-size:.875rem;line-height:1.55;margin:5px 0 1px;color:#dcebf1;overflow-wrap:anywhere}
+#roads .station-footer{margin:2px 0 0;gap:4px 8px;justify-content:flex-start}
+.road-station-actions{display:flex;flex-wrap:wrap;align-items:flex-start;column-gap:12px;margin-top:3px}
+#roads .road-station-actions .road-camera-mobile{margin:0;min-width:0}
+#roads .road-station-actions .road-camera-link,#roads .road-more summary{display:inline-flex;align-items:center;min-height:44px}
+#roads .road-station-actions .road-camera-detail{overflow-wrap:anywhere}
+.road-more{margin-top:0;font-size:.81rem}
+.road-more summary{cursor:pointer;color:#a8e7da}
+.road-more summary::before{content:'▸';margin-inline-end:5px}
+.road-more[open] summary::before{content:'▾'}
+#roads .road-more .station-values{margin:0 0 7px;padding-top:8px}
 .road-mobile-cards{display:none}
 .source-catalog{display:grid;gap:10px}
 .source-entry{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:14px 16px;background:#112b3b;border:1px solid #305067;border-radius:11px}
@@ -772,7 +795,7 @@ details.info p{font-size:11px;color:var(--muted)}
       <button id="road-search-clear" type="button" class="subtle-button" hidden>Tühjenda</button>
       <p class="road-search-status" id="road-search-status" role="status"></p>
      </div>
-     <div class="road-table-desktop table-scroll" tabindex="0" aria-label="Teeilmajaamade tabel, vajadusel keri horisontaalselt"><table class="road-table"><thead><tr><th>Jaam</th><th>Teekate °C</th><th>Õhk °C</th><th>Teekatte seisund</th><th>Sademed</th><th>Nähtavus</th><th>Tuul</th><th id="road-camera-column" translate="no">Kaamera</th><th>Andmete seis</th><th>Mõõdetud (Eesti aeg)</th></tr></thead><tbody id="road-table-body"><tr><td colspan="10">Ootan mõõtmisi…</td></tr></tbody></table></div>
+     <div class="road-table-desktop table-scroll" tabindex="0" aria-label="Teeilmajaamade tabel, vajadusel keri horisontaalselt"><table class="road-table"><thead><tr><th id="road-station-column" translate="no">Jaam ja kaamera</th><th>Teekate °C</th><th>Nähtavus</th><th>Õhk °C</th><th>Teekatte seisund</th><th>Sademed</th><th>Tuul</th><th>Andmete seis</th><th>Mõõdetud (Eesti aeg)</th></tr></thead><tbody id="road-table-body"><tr><td colspan="9">Ootan mõõtmisi…</td></tr></tbody></table></div>
      <div id="station-list" class="station-grid road-mobile-cards"></div>
      <p class="fineprint">Jaamad on kinnitatud Pärnumaa maakonnapiiri järgi. Mõõtmiste värskuse piir on 50 minutit ning allika enda kontrolli aeg eraldi kuni 40 minutit. Punakas tabelirida ja ⚠ tähistavad värskel jaamamõõtmisel märgitud jääd või libedust. Teeilmajaama näit kirjeldab ainult mõõtmiskohta.</p>
      <p class="fineprint" id="road-camera-note" translate="no"></p>
@@ -1577,7 +1600,9 @@ function addRoadCamera(container,name){
   if(detail)el(container,'small','road-camera-detail',detail);
   return;
  }
- const link=el(container,'a','road-camera-link',roadText('Vaata pilti ↗','View image ↗'));
+ const link=el(container,'a','road-camera-link');
+ const icon=el(link,'span','road-camera-icon','📷');icon.setAttribute('aria-hidden','true');
+ el(link,'span','',roadText('Vaata pilti ↗','View image ↗'));
  link.href=camera.url;link.target='_blank';link.rel='noopener noreferrer';
  link.setAttribute('aria-label',camera.name+' · '+roadText('vaata teekaamera pilti','view road camera image'));
  const stamp=el(container,'time','road-camera-detail',roadText('Pilt ','Image ')+local(camera.observed));
@@ -1623,8 +1648,10 @@ function renderRoadStationViews(r=displayRoads()){
  renderRoads(r,names);
  renderFamilyRoadTable(r,names);
 }
+const expandedRoadDetails=new Set();
+function roadVisibility(m){return numeric(m)?fmt(m,0)+' m':'—';}
 function renderRoads(r,names){
- put('road-camera-column',roadText('Kaamera','Camera'));
+ put('road-station-column',roadText('Jaam ja kaamera','Station and camera'));
  put('road-camera-note',roadText('Kaamerapildi aeg on mõõtmisajast eraldi. Lähedal asuva kaamera kaugus on eraldi märgitud.',
  'Image time is shown separately from the weather reading. Nearby cameras are marked with their distance.'));
  put('road-temperature-note',globalThis.WeatherI18n?.language==='en'?'A below-freezing road surface alone does not confirm slippery conditions.':'Miinuses teekate üksi ei tõenda libedust.');
@@ -1645,22 +1672,43 @@ function renderRoads(r,names){
   const danger=valid&&road.hazardous;
   const card=el(root,'article','station-card'),head=el(card,'div','station-head');
   card.id='road-card-'+name;
-  const heading=el(head,'div');el(heading,'h3','',name);addRoadMapLink(heading,s,name);
-  const badge=el(head,'span','station-badge'+(!valid?' missing':danger?' risk':''),!valid?'Värske näit puudub':danger?'⚠ '+road.text:road.text);
-  badge.setAttribute('aria-label',danger?'Ettevaatust: '+road.text:!valid?'Värske mõõtmine puudub':'Teekatte seisund: '+road.text);
-  const temps=el(card,'div','road-temperature-pair');
-  for(const [name,value] of [['Teekatte temperatuur',v.road_temp_c],['Õhutemperatuur',v.air_temp_c]]){
-   const tile=el(temps,'div','road-temperature-tile');
-   el(tile,'span','station-sub',name);el(tile,'strong','station-temp',temp(value));
+  el(head,'h3','',name);
+  if(valid){
+   const badge=el(head,'span','station-badge'+(danger?' risk':''),danger?'⚠ '+road.text:road.text);
+   badge.setAttribute('aria-label',roadText('Teekatte seisund: ','Road surface: ')+road.text);
   }
-  const grid=el(card,'div','station-values');
-  [['Teekate',valid?road.text:'—'],['Tuul',valid?wind(v.wind_ms):'—'],['Nähtavus',valid&&numeric(v.visibility_m)?(v.visibility_m>=1000?fmt(v.visibility_m/1000)+' km':fmt(v.visibility_m,0)+' m'):'—']].forEach(pair=>{const c=el(grid,'div');el(c,'span','',pair[0]);el(c,'strong','',pair[1])});
-  const foot=el(card,'div','station-footer'),time=el(foot,'time','',valid?'Mõõdetud '+local(s.measured_at_utc):'Värske mõõtmine puudub');
-  if(valid&&timestamp(s.measured_at_utc)!==null)time.dateTime=new Date(timestamp(s.measured_at_utc)).toISOString();
-  if(valid&&s.tarkTee)el(foot,'small','','Tark Tee');
-  addRoadCamera(el(card,'div','road-camera-mobile'),name);
+  if(valid){
+   const readings=[
+    [roadText('Teekate','Road surface'),v.road_temp_c,temp],
+    [roadText('Nähtavus','Visibility'),v.visibility_m,roadVisibility]
+   ].map(([label,value,format])=>label+' '+format(value));
+   el(card,'p','road-quick-reading',readings.join(' · ')).translate=false;
+  }
+  const foot=el(card,'div','station-footer');
+  if(valid){
+   const time=el(foot,'time','',roadText('Mõõdetud ','Measured ')+local(s.measured_at_utc));time.translate=false;
+   time.dateTime=new Date(timestamp(s.measured_at_utc)).toISOString();
+   if(s.tarkTee)el(foot,'small','','· Tark Tee').translate=false;
+  }else el(foot,'span','',roadText('Värske mõõtmine puudub','No recent reading')).translate=false;
+  const actions=el(card,'div','road-station-actions');
+  addRoadCamera(el(actions,'div','road-camera-mobile'),name);
+  const mapped=s&&numeric(s.lat)&&numeric(s.lon)&&s.lat>57&&s.lat<60&&s.lon>22&&s.lon<27;
+  if(valid||mapped){
+   const details=el(card,'details','road-more');details.open=expandedRoadDetails.has(name);
+   const more=el(details,'summary','',roadText('Vaata lähemalt','Show details'));more.translate=false;more.id='road-more-'+name;
+   details.addEventListener('toggle',()=>{if(!details.isConnected)return;if(details.open)expandedRoadDetails.add(name);else expandedRoadDetails.delete(name);});
+   if(valid){
+    const grid=el(details,'div','station-values');grid.translate=false;
+    const rain=numeric(v.precipitation_mm_h)?fmt(v.precipitation_mm_h)+' mm/h':'—';
+    for(const [label,value] of [[roadText('Õhutemperatuur','Air temperature'),temp(v.air_temp_c)],[roadText('Tuul','Wind'),wind(v.wind_ms)],[roadText('Sademed','Precipitation'),rain]]){
+     const cell=el(grid,'div');el(cell,'span','',label);el(cell,'strong','',value);
+    }
+   }
+   addRoadMapLink(details,s,name);
+  }
  });
  restoreRoadFocus(focused,'road-card-');
+ if(focused?.startsWith('road-more-'))$(focused)?.focus({preventScroll:true});
 }
 function renderSources(){
  const w=weather(),a=air(),s=sea(),r=displayRoads(),m=forecastModel('parnu');
@@ -1705,11 +1753,13 @@ function renderFamilyRoadTable(r,names){
   const p=good?'Värske':station?.status==='puudub'?'Puudub':'Aegunud';
   const sdate=station?.measured_at_utc?local(station.measured_at_utc):'—';
   const rain=good&&numeric(v.precipitation_mm_h)?fmt(v.precipitation_mm_h)+' mm/h':'—';
-  const visible=good&&numeric(v.visibility_m)?fmt(v.visibility_m,0)+' m':'—';
-  const stationCell=el(row,'th','road-station-cell',name);stationCell.scope='row';addRoadMapLink(stationCell,station,name);
-  const cells=[good?fmt(v.road_temp_c):'—',good?fmt(v.air_temp_c):'—',good?(hazard?'⚠ ':'')+road.text:'—',rain,visible,good?wind(v.wind_ms):'—'];
-  for(const [index,value] of cells.entries())el(row,'td',index===2?'road-state':index<2?'road-temperature-cell':'',value);
-  addRoadCamera(el(row,'td'),name);
+  const visible=roadVisibility(v.visibility_m);
+  const stationCell=el(row,'th','road-station-cell');stationCell.scope='row';
+  const stationLabel=el(stationCell,'span','',name);stationLabel.id='road-name-'+name;stationCell.setAttribute('aria-labelledby',stationLabel.id);
+  addRoadCamera(el(stationCell,'div','road-camera-mobile'),name);
+  addRoadMapLink(stationCell,station,name);
+  const cells=[good?fmt(v.road_temp_c):'—',visible,good?fmt(v.air_temp_c):'—',good?(hazard?'⚠ ':'')+road.text:'—',rain,good?wind(v.wind_ms):'—'];
+  for(const [index,value] of cells.entries())el(row,'td',index===3?'road-state':index===0||index===2?'road-temperature-cell':'',value);
   el(row,'td','',good&&station.tarkTee?p+' · Tark Tee':p);
   el(row,'td','',sdate);
  }
