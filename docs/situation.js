@@ -88,7 +88,7 @@ function situationView(warning,{signals,localChecked}){
   const status=document.getElementById('situation-empty');
   const english=globalThis.WeatherI18n?.language==='en';
   const input=situationSignals({air:air(),sea:sea(),coast:officialCoastWind(marineState),
-   airport:marineState?.airport,stations:roads()?.stations||[],expectedRoadNames:stationNames});
+   airport:marineState?.airport,stations:displayRoads()?.stations||[],expectedRoadNames:stationNames});
   const key=JSON.stringify([warning,input,english]);
   if(key===lastSituation)return;
   lastSituation=key;
@@ -186,6 +186,7 @@ function situationView(warning,{signals,localChecked}){
   finally{pending=false;clearTimeout(timer);render();}
  }
  document.addEventListener('situation-warning-updated',renderSituation);
+ document.addEventListener('road-observations-updated',renderSituation);
  document.addEventListener('weather-data-updated',render);
  document.addEventListener('marine-data-updated',render);
  document.addEventListener('weather-language-changed',render);
