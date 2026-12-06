@@ -1,7 +1,7 @@
 {
   "schema": "official-warnings-v1",
   "status": "ok",
-  "checked_at_utc": "2026-12-06T01:47:06+00:00",
+  "checked_at_utc": "2026-12-06T04:16:56+00:00",
   "items": [
     {
       "area": "Soome lahe idaosa",
@@ -21,11 +21,11 @@
     },
     {
       "area": "Läänemere põhjaosa",
-      "message": "Edela- ja läänetuul puhanguti 16 m/s. Laine kõrgus 1-2,5 m.  2026-12-05 21:00 - 2026-12-06 05:00",
+      "message": "Edela- ja läänetuul puhanguti 16 m/s. Laine kõrgus 1-2,5 m.  2026-12-05 21:00 - 2026-12-06 06:00",
       "area_en": "Northern Baltic Sea",
-      "message_en": "Southwest, west wind in gusts to 16 m/s. Wave height 1-2.5 m.  2026-12-05 21:00 - 2026-12-06 05:00",
+      "message_en": "Southwest, west wind in gusts to 16 m/s. Wave height 1-2.5 m.  2026-12-05 21:00 - 2026-12-06 06:00",
       "starts_at_utc": "2026-12-05T19:00:00+00:00",
-      "ends_at_utc": "2026-12-06T03:00:00+00:00"
+      "ends_at_utc": "2026-12-06T04:00:00+00:00"
     }
   ]
 }
