@@ -6,6 +6,7 @@
  'use strict';
  const SOURCE='https://www.ilmateenistus.ee/ilm/prognoosid/hoiatused/';
  const MAX_AGE=35*60000;
+ const BANNER_LEAD_MS=3*60*60000;
  const areaPattern=/pärnu|liivi lah(?:t|e)|eesti tervikuna|kogu eesti|^eesti$/iu;
  const texts={
   et:{active:'Kehtib praegu',future:'Algab hiljem',unknown:'Kehtivusaeg kinnitamata',stale:'Hoiatusseis kontrollimata',none:'Pärnumaa ega Liivi lahe kohta ei ole voos kehtivat ega eelseisvat hoiatust.',loading:'Kontrollin hoiatusvoogu…',checked:'Hoiatusvoogu kontrollitud',source:'Ametlik hoiatuskaart ↗',other:'Teiste piirkondade hoiatused',panel:'Keskkonnaagentuuri ametlikud hoiatused',more:'Vaata hoiatusi →',until:'kuni',from:'alates',noSafety:'Ilmahoiatuseta ei pruugi olud olla ohutud.',unknownLink:'Vaata seisu Ilmateenistusest ↗',localTitle:'Ametlik hoiatus',eet:'Eesti aeg'},
@@ -35,6 +36,9 @@
   local.sort(order);other.sort(order);
   return {status:local[0]?.status||'none',local,other,checked};
  }
+ function bannerItem(local,now){
+  return local.find(item=>item.status!=='future'||item.start-now<=BANNER_LEAD_MS);
+ }
  function messageBody(text){
   return text.replace(/\s*\d{4}-\d{2}-\d{2} [0-2]\d:[0-5]\d\s*[-–—]\s*\d{4}-\d{2}-\d{2} [0-2]\d:[0-5]\d[ .]*$/,'').trim();
  }
@@ -54,8 +58,10 @@
   }
   function render(){
    const english=win.WeatherI18n?.language==='en',l=texts[english?'en':'et'];
-   const next=started?view(feed):{status:'loading',local:[],other:[]};
-   const key=JSON.stringify([english,next.status,next.checked,next.local,next.other]);
+   const now=Date.now();
+   const next=started?view(feed,now):{status:'loading',local:[],other:[]};
+   const first=bannerItem(next.local,now);
+   const key=JSON.stringify([english,next.status,next.checked,next.local,next.other,first]);
    if(previous===key)return;
    previous=key;
    section.dataset.situationWarning=next.status;
@@ -69,7 +75,7 @@
    badge.textContent=String(next.local.length);
    badge.classList.toggle('is-upcoming',activeCount===0);
    section.classList.toggle('is-local',activeCount>0);
-   strip.hidden=true;strip.replaceChildren();box.replaceChildren();
+   strip.hidden=true;delete strip.dataset.warningState;strip.replaceChildren();box.replaceChildren();
    function renderCard(parent,item,isOther){
     const value=displayText(item,english);
     const card=node(parent,'article','official-warning-item'+(isOther?' is-other':'')+' warning-'+item.status);
@@ -101,7 +107,6 @@
      next.other.forEach(item=>renderCard(other,item,true));
     }
    }
-   const first=next.local[0];
    if(first){
     const value=displayText(first,english);
     strip.hidden=false;strip.dataset.warningState=first.status;
@@ -134,5 +139,5 @@
   win.setInterval(()=>{if(!doc.hidden)load()},180000);
   render();load();
  }
- return {view,displayText,mount,MAX_AGE};
+ return {view,bannerItem,displayText,mount,MAX_AGE,BANNER_LEAD_MS};
 });

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
 import fs from 'node:fs';
 const require=createRequire(import.meta.url);
-const {view,displayText,MAX_AGE}=require('../docs/official-warnings.js');
+const {view,bannerItem,displayText,MAX_AGE,BANNER_LEAD_MS}=require('../docs/official-warnings.js');
 const now=Date.parse('2026-12-03T20:00:00Z');
 const iso=n=>new Date(n).toISOString().replace('.000Z','Z');
 const make=(area,start,end)=>({area,message:'Tugev tuul. 2026-12-03 21:00 - 2026-12-04 01:00',starts_at_utc:start===null?null:iso(start),ends_at_utc:end===null?null:iso(end)});
@@ -22,6 +22,18 @@ assert.deepEqual(mixed.local.map(x=>x.status),['active','future','unknown']);
 assert.deepEqual(mixed.local.map(x=>x.area),['Liivi lahe põhjaosa','Pärnu maakond','Kogu Eesti']);
 assert.equal(mixed.other.length,1);
 assert.equal(view({...feed,items:[future]},now).status,'future');
+const late=make('Liivi lahe põhjaosa',now+BANNER_LEAD_MS+1000,now+BANNER_LEAD_MS+6*3600000);
+const before=view({...feed,items:[late]},now);
+assert.equal(before.status,'future'); // Hoiatuste lehel alati nähtav.
+assert.equal(before.local.length,1);
+assert.equal(bannerItem(before.local,now),undefined);
+assert.equal(bannerItem(before.local,now+1000)?.status,'future');
+const starts=now+BANNER_LEAD_MS+1000;
+const activeLate=view({...feed,checked_at_utc:iso(starts),items:[late]},starts);
+assert.equal(bannerItem(activeLate.local,starts)?.status,'active');
+assert.equal(bannerItem(mixed.local,now)?.status,'active');
+assert.equal(bannerItem(view({...feed,items:[late,timeless]},now).local,now)?.status,'unknown');
+
 assert.equal(view({...feed,items:[past]},now).status,'none');
 assert.equal(view({...feed,items:[future]},now+50000).status,'active');
 assert.equal(view({...feed,items:[active]},now+2000).status,'none');
