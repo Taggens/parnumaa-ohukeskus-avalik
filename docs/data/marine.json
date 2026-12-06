@@ -1,9 +1,9 @@
 {
   "schema": "marine-monitor-v1",
-  "generated_at_utc": "2026-12-06T19:01:16Z",
+  "generated_at_utc": "2026-12-06T19:03:43Z",
   "official_observations": {
     "source_status": "ok",
-    "feed_timestamp_utc": "2026-12-06T19:01:17Z",
+    "feed_timestamp_utc": "2026-12-06T19:03:44Z",
     "station_measurement_time_verified": false,
     "stations": [
       {
@@ -80,7 +80,7 @@
       },
       {
         "water_temperature_c": 3.2,
-        "air_temperature_c": 1.7,
+        "air_temperature_c": 1.5,
         "wind_ms": null,
         "gust_ms": null,
         "wind_direction_deg": null,
@@ -111,10 +111,6 @@
   "automatic_alerts": false,
   "published_levels": {
     "86031": [
-      {
-        "time": "2026-12-06T13:01:17Z",
-        "level": 36.0
-      },
       {
         "time": "2026-12-06T13:16:19Z",
         "level": 36.0
@@ -218,13 +214,13 @@
       {
         "time": "2026-12-06T19:01:17Z",
         "level": 33.0
+      },
+      {
+        "time": "2026-12-06T19:03:44Z",
+        "level": 33.0
       }
     ],
     "26128": [
-      {
-        "time": "2026-12-06T13:01:17Z",
-        "level": 31.0
-      },
       {
         "time": "2026-12-06T13:16:19Z",
         "level": 33.0
@@ -327,6 +323,10 @@
       },
       {
         "time": "2026-12-06T19:01:17Z",
+        "level": 28.0
+      },
+      {
+        "time": "2026-12-06T19:03:44Z",
         "level": 28.0
       }
     ]
