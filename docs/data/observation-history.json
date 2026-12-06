@@ -195,6 +195,12 @@
         "temperature": 3.0,
         "pressure": 1029.7,
         "humidity": 88.6
+      },
+      {
+        "time": "2026-12-06T21:31:16Z",
+        "temperature": 3.1,
+        "pressure": 1029.7,
+        "humidity": 88.1
       }
     ],
     "airport": [
@@ -230,6 +236,11 @@
       },
       {
         "time": "2026-12-06T20:50:00Z",
+        "temperature": 3.0,
+        "pressure": 1029.0
+      },
+      {
+        "time": "2026-12-06T21:20:00Z",
         "temperature": 3.0,
         "pressure": 1029.0
       }
