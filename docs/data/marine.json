@@ -1,9 +1,9 @@
 {
   "schema": "marine-monitor-v1",
-  "generated_at_utc": "2026-12-06T10:16:14Z",
+  "generated_at_utc": "2026-12-06T10:31:15Z",
   "official_observations": {
     "source_status": "ok",
-    "feed_timestamp_utc": "2026-12-06T10:16:16Z",
+    "feed_timestamp_utc": "2026-12-06T10:31:16Z",
     "station_measurement_time_verified": false,
     "stations": [
       {
@@ -11,36 +11,36 @@
         "name": "Pärnu",
         "kind": "coast",
         "station_measurement_time_verified": false,
-        "sea_level_eh2000_cm": 40.0,
+        "sea_level_eh2000_cm": 39.0,
         "water_temperature_c": 2.3,
-        "air_temperature_c": 4.4,
-        "wind_ms": 3.9,
-        "gust_ms": 5.4,
-        "wind_direction_deg": 243.0
+        "air_temperature_c": 4.8,
+        "wind_ms": 3.8,
+        "gust_ms": 6.0,
+        "wind_direction_deg": 245.0
       },
       {
         "code": "86031",
         "name": "Häädemeeste",
         "kind": "coast",
         "station_measurement_time_verified": false,
-        "sea_level_eh2000_cm": 43.0,
+        "sea_level_eh2000_cm": 44.0,
         "water_temperature_c": 5.4,
         "air_temperature_c": 4.9,
-        "wind_ms": 5.3,
-        "gust_ms": 6.9,
-        "wind_direction_deg": 264.0
+        "wind_ms": 5.5,
+        "gust_ms": 8.0,
+        "wind_direction_deg": 274.0
       },
       {
         "code": "26128",
         "name": "Virtsu",
         "kind": "coast",
         "station_measurement_time_verified": false,
-        "sea_level_eh2000_cm": 34.0,
+        "sea_level_eh2000_cm": 33.0,
         "water_temperature_c": 4.1,
-        "air_temperature_c": 5.6,
-        "wind_ms": 4.4,
-        "gust_ms": 6.8,
-        "wind_direction_deg": 300.0
+        "air_temperature_c": 5.7,
+        "wind_ms": 4.1,
+        "gust_ms": 6.1,
+        "wind_direction_deg": 308.0
       },
       {
         "code": "26226",
@@ -51,25 +51,25 @@
         "water_temperature_c": null,
         "air_temperature_c": 5.8,
         "wind_ms": 8.6,
-        "gust_ms": 10.4,
-        "wind_direction_deg": 269.0
+        "gust_ms": 9.9,
+        "wind_direction_deg": 270.0
       }
     ],
     "local_weather_stations": [
       {
         "water_temperature_c": 2.3,
-        "air_temperature_c": 4.4,
-        "wind_ms": 3.9,
-        "gust_ms": 5.4,
-        "wind_direction_deg": 243.0,
+        "air_temperature_c": 4.8,
+        "wind_ms": 3.8,
+        "gust_ms": 6.0,
+        "wind_direction_deg": 245.0,
         "pressure_hpa": 1027.4,
-        "humidity_pct": 97.6,
+        "humidity_pct": 96.0,
         "code": "41803",
         "name": "Pärnu"
       },
       {
-        "water_temperature_c": 3.1,
-        "air_temperature_c": 4.9,
+        "water_temperature_c": null,
+        "air_temperature_c": null,
         "wind_ms": null,
         "gust_ms": null,
         "wind_direction_deg": null,
@@ -79,8 +79,8 @@
         "name": "Nurme"
       },
       {
-        "water_temperature_c": 3.0,
-        "air_temperature_c": 5.0,
+        "water_temperature_c": null,
+        "air_temperature_c": null,
         "wind_ms": null,
         "gust_ms": null,
         "wind_direction_deg": null,
@@ -112,10 +112,6 @@
   "published_levels": {
     "86031": [
       {
-        "time": "2026-12-06T04:16:40Z",
-        "level": 43.0
-      },
-      {
         "time": "2026-12-06T05:46:50Z",
         "level": 43.0
       },
@@ -190,14 +186,14 @@
       {
         "time": "2026-12-06T10:16:16Z",
         "level": 43.0
+      },
+      {
+        "time": "2026-12-06T10:31:16Z",
+        "level": 44.0
       }
     ],
     "26128": [
       {
-        "time": "2026-12-06T04:16:40Z",
-        "level": 38.0
-      },
-      {
         "time": "2026-12-06T05:46:50Z",
         "level": 35.0
       },
@@ -272,17 +268,21 @@
       {
         "time": "2026-12-06T10:16:16Z",
         "level": 34.0
+      },
+      {
+        "time": "2026-12-06T10:31:16Z",
+        "level": 33.0
       }
     ]
   },
   "airport": {
     "code": "EEPU",
-    "observed_at_utc": "2026-12-06T09:50:00Z",
+    "observed_at_utc": "2026-12-06T10:20:00Z",
     "air_temperature_c": 5.0,
     "dewpoint_c": 5.0,
     "wind_ms": 4.12,
     "gust_ms": null,
-    "wind_direction_deg": 250.0,
+    "wind_direction_deg": 270.0,
     "pressure_hpa": 1027.0,
     "reported_fog": null
   }
