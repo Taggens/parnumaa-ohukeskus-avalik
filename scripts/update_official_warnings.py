@@ -10,6 +10,11 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 SOURCE = "https://www.ilmateenistus.ee/ilma_andmed/xml/hoiatus.php"
+MAP_SOURCE = "https://www.ilmateenistus.ee/ilm/prognoosid/hoiatused/"
+# The interactive map's marine overlay uses a separate ID from the WFS boundary.
+GULF_REGION = "99999"
+GULF_AREA = "Liivi lahe põhjaosa"
+MAX_MAP_BYTES = 2_000_000
 TALLINN = ZoneInfo("Europe/Tallinn")
 UTC = dt.timezone.utc
 MAX_BYTES = 100_000
@@ -66,12 +71,97 @@ def parse_feed(raw):
     return items
 
 
-def read_source():
-    request = urllib.request.Request(SOURCE, headers={
-        "User-Agent": "Parnu-Ilmakeskus/1.0", "Accept": "application/xml, text/xml",
+def parse_gulf_map(raw, now):
+    """Read the map's embedded JSON, never execute page scripts."""
+    if len(raw) > MAX_MAP_BYTES:
+        raise ValueError("Oversized official warning map")
+    marker = re.search(rb'_var\["warningsData"\]\s*=\s*', raw)
+    if not marker:
+        raise ValueError("Official warning map data missing")
+    data, _ = json.JSONDecoder().raw_decode(raw[marker.end():].decode("utf-8"))
+    today = now.astimezone(TALLINN).date()
+    if not isinstance(data, dict) or today.isoformat() not in data:
+        raise ValueError("Official warning map has no current date")
+    out = {}
+    for offset in range(5):
+        day = data.get((today + dt.timedelta(days=offset)).isoformat())
+        if day is None and offset:
+            continue
+        if not isinstance(day, dict):
+            raise ValueError("Invalid official warning map day")
+        rows, indexes = day.get("DATA"), day.get("INDEX")
+        if not isinstance(rows, (dict, list)) or not isinstance(indexes, dict):
+            raise ValueError("Invalid official warning map index")
+        index = indexes.get("INFO")
+        # PHP serializes empty maps as [].
+        if index == []:
+            index = {}
+        if not isinstance(index, dict):
+            raise ValueError("Invalid official warning map region index")
+        region_ids = index.get(GULF_REGION, [])
+        if not isinstance(region_ids, list) or len(region_ids) > 160:
+            raise ValueError("Invalid Gulf warning index")
+        for warning_id in set(map(str, region_ids)):
+            record = rows.get(warning_id) if isinstance(rows, dict) else None
+            if not isinstance(record, dict) or not isinstance(record.get("ROWS"), list):
+                raise ValueError("Official Gulf warning entry missing")
+            found = False
+            for row in record["ROWS"]:
+                if not isinstance(row, dict):
+                    raise ValueError("Invalid official Gulf warning row")
+                if GULF_REGION not in str(row.get("region_ids", "")).split(","):
+                    continue
+                found = True
+                if row.get("status") != "PUBLIC" or row.get("pre_alert") in (True, "true"):
+                    continue
+                try:
+                    start = dt.datetime.fromisoformat(row["onset"])
+                    end = dt.datetime.fromisoformat(row["expires"])
+                except (KeyError, TypeError, ValueError) as error:
+                    raise ValueError("Invalid official Gulf warning period") from error
+                if start.utcoffset() is None or end.utcoffset() is None or start >= end:
+                    raise ValueError("Unconfirmed official Gulf warning period")
+                if end <= now:
+                    continue
+                text = row.get("alert_text_est")
+                en = row.get("alert_text_eng")
+                if not isinstance(text, str) or not text.strip() or len(text) > 3000:
+                    raise ValueError("Official Gulf warning text missing")
+                key = (stamp(start), stamp(end), text.strip())
+                out[key] = {"area": GULF_AREA, "area_en": "Northern Gulf of Riga",
+                            "message": key[2], "message_en": en.strip()[:3000] if isinstance(en, str) else "",
+                            "starts_at_utc": key[0], "ends_at_utc": key[1],
+                            "source": "official_warning_map"}
+            if not found:
+                raise ValueError("Official Gulf warning region mismatch")
+    return [out[k] for k in sorted(out)]
+
+
+def merge_gulf(xml, gulf):
+    # Prefer the official map for intervals it covers; do not duplicate them.
+    def keep(row):
+        if row["area"].casefold() != GULF_AREA.casefold():
+            return True
+        start, end = row["starts_at_utc"], row["ends_at_utc"]
+        if not start or not end:
+            return True
+        return not any(start < g["ends_at_utc"] and g["starts_at_utc"] < end for g in gulf)
+    return [row for row in xml if keep(row)] + gulf
+
+
+def fetch(url, accept, limit):
+    request = urllib.request.Request(url, headers={
+        "User-Agent": "Parnu-Ilmakeskus/1.0", "Accept": accept,
+        "Cache-Control": "no-cache",
     })
     with urllib.request.urlopen(request, timeout=14) as response:
-        return parse_feed(response.read(MAX_BYTES + 1))
+        return response.read(limit + 1)
+
+
+def read_source():
+    xml = parse_feed(fetch(SOURCE, "application/xml, text/xml", MAX_BYTES))
+    gulf = parse_gulf_map(fetch(MAP_SOURCE, "text/html", MAX_MAP_BYTES), dt.datetime.now(UTC))
+    return merge_gulf(xml, gulf)
 
 
 def main():

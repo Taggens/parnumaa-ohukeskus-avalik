@@ -33,6 +33,38 @@ class WarningFeedTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 warnings.parse_feed(raw)
 
+    def test_gulf_map_adds_missing_active_warning_and_deduplicates_intervals(self):
+        now=warnings.dt.datetime.fromisoformat('2026-12-07T21:40:00+02:00')
+        active={"region_ids":"99999","onset":"2026-12-07T16:00:00+02:00",
+                "expires":"2026-12-07T23:00:00+02:00","status":"PUBLIC",
+                "alert_text_est":"Puhangud 20 m/s","alert_text_eng":"Gusts 20 m/s"}
+        later={**active,"onset":"2026-12-07T23:00:00+02:00",
+               "expires":"2026-12-08T02:00:00+02:00","alert_text_est":"Puhangud 16 m/s"}
+        unrelated={**active,"region_ids":"99998"}
+        draft={**active,"alert_text_est":"Unpublished","status":"DRAFT"}
+        pre={**later,"alert_text_est":"Eelhoiatus","pre_alert":"true"}
+        day={"DATA":{"44":{"ROWS":[active,later,unrelated,draft,pre]}},
+             "INDEX":{"INFO":{"99999":[44,44]}}}
+        data={'2026-12-07':day,'2026-12-08':day}
+        raw=('_var["warningsData"] = '+json.dumps(data)+';').encode()
+        entries=warnings.parse_gulf_map(raw,now)
+        self.assertEqual(len(entries),2)
+        self.assertEqual(entries[0]["ends_at_utc"],'2026-12-07T21:00:00+00:00')
+        self.assertEqual(entries[0]["message"],'Puhangud 20 m/s')
+        xml=[{**entries[1],"message":"XML duplicate"},
+             {**entries[0],"area":"Pärnu maakond","message":"Existing land warning"}]
+        merged=warnings.merge_gulf(xml,entries)
+        self.assertEqual([r["message"] for r in merged],
+                         ["Existing land warning","Puhangud 20 m/s","Puhangud 16 m/s"])
+
+    def test_bad_map_is_not_treated_as_an_empty_gulf_warning_list(self):
+        now=warnings.dt.datetime.fromisoformat('2026-12-07T21:40:00+02:00')
+        for raw in (b"<html></html>", b'_var["warningsData"] = {};'):
+            with self.assertRaises(ValueError):
+                warnings.parse_gulf_map(raw, now)
+        empty=b'_var["warningsData"] = {"2026-12-07":{"DATA":[],"INDEX":{"INFO":[]}}};'
+        self.assertEqual(warnings.parse_gulf_map(empty, now), [])
+
     def test_source_error_is_not_an_empty_warning_list(self):
         with tempfile.TemporaryDirectory() as tmp:
             out=Path(tmp)/'warnings.json'
