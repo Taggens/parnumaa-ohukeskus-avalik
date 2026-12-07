@@ -1,9 +1,10 @@
 {
   "schema": "power-monitor-v1",
-  "attempted_at_utc": "2026-12-07T09:16:12+00:00",
-  "status": "ok",
+  "attempted_at_utc": "2026-12-07T09:31:18+00:00",
+  "status": "unavailable",
   "source": "https://rikkekaart.elektrilevi.ee/geoserver-api/GetApplicationData",
   "map": "https://elektrilevi.ee/et/katkestused/katkestuste-kaart",
+  "checked_at_utc": "2026-12-07T09:16:13+00:00",
   "county": {
     "name": "Pärnu maakond",
     "faults": 0,
@@ -61,6 +62,5 @@
       "planned": 2,
       "planned_customers": 86
     }
-  ],
-  "checked_at_utc": "2026-12-07T09:16:13+00:00"
+  ]
 }
