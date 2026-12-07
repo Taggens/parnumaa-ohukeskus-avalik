@@ -1,9 +1,9 @@
 {
   "schema": "marine-monitor-v1",
-  "generated_at_utc": "2026-12-07T03:01:14Z",
+  "generated_at_utc": "2026-12-07T03:16:13Z",
   "official_observations": {
     "source_status": "ok",
-    "feed_timestamp_utc": "2026-12-07T03:01:15Z",
+    "feed_timestamp_utc": "2026-12-07T03:16:14Z",
     "station_measurement_time_verified": false,
     "stations": [
       {
@@ -11,36 +11,36 @@
         "name": "Pärnu",
         "kind": "coast",
         "station_measurement_time_verified": false,
-        "sea_level_eh2000_cm": 22.0,
-        "water_temperature_c": 2.5,
-        "air_temperature_c": 4.3,
-        "wind_ms": 4.0,
-        "gust_ms": 6.5,
-        "wind_direction_deg": 282.0
+        "sea_level_eh2000_cm": 23.0,
+        "water_temperature_c": 2.4,
+        "air_temperature_c": 4.4,
+        "wind_ms": 4.5,
+        "gust_ms": 7.4,
+        "wind_direction_deg": 286.0
       },
       {
         "code": "86031",
         "name": "Häädemeeste",
         "kind": "coast",
         "station_measurement_time_verified": false,
-        "sea_level_eh2000_cm": 33.0,
+        "sea_level_eh2000_cm": 32.0,
         "water_temperature_c": 5.6,
-        "air_temperature_c": 3.9,
-        "wind_ms": 4.9,
-        "gust_ms": 6.2,
-        "wind_direction_deg": 301.0
+        "air_temperature_c": 4.0,
+        "wind_ms": 4.2,
+        "gust_ms": 5.4,
+        "wind_direction_deg": 288.0
       },
       {
         "code": "26128",
         "name": "Virtsu",
         "kind": "coast",
         "station_measurement_time_verified": false,
-        "sea_level_eh2000_cm": 24.0,
+        "sea_level_eh2000_cm": 25.0,
         "water_temperature_c": 3.5,
-        "air_temperature_c": 4.6,
-        "wind_ms": 4.3,
-        "gust_ms": 5.8,
-        "wind_direction_deg": 303.0
+        "air_temperature_c": 4.5,
+        "wind_ms": 4.2,
+        "gust_ms": 6.0,
+        "wind_direction_deg": 300.0
       },
       {
         "code": "26226",
@@ -49,21 +49,21 @@
         "station_measurement_time_verified": false,
         "sea_level_eh2000_cm": null,
         "water_temperature_c": null,
-        "air_temperature_c": 5.3,
+        "air_temperature_c": 5.2,
         "wind_ms": 3.0,
-        "gust_ms": 5.4,
-        "wind_direction_deg": 286.0
+        "gust_ms": 6.0,
+        "wind_direction_deg": 280.0
       }
     ],
     "local_weather_stations": [
       {
-        "water_temperature_c": 2.5,
-        "air_temperature_c": 4.3,
-        "wind_ms": 4.0,
-        "gust_ms": 6.5,
-        "wind_direction_deg": 282.0,
-        "pressure_hpa": 1028.5,
-        "humidity_pct": 84.9,
+        "water_temperature_c": 2.4,
+        "air_temperature_c": 4.4,
+        "wind_ms": 4.5,
+        "gust_ms": 7.4,
+        "wind_direction_deg": 286.0,
+        "pressure_hpa": 1028.3,
+        "humidity_pct": 84.3,
         "code": "41803",
         "name": "Pärnu"
       },
@@ -79,8 +79,8 @@
         "name": "Nurme"
       },
       {
-        "water_temperature_c": 3.2,
-        "air_temperature_c": 3.5,
+        "water_temperature_c": 3.1,
+        "air_temperature_c": 4.0,
         "wind_ms": null,
         "gust_ms": null,
         "wind_direction_deg": null,
@@ -90,8 +90,8 @@
         "name": "Audru"
       },
       {
-        "water_temperature_c": 2.6,
-        "air_temperature_c": 3.8,
+        "water_temperature_c": 2.5,
+        "air_temperature_c": 3.4,
         "wind_ms": null,
         "gust_ms": null,
         "wind_direction_deg": null,
@@ -111,10 +111,6 @@
   "automatic_alerts": false,
   "published_levels": {
     "86031": [
-      {
-        "time": "2026-12-06T21:01:15Z",
-        "level": 32.0
-      },
       {
         "time": "2026-12-06T21:16:17Z",
         "level": 32.0
@@ -222,13 +218,13 @@
       {
         "time": "2026-12-07T03:01:15Z",
         "level": 33.0
+      },
+      {
+        "time": "2026-12-07T03:16:14Z",
+        "level": 32.0
       }
     ],
     "26128": [
-      {
-        "time": "2026-12-06T21:01:15Z",
-        "level": 26.0
-      },
       {
         "time": "2026-12-06T21:16:17Z",
         "level": 27.0
@@ -336,6 +332,10 @@
       {
         "time": "2026-12-07T03:01:15Z",
         "level": 24.0
+      },
+      {
+        "time": "2026-12-07T03:16:14Z",
+        "level": 25.0
       }
     ]
   },
