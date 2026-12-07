@@ -1,14 +1,14 @@
 {
   "schema": "tark-tee-roads-v1",
-  "checked_at_utc": "2026-12-07T09:01:14.610631+00:00",
+  "checked_at_utc": "2026-12-07T09:16:15.341192+00:00",
   "stations": [
     {
       "name": "Audru",
-      "measured_at_utc": "2026-12-07T08:30:00+00:00",
+      "measured_at_utc": "2026-12-07T08:50:00+00:00",
       "status": "varske",
       "values": {
-        "road_temp_c": 1.7,
-        "air_temp_c": 3.8,
+        "road_temp_c": 2.6,
+        "air_temp_c": 4.3,
         "precipitation_mm_h": 0.0
       }
     },
@@ -26,14 +26,14 @@
     },
     {
       "name": "Ikla",
-      "measured_at_utc": "2026-12-07T08:15:00+00:00",
+      "measured_at_utc": "2026-12-07T08:55:00+00:00",
       "status": "varske",
       "values": {
-        "road_temp_c": 2.7,
-        "air_temp_c": 5.4,
+        "road_temp_c": 4.3,
+        "air_temp_c": 5.8,
         "precipitation_mm_h": 0.0,
         "visibility_m": 20000,
-        "wind_ms": 4.5
+        "wind_ms": 4.7
       }
     },
     {
@@ -62,14 +62,14 @@
     },
     {
       "name": "Papiniidu",
-      "measured_at_utc": "2026-12-07T08:30:00+00:00",
+      "measured_at_utc": "2026-12-07T08:50:00+00:00",
       "status": "varske",
       "values": {
-        "road_temp_c": 2.2,
-        "air_temp_c": 2.9,
+        "road_temp_c": 3.0,
+        "air_temp_c": 3.4,
         "precipitation_mm_h": 0.0,
         "visibility_m": 20000,
-        "wind_ms": 2.0
+        "wind_ms": 1.4
       }
     },
     {
@@ -82,6 +82,30 @@
         "precipitation_mm_h": 0.0,
         "visibility_m": 20000,
         "wind_ms": 3.3
+      }
+    },
+    {
+      "name": "Ristiküla",
+      "measured_at_utc": "2026-12-07T08:50:00+00:00",
+      "status": "varske",
+      "values": {
+        "road_temp_c": 0.7,
+        "air_temp_c": 3.9,
+        "precipitation_mm_h": 0.0,
+        "visibility_m": 2000,
+        "wind_ms": 4.0
+      }
+    },
+    {
+      "name": "Ünnaste",
+      "measured_at_utc": "2026-12-07T08:50:00+00:00",
+      "status": "varske",
+      "values": {
+        "road_temp_c": 1.3,
+        "air_temp_c": 2.2,
+        "precipitation_mm_h": 0.0,
+        "visibility_m": 2000,
+        "wind_ms": 3.9
       }
     },
     {
