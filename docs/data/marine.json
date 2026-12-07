@@ -1,9 +1,9 @@
 {
   "schema": "marine-monitor-v1",
-  "generated_at_utc": "2026-12-07T00:31:13Z",
+  "generated_at_utc": "2026-12-07T00:46:11Z",
   "official_observations": {
     "source_status": "ok",
-    "feed_timestamp_utc": "2026-12-07T00:31:15Z",
+    "feed_timestamp_utc": "2026-12-07T00:46:12Z",
     "station_measurement_time_verified": false,
     "stations": [
       {
@@ -112,10 +112,6 @@
   "published_levels": {
     "86031": [
       {
-        "time": "2026-12-06T18:31:16Z",
-        "level": 31.0
-      },
-      {
         "time": "2026-12-06T18:46:17Z",
         "level": 32.0
       },
@@ -221,15 +217,15 @@
       },
       {
         "time": "2026-12-07T00:31:15Z",
+        "level": 33.0
+      },
+      {
+        "time": "2026-12-07T00:46:12Z",
         "level": 33.0
       }
     ],
     "26128": [
       {
-        "time": "2026-12-06T18:31:16Z",
-        "level": 29.0
-      },
-      {
         "time": "2026-12-06T18:46:17Z",
         "level": 29.0
       },
@@ -335,6 +331,10 @@
       },
       {
         "time": "2026-12-07T00:31:15Z",
+        "level": 26.0
+      },
+      {
+        "time": "2026-12-07T00:46:12Z",
         "level": 26.0
       }
     ]
