@@ -89,7 +89,7 @@ class RiverFallbackTests(unittest.TestCase):
 
     def test_cache_is_reaged_without_new_attempt_timestamp(self):
         previous=self.old_history(age=96)
-        previous['generated_at_utc']=rivers.stamp(self.now-timedelta(hours=1))
+        previous['generated_at_utc']=rivers.stamp(self.now)
         previous['last_attempt_at_utc']=previous['generated_at_utc']
         previous['last_attempt_status']='ok'
         with patch.object(rivers,'fetch_history_station') as fetch:
@@ -97,6 +97,13 @@ class RiverFallbackTests(unittest.TestCase):
         fetch.assert_not_called()
         self.assertEqual(result['last_attempt_at_utc'],previous['last_attempt_at_utc'])
         self.assertTrue(all(s['status']=='stale' for s in result['stations']))
+
+    def test_history_refreshes_in_next_hour(self):
+        previous=self.old_history(age=24)
+        previous.update(generated_at_utc=rivers.stamp(self.now),last_attempt_status='ok')
+        with patch.object(rivers,'fetch_history_station',side_effect=OSError('fixture')) as fetch:
+            rivers.history_result(self.now+timedelta(hours=1),previous)
+        self.assertEqual(fetch.call_count,len(rivers.STATIONS))
 
     def test_fresh_xml_survives_first_history_outage(self):
         raw=('<observations timestamp="'+str(int(self.now.timestamp()))+'">'

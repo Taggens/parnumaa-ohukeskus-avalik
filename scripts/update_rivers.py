@@ -181,7 +181,8 @@ def assemble_history(now, results, old_history):
 def history_result(now, old_history):
     recent=old_history if isinstance(old_history,dict) and isinstance(old_history.get("stations"),list) else None
     last=parse_time(recent.get("generated_at_utc")) if recent else None
-    if last and timedelta(0)<=now-last<timedelta(hours=12) and recent.get("last_attempt_status","ok")=="ok":
+    if (last and last <= now and last.replace(minute=0, second=0, microsecond=0) == now.replace(minute=0, second=0, microsecond=0)
+        and recent.get("last_attempt_status") == "ok"):
         cached=dict(recent)
         cached["stations"]=[age_history_station(str(r.get("code")),r,now)
                             for r in recent["stations"] if isinstance(r,dict) and str(r.get("code")) in STATIONS]
