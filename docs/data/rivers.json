@@ -1,10 +1,10 @@
 {
  "schema": "river-monitor-v1",
- "generated_at_utc": "2026-12-08T00:16:15Z",
+ "generated_at_utc": "2026-12-08T01:16:15Z",
  "observations": {
   "source": "https://ilmateenistus.ee/ilma_andmed/xml/observations.php",
   "source_status": "ok",
-  "feed_timestamp_utc": "2026-12-08T00:16:17Z",
+  "feed_timestamp_utc": "2026-12-08T01:16:16Z",
   "station_measurement_time_verified": false,
   "datum_note": "Sisevete waterlevel: cm Amsterdami nulli suhtes, üksikjaama mõõtmishetk kinnitamata",
   "stations": [
@@ -23,7 +23,7 @@
    {
     "code": "41174",
     "name": "Kaansoo",
-    "cm": null,
+    "cm": 103.0,
     "station_time_verified": false
    },
    {
@@ -47,13 +47,13 @@
    {
     "code": "41140",
     "name": "Riisa",
-    "cm": 98.0,
+    "cm": 97.0,
     "station_time_verified": false
    },
    {
     "code": "41126",
     "name": "Tahkuse",
-    "cm": null,
+    "cm": 66.0,
     "station_time_verified": false
    }
   ]
