@@ -1,9 +1,9 @@
 {
   "schema": "marine-monitor-v1",
-  "generated_at_utc": "2026-12-09T03:01:16Z",
+  "generated_at_utc": "2026-12-09T05:08:04Z",
   "official_observations": {
     "source_status": "ok",
-    "feed_timestamp_utc": "2026-12-09T03:01:17Z",
+    "feed_timestamp_utc": "2026-12-09T05:08:08Z",
     "station_measurement_time_verified": false,
     "stations": [
       {
@@ -11,36 +11,36 @@
         "name": "Pärnu",
         "kind": "coast",
         "station_measurement_time_verified": false,
-        "sea_level_eh2000_cm": 36.0,
+        "sea_level_eh2000_cm": 32.0,
         "water_temperature_c": 2.2,
-        "air_temperature_c": 0.9,
-        "wind_ms": 2.7,
-        "gust_ms": 5.6,
-        "wind_direction_deg": 314.0
+        "air_temperature_c": 0.5,
+        "wind_ms": 1.9,
+        "gust_ms": 3.7,
+        "wind_direction_deg": 296.0
       },
       {
         "code": "86031",
         "name": "Häädemeeste",
         "kind": "coast",
         "station_measurement_time_verified": false,
-        "sea_level_eh2000_cm": 46.0,
-        "water_temperature_c": 5.0,
-        "air_temperature_c": 1.5,
-        "wind_ms": 7.2,
-        "gust_ms": 9.9,
-        "wind_direction_deg": 6.0
+        "sea_level_eh2000_cm": 40.0,
+        "water_temperature_c": 5.1,
+        "air_temperature_c": 1.1,
+        "wind_ms": 7.7,
+        "gust_ms": 9.2,
+        "wind_direction_deg": 347.0
       },
       {
         "code": "26128",
         "name": "Virtsu",
         "kind": "coast",
         "station_measurement_time_verified": false,
-        "sea_level_eh2000_cm": 36.0,
-        "water_temperature_c": 2.2,
-        "air_temperature_c": 1.5,
-        "wind_ms": 5.6,
-        "gust_ms": 6.7,
-        "wind_direction_deg": 8.0
+        "sea_level_eh2000_cm": 40.0,
+        "water_temperature_c": 2.3,
+        "air_temperature_c": 1.3,
+        "wind_ms": 4.2,
+        "gust_ms": 5.6,
+        "wind_direction_deg": 16.0
       },
       {
         "code": "26226",
@@ -49,27 +49,27 @@
         "station_measurement_time_verified": false,
         "sea_level_eh2000_cm": null,
         "water_temperature_c": null,
-        "air_temperature_c": 1.5,
-        "wind_ms": 2.9,
-        "gust_ms": 5.7,
-        "wind_direction_deg": 336.0
+        "air_temperature_c": 0.6,
+        "wind_ms": 2.3,
+        "gust_ms": 4.5,
+        "wind_direction_deg": 355.0
       }
     ],
     "local_weather_stations": [
       {
         "water_temperature_c": 2.2,
-        "air_temperature_c": 0.9,
-        "wind_ms": 2.7,
-        "gust_ms": 5.6,
-        "wind_direction_deg": 314.0,
-        "pressure_hpa": 1008.3,
-        "humidity_pct": 79.4,
+        "air_temperature_c": 0.5,
+        "wind_ms": 1.9,
+        "gust_ms": 3.7,
+        "wind_direction_deg": 296.0,
+        "pressure_hpa": 1008.7,
+        "humidity_pct": 82.2,
         "code": "41803",
         "name": "Pärnu"
       },
       {
-        "water_temperature_c": 2.3,
-        "air_temperature_c": 0.2,
+        "water_temperature_c": 2.1,
+        "air_temperature_c": 0.3,
         "wind_ms": null,
         "gust_ms": null,
         "wind_direction_deg": null,
@@ -79,8 +79,8 @@
         "name": "Nurme"
       },
       {
-        "water_temperature_c": null,
-        "air_temperature_c": null,
+        "water_temperature_c": 2.5,
+        "air_temperature_c": 0.4,
         "wind_ms": null,
         "gust_ms": null,
         "wind_direction_deg": null,
@@ -90,8 +90,8 @@
         "name": "Audru"
       },
       {
-        "water_temperature_c": 2.1,
-        "air_temperature_c": 1.0,
+        "water_temperature_c": 2.0,
+        "air_temperature_c": 0.4,
         "wind_ms": null,
         "gust_ms": null,
         "wind_direction_deg": null,
@@ -111,38 +111,6 @@
   "automatic_alerts": false,
   "published_levels": {
     "86031": [
-      {
-        "time": "2026-12-08T21:16:33Z",
-        "level": 49.0
-      },
-      {
-        "time": "2026-12-08T21:31:18Z",
-        "level": 52.0
-      },
-      {
-        "time": "2026-12-08T21:46:21Z",
-        "level": 49.0
-      },
-      {
-        "time": "2026-12-08T22:01:17Z",
-        "level": 46.0
-      },
-      {
-        "time": "2026-12-08T22:16:17Z",
-        "level": 47.0
-      },
-      {
-        "time": "2026-12-08T22:31:14Z",
-        "level": 46.0
-      },
-      {
-        "time": "2026-12-08T22:46:14Z",
-        "level": 44.0
-      },
-      {
-        "time": "2026-12-08T23:01:16Z",
-        "level": 46.0
-      },
       {
         "time": "2026-12-08T23:16:15Z",
         "level": 48.0
@@ -210,41 +178,13 @@
       {
         "time": "2026-12-09T03:01:17Z",
         "level": 46.0
+      },
+      {
+        "time": "2026-12-09T05:08:08Z",
+        "level": 40.0
       }
     ],
     "26128": [
-      {
-        "time": "2026-12-08T21:16:33Z",
-        "level": 33.0
-      },
-      {
-        "time": "2026-12-08T21:31:18Z",
-        "level": 33.0
-      },
-      {
-        "time": "2026-12-08T21:46:21Z",
-        "level": 32.0
-      },
-      {
-        "time": "2026-12-08T22:01:17Z",
-        "level": 34.0
-      },
-      {
-        "time": "2026-12-08T22:16:17Z",
-        "level": 32.0
-      },
-      {
-        "time": "2026-12-08T22:31:14Z",
-        "level": 29.0
-      },
-      {
-        "time": "2026-12-08T22:46:14Z",
-        "level": 30.0
-      },
-      {
-        "time": "2026-12-08T23:01:16Z",
-        "level": 28.0
-      },
       {
         "time": "2026-12-08T23:16:15Z",
         "level": 31.0
@@ -312,17 +252,21 @@
       {
         "time": "2026-12-09T03:01:17Z",
         "level": 36.0
+      },
+      {
+        "time": "2026-12-09T05:08:08Z",
+        "level": 40.0
       }
     ]
   },
   "airport": {
     "code": "EEPU",
-    "observed_at_utc": "2026-12-09T02:50:00Z",
-    "air_temperature_c": 1.0,
+    "observed_at_utc": "2026-12-09T04:50:00Z",
+    "air_temperature_c": 0.0,
     "dewpoint_c": -2.0,
-    "wind_ms": 3.09,
+    "wind_ms": 2.06,
     "gust_ms": null,
-    "wind_direction_deg": 350.0,
+    "wind_direction_deg": 340.0,
     "pressure_hpa": 1008.0,
     "reported_fog": null
   }
