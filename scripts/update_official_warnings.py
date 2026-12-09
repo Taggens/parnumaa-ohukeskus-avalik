@@ -87,6 +87,9 @@ def parse_gulf_map(raw, now):
         day = data.get((today + dt.timedelta(days=offset)).isoformat())
         if day is None and offset:
             continue
+        # A day with no warnings is serialized as an empty PHP array.
+        if isinstance(day, list) and not day:
+            continue
         if not isinstance(day, dict):
             raise ValueError("Invalid official warning map day")
         rows, indexes = day.get("DATA"), day.get("INDEX")

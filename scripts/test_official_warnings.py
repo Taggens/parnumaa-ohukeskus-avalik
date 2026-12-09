@@ -57,9 +57,25 @@ class WarningFeedTests(unittest.TestCase):
         self.assertEqual([r["message"] for r in merged],
                          ["Existing land warning","Puhangud 20 m/s","Puhangud 16 m/s"])
 
+    def test_empty_day_does_not_hide_tomorrows_official_warning(self):
+        now=warnings.dt.datetime.fromisoformat('2026-12-09T20:00:00+02:00')
+        tomorrow={"region_ids":"99999","onset":"2026-12-10T08:00:00+02:00",
+                  "expires":"2026-12-10T13:00:00+02:00","status":"PUBLIC",
+                  "pre_alert":"false","alert_text_est":"Puhangud 18 m/s"}
+        day={"DATA":{"44":{"ROWS":[tomorrow]}},"INDEX":{"INFO":{"99999":[44]}}}
+        days={"2026-12-09":[],"2026-12-10":day,"2026-12-11":[]}
+        raw=('_var["warningsData"] = '+json.dumps(days)+';').encode()
+        row, = warnings.parse_gulf_map(raw, now)
+        self.assertEqual(row["starts_at_utc"], "2026-12-10T06:00:00+00:00")
+        self.assertEqual(row["ends_at_utc"], "2026-12-10T11:00:00+00:00")
+        self.assertEqual(row["message"], "Puhangud 18 m/s")
+
     def test_bad_map_is_not_treated_as_an_empty_gulf_warning_list(self):
         now=warnings.dt.datetime.fromisoformat('2026-12-07T21:40:00+02:00')
-        for raw in (b"<html></html>", b'_var["warningsData"] = {};'):
+        for raw in (b"<html></html>", b'_var["warningsData"] = {};',
+                    b'_var["warningsData"] = {"2026-12-07":[1]};',
+                    b'_var["warningsData"] = {"2026-12-07":null};',
+                    b'_var["warningsData"] = {"2026-12-07":{}};'):
             with self.assertRaises(ValueError):
                 warnings.parse_gulf_map(raw, now)
         empty=b'_var["warningsData"] = {"2026-12-07":{"DATA":[],"INDEX":{"INFO":[]}}};'
