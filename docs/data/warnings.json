@@ -1,6 +1,321 @@
 {
   "schema": "official-warnings-v1",
-  "status": "unavailable",
-  "checked_at_utc": "2026-12-09T18:54:35+00:00",
-  "items": null
+  "status": "ok",
+  "checked_at_utc": "2026-12-09T19:01:15+00:00",
+  "items": [
+    {
+      "area": "Harju maakond",
+      "message": "Lumi, tuisk. 2026-12-10 12:00 - 2026-12-11 08:00",
+      "area_en": "Harju County",
+      "message_en": "Snow, snowdrift. 2026-12-10 12:00 - 2026-12-11 08:00",
+      "starts_at_utc": "2026-12-10T10:00:00+00:00",
+      "ends_at_utc": "2026-12-11T06:00:00+00:00"
+    },
+    {
+      "area": "Harju maakond",
+      "message": "Lumi, tuisk. 2026-12-10 12:00 - 2026-12-11 08:00",
+      "area_en": "Harju County",
+      "message_en": "Snow, snowdrift. 2026-12-10 12:00 - 2026-12-11 08:00",
+      "starts_at_utc": "2026-12-10T10:00:00+00:00",
+      "ends_at_utc": "2026-12-11T06:00:00+00:00"
+    },
+    {
+      "area": "Hiiu maakond",
+      "message": "Jäiteoht. 2026-12-10 08:00 - 2026-12-10 14:00",
+      "area_en": "Hiiu County",
+      "message_en": "Snow, sleet, snowdrift. 2026-12-10 14:00 - 2026-12-11 11:00",
+      "starts_at_utc": "2026-12-10T06:00:00+00:00",
+      "ends_at_utc": "2026-12-10T12:00:00+00:00"
+    },
+    {
+      "area": "Hiiu maakond",
+      "message": "Lumi, lörts, tuisk. 2026-12-10 14:00 - 2026-12-11 11:00",
+      "area_en": "Hiiu County",
+      "message_en": "Snow, sleet, snowdrift. 2026-12-10 14:00 - 2026-12-11 11:00",
+      "starts_at_utc": "2026-12-10T12:00:00+00:00",
+      "ends_at_utc": "2026-12-11T09:00:00+00:00"
+    },
+    {
+      "area": "Hiiu maakond",
+      "message": "Lumi, lörts, tuisk. 2026-12-10 14:00 - 2026-12-11 11:00",
+      "area_en": "Hiiu County",
+      "message_en": "Snow, sleet, snowdrift. 2026-12-10 14:00 - 2026-12-11 11:00",
+      "starts_at_utc": "2026-12-10T12:00:00+00:00",
+      "ends_at_utc": "2026-12-11T09:00:00+00:00"
+    },
+    {
+      "area": "Ida-Viru maakond",
+      "message": "Lumi, tuisk. 2026-12-10 20:00 - 2026-12-11 10:00",
+      "area_en": "Ida-Viru County",
+      "message_en": "Snow, snowdrift. 2026-12-10 20:00 - 2026-12-11 10:00",
+      "starts_at_utc": "2026-12-10T18:00:00+00:00",
+      "ends_at_utc": "2026-12-11T08:00:00+00:00"
+    },
+    {
+      "area": "Ida-Viru maakond",
+      "message": "Lumi, tuisk. 2026-12-10 20:00 - 2026-12-11 10:00",
+      "area_en": "Ida-Viru County",
+      "message_en": "Snow, snowdrift. 2026-12-10 20:00 - 2026-12-11 10:00",
+      "starts_at_utc": "2026-12-10T18:00:00+00:00",
+      "ends_at_utc": "2026-12-11T08:00:00+00:00"
+    },
+    {
+      "area": "Jõgeva maakond",
+      "message": "Lumi, tuisk. 2026-12-10 20:00 - 2026-12-11 10:00",
+      "area_en": "Jõgeva County",
+      "message_en": "Snow, snowdrift. 2026-12-10 20:00 - 2026-12-11 10:00",
+      "starts_at_utc": "2026-12-10T18:00:00+00:00",
+      "ends_at_utc": "2026-12-11T08:00:00+00:00"
+    },
+    {
+      "area": "Jõgeva maakond",
+      "message": "Lumi, tuisk. 2026-12-10 20:00 - 2026-12-11 10:00",
+      "area_en": "Jõgeva County",
+      "message_en": "Snow, snowdrift. 2026-12-10 20:00 - 2026-12-11 10:00",
+      "starts_at_utc": "2026-12-10T18:00:00+00:00",
+      "ends_at_utc": "2026-12-11T08:00:00+00:00"
+    },
+    {
+      "area": "Järva maakond",
+      "message": "Lumi, tuisk. 2026-12-10 12:00 - 2026-12-11 08:00",
+      "area_en": "Järva County",
+      "message_en": "Snow, snowdrift. 2026-12-10 12:00 - 2026-12-11 08:00",
+      "starts_at_utc": "2026-12-10T10:00:00+00:00",
+      "ends_at_utc": "2026-12-11T06:00:00+00:00"
+    },
+    {
+      "area": "Järva maakond",
+      "message": "Lumi, tuisk. 2026-12-10 12:00 - 2026-12-11 08:00",
+      "area_en": "Järva County",
+      "message_en": "Snow, snowdrift. 2026-12-10 12:00 - 2026-12-11 08:00",
+      "starts_at_utc": "2026-12-10T10:00:00+00:00",
+      "ends_at_utc": "2026-12-11T06:00:00+00:00"
+    },
+    {
+      "area": "Lääne maakond",
+      "message": "Lumi, tuisk. 2026-12-10 12:00 - 2026-12-11 08:00",
+      "area_en": "Lääne County",
+      "message_en": "Snow, snowdrift. 2026-12-10 12:00 - 2026-12-11 08:00",
+      "starts_at_utc": "2026-12-10T10:00:00+00:00",
+      "ends_at_utc": "2026-12-11T06:00:00+00:00"
+    },
+    {
+      "area": "Lääne maakond",
+      "message": "Lumi, tuisk. 2026-12-10 12:00 - 2026-12-11 08:00",
+      "area_en": "Lääne County",
+      "message_en": "Snow, snowdrift. 2026-12-10 12:00 - 2026-12-11 08:00",
+      "starts_at_utc": "2026-12-10T10:00:00+00:00",
+      "ends_at_utc": "2026-12-11T06:00:00+00:00"
+    },
+    {
+      "area": "Lääne-Viru maakond",
+      "message": "Lumi, tuisk. 2026-12-10 20:00 - 2026-12-11 10:00",
+      "area_en": "Lääne-Viru County",
+      "message_en": "Snow, snowdrift. 2026-12-10 20:00 - 2026-12-11 10:00",
+      "starts_at_utc": "2026-12-10T18:00:00+00:00",
+      "ends_at_utc": "2026-12-11T08:00:00+00:00"
+    },
+    {
+      "area": "Lääne-Viru maakond",
+      "message": "Lumi, tuisk. 2026-12-10 20:00 - 2026-12-11 10:00",
+      "area_en": "Lääne-Viru County",
+      "message_en": "Snow, snowdrift. 2026-12-10 20:00 - 2026-12-11 10:00",
+      "starts_at_utc": "2026-12-10T18:00:00+00:00",
+      "ends_at_utc": "2026-12-11T08:00:00+00:00"
+    },
+    {
+      "area": "Põlva maakond",
+      "message": "Lumi, tuisk. 2026-12-10 20:00 - 2026-12-11 10:00",
+      "area_en": "Põlva County",
+      "message_en": "Snow, snowdrift. 2026-12-10 20:00 - 2026-12-11 10:00",
+      "starts_at_utc": "2026-12-10T18:00:00+00:00",
+      "ends_at_utc": "2026-12-11T08:00:00+00:00"
+    },
+    {
+      "area": "Põlva maakond",
+      "message": "Lumi, tuisk. 2026-12-10 20:00 - 2026-12-11 10:00",
+      "area_en": "Põlva County",
+      "message_en": "Snow, snowdrift. 2026-12-10 20:00 - 2026-12-11 10:00",
+      "starts_at_utc": "2026-12-10T18:00:00+00:00",
+      "ends_at_utc": "2026-12-11T08:00:00+00:00"
+    },
+    {
+      "area": "Pärnu maakond",
+      "message": "Lumi, tuisk. 2026-12-10 12:00 - 2026-12-11 08:00",
+      "area_en": "Pärnu County",
+      "message_en": "Snow, snowdrift. 2026-12-10 12:00 - 2026-12-11 08:00",
+      "starts_at_utc": "2026-12-10T10:00:00+00:00",
+      "ends_at_utc": "2026-12-11T06:00:00+00:00"
+    },
+    {
+      "area": "Pärnu maakond",
+      "message": "Lumi, tuisk. 2026-12-10 12:00 - 2026-12-11 08:00",
+      "area_en": "Pärnu County",
+      "message_en": "Snow, snowdrift. 2026-12-10 12:00 - 2026-12-11 08:00",
+      "starts_at_utc": "2026-12-10T10:00:00+00:00",
+      "ends_at_utc": "2026-12-11T06:00:00+00:00"
+    },
+    {
+      "area": "Rapla maakond",
+      "message": "Lumi, tuisk. 2026-12-10 12:00 - 2026-12-11 08:00",
+      "area_en": "Rapla County",
+      "message_en": "Snow, snowdrift. 2026-12-10 12:00 - 2026-12-11 08:00",
+      "starts_at_utc": "2026-12-10T10:00:00+00:00",
+      "ends_at_utc": "2026-12-11T06:00:00+00:00"
+    },
+    {
+      "area": "Rapla maakond",
+      "message": "Lumi, tuisk. 2026-12-10 12:00 - 2026-12-11 08:00",
+      "area_en": "Rapla County",
+      "message_en": "Snow, snowdrift. 2026-12-10 12:00 - 2026-12-11 08:00",
+      "starts_at_utc": "2026-12-10T10:00:00+00:00",
+      "ends_at_utc": "2026-12-11T06:00:00+00:00"
+    },
+    {
+      "area": "Saare maakond",
+      "message": "Jäiteoht. 2026-12-10 08:00 - 2026-12-10 14:00",
+      "area_en": "Saare County",
+      "message_en": "Snow, sleet, snowdrift. 2026-12-10 14:00 - 2026-12-11 11:00",
+      "starts_at_utc": "2026-12-10T06:00:00+00:00",
+      "ends_at_utc": "2026-12-10T12:00:00+00:00"
+    },
+    {
+      "area": "Saare maakond",
+      "message": "Lumi, lörts, tuisk. 2026-12-10 14:00 - 2026-12-11 11:00",
+      "area_en": "Saare County",
+      "message_en": "Snow, sleet, snowdrift. 2026-12-10 14:00 - 2026-12-11 11:00",
+      "starts_at_utc": "2026-12-10T12:00:00+00:00",
+      "ends_at_utc": "2026-12-11T09:00:00+00:00"
+    },
+    {
+      "area": "Saare maakond",
+      "message": "Lumi, lörts, tuisk. 2026-12-10 14:00 - 2026-12-11 11:00",
+      "area_en": "Saare County",
+      "message_en": "Snow, sleet, snowdrift. 2026-12-10 14:00 - 2026-12-11 11:00",
+      "starts_at_utc": "2026-12-10T12:00:00+00:00",
+      "ends_at_utc": "2026-12-11T09:00:00+00:00"
+    },
+    {
+      "area": "Tartu maakond",
+      "message": "Lumi, tuisk. 2026-12-10 20:00 - 2026-12-11 10:00",
+      "area_en": "Tartu County",
+      "message_en": "Snow, snowdrift. 2026-12-10 20:00 - 2026-12-11 10:00",
+      "starts_at_utc": "2026-12-10T18:00:00+00:00",
+      "ends_at_utc": "2026-12-11T08:00:00+00:00"
+    },
+    {
+      "area": "Tartu maakond",
+      "message": "Lumi, tuisk. 2026-12-10 20:00 - 2026-12-11 10:00",
+      "area_en": "Tartu County",
+      "message_en": "Snow, snowdrift. 2026-12-10 20:00 - 2026-12-11 10:00",
+      "starts_at_utc": "2026-12-10T18:00:00+00:00",
+      "ends_at_utc": "2026-12-11T08:00:00+00:00"
+    },
+    {
+      "area": "Valga maakond",
+      "message": "Lumi, tuisk. 2026-12-10 20:00 - 2026-12-11 10:00",
+      "area_en": "Valga County",
+      "message_en": "Snow, snowdrift. 2026-12-10 20:00 - 2026-12-11 10:00",
+      "starts_at_utc": "2026-12-10T18:00:00+00:00",
+      "ends_at_utc": "2026-12-11T08:00:00+00:00"
+    },
+    {
+      "area": "Valga maakond",
+      "message": "Lumi, tuisk. 2026-12-10 20:00 - 2026-12-11 10:00",
+      "area_en": "Valga County",
+      "message_en": "Snow, snowdrift. 2026-12-10 20:00 - 2026-12-11 10:00",
+      "starts_at_utc": "2026-12-10T18:00:00+00:00",
+      "ends_at_utc": "2026-12-11T08:00:00+00:00"
+    },
+    {
+      "area": "Viljandi maakond",
+      "message": "Lumi, tuisk. 2026-12-10 12:00 - 2026-12-11 08:00",
+      "area_en": "Viljandi County",
+      "message_en": "Snow, snowdrift. 2026-12-10 12:00 - 2026-12-11 08:00",
+      "starts_at_utc": "2026-12-10T10:00:00+00:00",
+      "ends_at_utc": "2026-12-11T06:00:00+00:00"
+    },
+    {
+      "area": "Viljandi maakond",
+      "message": "Lumi, tuisk. 2026-12-10 12:00 - 2026-12-11 08:00",
+      "area_en": "Viljandi County",
+      "message_en": "Snow, snowdrift. 2026-12-10 12:00 - 2026-12-11 08:00",
+      "starts_at_utc": "2026-12-10T10:00:00+00:00",
+      "ends_at_utc": "2026-12-11T06:00:00+00:00"
+    },
+    {
+      "area": "Võru maakond",
+      "message": "Lumi, tuisk. 2026-12-10 20:00 - 2026-12-11 10:00",
+      "area_en": "Võru County",
+      "message_en": "Snow, snowdrift. 2026-12-10 20:00 - 2026-12-11 10:00",
+      "starts_at_utc": "2026-12-10T18:00:00+00:00",
+      "ends_at_utc": "2026-12-11T08:00:00+00:00"
+    },
+    {
+      "area": "Võru maakond",
+      "message": "Lumi, tuisk. 2026-12-10 20:00 - 2026-12-11 10:00",
+      "area_en": "Võru County",
+      "message_en": "Snow, snowdrift. 2026-12-10 20:00 - 2026-12-11 10:00",
+      "starts_at_utc": "2026-12-10T18:00:00+00:00",
+      "ends_at_utc": "2026-12-11T08:00:00+00:00"
+    },
+    {
+      "area": "Peipsi järv",
+      "message": "Kagutuul 9, puhanguti 13 m/s. Laine kõrgus 0,6-1,2 m. 2026-12-10 12:00 - 2026-12-10 18:00",
+      "area_en": "Lake Peipus",
+      "message_en": "Southeast 9, in gusts to 13 m/s. Wave height 0.6-1.2 m. 2026-12-10 12:00 - 2026-12-10 18:00",
+      "starts_at_utc": "2026-12-10T10:00:00+00:00",
+      "ends_at_utc": "2026-12-10T16:00:00+00:00"
+    },
+    {
+      "area": "Soome lahe idaosa",
+      "message": "Lõuna- ja kagutuul 12, puhanguti kuni 17 m/s. Laine kõrgus 1-2 m. 2026-12-10 12:00 - 2026-12-10 21:00",
+      "area_en": "Eastern Gulf of Finland",
+      "message_en": "South, southeast 12, in gusts to 17 m/s. Wave height 1-2 m. 2026-12-10 12:00 - 2026-12-10 21:00",
+      "starts_at_utc": "2026-12-10T10:00:00+00:00",
+      "ends_at_utc": "2026-12-10T19:00:00+00:00"
+    },
+    {
+      "area": "Soome lahe lääneosa",
+      "message": "Kagutuul 14, puhanguti 20 m/s. Laine kõrgus 1,5-3 m. 2026-12-10 08:00 - 2026-12-10 21:00",
+      "area_en": "Western Gulf of Finland",
+      "message_en": "Southeast 14, in gusts to 20 m/s. Wave height 1.5-3 m. 2026-12-10 08:00 - 2026-12-10 21:00",
+      "starts_at_utc": "2026-12-10T06:00:00+00:00",
+      "ends_at_utc": "2026-12-10T19:00:00+00:00"
+    },
+    {
+      "area": "Läänemere põhjaosa",
+      "message": "Lõuna- ja edelatuul 12, puhanguti 17 m/s. Laine kõrgus 1-2.5 m. 2026-12-10 03:00 - 2026-12-10 08:00",
+      "area_en": "Northern Baltic Sea",
+      "message_en": "South, southwest 12, in gusts 17 m/s. Wave height 1-2.5 m. 2026-12-10 03:00 - 2026-12-10 08:00",
+      "starts_at_utc": "2026-12-10T01:00:00+00:00",
+      "ends_at_utc": "2026-12-10T06:00:00+00:00"
+    },
+    {
+      "area": "Väinameri",
+      "message": "Lõuna- ja kagutuul 12, puhanguti kuni 18 m/s. Laine kõrgus 1-1,5 m.  2026-12-10 09:00 - 2026-12-10 21:00",
+      "area_en": "Moonsund",
+      "message_en": "South, southeast 12, in gusts to 18 m/s. Wave height 1-1.5 m. 2026-12-10 09:00 - 2026-12-10 21:00",
+      "starts_at_utc": "2026-12-10T07:00:00+00:00",
+      "ends_at_utc": "2026-12-10T19:00:00+00:00"
+    },
+    {
+      "area": "Liivi lahe põhjaosa",
+      "area_en": "Northern Gulf of Riga",
+      "message": "Lõuna- ja kagutuul 12, puhanguti 18 m/s. Laine kõrgus 1-2 m.",
+      "message_en": "South, southeast 12, in gusts to 18 m/s. Wave height 1-2 m.",
+      "starts_at_utc": "2026-12-10T06:00:00+00:00",
+      "ends_at_utc": "2026-12-10T11:00:00+00:00",
+      "source": "official_warning_map"
+    },
+    {
+      "area": "Liivi lahe põhjaosa",
+      "area_en": "Northern Gulf of Riga",
+      "message": "Kagutuul 15, puhanguti 23 m/s. Laine kõrgus 1,5-3 m.",
+      "message_en": "Southeast 15, in gusts to 23 m/s. Wave height 1.5-3.0 m.",
+      "starts_at_utc": "2026-12-10T11:00:00+00:00",
+      "ends_at_utc": "2026-12-10T18:00:00+00:00",
+      "source": "official_warning_map"
+    }
+  ]
 }
