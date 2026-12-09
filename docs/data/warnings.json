@@ -1,23 +1,6 @@
 {
   "schema": "official-warnings-v1",
-  "status": "ok",
-  "checked_at_utc": "2026-12-09T07:16:19+00:00",
-  "items": [
-    {
-      "area": "Peipsi järv",
-      "message": "Loode- ja põhjatuul 8, puhanguti kuni 12 m/s. Laine kõrgus on 0,4-1,0 m. 2026-12-09 00:00 - 2026-12-09 12:00",
-      "area_en": "Lake Peipus",
-      "message_en": "Northwest, north 8, in gusts up to 12 m/s. Wave height 0.4-1 m.  2026-12-09 00:00 - 2026-12-09 12:00",
-      "starts_at_utc": "2026-12-08T22:00:00+00:00",
-      "ends_at_utc": "2026-12-09T10:00:00+00:00"
-    },
-    {
-      "area": "Soome lahe idaosa",
-      "message": "Põhjatuul puhanguti kuni 16 m/s. Laine kõrgus 1-2 m. 2026-12-09 02:00 - 2026-12-09 10:00",
-      "area_en": "Eastern Gulf of Finland",
-      "message_en": "North in gusts to 16 m/s. Wave height 1-2 m. 2026-12-09 02:00 - 2026-12-09 10:00",
-      "starts_at_utc": "2026-12-09T00:00:00+00:00",
-      "ends_at_utc": "2026-12-09T08:00:00+00:00"
-    }
-  ]
+  "status": "unavailable",
+  "checked_at_utc": "2026-12-09T07:31:20+00:00",
+  "items": null
 }
