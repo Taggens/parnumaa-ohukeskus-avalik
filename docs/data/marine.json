@@ -1,9 +1,9 @@
 {
   "schema": "marine-monitor-v1",
-  "generated_at_utc": "2026-12-09T12:01:13Z",
+  "generated_at_utc": "2026-12-09T12:16:14Z",
   "official_observations": {
     "source_status": "ok",
-    "feed_timestamp_utc": "2026-12-09T12:01:15Z",
+    "feed_timestamp_utc": "2026-12-09T12:16:16Z",
     "station_measurement_time_verified": false,
     "stations": [
       {
@@ -11,24 +11,24 @@
         "name": "Pärnu",
         "kind": "coast",
         "station_measurement_time_verified": false,
-        "sea_level_eh2000_cm": 14.0,
+        "sea_level_eh2000_cm": 12.0,
         "water_temperature_c": 2.1,
-        "air_temperature_c": 0.2,
-        "wind_ms": 3.1,
-        "gust_ms": 5.4,
-        "wind_direction_deg": 341.0
+        "air_temperature_c": 0.1,
+        "wind_ms": 2.4,
+        "gust_ms": 4.4,
+        "wind_direction_deg": 343.0
       },
       {
         "code": "86031",
         "name": "Häädemeeste",
         "kind": "coast",
         "station_measurement_time_verified": false,
-        "sea_level_eh2000_cm": 26.0,
+        "sea_level_eh2000_cm": 25.0,
         "water_temperature_c": 5.0,
         "air_temperature_c": 0.4,
-        "wind_ms": 5.1,
-        "gust_ms": 7.2,
-        "wind_direction_deg": 7.0
+        "wind_ms": 5.0,
+        "gust_ms": 6.8,
+        "wind_direction_deg": 15.0
       },
       {
         "code": "26128",
@@ -37,10 +37,10 @@
         "station_measurement_time_verified": false,
         "sea_level_eh2000_cm": 23.0,
         "water_temperature_c": 2.3,
-        "air_temperature_c": 0.3,
-        "wind_ms": 2.6,
-        "gust_ms": 3.8,
-        "wind_direction_deg": 17.0
+        "air_temperature_c": -0.0,
+        "wind_ms": 2.5,
+        "gust_ms": 3.6,
+        "wind_direction_deg": 34.0
       },
       {
         "code": "26226",
@@ -49,21 +49,21 @@
         "station_measurement_time_verified": false,
         "sea_level_eh2000_cm": null,
         "water_temperature_c": null,
-        "air_temperature_c": 0.0,
-        "wind_ms": 1.7,
-        "gust_ms": 4.2,
-        "wind_direction_deg": 18.0
+        "air_temperature_c": -0.1,
+        "wind_ms": 1.8,
+        "gust_ms": 3.2,
+        "wind_direction_deg": 26.0
       }
     ],
     "local_weather_stations": [
       {
         "water_temperature_c": 2.1,
-        "air_temperature_c": 0.2,
-        "wind_ms": 3.1,
-        "gust_ms": 5.4,
-        "wind_direction_deg": 341.0,
+        "air_temperature_c": 0.1,
+        "wind_ms": 2.4,
+        "gust_ms": 4.4,
+        "wind_direction_deg": 343.0,
         "pressure_hpa": 1008.8,
-        "humidity_pct": 70.5,
+        "humidity_pct": 69.6,
         "code": "41803",
         "name": "Pärnu"
       },
@@ -79,8 +79,8 @@
         "name": "Nurme"
       },
       {
-        "water_temperature_c": null,
-        "air_temperature_c": null,
+        "water_temperature_c": 2.3,
+        "air_temperature_c": -0.1,
         "wind_ms": null,
         "gust_ms": null,
         "wind_direction_deg": null,
@@ -90,8 +90,8 @@
         "name": "Audru"
       },
       {
-        "water_temperature_c": null,
-        "air_temperature_c": null,
+        "water_temperature_c": 2.0,
+        "air_temperature_c": 0.2,
         "wind_ms": null,
         "gust_ms": null,
         "wind_direction_deg": null,
@@ -111,10 +111,6 @@
   "automatic_alerts": false,
   "published_levels": {
     "86031": [
-      {
-        "time": "2026-12-09T06:01:18Z",
-        "level": 41.0
-      },
       {
         "time": "2026-12-09T06:16:16Z",
         "level": 38.0
@@ -214,13 +210,13 @@
       {
         "time": "2026-12-09T12:01:15Z",
         "level": 26.0
+      },
+      {
+        "time": "2026-12-09T12:16:16Z",
+        "level": 25.0
       }
     ],
     "26128": [
-      {
-        "time": "2026-12-09T06:01:18Z",
-        "level": 35.0
-      },
       {
         "time": "2026-12-09T06:16:16Z",
         "level": 33.0
@@ -319,6 +315,10 @@
       },
       {
         "time": "2026-12-09T12:01:15Z",
+        "level": 23.0
+      },
+      {
+        "time": "2026-12-09T12:16:16Z",
         "level": 23.0
       }
     ]
