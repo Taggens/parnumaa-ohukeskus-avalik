@@ -1,9 +1,9 @@
 {
   "schema": "marine-monitor-v1",
-  "generated_at_utc": "2026-12-10T17:18:22Z",
+  "generated_at_utc": "2026-12-10T17:31:25Z",
   "official_observations": {
     "source_status": "ok",
-    "feed_timestamp_utc": "2026-12-10T17:18:23Z",
+    "feed_timestamp_utc": "2026-12-10T17:31:27Z",
     "station_measurement_time_verified": false,
     "stations": [
       {
@@ -11,36 +11,36 @@
         "name": "Pärnu",
         "kind": "coast",
         "station_measurement_time_verified": false,
-        "sea_level_eh2000_cm": 32.0,
+        "sea_level_eh2000_cm": 33.0,
         "water_temperature_c": 1.2,
         "air_temperature_c": -2.8,
-        "wind_ms": 9.1,
+        "wind_ms": 8.6,
         "gust_ms": 12.5,
-        "wind_direction_deg": 104.0
+        "wind_direction_deg": 105.0
       },
       {
         "code": "86031",
         "name": "Häädemeeste",
         "kind": "coast",
         "station_measurement_time_verified": false,
-        "sea_level_eh2000_cm": 29.0,
+        "sea_level_eh2000_cm": 30.0,
         "water_temperature_c": 5.2,
-        "air_temperature_c": -2.1,
-        "wind_ms": 4.6,
-        "gust_ms": 9.4,
-        "wind_direction_deg": 155.0
+        "air_temperature_c": -2.2,
+        "wind_ms": 5.3,
+        "gust_ms": 12.4,
+        "wind_direction_deg": 152.0
       },
       {
         "code": "26128",
         "name": "Virtsu",
         "kind": "coast",
         "station_measurement_time_verified": false,
-        "sea_level_eh2000_cm": 43.0,
-        "water_temperature_c": 2.3,
+        "sea_level_eh2000_cm": 40.0,
+        "water_temperature_c": 2.5,
         "air_temperature_c": -1.7,
-        "wind_ms": 5.8,
-        "gust_ms": 9.6,
-        "wind_direction_deg": 128.0
+        "wind_ms": 6.8,
+        "gust_ms": 9.8,
+        "wind_direction_deg": 129.0
       },
       {
         "code": "26226",
@@ -49,9 +49,9 @@
         "station_measurement_time_verified": false,
         "sea_level_eh2000_cm": null,
         "water_temperature_c": null,
-        "air_temperature_c": -0.3,
-        "wind_ms": 7.7,
-        "gust_ms": 14.5,
+        "air_temperature_c": -0.2,
+        "wind_ms": 8.2,
+        "gust_ms": 12.2,
         "wind_direction_deg": 146.0
       }
     ],
@@ -59,17 +59,17 @@
       {
         "water_temperature_c": 1.2,
         "air_temperature_c": -2.8,
-        "wind_ms": 9.1,
+        "wind_ms": 8.6,
         "gust_ms": 12.5,
-        "wind_direction_deg": 104.0,
-        "pressure_hpa": 990.2,
-        "humidity_pct": 90.6,
+        "wind_direction_deg": 105.0,
+        "pressure_hpa": 990.1,
+        "humidity_pct": 90.1,
         "code": "41803",
         "name": "Pärnu"
       },
       {
-        "water_temperature_c": 0.8,
-        "air_temperature_c": -2.7,
+        "water_temperature_c": null,
+        "air_temperature_c": null,
         "wind_ms": null,
         "gust_ms": null,
         "wind_direction_deg": null,
@@ -111,10 +111,6 @@
   "automatic_alerts": false,
   "published_levels": {
     "86031": [
-      {
-        "time": "2026-12-10T11:31:18Z",
-        "level": 25.0
-      },
       {
         "time": "2026-12-10T11:46:16Z",
         "level": 23.0
@@ -210,13 +206,13 @@
       {
         "time": "2026-12-10T17:18:23Z",
         "level": 29.0
+      },
+      {
+        "time": "2026-12-10T17:31:27Z",
+        "level": 30.0
       }
     ],
     "26128": [
-      {
-        "time": "2026-12-10T11:31:18Z",
-        "level": 35.0
-      },
       {
         "time": "2026-12-10T11:46:16Z",
         "level": 36.0
@@ -312,16 +308,20 @@
       {
         "time": "2026-12-10T17:18:23Z",
         "level": 43.0
+      },
+      {
+        "time": "2026-12-10T17:31:27Z",
+        "level": 40.0
       }
     ]
   },
   "airport": {
     "code": "EEPU",
-    "observed_at_utc": "2026-12-10T16:50:00Z",
+    "observed_at_utc": "2026-12-10T17:20:00Z",
     "air_temperature_c": -3.0,
     "dewpoint_c": -4.0,
     "wind_ms": 6.17,
-    "gust_ms": null,
+    "gust_ms": 11.32,
     "wind_direction_deg": 120.0,
     "pressure_hpa": 990.0,
     "reported_fog": null
