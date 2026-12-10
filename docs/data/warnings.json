@@ -1,7 +1,7 @@
 {
   "schema": "official-warnings-v1",
   "status": "ok",
-  "checked_at_utc": "2026-12-10T10:31:18+00:00",
+  "checked_at_utc": "2026-12-10T10:46:17+00:00",
   "items": [
     {
       "area": "Harju maakond",
@@ -253,9 +253,9 @@
     },
     {
       "area": "Soome lahe idaosa",
-      "message": "Lõuna- ja kagutuul 12, puhanguti kuni 17 m/s. Laine kõrgus 1-2 m. 2026-12-10 12:00 - 2026-12-10 21:00",
+      "message": "Kagutuul 15, puhanguti kuni 22 m/s. Laine kõrgus 1-3 m. 2026-12-10 12:00 - 2026-12-10 21:00",
       "area_en": "Eastern Gulf of Finland",
-      "message_en": "South, southeast 12, in gusts to 17 m/s. Wave height 1-2 m. 2026-12-10 12:00 - 2026-12-10 21:00",
+      "message_en": "Southeast 15, in gusts to 22 m/s. Wave height 1-3 m. 2026-12-10 12:00 - 2026-12-10 21:00",
       "starts_at_utc": "2026-12-10T10:00:00+00:00",
       "ends_at_utc": "2026-12-10T19:00:00+00:00"
     },
