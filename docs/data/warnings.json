@@ -1,7 +1,7 @@
 {
   "schema": "official-warnings-v1",
   "status": "ok",
-  "checked_at_utc": "2026-12-10T07:16:18+00:00",
+  "checked_at_utc": "2026-12-10T07:31:30+00:00",
   "items": [
     {
       "area": "Harju maakond",
@@ -21,14 +21,6 @@
     },
     {
       "area": "Hiiu maakond",
-      "message": "Jäiteoht. 2026-12-10 08:00 - 2026-12-10 14:00",
-      "area_en": "Hiiu County",
-      "message_en": "Snow, sleet, snowdrift. 2026-12-10 14:00 - 2026-12-11 11:00",
-      "starts_at_utc": "2026-12-10T06:00:00+00:00",
-      "ends_at_utc": "2026-12-10T12:00:00+00:00"
-    },
-    {
-      "area": "Hiiu maakond",
       "message": "Lumi, lörts, tuisk. 2026-12-10 14:00 - 2026-12-11 11:00",
       "area_en": "Hiiu County",
       "message_en": "Snow, sleet, snowdrift. 2026-12-10 14:00 - 2026-12-11 11:00",
@@ -170,14 +162,6 @@
       "message_en": "Snow, snowdrift. 2026-12-10 12:00 - 2026-12-11 08:00",
       "starts_at_utc": "2026-12-10T10:00:00+00:00",
       "ends_at_utc": "2026-12-11T06:00:00+00:00"
-    },
-    {
-      "area": "Saare maakond",
-      "message": "Jäiteoht. 2026-12-10 08:00 - 2026-12-10 14:00",
-      "area_en": "Saare County",
-      "message_en": "Snow, sleet, snowdrift. 2026-12-10 14:00 - 2026-12-11 11:00",
-      "starts_at_utc": "2026-12-10T06:00:00+00:00",
-      "ends_at_utc": "2026-12-10T12:00:00+00:00"
     },
     {
       "area": "Saare maakond",
@@ -285,18 +269,18 @@
     },
     {
       "area": "Läänemere põhjaosa",
-      "message": "Lõuna- ja edelatuul 12, puhanguti 17 m/s. Laine kõrgus 1-2.5 m. 2026-12-10 03:00 - 2026-12-10 08:00",
+      "message": "Lõuna- ja kagutuul 16, puhanguti kuni 23 m/s. Laine kõrgus 2-4,5 m. 2026-12-10 08:00 - 2026-12-10 18:00",
       "area_en": "Northern Baltic Sea",
-      "message_en": "South, southwest 12, in gusts 17 m/s. Wave height 1-2.5 m. 2026-12-10 03:00 - 2026-12-10 08:00",
-      "starts_at_utc": "2026-12-10T01:00:00+00:00",
-      "ends_at_utc": "2026-12-10T06:00:00+00:00"
+      "message_en": "South, southeast 16, in gusts to 23 m/s. Wave height 2-4.5 m. 2026-12-10 08:00 - 2026-12-10 18:00",
+      "starts_at_utc": "2026-12-10T06:00:00+00:00",
+      "ends_at_utc": "2026-12-10T16:00:00+00:00"
     },
     {
       "area": "Väinameri",
-      "message": "Lõuna- ja kagutuul 12, puhanguti kuni 18 m/s. Laine kõrgus 1-1,5 m.  2026-12-10 09:00 - 2026-12-10 21:00",
+      "message": "Lõuna- ja kagutuul 12, puhanguti kuni 18 m/s. Laine kõrgus 1-1,5 m.  2026-12-10 11:00 - 2026-12-10 21:00",
       "area_en": "Moonsund",
-      "message_en": "South, southeast 12, in gusts to 18 m/s. Wave height 1-1.5 m. 2026-12-10 09:00 - 2026-12-10 21:00",
-      "starts_at_utc": "2026-12-10T07:00:00+00:00",
+      "message_en": "South, southeast 12, in gusts to 18 m/s. Wave height 1-1.5 m. 2026-12-10 11:00 - 2026-12-10 21:00",
+      "starts_at_utc": "2026-12-10T09:00:00+00:00",
       "ends_at_utc": "2026-12-10T19:00:00+00:00"
     },
     {
