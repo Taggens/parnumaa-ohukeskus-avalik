@@ -1,9 +1,9 @@
 {
   "schema": "marine-monitor-v1",
-  "generated_at_utc": "2026-12-10T10:16:14Z",
+  "generated_at_utc": "2026-12-10T10:31:15Z",
   "official_observations": {
     "source_status": "ok",
-    "feed_timestamp_utc": "2026-12-10T10:16:15Z",
+    "feed_timestamp_utc": "2026-12-10T10:31:16Z",
     "station_measurement_time_verified": false,
     "stations": [
       {
@@ -11,24 +11,24 @@
         "name": "Pärnu",
         "kind": "coast",
         "station_measurement_time_verified": false,
-        "sea_level_eh2000_cm": 23.0,
+        "sea_level_eh2000_cm": 24.0,
         "water_temperature_c": 1.4,
         "air_temperature_c": -2.0,
-        "wind_ms": 5.2,
-        "gust_ms": 10.1,
-        "wind_direction_deg": 120.0
+        "wind_ms": 5.4,
+        "gust_ms": 9.3,
+        "wind_direction_deg": 115.0
       },
       {
         "code": "86031",
         "name": "Häädemeeste",
         "kind": "coast",
         "station_measurement_time_verified": false,
-        "sea_level_eh2000_cm": 21.0,
+        "sea_level_eh2000_cm": 22.0,
         "water_temperature_c": 5.1,
         "air_temperature_c": -1.7,
-        "wind_ms": 3.7,
-        "gust_ms": 7.7,
-        "wind_direction_deg": 152.0
+        "wind_ms": 4.0,
+        "gust_ms": 8.0,
+        "wind_direction_deg": 162.0
       },
       {
         "code": "26128",
@@ -37,10 +37,10 @@
         "station_measurement_time_verified": false,
         "sea_level_eh2000_cm": 33.0,
         "water_temperature_c": 3.3,
-        "air_temperature_c": 1.7,
-        "wind_ms": 5.8,
-        "gust_ms": 11.3,
-        "wind_direction_deg": 167.0
+        "air_temperature_c": 1.6,
+        "wind_ms": 7.0,
+        "gust_ms": 11.1,
+        "wind_direction_deg": 170.0
       },
       {
         "code": "26226",
@@ -49,27 +49,27 @@
         "station_measurement_time_verified": false,
         "sea_level_eh2000_cm": null,
         "water_temperature_c": null,
-        "air_temperature_c": 0.6,
-        "wind_ms": 8.8,
-        "gust_ms": 12.6,
-        "wind_direction_deg": 156.0
+        "air_temperature_c": 0.7,
+        "wind_ms": 8.7,
+        "gust_ms": 13.3,
+        "wind_direction_deg": 158.0
       }
     ],
     "local_weather_stations": [
       {
         "water_temperature_c": 1.4,
         "air_temperature_c": -2.0,
-        "wind_ms": 5.2,
-        "gust_ms": 10.1,
-        "wind_direction_deg": 120.0,
-        "pressure_hpa": 998.5,
-        "humidity_pct": 76.3,
+        "wind_ms": 5.4,
+        "gust_ms": 9.3,
+        "wind_direction_deg": 115.0,
+        "pressure_hpa": 998.3,
+        "humidity_pct": 75.6,
         "code": "41803",
         "name": "Pärnu"
       },
       {
-        "water_temperature_c": 1.0,
-        "air_temperature_c": -2.5,
+        "water_temperature_c": null,
+        "air_temperature_c": null,
         "wind_ms": null,
         "gust_ms": null,
         "wind_direction_deg": null,
@@ -111,10 +111,6 @@
   "automatic_alerts": false,
   "published_levels": {
     "86031": [
-      {
-        "time": "2026-12-10T04:16:16Z",
-        "level": 17.0
-      },
       {
         "time": "2026-12-10T04:31:16Z",
         "level": 17.0
@@ -210,13 +206,13 @@
       {
         "time": "2026-12-10T10:16:15Z",
         "level": 21.0
+      },
+      {
+        "time": "2026-12-10T10:31:16Z",
+        "level": 22.0
       }
     ],
     "26128": [
-      {
-        "time": "2026-12-10T04:16:16Z",
-        "level": 21.0
-      },
       {
         "time": "2026-12-10T04:31:16Z",
         "level": 22.0
@@ -312,18 +308,22 @@
       {
         "time": "2026-12-10T10:16:15Z",
         "level": 33.0
+      },
+      {
+        "time": "2026-12-10T10:31:16Z",
+        "level": 33.0
       }
     ]
   },
   "airport": {
     "code": "EEPU",
-    "observed_at_utc": "2026-12-10T09:50:00Z",
+    "observed_at_utc": "2026-12-10T10:20:00Z",
     "air_temperature_c": -2.0,
     "dewpoint_c": -5.0,
-    "wind_ms": 4.12,
+    "wind_ms": 4.63,
     "gust_ms": null,
-    "wind_direction_deg": 160.0,
-    "pressure_hpa": 999.0,
+    "wind_direction_deg": 150.0,
+    "pressure_hpa": 998.0,
     "reported_fog": null
   }
 }
