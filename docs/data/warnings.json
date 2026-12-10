@@ -1,7 +1,7 @@
 {
   "schema": "official-warnings-v1",
   "status": "ok",
-  "checked_at_utc": "2026-12-10T10:16:18+00:00",
+  "checked_at_utc": "2026-12-10T10:31:18+00:00",
   "items": [
     {
       "area": "Harju maakond",
@@ -269,11 +269,11 @@
     },
     {
       "area": "Läänemere põhjaosa",
-      "message": "Lõuna- ja kagutuul 16, puhanguti kuni 23 m/s. Laine kõrgus 2-4,5 m. 2026-12-10 08:00 - 2026-12-10 18:00",
+      "message": "Põhjaosas valdavalt ida-, kirdetuul 17, puhanguti kuni 23 m/s, Lõunavetes loode- ja läänetuul 15, puhanguti kuni 20 m/s. laine kõrgus 2-4 m. 2026-12-10 18:00 - 2026-12-11 09:00",
       "area_en": "Northern Baltic Sea",
-      "message_en": "South, southeast 16, in gusts to 23 m/s. Wave height 2-4.5 m. 2026-12-10 08:00 - 2026-12-10 18:00",
-      "starts_at_utc": "2026-12-10T06:00:00+00:00",
-      "ends_at_utc": "2026-12-10T16:00:00+00:00"
+      "message_en": "In northern waters east, northeast 17, in gusts to 23, in southern waters northwest, west 15, in gusts to 20 m/s. Wave height 2-4 m. 2026-12-10 18:00 - 2026-12-11 09:00",
+      "starts_at_utc": "2026-12-10T16:00:00+00:00",
+      "ends_at_utc": "2026-12-11T07:00:00+00:00"
     },
     {
       "area": "Väinameri",
