@@ -3,7 +3,7 @@
  const panel=document.getElementById('radar-cards');
  const points={'Pärnu linn':[58.3859,24.4971],'Pärnu rand':[58.3765,24.4845],'Häädemeeste':[58.0825,24.495],'Tõstamaa':[58.3339,23.9921],'Sindi':[58.399,24.655]};
  const clock=s=>new Intl.DateTimeFormat((globalThis.WeatherI18n?.locale||'et-EE'),{timeZone:'Europe/Tallinn',hour12:false,hour:'2-digit',minute:'2-digit'}).format(s*1000);
- let map,layer,data,lastImage,loading=false,lastFetch=0,mapLoading=false,selectedFrame=null;
+ let map,layer,extent,data,lastImage,loading=false,lastFetch=0,mapLoading=false,selectedFrame=null;
  const markers=new Map();
  const cards=new Map();
  function typeFor(name,outlook,now){
@@ -62,7 +62,10 @@
  function drawMap(){
   if(!window.L||!section.classList.contains('active'))return;
   if(!map){
-   map=L.map('radar-map',{scrollWheelZoom:false}).setView([58.32,24.36],8);
+   map=L.map('radar-map',{scrollWheelZoom:false,zoomSnap:.25})
+    .fitBounds([[57.45,21.65],[59.85,28.25]],{padding:[12,12]});
+   const updateLabelZoom=()=>document.getElementById('radar-map').classList.toggle('radar-local-zoom',map.getZoom()>=8);
+   map.on('zoomend',updateLabelZoom);updateLabelZoom();
    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
    for(const [name,pos] of Object.entries(points)){
     const marker=L.circleMarker(pos,{radius:5,color:'#173957',fillColor:'#fff',fillOpacity:1}).bindTooltip(document.createElement('span'),{permanent:name!=='Pärnu rand',direction:name==='Sindi'?'right':name==='Pärnu linn'?'bottom':name==='Tõstamaa'?'left':'top',className:'radar-place-label'}).addTo(map);
@@ -76,12 +79,26 @@
    const title=document.createElement('b'),kind=document.createElement('small');title.textContent=name;kind.textContent=outlook.kind==='no_start'?'Saju algust ei leitud':type.label+' (mudel)';label.append(title,document.createElement('br'),kind);marker.setTooltipContent(label);
   }
   const frames=history(),selected=frames.find(x=>x.frame===selectedFrame)||frames[frames.length-1];
-  if(lastImage===selected?.frame)return;
+  const bounds=selected?.bounds??data?.bounds;
+  const hasBounds=Array.isArray(bounds)&&bounds.length===4&&bounds.every(Number.isFinite)&&bounds[0]<bounds[2]&&bounds[1]<bounds[3];
+  const legacy=hasBounds&&(bounds[0]>21.65||bounds[2]<28.25||bounds[1]>57.45||bounds[3]<59.85);
+  const detail=document.getElementById('radar-layer-note'),en=globalThis.WeatherI18n?.language==='en';
+  if(detail){
+   detail.hidden=!hasBounds||!selected?.image;
+   const note=legacy
+    ?(en?'Local frame: there are no radar data outside the dashed line.':'Kohalik kaader: katkendjoonest väljaspool radaripilti ei ole.')
+    :(en?'Dashed line: image boundary. Hatched areas or areas outside the line have no data.':'Katkendjoon: radaripildi serv. Viirutatud alal ja kaadrist väljaspool andmeid pole.');
+   if(detail.textContent!==note)detail.textContent=note;
+  }
+  const imageKey=selected?.image&&hasBounds?selected.frame+':'+bounds.join(',')+':'+selected.image.length:null;
+  if(lastImage===imageKey)return;
   if(layer){layer.remove();layer=null;}
-  lastImage=selected?.frame;
-  if(selected?.image&&data?.bounds?.length===4){
-   const [w,s,e,n]=data.bounds;
-   layer=L.imageOverlay('data:image/png;base64,'+selected.image,[[s,w],[n,e]],{opacity:.82}).addTo(map);
+  if(extent){extent.remove();extent=null;}
+  lastImage=imageKey;
+  if(imageKey){
+   const [w,s,e,n]=bounds,rectangle=[[s,w],[n,e]];
+   layer=L.imageOverlay('data:image/png;base64,'+selected.image,rectangle,{opacity:.82}).addTo(map);
+   extent=L.rectangle(rectangle,{color:'#314e68',weight:2,fill:false,opacity:.8,dashArray:'6 5',interactive:false}).addTo(map);
   }
  }
  function activateMap(){

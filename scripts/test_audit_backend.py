@@ -54,6 +54,30 @@ class RadarMotionTests(unittest.TestCase):
         self.assertFalse(radar.estimate_mask_motion(moving,self.stamps,self.now+901)['motion_verified'])
 
 
+class RadarDisplayTests(unittest.TestCase):
+    def test_display_encloses_estonia_without_changing_arrival_bounds(self):
+        west,south,east,north=radar.PUBLIC_RADAR_BOUNDS
+        self.assertLess(west,21.7)
+        self.assertLess(south,57.5)
+        self.assertGreater(east,28.2)
+        self.assertGreater(north,59.8)
+        self.assertEqual(radar.AREA_LON_LAT,(22.8,57.75,26.2,58.95))
+
+    def test_legacy_frames_keep_local_bounds_and_recent_frames_are_regenerated(self):
+        now=1_795_897_800
+        previous={'bounds':list(radar.AREA_LON_LAT),
+                  'history':[{'frame':now-600,'image':'old'},{'frame':now-300,'image':'local'}]}
+        with patch.object(radar,'public_overlay',return_value='national') as render:
+            result=radar.public_history(previous,[{'time':now-300},{'time':now}],now)
+        self.assertEqual(render.call_count,2)
+        self.assertEqual(result,[{'frame':now-600,'image':'old','bounds':radar.AREA_LON_LAT},
+                                 {'frame':now-300,'image':'national'},{'frame':now,'image':'national'}])
+        with patch.object(radar,'public_overlay') as render:
+            self.assertEqual(result,radar.public_history(
+                {'bounds':list(radar.PUBLIC_RADAR_BOUNDS),'history':result},[{'time':now}],now))
+        render.assert_not_called()
+
+
 class RiverFallbackTests(unittest.TestCase):
     def setUp(self):
         self.now=datetime(2026,11,28,21,tzinfo=timezone.utc)

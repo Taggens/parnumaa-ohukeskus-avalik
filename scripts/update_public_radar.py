@@ -201,6 +201,11 @@ def write_png(info,outfile):
     indexes=np.searchsorted(np.array(LEVELS),np.nan_to_num(v,nan=-1),side='right')-1
     rgba=np.zeros((v.shape[0],v.shape[1],4),dtype=np.uint8)
     shown=valid & (v>=LEVELS[0]) & (v<=1000)
+    if info.get('show_no_coverage'):
+        # Transparent means measured with no visible echo; muted hatching means no data.
+        iy,ix=np.ogrid[:v.shape[0],:v.shape[1]]
+        rgba[~valid]=(67,81,98,57)
+        rgba[(~valid)&(((ix+iy)%12)<2)]=(67,81,98,132)
     palette=np.asarray(COLORS,dtype=np.uint8)
     rgba[shown,:3]=palette[np.clip(indexes[shown],0,len(COLORS)-1)]
     rgba[shown,3]=210
@@ -231,6 +236,8 @@ POINTS = {
 # Covers the west/southwestern upwind region and all five target points.
 # It is NOT Pärnumaa's administrative boundary.
 AREA_LON_LAT = (22.8, 57.75, 26.2, 58.95)
+# Display extent only. Motion/arrival calculations keep the local bounds above.
+PUBLIC_RADAR_BOUNDS = (20.8, 57.3, 28.7, 60.05)
 
 
 def lonlat_to_global(lon, lat):
@@ -530,11 +537,11 @@ def analyze_official(infos:list,now=None):
 def public_overlay(info):
     """Sample RATE in a north-up Web Mercator rectangle for Leaflet."""
     np,_,_,CRS,Transformer=_deps()
-    west,south,east,north=AREA_LON_LAT
+    west,south,east,north=PUBLIC_RADAR_BOUNDS
     merc=Transformer.from_crs(4326,3857,always_xy=True)
     x0,y0=merc.transform(west,north)
     x1,y1=merc.transform(east,south)
-    width=520
+    width=960
     height=round(width*(y0-y1)/(x1-x0))
     X,Y=np.meshgrid(x0+(np.arange(width)+.5)*(x1-x0)/width,
                     y0+(np.arange(height)+.5)*(y1-y0)/height)
@@ -560,8 +567,37 @@ def public_overlay(info):
     row=row.clip(0,rate.shape[0]-1);col=col.clip(0,rate.shape[1]-1)
     with tempfile.TemporaryDirectory() as tmp:
         path=Path(tmp)/'radar.png'
-        write_png({'rate':rate[row,col],'valid':valid & info['valid'][row,col]},path)
+        write_png({'rate':rate[row,col],'valid':valid & info['valid'][row,col],'show_no_coverage':True},path)
         return base64.b64encode(path.read_bytes()).decode('ascii')
+
+
+def public_history(previous, frames, now):
+    """Keep actual images at their original bounds through the map migration."""
+    previous=previous if isinstance(previous,dict) else {}
+    old_rows=previous.get('history')
+    if not isinstance(old_rows,list):
+        old_rows=[previous]
+    history={}
+    for row in old_rows:
+        if not isinstance(row,dict):
+            continue
+        stamp,image=row.get('frame'),row.get('image')
+        raw_bounds=row.get('bounds',previous.get('bounds'))
+        if not isinstance(raw_bounds,(list,tuple)):
+            continue
+        bounds=tuple(raw_bounds)
+        if bounds not in (AREA_LON_LAT,PUBLIC_RADAR_BOUNDS):
+            continue
+        if isinstance(stamp,int) and 0<=now-stamp<=3*3600 and isinstance(image,str) and 0<len(image)<1500000:
+            entry={'frame':stamp,'image':image}
+            if bounds!=PUBLIC_RADAR_BOUNDS:
+                entry['bounds']=bounds
+            history[stamp]=entry
+    for info in frames[-5:]:
+        stamp=int(info['time'])
+        if stamp not in history or 'bounds' in history[stamp]:
+            history[stamp]={'frame':stamp,'image':public_overlay(info)}
+    return [history[stamp] for stamp in sorted(history)[-18:]]
 
 
 def main():
@@ -588,29 +624,14 @@ def main():
         # the public time slider. Preserve previous published frames between
         # scheduled updates; never extrapolate or invent historical images.
         output_path=Path(sys.argv[1])
-        history=[]
         try:
             previous=json.loads(output_path.read_text(encoding='utf-8'))
-            if isinstance(previous.get('history'),list):
-                history.extend(previous['history'])
-            elif isinstance(previous.get('frame'),int) and isinstance(previous.get('image'),str):
-                history.append({'frame':previous['frame'],'image':previous['image']})
-        except (OSError,ValueError,TypeError,AttributeError):
-            pass
-        # Include recent official source frames; older history remains bounded.
-        for info in frames[-5:]:
-            stamp=int(info['time'])
-            if not any(row.get('frame')==stamp for row in history if isinstance(row,dict)):
-                history.append({'frame':stamp,'image':public_overlay(info)})
-        history=[row for row in history
-                 if isinstance(row,dict) and isinstance(row.get('frame'),int)
-                 and isinstance(row.get('image'),str)
-                 and 0<=now-row['frame']<=3*3600
-                 and len(row['image'])<1500000]
-        history=sorted({row['frame']:row for row in history}.values(),key=lambda row:row['frame'])[-18:]
-        # If the latest source frame is available it must be the displayed live frame.
+        except (OSError,ValueError,TypeError):
+            previous={}
+        history=public_history(previous,frames,now)
+        # Latest is regenerated if an existing entry with the same timestamp was local.
         current=next(row for row in history if row['frame']==latest['time'])
-        data={'frame':latest['time'],'image':current['image'],'bounds':AREA_LON_LAT,
+        data={'frame':latest['time'],'image':current['image'],'bounds':PUBLIC_RADAR_BOUNDS,
               'history':history,
               'motion':result.get('motion_verified',False),'reason':result.get('reason'),
               'direction':result.get('moving_toward'),'speed':result.get('speed_kmh_approx'),

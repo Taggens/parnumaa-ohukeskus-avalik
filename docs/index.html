@@ -452,6 +452,7 @@ details.info p{font-size:11px;color:var(--muted)}
 #radar-cards .radar-type{display:inline-block;font-size:11px;line-height:1.35;padding:1px 7px;border:1px solid #36586b;border-radius:6px;color:#bfe9e5;margin:0 0 2px}
 #radar-cards details{font-size:11px;line-height:1.35}#radar-cards details p{margin:6px 0}
 .radar-map-panel{padding:14px;position:sticky;top:12px}.radar-history-box{margin:10px 0;padding:9px 11px;border-radius:9px;background:var(--surface2)}
+#radar-map:not(.radar-local-zoom) .radar-place-label{display:none}
 #radar-map{height:370px;border-radius:10px;background:#dae4eb;isolation:isolate}
 .radar-map-summary{padding:9px 10px 8px;margin-bottom:8px;border:1px solid #33586a;border-radius:10px;background:#102b3b;overflow-wrap:anywhere}
 .radar-map-summary p{margin:4px 0 0;color:#c5e9ef;font-size:.81rem;line-height:1.4}
@@ -811,7 +812,8 @@ details.info p{font-size:11px;color:var(--muted)}
     <article class="panel rain-outlook"><h3>Sadu järgmise 12 tunni jooksul</h3><p id="rain-timeline-source" class="fineprint">Kontrollin prognoosi…</p><div id="rain-timeline" tabindex="0" aria-label="Saju tunniprognoos, vajadusel keri horisontaalselt"></div></article>
     <div class="radar-layout">
     <article class="panel radar-map-panel"><div class="radar-map-summary"><strong id="radar-time">Radarikaadri laadimine…</strong><p id="radar-parnu-arrival" translate="no" role="status">Pärnu linn · kontrollin sajuala</p></div><div><strong id="radar-history-mode" hidden></strong> <button id="radar-return-live" type="button" hidden>Tagasi viimasele kaadrile</button></div>
-    <div id="radar-map" aria-label="Pärnumaa sajuradari kaart"></div>
+    <div id="radar-map" aria-label="Eesti sajuradari kaart"></div>
+    <p id="radar-layer-note" class="fineprint" translate="no" hidden></p>
 <div class="radar-history-box">
      <label for="radar-history" style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:650">🕒 Radarikaadrite ajalugu <span id="radar-history-time">Kaadrite laadimine…</span></label>
      <input id="radar-history" type="range" min="0" max="0" value="0" step="1" disabled aria-label="Vali varasem radarikaader" style="display:block;width:100%;margin:12px 0 4px;accent-color:var(--teal)">
@@ -2286,7 +2288,7 @@ setInterval(tickClock,60000);setInterval(()=>{if(!document.hidden){load();void l
 </script>
 <script src="./precip-start.js?v=20261211-family"></script>
 <script src="./weather-ux.js?v=20261129-ux-fixes"></script>
-<script src="./radar.js?v=20261211-family"></script>
+<script src="./radar.js?v=20261211-eesti"></script>
 <script src="./situation.js?v=20261211-nurme"></script>
 <script>
 document.addEventListener('weather-language-changed',()=>{
