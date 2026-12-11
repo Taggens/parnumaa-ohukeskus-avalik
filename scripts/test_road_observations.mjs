@@ -31,3 +31,14 @@ assert.equal(apply(p([old]),q([modern,modern])).stations[0].values.road_temp_c,2
 assert.equal(apply(null,q([s('Papiniidu',10,{road_temp_c:900})])).stations[0].status,'aegunud');
 assert.equal(apply(null,null),null);
 console.log('PASS: newest reading per field, original source and time, no-data/stale gates, and separate possible icing.');
+
+const listed=['Papiniidu','Nurme'];
+const names=r=>globalThis.RoadObservations.publicNames(r,listed);
+const nurme=s('Nurme',5,{road_temp_c:2});
+assert.deepEqual(names(null),['Papiniidu']);
+assert.deepEqual(names(apply(p([old]),q([]))),['Papiniidu']);
+assert.deepEqual(names(apply(p([old,s('Nurme',51,{road_temp_c:2})]),q([]))),['Papiniidu']);
+assert.deepEqual(names(apply(p([old,nurme]),null)),listed);
+assert.deepEqual(names(apply(p([old]),q([nurme]))),listed);
+assert.deepEqual(names(apply(p([old]),q([nurme],41))),['Papiniidu']);
+assert.deepEqual(listed,['Papiniidu','Nurme']);

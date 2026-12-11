@@ -88,8 +88,9 @@ function situationView(warning,{signals,localChecked}){
   const wrapper=document.getElementById('situation-priority'),localPanel=document.getElementById('situation-local');
   const status=document.getElementById('situation-empty');
   const english=globalThis.WeatherI18n?.language==='en';
+  const roads=displayRoads();
   const input=situationSignals({air:air(),sea:sea(),coast:officialCoastWind(marineState),
-   airport:marineState?.airport,stations:displayRoads()?.stations||[],expectedRoadNames:stationNames});
+   airport:marineState?.airport,stations:roads?.stations||[],expectedRoadNames:publicRoadNames(roads)});
   const key=JSON.stringify([warning,input,english]);
   if(key===lastSituation)return;
   lastSituation=key;

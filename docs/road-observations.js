@@ -65,5 +65,9 @@
   return Boolean(station?.status==='varske'&&wet&&temp&&temp.value<0&&!hazard(wet.value)&&
    statusTokens(wet.value).some(k=>k==='wet'||k==='moist')&&Math.abs(stamp(wet.measured_at_utc)-stamp(temp.measured_at_utc))<=20*60_000);
  }
- root.RoadObservations=Object.freeze({merge,possibleIcing});
+ function publicNames(result,allowed){
+  const freshNurme=result?.stations?.some(row=>row.name==='Nurme'&&row.status==='varske');
+  return allowed.filter(name=>name!=='Nurme'||freshNurme);
+ }
+ root.RoadObservations=Object.freeze({merge,possibleIcing,publicNames});
 })(globalThis);

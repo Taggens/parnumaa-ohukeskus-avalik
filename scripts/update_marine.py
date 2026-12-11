@@ -8,12 +8,16 @@ Ei loo merevee ega tormi teavitusi. Ei puuduta olemasolevaid meretaseme hoiatusi
 from __future__ import annotations
 from datetime import datetime, timezone, timedelta
 from http.client import HTTPException
+from html.parser import HTMLParser
+from concurrent.futures import ThreadPoolExecutor
+from zoneinfo import ZoneInfo
 from pathlib import Path
 from urllib.request import Request, urlopen
 import argparse
 import json
 import math
 import os
+import re
 import xml.etree.ElementTree as ET
 
 UTC = timezone.utc
@@ -32,6 +36,120 @@ FIELDS = {
     "windspeedmax": ("gust_ms", 0, 90),
     "winddirection": ("wind_direction_deg", 0, 360),
 }
+COAST_TABLES = {
+    "41803": "parnu-sadam",
+    "86031": "haademeeste",
+    "26128": "virtsu",
+}
+TABLE_COLUMNS = {
+    "Veetase (EH2000, cm)": FIELDS["waterlevel_eh2000"],
+    "Veetemperatuur (°C)": FIELDS["watertemperature"],
+    "Õhutemperatuur (°C)": FIELDS["airtemperature"],
+    "Tuule kiirus 10 minuti keskmine (m/s)": FIELDS["windspeed"],
+    "Tuule kiirus 10 minuti maksimum (m/s)": FIELDS["windspeedmax"],
+    "Tuule suund 10 minuti keskmine (°)": FIELDS["winddirection"],
+}
+TALLINN = ZoneInfo("Europe/Tallinn")
+
+
+class CoastTable(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.depth = 0
+        self.found = 0
+        self.rows = []
+        self.row = self.cell = None
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "table":
+            if self.depth:
+                self.depth += 1
+            elif "float-thead-table" in (dict(attrs).get("class") or "").split():
+                self.depth = 1
+                self.found += 1
+        elif self.depth == 1:
+            if tag == "tr":
+                self.row = []
+            elif tag in ("td", "th") and self.row is not None:
+                self.cell = []
+
+    def handle_data(self, data):
+        if self.depth == 1 and self.cell is not None:
+            self.cell.append(data)
+
+    def handle_endtag(self, tag):
+        if tag == "table" and self.depth:
+            self.depth -= 1
+        elif self.depth == 1:
+            if tag in ("td", "th") and self.cell is not None:
+                self.row.append(" ".join("".join(self.cell).split()))
+                self.cell = None
+            elif tag == "tr" and self.row is not None:
+                self.rows.append(self.row)
+                self.row = None
+
+
+def local_utc(naive):
+    # Reject the skipped/repeated hour at a DST transition; never guess a fold.
+    choices = {naive.replace(tzinfo=TALLINN, fold=i).astimezone(UTC) for i in (0, 1)}
+    valid = [t for t in choices if t.astimezone(TALLINN).replace(tzinfo=None) == naive]
+    return valid[0] if len(valid) == 1 else None
+
+
+def parse_coast_table(raw, now):
+    doc = raw.decode("utf-8")
+    headings = re.findall(r">\s*(\d{2}\.\d{2}\.\d{4})\s+kell\s+(\d{2}:\d{2})\s*</span>", doc)
+    if len(headings) != 1:
+        raise ValueError("Coastal source date not established")
+    day, clock = headings[0]
+    anchor_local = datetime.strptime(day + " " + clock, "%d.%m.%Y %H:%M")
+    anchor = local_utc(anchor_local)
+    if anchor is None or not timedelta(0) <= now-anchor <= timedelta(hours=3):
+        raise ValueError("Coastal source date stale or ambiguous")
+    parser = CoastTable()
+    parser.feed(doc)
+    if parser.found != 1 or parser.depth or not parser.rows:
+        raise ValueError("Coastal observation table missing")
+    header, *rows = parser.rows
+    if not header or header[0] != "Aeg" or len(set(header)) != len(header) or "Veetase (EH2000, cm)" not in header:
+        raise ValueError("Unexpected coastal columns")
+    points = {}
+    seen = set()
+    for row in rows:
+        if len(row) != len(header) or not re.fullmatch(r"[0-2]\d:[0-5]\d", row[0]):
+            raise ValueError("Invalid coastal row")
+        if row[0] in seen:
+            raise ValueError("Duplicate coastal time")
+        seen.add(row[0])
+        hhmm = datetime.strptime(row[0], "%H:%M").time()
+        naive = datetime.combine(anchor_local.date(), hhmm)
+        if naive > anchor_local:
+            naive -= timedelta(days=1)
+        at = local_utc(naive)
+        if at is None or not timedelta(0) <= anchor-at <= timedelta(hours=3) or not timedelta(0) <= now-at <= timedelta(minutes=45):
+            continue
+        data = {field: value(row[i], lo, hi) for i, key in enumerate(header)
+                if key in TABLE_COLUMNS for field, lo, hi in (TABLE_COLUMNS[key],)}
+        if any(v is not None for v in data.values()):
+            points[at] = {"observed_at_utc": stamp(at), **data}
+    level = next((points[t] for t in sorted(points, reverse=True)
+                  if points[t].get("sea_level_eh2000_cm") is not None), None)
+    weather = next((points[t] for t in sorted(points, reverse=True)
+                    if points[t].get("wind_ms") is not None and points[t].get("gust_ms") is not None), None)
+    return {"level": level, "weather": weather}
+
+
+def timed_coastal(now):
+    def collect(code):
+        url = "https://www.ilmateenistus.ee/meri/vaatlusandmed/" + COAST_TABLES[code] + "/10-minuti-andmed/"
+        try:
+            return code, {"source": url, **parse_coast_table(request(url), now_utc())}
+        except (HTTPException, OSError, ValueError, UnicodeError) as err:
+            print("Coastal table unavailable:", code, type(err).__name__)
+            return code, {"source": url, "level": None, "weather": None}
+    with ThreadPoolExecutor(max_workers=3) as executor:
+        return dict(executor.map(collect, COAST_TABLES))
+
 def stamp(dt):
     return dt.astimezone(UTC).isoformat(timespec="seconds").replace("+00:00", "Z")
 def now_utc():
@@ -181,6 +299,28 @@ def selftest():
     assert report("BR")["reported_fog"] is None
     assert report("FG", icaoId="EETN") is None
     assert report("FG", obsTime=int(n.timestamp())-3601) is None
+    def table(date, clock, rows, header="Veetase (EH2000, cm)"):
+        return (f"<span>{date} kell {clock}</span><table class='float-thead-table'>"
+                f"<tr><th>Aeg</th><th>{header}</th><th>Tuule kiirus 10 minuti keskmine (m/s)</th>"
+                "<th>Tuule kiirus 10 minuti maksimum (m/s)</th></tr>" +
+                "".join("<tr>"+"".join("<td>"+cell+"</td>" for cell in row)+"</tr>" for row in rows) +
+                "</table>").encode()
+    tm=datetime(2026,12,10,22,12,tzinfo=UTC)
+    rows=[("23:50","33","3,2","4,9"),("00:00","34","",""),("00:10","","","")]
+    checked=parse_coast_table(table("11.12.2026","00:00",rows),tm)
+    assert checked["level"]["observed_at_utc"]=="2026-12-10T22:00:00Z"
+    assert checked["level"]["sea_level_eh2000_cm"]==34
+    assert checked["weather"]["observed_at_utc"]=="2026-12-10T21:50:00Z"
+    assert checked["weather"]["gust_ms"]==4.9
+    for wrong in (table("11.12.2026","00:00",rows,"Veetase (BK77, cm)"),
+                  table("10.12.2026","00:00",rows), table("11.12.2026","00:00",rows+rows[:1])):
+        try:
+            parse_coast_table(wrong,tm)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("Unexpected table accepted")
+    assert local_utc(datetime(2026,10,25,3,20)) is None
     print("OK: METAR-i udukoodid, lennujaam ja värskus")
     print("OK: 15 rannikujaama XML-kontrolli (aeg, jaama identiteet, duplikaat, ühik, null, väärnäit, Kihnu, veaolek, teavitused)")
 AIRPORT_SOURCE = "https://aviationweather.gov/api/data/metar?ids=EEPU&format=json&hours=3"
@@ -223,6 +363,7 @@ def main():
     except (OSError, ValueError):
         previous = {}
     d["published_levels"] = coastal_history(previous, d, now)
+    d["timed_coastal"] = timed_coastal(now)
     try:
         d["airport"] = airport_observation(request(AIRPORT_SOURCE), now_utc())
     except (HTTPException, OSError, ValueError):
