@@ -25,11 +25,11 @@ async function testRefresh(){
   addEventListener:(name,fn)=>{},setAttribute(){},removeAttribute(){},append(){}
  });
  const dom=new Map();
- for(const id of ['snow','snow-form','snow-state','snow-form-status','snow-report','snow-table','snow-selected','snow-add','snow-map','snow-refresh'])dom.set(id,make());
+ for(const id of ['snow','snow-form','snow-state','snow-form-status','snow-report','snow-table','snow-selected','snow-add','snow-map','refresh'])dom.set(id,make());
  const table=dom.get('snow-table'), displayed=[];
  table.tBodies=[{replaceChildren:()=>{displayed.length=0;},insertRow:()=>({insertCell:()=>({append(){},set textContent(v){if(typeof v==='number')displayed.push(v);}})})}];
  const form=dom.get('snow-form');form.elements={place:make()};form.querySelector=()=>buttons.submit={};
- dom.get('snow-refresh').addEventListener=(name,fn)=>events.refresh=fn;
+ dom.get('refresh').addEventListener=(name,fn)=>events.refresh=fn;
  let tick=now;
  const ctx=vm.createContext({
   Date:class extends Date{static now(){return tick}},Intl,AbortController,

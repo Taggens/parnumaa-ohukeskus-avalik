@@ -87,7 +87,7 @@
   if(configured&&!endpoint){render();return;}
   const token=++revision;
   lastLoad=now;pending=true;
-  const refresh=el('snow-refresh');
+  const refresh=el('refresh');
   refresh.setAttribute('aria-busy','true');
   try{
    await prepare();
@@ -120,7 +120,7 @@
   }
   return preparation;
  }
- el('snow-refresh').addEventListener('click',()=>update(true));
+ el('refresh').addEventListener('click',()=>update(true));
  el('snow-add').addEventListener('toggle',event=>{if(event.target.open && !input.measured.value)input.measured.value=timeLocal(Date.now());});
  form.addEventListener('submit',async e=>{
   e.preventDefault();if(!endpoint||busy||!form.reportValidity())return;
