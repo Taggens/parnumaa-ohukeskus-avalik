@@ -1,10 +1,10 @@
 {
  "schema": "river-monitor-v1",
- "generated_at_utc": "2026-12-11T14:16:26Z",
+ "generated_at_utc": "2026-12-11T15:16:15Z",
  "observations": {
   "source": "https://ilmateenistus.ee/ilma_andmed/xml/observations.php",
   "source_status": "ok",
-  "feed_timestamp_utc": "2026-12-11T14:16:29Z",
+  "feed_timestamp_utc": "2026-12-11T15:16:17Z",
   "station_measurement_time_verified": false,
   "datum_note": "Sisevete waterlevel: cm Amsterdami nulli suhtes, üksikjaama mõõtmishetk kinnitamata",
   "stations": [
@@ -23,7 +23,7 @@
    {
     "code": "41174",
     "name": "Kaansoo",
-    "cm": 96.0,
+    "cm": null,
     "station_time_verified": false
    },
    {
@@ -53,15 +53,15 @@
    {
     "code": "41126",
     "name": "Tahkuse",
-    "cm": null,
+    "cm": 52.0,
     "station_time_verified": false
    }
   ]
  },
  "history": {
   "source": "https://keskkonnaandmed.envir.ee/f_hydroseire",
-  "generated_at_utc": "2026-12-11T14:16:26Z",
-  "last_attempt_at_utc": "2026-12-11T14:16:26Z",
+  "generated_at_utc": "2026-12-11T15:16:15Z",
+  "last_attempt_at_utc": "2026-12-11T15:16:15Z",
   "last_attempt_status": "ok",
   "retained_previous": false,
   "unit": "cm",
@@ -363,8 +363,8 @@
      }
     ],
     "status": "ok",
-    "generated_at_utc": "2026-12-11T14:16:26Z",
-    "last_attempt_at_utc": "2026-12-11T14:16:26Z",
+    "generated_at_utc": "2026-12-11T15:16:15Z",
+    "last_attempt_at_utc": "2026-12-11T15:16:15Z",
     "last_attempt_status": "ok",
     "retained_previous": false
    },
@@ -663,8 +663,8 @@
      }
     ],
     "status": "ok",
-    "generated_at_utc": "2026-12-11T14:16:26Z",
-    "last_attempt_at_utc": "2026-12-11T14:16:26Z",
+    "generated_at_utc": "2026-12-11T15:16:15Z",
+    "last_attempt_at_utc": "2026-12-11T15:16:15Z",
     "last_attempt_status": "ok",
     "retained_previous": false
    },
@@ -963,8 +963,8 @@
      }
     ],
     "status": "ok",
-    "generated_at_utc": "2026-12-11T14:16:26Z",
-    "last_attempt_at_utc": "2026-12-11T14:16:26Z",
+    "generated_at_utc": "2026-12-11T15:16:15Z",
+    "last_attempt_at_utc": "2026-12-11T15:16:15Z",
     "last_attempt_status": "ok",
     "retained_previous": false
    },
@@ -1263,8 +1263,8 @@
      }
     ],
     "status": "ok",
-    "generated_at_utc": "2026-12-11T14:16:26Z",
-    "last_attempt_at_utc": "2026-12-11T14:16:26Z",
+    "generated_at_utc": "2026-12-11T15:16:15Z",
+    "last_attempt_at_utc": "2026-12-11T15:16:15Z",
     "last_attempt_status": "ok",
     "retained_previous": false
    },
@@ -1563,8 +1563,8 @@
      }
     ],
     "status": "ok",
-    "generated_at_utc": "2026-12-11T14:16:26Z",
-    "last_attempt_at_utc": "2026-12-11T14:16:26Z",
+    "generated_at_utc": "2026-12-11T15:16:15Z",
+    "last_attempt_at_utc": "2026-12-11T15:16:15Z",
     "last_attempt_status": "ok",
     "retained_previous": false
    },
@@ -1863,8 +1863,8 @@
      }
     ],
     "status": "ok",
-    "generated_at_utc": "2026-12-11T14:16:26Z",
-    "last_attempt_at_utc": "2026-12-11T14:16:26Z",
+    "generated_at_utc": "2026-12-11T15:16:15Z",
+    "last_attempt_at_utc": "2026-12-11T15:16:15Z",
     "last_attempt_status": "ok",
     "retained_previous": false
    },
@@ -2163,8 +2163,8 @@
      }
     ],
     "status": "ok",
-    "generated_at_utc": "2026-12-11T14:16:26Z",
-    "last_attempt_at_utc": "2026-12-11T14:16:26Z",
+    "generated_at_utc": "2026-12-11T15:16:15Z",
+    "last_attempt_at_utc": "2026-12-11T15:16:15Z",
     "last_attempt_status": "ok",
     "retained_previous": false
    },
@@ -2463,8 +2463,8 @@
      }
     ],
     "status": "ok",
-    "generated_at_utc": "2026-12-11T14:16:26Z",
-    "last_attempt_at_utc": "2026-12-11T14:16:26Z",
+    "generated_at_utc": "2026-12-11T15:16:15Z",
+    "last_attempt_at_utc": "2026-12-11T15:16:15Z",
     "last_attempt_status": "ok",
     "retained_previous": false
    }
