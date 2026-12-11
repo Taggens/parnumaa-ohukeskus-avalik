@@ -14,7 +14,7 @@ class Element{
   this.tagName=tag.toUpperCase();this.nodeType=1;this.ownerDocument=document;
   this.childNodes=[];this.parentNode=null;this.attributes=new Map();this.listeners=new Map();
   this.open=false;this.hidden=false;this.className='';
-  this.classList={contains:name=>this.className.split(/\s+/).includes(name)};
+  this.classList={contains:name=>this.className.split(/\s+/).includes(name),toggle(){}};
  }
  get children(){return this.childNodes.filter(node=>node.nodeType===1)}
  get parentElement(){return this.parentNode}
@@ -51,18 +51,18 @@ class Element{
  dispatchEvent(event){for(const listener of this.listeners.get(event.type)??[])listener(event);return true}
 }
 
-function harness(initial){
+function harness(initial,leaflet){
  let now=Date.parse('2026-11-28T12:00:00Z')/1000,payload=initial,timerId=0;
  const timers=new Map(),intervals=[],fetches=[],events=[],ids=new Map();
  const document={hidden:false,listeners:new Map(),createElement(tag){return new Element(tag,this)},getElementById:id=>ids.get(id)??null,addEventListener:Element.prototype.addEventListener,dispatchEvent(event){events.push(event);return Element.prototype.dispatchEvent.call(this,event)}};
  document.documentElement=document.createElement('html');document.head=document.createElement('head');document.body=document.createElement('body');
  document.documentElement.append(document.head,document.body);document.activeElement=document.body;
- for(const id of ['radar','radar-cards','radar-history','radar-history-time','radar-history-note','radar-history-mode','radar-return-live','radar-history-start','radar-history-end','radar-map','radar-time','radar-parnu-arrival','refresh']){
+ for(const id of ['radar','radar-cards','radar-history','radar-history-time','radar-history-note','radar-history-mode','radar-return-live','radar-history-start','radar-history-end','radar-layer-note','radar-map','radar-time','radar-parnu-arrival','refresh']){
   const element=document.createElement(id==='radar-history'?'input':'div');ids.set(id,element);document.body.append(element);
  }
  ids.get('radar').className='active';
  class Clock extends Date{static now(){return now*1000}}
- const context=vm.createContext({document,window:{},Date:Clock,Intl,URL,location:{href:'https://example.test/?lang=et'},localStorage:{getItem:()=>null},AbortController,
+ const context=vm.createContext({document,window:{L:leaflet},L:leaflet,Date:Clock,Intl,URL,location:{href:'https://example.test/?lang=et'},localStorage:{getItem:()=>null},AbortController,
   CustomEvent:class{constructor(type,options={}){this.type=type;this.detail=options.detail}},
   MutationObserver:class{observe(){}},
   setTimeout:callback=>{const id=++timerId;timers.set(id,callback);return id},clearTimeout:id=>timers.delete(id),setInterval:callback=>{intervals.push(callback)},
@@ -169,3 +169,38 @@ assert.doesNotMatch(borderline.get('radar-time').textContent,/aegunud või kinni
 borderline.advance(181);borderline.dispatch('weather-data-updated');
 assert.match(borderline.get('radar-time').textContent,/aegunud või kinnitamata/,'a frame older than 20 minutes is marked stale');
 console.log('PASS: radar refresh preserves explanation nodes, open state and keyboard focus; text updates safely and history values are translated');
+
+const borders=new Set(),overlays=new Set();
+function layer(active,data){
+ const entry={addTo(){active.add(data);return this},remove(){active.delete(data)}};
+ return entry;
+}
+const fakeMap={fitBounds(){return this},on(){},getZoom(){return 7},invalidateSize(){}};
+const leaflet={
+ map:()=>fakeMap,tileLayer:()=>({addTo(){}}),
+ circleMarker:()=>({bindTooltip(){return this},addTo(){return this},setTooltipContent(){}}),
+ rectangle:(points,style)=>layer(borders,{points,style}),
+ imageOverlay:(image,points)=>layer(overlays,{image,points})
+};
+const localBounds=[22.8,57.75,26.2,58.95],nationalBounds=[20.8,57.3,28.7,60.05];
+const coverage=harness({frame,image:'national',bounds:nationalBounds,
+ history:[{frame:frame-300,image:'local',bounds:localBounds},{frame,image:'national'}]},leaflet);
+await coverage.settle();
+const coverageNote=coverage.get('radar-layer-note'),coverageSlider=coverage.get('radar-history');
+assert.equal(borders.size,0,'no outline on the national frame');
+assert.equal(overlays.size,1,'national image remains visible');
+assert.match(coverageNote.textContent,/Viirutatud/);
+assert.doesNotMatch(coverageNote.textContent,/katkendjoon/i);
+coverageSlider.value='0';coverageSlider.dispatchEvent({type:'input',target:coverageSlider});
+assert.equal(borders.size,1,'cropped frames retain their dashed outline');
+assert.equal([...borders][0].style.dashArray,'6 5');
+assert.equal(overlays.size,1);
+assert.match(coverageNote.textContent,/katkendjoonest/);
+coverage.context.WeatherI18n.setLanguage('en',{remember:false});
+assert.match(coverageNote.textContent,/outside the dashed line/);
+coverage.get('radar-return-live').dispatchEvent({type:'click'});
+assert.equal(borders.size,0,'local outline is removed when returning to live');
+assert.equal(overlays.size,1);
+assert.match(coverageNote.textContent,/Hatched areas/);
+assert.doesNotMatch(coverageNote.textContent,/dashed line/);
+console.log('PASS: nationwide overlay is borderless; cropped history keeps its outline and bilingual coverage notes');

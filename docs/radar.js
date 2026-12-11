@@ -87,7 +87,7 @@
    detail.hidden=!hasBounds||!selected?.image;
    const note=legacy
     ?(en?'Local frame: there are no radar data outside the dashed line.':'Kohalik kaader: katkendjoonest väljaspool radaripilti ei ole.')
-    :(en?'Dashed line: image boundary. Hatched areas or areas outside the line have no data.':'Katkendjoon: radaripildi serv. Viirutatud alal ja kaadrist väljaspool andmeid pole.');
+    :(en?'Hatched areas and areas outside the radar image have no data.':'Viirutatud alal ja radaripildist väljaspool andmeid pole.');
    if(detail.textContent!==note)detail.textContent=note;
   }
   const imageKey=selected?.image&&hasBounds?selected.frame+':'+bounds.join(',')+':'+selected.image.length:null;
@@ -98,7 +98,7 @@
   if(imageKey){
    const [w,s,e,n]=bounds,rectangle=[[s,w],[n,e]];
    layer=L.imageOverlay('data:image/png;base64,'+selected.image,rectangle,{opacity:.82}).addTo(map);
-   extent=L.rectangle(rectangle,{color:'#314e68',weight:2,fill:false,opacity:.8,dashArray:'6 5',interactive:false}).addTo(map);
+   if(legacy)extent=L.rectangle(rectangle,{color:'#314e68',weight:2,fill:false,opacity:.8,dashArray:'6 5',interactive:false}).addTo(map);
   }
  }
  function activateMap(){
