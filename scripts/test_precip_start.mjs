@@ -57,3 +57,21 @@ broken.hours.push(broken.hours[0]);assert.equal(ctx.PrecipStart.hourlyTimeline(b
 broken.hours[1].precip=NaN;assert.equal(ctx.PrecipStart.hourlyTimeline(broken,now)[2].precip,null);
 assert.ok(ctx.PrecipStart.hourlyTimeline(null,now).every(h=>h.precip===null));
 console.log('PASS: 12-hour timeline preserves hourly positions and distinguishes zero, missing, duplicate and invalid data');
+const fmi=(onset)=>({...model('fmi_meps',onset),run_utc:iso(now-3600),related_meps:true});
+const nordic=(onset)=>({...model('metno_nordic',onset),related_meps:true});
+r=estimate(null,state([fmi(4),nordic(2),model('icon_eu',null)]),'Pärnu linn',now);
+assert.equal(r.supporting,1);assert.equal(r.models,2);assert.equal(r.start,first+3600);assert.equal(r.end,first+4*3600);
+r=estimate(null,state([fmi(null),nordic(2),model('icon_eu',null)]),'Pärnu linn',now);
+assert.equal(r.supporting,1);assert.equal(r.models,2);assert.equal(r.mixed,true);
+for(const flag of ['retained_previous','last_poll_failed']){
+ const wet={...model('icon_eu',0),[flag]:true};
+ wet.hours[0].weather_code=71;
+ assert.equal(estimate(null,state([wet]),'Pärnu linn',now).kind,'unavailable');
+ assert.equal(precipType(state([wet]),'Pärnu linn',now,first,now).known,0);
+}
+const partial=model('icon_eu',null);partial.hours.splice(2,1);
+r=estimate(null,state([partial,nordic(2)]),'Pärnu linn',now);
+assert.equal(r.models,1);
+const typed=[fmi(0),nordic(0)];typed[0].hours[0].weather_code=71;typed[1].hours[0].weather_code=61;
+r=precipType(state(typed),'Pärnu linn',now,first,now);assert.equal(r.known,1);assert.equal(r.mixed,true);
+console.log('PASS: related models count once, conflicting onset windows remain, incomplete dry records are inconclusive, retained/failed packets are excluded from onset and type');

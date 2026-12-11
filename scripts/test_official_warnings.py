@@ -20,6 +20,17 @@ class WarningFeedTests(unittest.TestCase):
         self.assertTrue(row['message_en'].startswith('Strong winds'))
         self.assertNotIn('severity', row)
 
+    def test_exact_duplicates_and_conflicting_translation(self):
+        row = '''<warning><area_est>Pärnu maakond</area_est><area_eng>Pärnu County</area_eng>
+            <content_est>Tuisk. 2026-12-10 12:00 - 2026-12-11 08:00</content_est>
+            <content_eng>Snow. 2026-12-11 12:00 - 2026-12-12 08:00</content_eng>
+            </warning>'''
+        parsed = warnings.parse_feed(('<warnings>' + row + row + '</warnings>').encode())
+        distinct = warnings.merge_gulf(parsed, [])
+        self.assertEqual(len(distinct), 1)
+        self.assertEqual(distinct[0]['message_en'], '')
+        self.assertTrue(distinct[0]['message'].startswith('Tuisk'))
+
     def test_unverified_time_stays_unknown(self):
         for text in ('Kehtib kuni 23:00', '2026-10-25 03:00 - 2026-10-25 07:00',
                      '2026-03-29 03:00 - 2026-03-29 07:00',

@@ -30,7 +30,7 @@
    }
    for(const t of duplicate)hours.delete(t);
    const values=times.map(t=>hours.get(t)??null);
-   if(values.some(v=>v!==null))series.push({id:m.id,name:m.name||m.id,index,values,includeRange:m.retained_previous!==true});
+   if(values.some(v=>v!==null))series.push({id:m.id,name:m.name||m.id,index,values,includeRange:m.retained_previous!==true&&m.last_poll_failed!==true});
   }
   const span=times.map((time,i)=>{
    const available=series.filter(s=>s.includeRange&&s.values[i]!==null);

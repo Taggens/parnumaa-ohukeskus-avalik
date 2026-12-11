@@ -50,6 +50,26 @@ def warning_period(message):
     return stamp(start), stamp(end)
 
 
+def verified_english(message, start, end):
+    # Map translations normally have no embedded interval; retain those.
+    if INTERVAL.search(message) and (
+        not start or not end or warning_period(message) != (start, end)
+    ):
+        return ""
+    return message
+
+
+def unique_warnings(rows):
+    seen = set()
+    distinct = []
+    for row in rows:
+        key = tuple(sorted(row.items()))
+        if key not in seen:
+            distinct.append(row)
+            seen.add(key)
+    return distinct
+
+
 def parse_feed(raw):
     if len(raw) > MAX_BYTES or b"<!DOCTYPE" in raw.upper() or b"<!ENTITY" in raw.upper():
         raise ValueError("Unsafe or oversized warning XML")
@@ -65,7 +85,7 @@ def parse_feed(raw):
         items.append({
             "area": area, "message": message,
             "area_en": (node.findtext("area_eng") or "").strip()[:160],
-            "message_en": (node.findtext("content_eng") or "").strip()[:3000],
+            "message_en": verified_english((node.findtext("content_eng") or "").strip(), start, end)[:3000],
             "starts_at_utc": start, "ends_at_utc": end,
         })
     return items
@@ -132,7 +152,7 @@ def parse_gulf_map(raw, now):
                     raise ValueError("Official Gulf warning text missing")
                 key = (stamp(start), stamp(end), text.strip())
                 out[key] = {"area": GULF_AREA, "area_en": "Northern Gulf of Riga",
-                            "message": key[2], "message_en": en.strip()[:3000] if isinstance(en, str) else "",
+                            "message": key[2], "message_en": verified_english(en.strip(), key[0], key[1])[:3000] if isinstance(en, str) else "",
                             "starts_at_utc": key[0], "ends_at_utc": key[1],
                             "source": "official_warning_map"}
             if not found:
@@ -149,7 +169,7 @@ def merge_gulf(xml, gulf):
         if not start or not end:
             return True
         return not any(start < g["ends_at_utc"] and g["starts_at_utc"] < end for g in gulf)
-    return [row for row in xml if keep(row)] + gulf
+    return unique_warnings([row for row in xml if keep(row)] + gulf)
 
 
 def fetch(url, accept, limit):

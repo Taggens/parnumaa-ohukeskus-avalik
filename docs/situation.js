@@ -46,12 +46,13 @@ function situationSignals({air,sea,coast,airport,stations=[],expectedRoadNames=[
   (airport.reported_fog===null||SITUATION_FOG_CODES.includes(airport.reported_fog));
  if(airportChecked&&airport.reported_fog!==null)
   signals.push({kind:'fog',code:airport.reported_fog,time:airport.observed_at_utc});
+ const visibilityTime=station=>station?.readings?.visibility_m?.measured_at_utc ?? station?.measured_at_utc;
  const reports=stations.filter(station=>station?.status==='varske'&&expectedRoadNames.includes(station.name)&&
-  fresh(station.measured_at_utc,50)&&within(station.values?.visibility_m,0,100000));
+  fresh(visibilityTime(station),50)&&within(station.values?.visibility_m,0,100000));
  const missingRoads=expectedRoadNames.filter(name=>reports.filter(station=>station.name===name).length!==1);
  const poor=reports.filter(station=>!missingRoads.includes(station.name)&&station.values.visibility_m<SITUATION_VISIBILITY_M)
   .sort((a,b)=>a.values.visibility_m-b.values.visibility_m);
- for(const station of poor)signals.push({kind:'visibility',station:station.name,value:station.values.visibility_m,time:station.measured_at_utc});
+ for(const station of poor)signals.push({kind:'visibility',station:station.name,value:station.values.visibility_m,time:visibilityTime(station),...(station.readings?.visibility_m?.source?{source:station.readings.visibility_m.source}:{})});
  if(!airChecked)missing.push('wind');
  if(!seaChecked)missing.push('sea');
  if(!coastChecked)missing.push('coast');
@@ -121,7 +122,7 @@ function situationView(warning,{signals,localChecked}){
   const reasons=document.getElementById('situation-local-reasons');
   reasons.replaceChildren();
   for(const signal of input.signals){
-   const {kind,value,time,code,station}=signal;
+   const {kind,value,time,code,station,source}=signal;
    const seaLimit=value>=180?180:value>=150?150:100;
    const title={
     sea:()=>tr('Meretase · Pärnu','Sea level · Pärnu')+' '+(value>0?'+':'')+fmt(value,0)+' cm EH2000',
@@ -135,7 +136,7 @@ function situationView(warning,{signals,localChecked}){
     wind:()=>tr('Kohalik tähelepanupiir 15 m/s · TalTech','Local threshold 15 m/s · TalTech'),
     coast:()=>tr('Kohalik tähelepanupiir 15 m/s · Keskkonnaagentuur','Local threshold 15 m/s · Environment Agency'),
     fog:()=>tr('Lennujaama vaatlus · METAR','Airport observation · METAR'),
-    visibility:()=>tr('Kohalik tähelepanupiir: alla 1 km · Transpordiamet','Local indicator: below 1 km · Transport Administration')
+    visibility:()=>tr('Kohalik tähelepanupiir: alla 1 km · Transpordiamet','Local indicator: below 1 km · Transport Administration')+(source?' · '+source:'')
    }[kind]();
    const card=node('a');card.className='situation-local-item';card.href=situationDestination(signal);
    const icon=document.createElementNS('http://www.w3.org/2000/svg','svg');

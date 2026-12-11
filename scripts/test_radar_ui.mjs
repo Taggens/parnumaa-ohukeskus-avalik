@@ -128,7 +128,7 @@ h.dispatch('weather-data-updated');
 assert.equal(details[0].open,false);assert.equal(details[2].open,true);
 assert.strictEqual(h.document.activeElement,summaries[2]);
 assert.equal(details[0].children[1].textContent,'Värskendatud selgitus');
-assert.match(initialCards[0].children.find(node=>node.className==='radar-source').textContent,/2\/3 mudelit/);
+assert.match(initialCards[0].children.find(node=>node.className==='radar-source').textContent,/2\/3 mudeliperet/);
 assert.deepEqual(initialCards[0].children.map(node=>node.tagName),['H3','STRONG','P','P','SPAN','DETAILS'],'a returning model timing note keeps its original reading order');
 h.context.WeatherI18n.setLanguage('en',{remember:false});
 assert.strictEqual(h.document.activeElement,summaries[2]);

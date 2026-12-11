@@ -103,3 +103,10 @@ for(const [kind,station,dest] of [
  assert.equal(vm.runInContext('situationDestination(linkSignal)',context),dest);
 }
 console.log('Situation links target their source measurements.');
+const iso=t=>new Date(t).toISOString();
+const mixed={...pap,measured_at_utc:iso(now-1000),readings:{visibility_m:{source:'Tark Tee',measured_at_utc:iso(now-10*60_000)}}};
+assert.deepEqual(classify({stations:[mixed]},'none').signals,[{kind:'visibility',station:'Papiniidu',value:300,time:iso(now-10*60_000),source:'Tark Tee'}]);
+mixed.readings.visibility_m.measured_at_utc=iso(now-51*60_000);
+assert.deepEqual(classify({stations:[mixed]},'none').signals,[]);
+
+await import('./test_road_observations.mjs');

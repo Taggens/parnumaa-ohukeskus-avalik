@@ -192,6 +192,7 @@ details.info p{font-size:11px;color:var(--muted)}
 .road-camera-icon{margin-inline-end:4px}
 #roads .station-card{padding:13px 15px}
 #roads .station-head{align-items:center;flex-wrap:wrap;gap:4px 8px}
+.road-reading-meta{display:block;color:var(--muted);font-size:.72rem;font-weight:400;line-height:1.35}.road-possible-icing{display:block;margin-top:3px;color:#efd29a;font-weight:700;font-size:.81rem;white-space:normal}.road-mobile-reading+.road-mobile-reading{margin-top:4px}
 .road-quick-reading{font-size:.875rem;line-height:1.55;margin:5px 0 1px;color:#dcebf1;overflow-wrap:anywhere}
 #roads .station-footer{margin:2px 0 0;gap:4px 8px;justify-content:flex-start}
 .road-station-actions{display:flex;flex-wrap:wrap;align-items:flex-start;column-gap:12px;margin-top:3px}
@@ -530,7 +531,7 @@ details.info p{font-size:11px;color:var(--muted)}
      
     <div class="station-comparison">
     <article class="panel live-panel" id="taltech-station-panel">
-     <div class="panel-title"><div><h3>TalTechi sadamajaama mõõtmised</h3><p id="live-time">Jaama mõõtmisaja kontroll on ootel…</p></div></div>
+     <div class="panel-title"><div><h3>TalTechi Pärnu sadamajaam</h3><p id="live-time">Jaama mõõtmisaja kontroll on ootel…</p></div></div>
      <div class="live-banner" id="live-banner" role="status" translate="no">TalTechi mõõteandmete kontroll on ootel.</div>
       <div class="weather-measurements-grid" aria-label="Muud sadamajaama mõõtmised">
       <div class="live-tile" id="live-temperature-tile"><div class="live-label">Õhutemperatuur</div><div class="live-metric-row"><strong id="live-temperature">—</strong>
@@ -689,6 +690,7 @@ details.info p{font-size:11px;color:var(--muted)}
       <details class="reading-details"><summary>Allikas ja mõõteperiood</summary><p>Keskkonnaagentuuri Pärnu jaam. Täistunni mõõteperiood ja sajukogus peavad olema kinnitatud. Teejaama sajuintensiivsus ei asenda tunni kogust.</p><p><a href="https://www.ilmateenistus.ee/ilm/ilmavaatlused/vaatlusandmed/tunniandmed/" target="_blank" rel="noopener noreferrer">Ava tunnivaatlused ↗</a></p></details>
      </article>
     </div>
+    <p class="fineprint">Sadama- ja rannikujaam asuvad eri kohtades. Tuule- ja rõhunäidud ei pruugi olla sama hetke kohta.</p>
     <details class="panel compact-details"><summary>Mõõdetud ilma kohalikud tähelepanupiirid</summary><div id="live-risk-summary" role="status">Kohalike piiride kontroll ootel.</div></details>
    </section>
    <section id="forecast" class="screen okf-screen" aria-labelledby="okf-heading">
@@ -771,7 +773,7 @@ details.info p{font-size:11px;color:var(--muted)}
     <article class="okf-card okf-period"><h3>▣ Järgmised 48 tundi</h3><div class="okf-period-data"><div><small>Temperatuur</small><strong id="okf-48-temp">—</strong></div><div><small>Suurim puhang</small><strong id="okf-48-gust">—</strong></div><div><small>Sadu kokku</small><strong id="okf-48-rain">—</strong></div></div><div class="okf-flag-row" id="okf-48-flags"></div><p id="okf-48-status" class="okf-subtle">Ootel</p></article>
   </div>
   <div class="okf-bottom-grid"><article class="okf-card"><h3>⚠ Olulisemad tähelepanud <small>(prognoosi põhjal)</small></h3><div id="okf-alerts" class="okf-alert-grid"></div><p class="okf-subtle">Kohalikud sõelamärgid, mitte Keskkonnaagentuuri ametlikud hoiatused. Sellest vaatest telefoniteavitusi ei saadeta.</p></article>
-  <article class="okf-card"><h3>ℹ Valitud mudeli andmed</h3><div id="okf-model-list"></div><p id="okf-model-note" class="okf-subtle">Mudelivaliku andmeallikat kontrollitakse.</p><p class="okf-subtle">Kuvatud aeg näitab andmete vastuvõttu, mitte tingimata mudeli arvutusjooksu. Automaatne valik eelistab kõige värskemat vastuvõturühma ja alles siis mudelite eelistusjärjekorda.</p></article></div>
+  <article class="okf-card"><h3>ℹ Valitud mudeli andmed</h3><div id="okf-model-list"></div><p id="okf-model-note" class="okf-subtle">Mudelivaliku andmeallikat kontrollitakse.</p></article></div>
   <article class="okf-card okf-accuracy" aria-labelledby="okf-accuracy-title">
     <h3 id="okf-accuracy-title">📊 Prognoosi täpsus · Pärnu</h3>
     <p id="okf-accuracy-status" class="okf-subtle okf-accuracy-status" role="status">Täpsusajaloo andmed ootel.</p>
@@ -795,7 +797,7 @@ details.info p{font-size:11px;color:var(--muted)}
       <button id="road-search-clear" type="button" class="subtle-button" hidden>Tühjenda</button>
       <p class="road-search-status" id="road-search-status" role="status"></p>
      </div>
-     <div class="road-table-desktop table-scroll" tabindex="0" aria-label="Teeilmajaamade tabel, vajadusel keri horisontaalselt"><table class="road-table"><thead><tr><th id="road-station-column" translate="no">Jaam ja kaamera</th><th>Teekate °C</th><th>Nähtavus</th><th>Õhk °C</th><th>Teekatte seisund</th><th>Sademed</th><th>Tuul</th><th>Andmete seis</th><th>Mõõdetud (Eesti aeg)</th></tr></thead><tbody id="road-table-body"><tr><td colspan="9">Ootan mõõtmisi…</td></tr></tbody></table></div>
+     <div class="road-table-desktop table-scroll" tabindex="0" aria-label="Teeilmajaamade tabel, vajadusel keri horisontaalselt"><table class="road-table"><thead><tr><th id="road-station-column" translate="no">Jaam ja kaamera</th><th>Teekate °C</th><th>Nähtavus</th><th>Õhk °C</th><th>Teekatte seisund</th><th>Sademed</th><th>Tuul</th><th>Andmete seis</th><th id="road-measurement-column" translate="no">Viimane mõõtmine</th></tr></thead><tbody id="road-table-body"><tr><td colspan="9">Ootan mõõtmisi…</td></tr></tbody></table></div>
      <div id="station-list" class="station-grid road-mobile-cards"></div>
      <p class="fineprint">Jaamad on kinnitatud Pärnumaa maakonnapiiri järgi. Mõõtmiste värskuse piir on 50 minutit ning allika enda kontrolli aeg eraldi kuni 40 minutit. Punakas tabelirida ja ⚠ tähistavad värskel jaamamõõtmisel märgitud jääd või libedust. Teeilmajaama näit kirjeldab ainult mõõtmiskohta.</p>
      <p class="fineprint" id="road-camera-note" translate="no"></p>
@@ -817,6 +819,7 @@ details.info p{font-size:11px;color:var(--muted)}
      <p id="radar-history-note" class="fineprint" style="margin:7px 0 0">Ajalugu näitab ainult päriselt avaldatud radarikaadreid.</p>
     </div>
     <p class="fineprint radar-type-note">Kaardi asukohasildil on sajuliigi mudeliprognoos. Radari värv näitab ainult intensiivsust.</p>
+    <p class="fineprint">Kaadri kellaaeg näitab radari vaatlust, mitte selle lehele jõudmise aega.</p>
     <div class="radar-scale"><strong>Saju intensiivsus (mm/h)</strong><div><span style="--rate:#8eddf3">0,05</span><span style="--rate:#55bbf0">0,1</span><span style="--rate:#3493da">0,3</span><span style="--rate:#1e6cc7">0,5</span><span style="--rate:#26a68b">1</span><span style="--rate:#4bbc56">2</span><span style="--rate:#e3d43d">4</span><span style="--rate:#fd9c30">8</span><span style="--rate:#ec413d">16</span><span style="--rate:#b839ab">50+</span></div></div></article>
     <div class="radar-outlooks"><div id="radar-cards" aria-live="polite"></div>
     <p class="fineprint radar-method-note">Radar: kuni 90 min. Mudelid: kuni 24 h. Sajuliik on mudelihinnang, mitte radari mõõtmine.</p></div>
@@ -877,6 +880,8 @@ details.info p{font-size:11px;color:var(--muted)}
    </section>
    <section id="sources" class="screen" aria-labelledby="sources-heading">
     <div class="section-header"><div><h2 id="sources-heading">Andmeallikad</h2><p>Pärnu mõõtmiste, ilmaprognooside ja teeilmaandmete päritolu.</p></div></div>
+    <details class="panel reading-details"><summary>Mida andmete kellaajad tähendavad?</summary>
+     <p class="fineprint">Mõõtmisaeg näitab, millal jaamas mõõdeti. Allika kontrolliaeg näitab, millal süsteem allikat küsis. Voo avaldamise või andmefaili koostamise aeg ei kinnita mõõtmise ega mudelijooksu aega.</p></details>
     <article class="panel"><div class="panel-title"><div><h3>Allikate viimane teadaolev seis</h3><p>Mõõtmiste ja ilmaprognooside vastuvõtmise aeg, mitte oletuslik turvaseis</p></div><span class="kicker">ALLIKATE TERVIS</span></div><div id="source-catalog" class="source-catalog"><div class="empty">Ootan allikaid…</div></div></article>
     <div class="split-grid">
      <article class="panel"><div class="panel-title"><div><h3>Ilm ja meretase</h3><p>Pärnu mõõtmised</p></div></div><p>Pärnu sadama ilmaandmed ning Pärnu meretaseme mõõtmised EH2000 süsteemis.</p><div class="stat-foot" id="sources-live-time">Ilmamõõtmine: kinnitamata</div><div class="stat-foot" id="sources-sea-time">Meretase: kinnitamata</div></article>
@@ -890,7 +895,7 @@ details.info p{font-size:11px;color:var(--muted)}
       </details>
     </article>
    </section>
-   <footer id="page-footer" class="footer"><span>Pärnu Ilmakeskus · Avalik vaade · Andmete puudumine ≠ ohutu olukord · <a href="https://m.me/ch/Tfgs2U37qe5dkC1e/" target="_blank" rel="noopener noreferrer" aria-label="Pärnu Ilmakeskuse Messengeri chat">💬 Ilmakeskuse Messenger</a></span><span id="footer-updated">—</span></footer>
+   <footer id="page-footer" class="footer"><span>Pärnu Ilmakeskus · Avalik vaade · Andmete puudumine ≠ ohutu olukord · <a href="https://m.me/ch/Tfgs2U37qe5dkC1e/" target="_blank" rel="noopener noreferrer" aria-label="Pärnu Ilmakeskuse Messengeri chat">💬 Ilmakeskuse Messenger</a></span><span id="footer-updated" translate="no">—</span></footer>
    <section id="feedback" class="screen" aria-labelledby="feedback-heading">
     <div class="section-header"><h2 id="feedback-heading">Tagasiside</h2></div>
     <form class="panel feedback-form" id="feedback-form" method="post">
@@ -911,15 +916,16 @@ details.info p{font-size:11px;color:var(--muted)}
   </main>
  </div>
 </div>
+<script src="./road-observations.js?v=20261211-1"></script>
 <script src="./live-glance.js?v=20261203-3"></script>
 <script src="./sea-history.js?v=20261204-coastal"></script>
 <script src="./river-trend.js?v=20261203-1"></script>
 <script src="./i18n.js?v=20261129-concise"></script>
 <script src="./i18n-static.js?v=20261129-concise"></script>
-<script src="./i18n-main.js?v=20261203-warnings"></script>
-<script src="./i18n-radar.js?v=20261129-ux-fixes"></script>
+<script src="./i18n-main.js?v=20261211-model-times"></script>
+<script src="./i18n-radar.js?v=20261211-family"></script>
 <script src="./temperature-summary.js?v=1"></script>
-<script src="./model-range.js?v=20261203-1"></script>
+<script src="./model-range.js?v=20261211-fresh"></script>
 <script src="./road-cameras.js?v=20261205-1"></script>
 <script>
 'use strict';
@@ -939,24 +945,31 @@ const local=v=>{const t=timestamp(v);return t===null?'—':new Intl.DateTimeForm
 const temp=v=>numeric(v)?fmt(v)+' °C':'—';
 const wind=v=>numeric(v)?fmt(v)+' m/s':'—';
 let state=null,loading=false,observationHistory=null,publicDataAttempted=false;
+// Open-Meteo's gust maximum covers the preceding hour; wind is an
+// instantaneous value at the labelled hour. A conflicting GFS pair is not
+// usable for gust summaries/attention. Keep the published source JSON intact.
+function normalizePublicForecast(raw){
+ const places=raw?.weather?.places;
+ if(!places||typeof places!=='object')return raw;
+ for(const place of Object.values(places)){
+  if(!Array.isArray(place?.models))continue;
+  place.models=place.models.map(model=>{
+   if(model?.id!=='gfs_global'||!Array.isArray(model.hours))return model;
+   return {...model,hours:model.hours.map(hour=>{
+    if(!hour||!numeric(hour.gust)||!numeric(hour.wind)||hour.gust>=hour.wind)return hour;
+    return {...hour,gust:null,gust_conflict:true};
+   })};
+  });
+ }
+ return raw;
+}
 function active(){return !!(state&&state.schema===1&&state.weather&&state.roads&&fresh(state.published_at_utc,30))}
 function weather(){return active()?state.weather:{}}
 function roads(){const r=active()?state.roads:null;return r&&r.available===true&&fresh(r.checked_at_utc,40)&&Array.isArray(r.stations)?r:null}
 function stationFresh(s){return !!(s&&s.status==='varske'&&fresh(s.measured_at_utc,50)&&s.values&&typeof s.values==='object'&&Object.keys(s.values).length)}
 let roadsFallback=null,roadsFallbackPending=false;
 function displayRoads(){
- const primary=roads();
- const secondary=roadsFallback?.schema==='tark-tee-roads-v1'&&fresh(roadsFallback.checked_at_utc,40)&&Array.isArray(roadsFallback.stations)?roadsFallback:null;
- if(!secondary)return primary;
- const rows=new Map((primary?.stations||[]).map(s=>[s?.name,s]));
- let fallbackCount=0;
- for(const s of secondary.stations){
-  if(!stationNames.includes(s?.name)||!stationFresh(s)||timestamp(s.measured_at_utc)>Date.now()||stationFresh(rows.get(s.name)))continue;
-  rows.set(s.name,{...s,tarkTee:true});fallbackCount++;
- }
- if(!fallbackCount)return primary;
- return {stations:[...rows.values()],fallbackCount,
-  checked_at_utc:!primary||timestamp(secondary.checked_at_utc)>timestamp(primary.checked_at_utc)?secondary.checked_at_utc:primary.checked_at_utc};
+ return globalThis.RoadObservations.merge(roads(),roadsFallback,stationNames);
 }
 async function loadRoadsFallback(){
  if(roadsFallbackPending)return;
@@ -987,8 +1000,9 @@ function forecastModel(place,selected='auto'){
  // katab mitmetunnise mudelitsükli. Eraldi kontrollime tegeliku jooksu vanust.
  const valid=models.filter(m=>{
   if(!m||!modelOrder.includes(m.id)||!Array.isArray(m.hours))return false;
+  if(selected==='auto'&&(m.retained_previous===true||m.last_poll_failed===true))return false;
   if(!fresh(m.source_received_at_utc,m.id==='fmi_meps'?210:240)){
-   if(selected!==m.id || m.id==='fmi_meps' || !m.retained_previous || !fresh(m.source_received_at_utc,7200))return false;
+   if(selected!==m.id || m.id==='fmi_meps' || m.retained_previous!==true || !fresh(m.source_received_at_utc,7200))return false;
   }
   if(m.id==='fmi_meps'){
    const run=timestamp(m.run_utc),age=run===null?Infinity:Date.now()-run;
@@ -1476,6 +1490,7 @@ function okfPeriodRender(prefix,period){
  put(prefix+'-status',!period.hours.length?'Prognoositunnid puuduvad':period.whole?'Täielik tunnivahemik':'Avalik andmevoog ei kata kogu ajavahemikku, kokkuvõtet ei arvutata.');
  const box=$(prefix+'-flags');box.replaceChildren();
  if(!period.whole){el(box,'span','okf-subtle','Piisava ajakatvuseta ei anta perioodi tähelepanumärke.');return}
+ if(period.hours.some(h=>h.gust_conflict===true))el(box,'span','okf-subtle','Osa GFS-i puhangunäite on vastuolulised ja jäid hinnangust välja.');
  const unique=[...new Map(period.flags.map(f=>[f.label,f])).values()].slice(0,3);
  if(unique.length)unique.forEach(f=>okfAddFlag(box,f));
  else el(box,'span','okf-subtle','Tähelepanumärke ei leitud (ei tõenda ohutust).');
@@ -1484,23 +1499,21 @@ function okfSelectedModelInfo(place){
  const area=$('okf-model-list');area.replaceChildren();
  const choice=$('okf-model').value,model=forecastModel(place,choice);
  const name=model?modelNames[model.id]:choice==='auto'?'Automaatne valik':modelNames[choice]||'Valitud mudel';
- let row=el(area,'div','okf-model-row');
- el(row,'span','','Valitud mudel');el(row,'strong','',name);
- row=el(area,'div','okf-model-row');
- el(row,'span','','Andmed vastu võetud');
- el(row,'strong','',model?local(model.source_received_at_utc)+' · '+sourceAgeLabel(model.source_received_at_utc):'—');
- row=el(area,'div','okf-model-row');
- el(row,'span','','Mudeli lähtejooks');
- el(row,'strong','',runTimeLabel(model));
- const futureTimes=new Set((model?.hours||[]).filter(h=>h&&numeric(h.t)&&h.t>Date.now()/1000).map(h=>h.t));
- if(futureTimes.size){
-  row=el(area,'div','okf-model-row');
-  el(row,'span','','Avalikud prognoositunnid');
-  el(row,'strong','',futureTimes.size+' tundi · viimane '+local(new Date(Math.max(...futureTimes)*1000).toISOString()));
- }
- const raw=!model&&choice!=='auto'?weather().places?.[place]?.models?.find(m=>m&&m.id===choice):null;
+ const raw=choice!=='auto'?weather().places?.[place]?.models?.find(m=>m&&m.id===choice):null;
+ const details=model||raw;
+ const received=timestamp(details?.source_received_at_utc),published=timestamp(state?.published_at_utc),run=timestamp(details?.run_utc),result=timestamp(details?.result_utc);
+ const showTime=(value,valid)=>!value?'Teadmata':valid?local(value):'Kinnitamata';
+ const timeRow=(label,value)=>{const r=el(area,'div','okf-model-row');el(r,'span','',label);el(r,'strong','',value)};
+ // Keep provenance separate; an export or reception stamp cannot establish a model run.
+ timeRow('Valitud mudel',name);
+ timeRow('Mudeli lähtejooks',showTime(details?.run_utc,run!==null&&received!==null&&run<=received+300000&&run>=received-7*86400000));
+ timeRow('Allika märgitud tulemuse aeg',showTime(details?.result_utc,result!==null&&received!==null&&result<=received+300000&&result>=received-7*86400000&&(run===null||result>=run)));
+ timeRow('Andmed vastu võetud',received!==null?local(details.source_received_at_utc)+' · '+sourceAgeLabel(details.source_received_at_utc):'Teadmata');
+ timeRow('Avaliku andmepaketi aeg',published!==null?local(state.published_at_utc):'Teadmata');
+ const futureTimes=[...new Set((model?.hours||[]).filter(h=>h&&numeric(h.t)&&h.t>Date.now()/1000).map(h=>h.t))].sort((a,b)=>a-b);
+ if(futureTimes.length)timeRow('Saadaolevad prognoosi kehtivusajad',local(futureTimes[0])+' – '+local(futureTimes[futureTimes.length-1])+' · '+futureTimes.length+' h');
  const note=!model?(raw?'Selle mudeli viimane andmepakett võeti vastu '+local(raw.source_received_at_utc)+' ('+sourceAgeLabel(raw.source_received_at_utc)+'). Uuendatud prognoosi pole kinnitatud; proovi Automaatset valikut.':'Valitud mudeli värskeid prognoosiandmeid ei ole.'):model.related_meps===true?'Mudeli seos: MEPS-perekond. See ei ole teisest sõltumatu kinnitav prognoos.':'Mudeli vastuvõtuaeg ja tegelik lähtejooks võivad erineda.';
- put('okf-model-note',note+(choice==='auto'?' Automaatvalik eelistab viimase 30 minuti kõige värskemat andmepaketi rühma.':''));
+ put('okf-model-note',note+(model&&(model.retained_previous===true||model.last_poll_failed===true)?' Kuvatud on viimati salvestatud prognoos. Automaatvalik ja koondhinnangud seda ei kasuta.':'')+(choice==='auto'?' Automaatvalik eelistab viimase 30 minuti kõige värskemat andmepaketi rühma.':''));
 }
 $('okf-accuracy-sort').addEventListener('change',()=>renderForecastAccuracy($('okf-place').value));
 function renderForecastAccuracy(place){
@@ -1548,7 +1561,7 @@ function renderModelRange(){
  put('model-range-toggle-label',en?'Show model range':'Näita mudelite vahemikku');
  put('model-range-hour-label',en?'Explore an hour':'Vaata valitud tundi');
  put('model-range-note',en?'The shaded band shows the lowest and highest fresh model values for each hour when at least two are available. It is not a probability range.':'Hele riba näitab iga tunni väikseimat ja suurimat värsket mudelinäitu, kui neid on vähemalt kaks. See ei ole tõenäosusvahemik.');
- const models=modelOrder.map(id=>{const m=forecastModel(place,id);return m&&m.retained_previous!==true?{...m,name:modelNames[id]}:null});
+ const models=modelOrder.map(id=>{const m=forecastModel(place,id);return m&&m.retained_previous!==true&&m.last_poll_failed!==true?{...m,name:modelNames[id]}:null});
  globalThis.ModelRange?.render(document,models,$('model-range-metric').value,language);
 }
 function renderForecast(){
@@ -1649,12 +1662,28 @@ function renderRoadStationViews(r=displayRoads()){
  renderFamilyRoadTable(r,names);
 }
 const expandedRoadDetails=new Set();
+function roadReadingMeta(parent,station,key){
+ const reading=station?.readings?.[key],stamp=timestamp(reading?.measured_at_utc);
+ if(stamp===null||!reading?.source)return;
+ const node=el(parent,'time','road-reading-meta',reading.source+' · '+local(reading.measured_at_utc));
+ node.dateTime=new Date(stamp).toISOString();
+ node.translate=false;
+}
+function roadCheckTimes(r){
+ if(!r)return '';
+ return Object.entries(r.source_checks).map(([source,stamp])=>source+' '+local(stamp)).join(' · ');
+}
+function roadPossibleIcing(parent,station){
+ if(globalThis.RoadObservations.possibleIcing(station))el(parent,'small','road-possible-icing',roadText('Võimalik jäätumine','Possible icing')).translate=false;
+}
+
 function roadVisibility(m){return numeric(m)?fmt(m,0)+' m':'—';}
 function renderRoads(r,names){
  put('road-station-column',roadText('Jaam ja kaamera','Station and camera'));
+ put('road-measurement-column',roadText('Viimane mõõtmine','Latest measurement'));
  put('road-camera-note',roadText('Kaamerapildi aeg on mõõtmisajast eraldi. Lähedal asuva kaamera kaugus on eraldi märgitud.',
  'Image time is shown separately from the weather reading. Nearby cameras are marked with their distance.'));
- put('road-temperature-note',globalThis.WeatherI18n?.language==='en'?'A below-freezing road surface alone does not confirm slippery conditions.':'Miinuses teekate üksi ei tõenda libedust.');
+ put('road-temperature-note',roadText('Märg või niiske teekate ja miinuskraad võivad viidata jäätumisele. See ei ole kinnitatud libedus.','Wet or moist roads below freezing may ice over. This does not confirm slippery conditions.'));
  const all=r?r.stations:[],count=all.filter(stationFresh).length;
  const coverage=$('road-coverage-note');
  const coverageText=!publicDataAttempted&&!r?roadText('Kontrollin teeilma andmeid. Jaamaread on juba nähtaval.', 'Checking road weather. Station rows are already shown.'):
@@ -1664,7 +1693,7 @@ function renderRoads(r,names){
  coverage.hidden=!coverageText;
  if(coverage.textContent!==coverageText)coverage.textContent=coverageText;
  put('roads-summary',r?'Värskeid mõõtmisi '+count+' / '+stationNames.length:!publicDataAttempted?'Kontrollin mõõtmisi…':'Värskeid mõõtmisi pole kinnitatud');
- put('roads-time',r?(r.fallbackCount?roadText('Viimane allikakontroll: ','Latest source check: '):'Allika kontroll: ')+local(r.checked_at_utc):!publicDataAttempted?'Ootan DATEX II andmeid':'DATEX II kontroll: värskeid andmeid pole');
+ put('roads-time',r?roadText('Allikate kontroll: ','Source checks: ')+roadCheckTimes(r):!publicDataAttempted?'Ootan teeilma andmeid':'Allikakontroll: värskeid andmeid pole');
  const root=$('station-list'),focused=document.activeElement?.id;root.replaceChildren();
  names.forEach(name=>{
   const s=all.find(x=>x&&x.name===name),valid=stationFresh(s),v=valid?s.values:{};
@@ -1676,20 +1705,20 @@ function renderRoads(r,names){
   if(valid){
    const badge=el(head,'span','station-badge'+(danger?' risk':''),danger?'⚠ '+road.text:road.text);
    badge.setAttribute('aria-label',roadText('Teekatte seisund: ','Road surface: ')+road.text);
+   roadReadingMeta(badge,s,'road_status');
+   roadPossibleIcing(card,s);
   }
   if(valid){
    const readings=[
-    [roadText('Teekate','Road surface'),v.road_temp_c,temp],
-    [roadText('Nähtavus','Visibility'),v.visibility_m,roadVisibility]
-   ].map(([label,value,format])=>label+' '+format(value));
-   el(card,'p','road-quick-reading',readings.join(' · ')).translate=false;
-  }
-  const foot=el(card,'div','station-footer');
-  if(valid){
-   const time=el(foot,'time','',roadText('Mõõdetud ','Measured ')+local(s.measured_at_utc));time.translate=false;
-   time.dateTime=new Date(timestamp(s.measured_at_utc)).toISOString();
-   if(s.tarkTee)el(foot,'small','','· Tark Tee').translate=false;
-  }else el(foot,'span','',roadText('Värske mõõtmine puudub','No recent reading')).translate=false;
+    [roadText('Teekate','Road surface'),'road_temp_c',temp],
+    [roadText('Nähtavus','Visibility'),'visibility_m',roadVisibility]
+   ];
+   const quick=el(card,'div','road-quick-reading');quick.translate=false;
+   for(const [label,key,format] of readings){
+    const reading=el(quick,'div','road-mobile-reading',label+' '+format(v[key]));
+    roadReadingMeta(reading,s,key);
+   }
+  }else el(el(card,'div','station-footer'),'span','',roadText('Värske mõõtmine puudub','No recent reading')).translate=false;
   const actions=el(card,'div','road-station-actions');
   addRoadCamera(el(actions,'div','road-camera-mobile'),name);
   const mapped=s&&numeric(s.lat)&&numeric(s.lon)&&s.lat>57&&s.lat<60&&s.lon>22&&s.lon<27;
@@ -1700,8 +1729,8 @@ function renderRoads(r,names){
    if(valid){
     const grid=el(details,'div','station-values');grid.translate=false;
     const rain=numeric(v.precipitation_mm_h)?fmt(v.precipitation_mm_h)+' mm/h':'—';
-    for(const [label,value] of [[roadText('Õhutemperatuur','Air temperature'),temp(v.air_temp_c)],[roadText('Tuul','Wind'),wind(v.wind_ms)],[roadText('Sademed','Precipitation'),rain]]){
-     const cell=el(grid,'div');el(cell,'span','',label);el(cell,'strong','',value);
+    for(const [label,key,value] of [[roadText('Õhutemperatuur','Air temperature'),'air_temp_c',temp(v.air_temp_c)],[roadText('Tuul','Wind'),'wind_ms',wind(v.wind_ms)],[roadText('Sademed','Precipitation'),'precipitation_mm_h',rain]]){
+     const cell=el(grid,'div');el(cell,'span','',label);el(cell,'strong','',value);roadReadingMeta(cell,s,key);
     }
    }
    addRoadMapLink(details,s,name);
@@ -1715,7 +1744,7 @@ function renderSources(){
  put('sources-live-time',a?'Õhumõõtmine '+local(a.observed_at_utc):'Värske õhumõõtmine puudub');
  put('sources-sea-time',s?'Meretaseme mõõtmine '+local(s.observed_at_utc):'Värske meretase puudub');
  put('sources-forecast-time',m?'Prognoosi andmed saadud '+local(m.source_received_at_utc):'Värske prognoos puudub');
- put('sources-roads-time',r?(r.fallbackCount?'DATEX II / Tark Tee · ':'DATEX II · ')+local(r.checked_at_utc):'Värsked teeilma mõõtmised puuduvad');
+ put('sources-roads-time',r?roadCheckTimes(r):'Värsked teeilma mõõtmised puuduvad');
 }
 
 function roadStateTokens(value){
@@ -1750,7 +1779,7 @@ function renderFamilyRoadTable(r,names){
   const road=good?roadStateInfo(v.road_status):null;
   const hazard=!!(good&&road.hazardous);
   const row=el(root,'tr',hazard?'road-hazard':'');row.id='road-row-'+name;
-  const p=good?'Värske':station?.status==='puudub'?'Puudub':'Aegunud';
+  const p=good?roadText('Värske','Recent'):!station||station.status==='puudub'?roadText('Puudub','Missing'):roadText('Aegunud','Outdated');
   const sdate=station?.measured_at_utc?local(station.measured_at_utc):'—';
   const rain=good&&numeric(v.precipitation_mm_h)?fmt(v.precipitation_mm_h)+' mm/h':'—';
   const visible=roadVisibility(v.visibility_m);
@@ -1759,8 +1788,14 @@ function renderFamilyRoadTable(r,names){
   addRoadCamera(el(stationCell,'div','road-camera-mobile'),name);
   addRoadMapLink(stationCell,station,name);
   const cells=[good?fmt(v.road_temp_c):'—',visible,good?fmt(v.air_temp_c):'—',good?(hazard?'⚠ ':'')+road.text:'—',rain,good?wind(v.wind_ms):'—'];
-  for(const [index,value] of cells.entries())el(row,'td',index===3?'road-state':index===0||index===2?'road-temperature-cell':'',value);
-  el(row,'td','',good&&station.tarkTee?p+' · Tark Tee':p);
+  for(const [index,value] of cells.entries()){
+   const cell=el(row,'td',index===3?'road-state':index===0||index===2?'road-temperature-cell':'',value);
+   if(good){
+    roadReadingMeta(cell,station,['road_temp_c','visibility_m','air_temp_c','road_status','precipitation_mm_h','wind_ms'][index]);
+    if(index===3)roadPossibleIcing(cell,station);
+   }
+  }
+  el(row,'td','',p);
   el(row,'td','',sdate);
  }
  restoreRoadFocus(focused,'road-row-');
@@ -1771,7 +1806,7 @@ function renderFamilySources(w){
  const entries=[['Pärnu sadama mõõtmised',a?'Värske mõõtmine '+local(a.observed_at_utc):'Värskeid mõõtmisi pole',!!a],
  ['Pärnu meretase EH2000',s?'Värske mõõtmine '+local(s.observed_at_utc):'Värskeid mõõtmisi pole',!!s],
  ['Pärnu tunnisadu',rain?'Kinnitatud periood '+local(rain.period_start_utc)+' – '+local(rain.observed_at_utc):'Tunnisaju viimase perioodi andmed puuduvad või aegunud',!!rain],
- ['Transpordiamet · DATEX II / Tark Tee',r?'Kontroll '+local(r.checked_at_utc)+' · '+r.stations.filter(stationFresh).length+'/11 jaama':'Värsket mõõtmist ei saa kinnitada',!!r],
+ ['Transpordiamet · DATEX II / Tark Tee',r?'Kontroll: '+roadCheckTimes(r)+' · '+r.stations.filter(stationFresh).length+'/11 jaama':'Värsket mõõtmist ei saa kinnitada',!!r],
  ['Ilmamudelite vastuvõtt',model?'Andmed vastu võetud '+local(model.source_received_at_utc):'Värsket prognoosi pole',!!model]];
  for(const [title,detail,ok] of entries){
   const itemRoot=el(area,'div','source-entry'),div=el(itemRoot,'div');
@@ -1818,7 +1853,7 @@ function renderLocalStations(){
  const coast=marineEligible() && Array.isArray(obs?.local_weather_stations)
   ? obs.local_weather_stations.find(s=>s.code==='41803' && s.name==='Pärnu') : null;
  const site=airport?(report?.code==='EEPU' && fresh(report.observed_at_utc,60)?report:null):coast;
- const stamp=site?(airport?'Mõõdetud '+local(site.observed_at_utc):'Andmevoog '+local(obs.feed_timestamp_utc))+' (Eesti aeg)':'Värske vaatlus puudub';
+ const stamp=site?(airport?'Mõõdetud '+local(site.observed_at_utc):'XML-voog avaldatud '+local(obs.feed_timestamp_utc))+' (Eesti aeg)':'Värske vaatlus puudub';
  put('ka-pressure-label',airport?'Õhurõhk (QNH)':'Õhurõhk');
  put('ka-moisture-label',airport?'Kastepunkt':'Õhuniiskus');
  put('ka-wind-label',airport?'Keskmine tuul (tavaliselt 10 min)':'Keskmine tuulekiirus');
@@ -1828,7 +1863,7 @@ function renderLocalStations(){
  const siteTime=airport?report?.observed_at_utc:obs?.feed_timestamp_utc;
  renderStationTrends('ka',airport?'airport':'coast',site,siteTime,site?.air_temperature_c);
  put('ka-time',site?stamp+' · '+sourceAgeLabel(siteTime):fresh(siteTime,1440)?(airport?'Viimase METAR-vaatluse aeg ':'Viimase XML-voo aeg ')+local(siteTime)+' · '+sourceAgeLabel(siteTime):stamp);
- put('ka-banner',airport?(site?'Lennujaama METAR-vaatlus · NOAA Aviation Weather Center':'Viimase tunni EEPU vaatlus puudub.'):site?'Üksikjaama mõõtmise täpne aeg on kinnitamata.':'Jaama värsked andmed puuduvad.');
+ put('ka-banner',airport?(site?'Lennujaama METAR-vaatlus · NOAA Aviation Weather Center':'Viimase tunni EEPU vaatlus puudub.'):site?'Pärnu rannikujaam · üksikjaama mõõtmisaeg kinnitamata.':'Jaama värsked andmed puuduvad.');
  $('ka-banner').classList.toggle('stale',!site);
  const fog=airport&&airportFogLabel(site?.reported_fog);
  $('ka-fog-report').hidden=!fog;put('ka-fog-report',fog?fog+' · METAR':'');
@@ -1853,11 +1888,11 @@ function renderMarine(){renderLocalStations();
  const levels=$('marine-levels'),cards=new Map();
  levels.replaceChildren();
  const good=marineEligible(),obs=marineState?.official_observations||{};
- const dataAge=sourceAgeLabel(marineState?.generated_at_utc),feedAge=sourceAgeLabel(obs.feed_timestamp_utc);
+ const dataAge=timestamp(marineState?.generated_at_utc)!==null?sourceAgeLabel(marineState.generated_at_utc):null;
  put('marine-status',marineState?.schema==='marine-monitor-v1'?
-  'Meie rannikujaamade andmefail: '+marineDate(marineState.generated_at_utc)+' · '+dataAge+(good?' · ajakohane':' · aegunud või puudulik'):
+  'Rannikujaamade faili koostamisaeg: '+marineDate(marineState.generated_at_utc)+(dataAge?' · '+dataAge:'')+(good?' · ajakohane':' · aegunud või puudulik'):
   'Keskkonnaagentuuri rannikujaamade andmefail puudub või on kontrollimata.');
- put('marine-feed-time','Keskkonnaagentuuri XML-voo aeg: '+marineDate(obs.feed_timestamp_utc)+' · '+feedAge+'. Üksikjaama mõõtmisaeg XML-is kinnitamata.');
+ put('marine-feed-time','Keskkonnaagentuuri XML-voog avaldatud: '+marineDate(obs.feed_timestamp_utc)+'. Üksikjaama mõõtmisaeg XML-is kinnitamata.');
  const ps=sea(),pFresh=!!(ps&&numeric(ps.level_cm)&&ps.vertical_datum==='EH2000');
  const reportedMarine=good?marineData('41803'):null;
  for(const [code,name,sub] of coastStations){
@@ -1880,7 +1915,7 @@ function renderMarine(){renderLocalStations();
    if(ps.trend_verified===true&&numeric(ps.change_last_hour_cm)&&prev!==null&&cur!==null&&(cur-prev)>=50*60000&&(cur-prev)<=70*60000){
     el(card,'p','marine-meta','Muutus '+Math.round((cur-prev)/60000)+' minuti jooksul: '+(ps.change_last_hour_cm>=0?'+':'')+fmt(ps.change_last_hour_cm,0)+' cm.');
    }
-   el(card,'p','marine-meta','Meie Pärnu mõõtefail avaldatud: '+marineDate(state?.published_at_utc));
+   el(card,'p','marine-meta','Põhiandmete ekspordi aeg: '+marineDate(state?.published_at_utc));
   }else{
    el(card,'p','marine-meta','Jaama mõõtmise täpne aeg: kinnitamata. '+(has?'See on viimati avaldatud XML-näit, mitte kontrollitud hetketase.':'Värske või sobiv väärtus puudub.'));
    el(card,'p','marine-meta','XML-voo aeg: '+marineDate(obs.feed_timestamp_utc));
@@ -1966,14 +2001,18 @@ function renderRiverCards(host,source,observations,feedGood){
     graph.old?label('Värsket trendi ei saa hinnata','No recent trend estimate'):label('24 h muutuseks ei piisa andmetest','Insufficient data for a 24 h change');
   el(value,'span','river-trend-change'+(direction?'':' is-unknown'),text);
   const stamp=riverDate(new Date(graph.latest.t).toISOString());
-  el(card,'p','fineprint',label('Viimane tunnikeskmine: ','Last hourly mean: ')+stamp.replace(' (Eesti aeg)',label(' (Eesti aeg)',' (Estonian time)'))+
+  el(card,'p','fineprint',label('Graafiku viimane mõõtepunkt: ','Last observation in the chart: ')+stamp.replace(' (Eesti aeg)',label(' (Eesti aeg)',' (Estonian time)'))+
    label(' · jaama graafiku null.',' · station chart datum.'));
   globalThis.RiverTrend.render(document,card,graph,language);
   const gaps=72-graph.points.length;
   el(card,'p','fineprint',graph.points.length+'/72 '+label('tunnikeskmist','hourly means')+
    (gaps?label(' · lüngad: ',' · missing hours: ')+gaps:''));
-  const fetched=st?.generated_at_utc||source.generated_at_utc;
-  if(riverAge(fetched)!==Infinity)el(card,'p','fineprint',label('Ajalooandmed hangitud: ','History retrieved: ')+
+  const ageHours=Math.floor(Math.max(0,Date.now()-graph.latest.t)/3600000);
+ el(card,'p','fineprint',ageHours<1?label('Viimane punkt on alla tunni vana.','The last point is less than an hour old.'):
+  label('Viimase punkti vanus: ','Age of the last point: ')+ageHours+' h'+'.');
+ if(st?.retained_previous===true)el(card,'p','fineprint',label('Kuvame varem saadud ajalugu.','Showing previously received history.'));
+ const fetched=st?.generated_at_utc;
+  if(riverAge(fetched)!==Infinity)el(card,'p','fineprint',label('Ajalooandmed saadud: ','History data received: ')+
    riverDate(fetched).replace(' (Eesti aeg)',label(' (Eesti aeg)',' (Estonian time)')));
  }
 }
@@ -1989,11 +2028,11 @@ function renderRivers(){
  }
  const feed=x.observations||{},hours=riverAge(feed.feed_timestamp_utc),fileHours=riverAge(x.generated_at_utc);
  const feedGood=hours>=0&&hours<=2&&fileHours>=0&&fileHours<=3&&feed.source_status==='ok';
- put('rivers-status','Veebilehe jõeseireandmed viimati uuendatud: '+riverDate(x.generated_at_utc)+(fileHours>3||fileHours<0?' · andmefail aegunud või kontrollimata':' · andmefail ajakohane'));
+ put('rivers-status','Jõeseirefaili koostamisaeg: '+riverDate(x.generated_at_utc)+(fileHours>3||fileHours<0?' · andmefail aegunud või kontrollimata':' · andmefail ajakohane'));
  if(['error','partial'].includes(x.history?.last_attempt_status)){
   $('rivers-status').textContent+=' · Ajaloo viimane päring '+riverDate(x.history.last_attempt_at_utc)+(x.history.last_attempt_status==='partial'?' oli osaline.':' ebaõnnestus.')+(x.history.retained_previous?' Kuvame säilinud ajalooandmeid nende algsete aegadega.':' Ajalooandmed võivad puududa.');
  }
- put('rivers-feed','Keskkonnaagentuuri XML-andmevoo aeg: '+riverDate(feed.feed_timestamp_utc)+'. '+(feedGood?'Üksikjaamade mõõtmise täpsed kellaajad on kinnitamata.':'Voog puudub või on vananenud; näite ei esitata värskena.'));
+ put('rivers-feed','Keskkonnaagentuuri XML-voog avaldatud: '+riverDate(feed.feed_timestamp_utc)+'. '+(feedGood?'Üksikjaamade mõõtmise täpsed kellaajad on kinnitamata.':'Voog puudub või on vananenud; näite ei esitata värskena.'));
  renderRiverCards(history,x.history,feed,feedGood);
 }
 let loadRiversPending=false;
@@ -2029,11 +2068,13 @@ function renderCommunityRoads(){
 }
 function show(){
  const ok=active(),a=air(),s=sea(),r=displayRoads();
- put('footer-updated',state&&timestamp(state.published_at_utc)!==null?'Viimane andmeedastus '+local(state.published_at_utc):'Andmeedastus kontrollimata');
+ put('footer-updated',state&&timestamp(state.published_at_utc)!==null?
+  roadText('Põhiandmete ekspordi aeg: ','Main data export time: ')+local(state.published_at_utc):
+  roadText('Põhiandmete ekspordi aeg teadmata','Main data export time unknown'));
  $('data-message').hidden=ok;
  const first=$('data-message').querySelector('strong'),detail=$('data-message').querySelector('p');
- first.textContent=ok?'Avalik andmeedastus on ajakohane':'Avalik andmeedastus puudub või on aegunud';
- detail.textContent=ok?'Ilmamõõtmiste, mudelite ja teeilmajaamade värskus on eraldi kontrollitud.':'Ära tõlgenda puuduvaid või aegunud näite ohutute oludena. Vaata ametlikke allikaid.';
+ first.textContent=ok?'Põhiandmete eksport on ajakohane':'Põhiandmete eksport puudub või on aegunud';
+ detail.textContent=ok?'Mõõtmistel ja teistel andmeallikatel on oma ajatemplid.':'Ära tõlgenda puuduvaid või aegunud näite ohutute oludena. Vaata ametlikke allikaid.';
  renderRoadStationViews(r);renderCommunityRoads();
  renderLive();renderForecast();renderSources();renderFamilySources(weather());renderMarine();
  document.dispatchEvent(new Event('weather-data-updated'));
@@ -2207,7 +2248,7 @@ async function load(){
  try{
   const response=await fetch('./data/state.json?v='+Date.now(),{cache:'no-store',credentials:'omit',signal:ctrl.signal});
   if(!response.ok)throw Error('public data HTTP');
-  const raw=await response.json();state=raw&&raw.schema===1?raw:null;
+  const raw=await response.json();state=raw&&raw.schema===1?normalizePublicForecast(raw):null;
  }catch(e){/* Existing age checks expire the last successful response. */}finally{clearTimeout(timeout);loading=false;publicDataAttempted=true;$('refresh').disabled=false;show()}
 }
 function refreshPublicData(){
@@ -2230,17 +2271,17 @@ window.addEventListener('online',updateOnline);window.addEventListener('offline'
 tickClock();load();loadRivers();loadMarine();void loadRoadsFallback();
 setInterval(tickClock,60000);setInterval(()=>{if(!document.hidden){load();void loadRoadsFallback();}},120000);setInterval(show,60000);setInterval(()=>{if(!document.hidden)loadRivers()},600000);setInterval(()=>{if(!document.hidden)loadMarine()},300000);
 </script>
-<script src="./precip-start.js?v=20261128-compact-type"></script>
+<script src="./precip-start.js?v=20261211-family"></script>
 <script src="./weather-ux.js?v=20261129-ux-fixes"></script>
-<script src="./radar.js?v=20261203-map-summary"></script>
-<script src="./situation.js?v=20261206-road-visibility"></script>
+<script src="./radar.js?v=20261211-family"></script>
+<script src="./situation.js?v=20261211-road-times"></script>
 <script>
 document.addEventListener('weather-language-changed',()=>{
  show();renderRivers();tickClock();
 });
 WeatherI18n.start();
 </script>
-<script src="./official-warnings.js?v=20261206-banner-3h"></script>
+<script src="./official-warnings.js?v=20261211-areas"></script>
 <script src="./visit-statistics.js?v=20261201-consent-v2"></script>
 </body>
 </html>

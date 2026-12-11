@@ -215,3 +215,33 @@ for(const prefix of ['', 'ka-']){
 }
 for(const match of html.matchAll(/<script(?![^>]*src=)[^>]*>([\s\S]*?)<\/script>/g))new vm.Script(match[1]);
 console.log(`PASS: ${assertions} public forecast, radar recovery and wind compass assertions`);
+
+// A GFS gust below instantaneous wind is not safe to compare: consumers get a
+// gap, while wind, other models, and measured gusts retain their original values.
+{
+ const ctx=vm.createContext({numeric:v=>typeof v==='number'&&Number.isFinite(v)});
+ vm.runInContext(slice(html,'function normalizePublicForecast(','function active('),ctx);
+ vm.runInContext(slice(html,'function okfAttention(','function okfAddFlag('),ctx);
+ const rejected={t:1,wind:29,gust:26,temp:1,precip:2};
+ const sound={t:2,wind:12,gust:16};
+ const equal={t:3,wind:15,gust:15};
+ const raw={weather:{live:{wind_ms:29,gust_ms:26},places:{parnu:{models:[
+  {id:'gfs_global',hours:[rejected,sound,equal,null]},
+  {id:'icon_eu',hours:[rejected]}
+ ]}}}};
+ const [gfs,icon]=ctx.normalizePublicForecast(raw).weather.places.parnu.models;
+ assert.equal(gfs.hours[0].gust,null);
+ assert.equal(gfs.hours[0].wind,29);
+ assert.equal(gfs.hours[0].precip,2);
+ assert.equal(gfs.hours[1].gust,16);
+ assert.equal(gfs.hours[2].gust,15);
+ assert.equal(gfs.hours[3],null);
+ assert.equal(icon.hours[0].gust,26);
+ assert.equal(raw.weather.live.gust_ms,26);
+ assert.equal(rejected.gust,26);
+ assert.equal(ctx.okfAttention(gfs.hours[0]).some(x=>x.label.includes('puhang')),false);
+ assert.equal(ctx.okfAttention(gfs.hours[0]).some(x=>x.label.includes('keskmine tuul')),true);
+ assert.equal(ctx.okfAttention(gfs.hours[1]).some(x=>x.label.includes('puhang')),true);
+ assert.match(html,/state=raw&&raw\.schema===1\?normalizePublicForecast\(raw\):null/);
+ console.log('PASS: conflicting GFS gust excluded from public forecast consumers, valid values and measured winds kept');
+}

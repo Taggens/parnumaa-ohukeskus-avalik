@@ -12,6 +12,7 @@ const sourceSlice=(start,end)=>{const a=html.indexOf(start),b=html.indexOf(end,a
 // Exercise the same time labels as the host in every case. Integration cases
 // additionally load its actual selection/freshness functions, not a resolver stub.
 const hostHelpers=[...['const numeric=','const timestamp=','const fresh=','const local='].map(sourceLine),sourceSlice('function sourceAgeLabel(','function upcoming(')].join('\n');
+const hostModelDetails=sourceSlice('function okfSelectedModelInfo(',"$('okf-accuracy-sort').addEventListener");
 const hostModelSelection=['let state=stateFixture;',sourceLine('const modelNames='),sourceLine('const modelOrder='),sourceSlice('function active(){','function roads(){'),sourceSlice("function forecastModel(place,selected='auto'){",'function sourceAgeLabel(')].join('\n');
 // Read the actual forecast options: adding a model must also add it on radar.
 const modelOptions=[...html.match(/<select id="okf-model"[^>]*>(.*?)<\/select>/s)[1].matchAll(/<option value="([^"]+)">([^<]+)<\/option>/g)].map(([,id,label])=>({id,label}));
@@ -56,6 +57,7 @@ function create({savedPlace='parnu',initialModel='auto',storageBlocked=false,sta
  const forecastPlace=add('select','okf-place'),forecastSelect=add('select','okf-model');
  for(const [select,options] of [[forecastPlace,['parnu','haademeeste','tostamaa','sindi'].map(id=>({id,label:id}))],[forecastSelect,modelOptions]])for(const {id,label} of options){const option=new Element('option',{value:id});option.textContent=label;select.append(option);}
  forecastSelect.value=initialModel;
+ add('div','okf-model-list');add('p','okf-model-note');
  add('p','rain-timeline-source',radar);add('div','rain-timeline',radar);
  const find=(node,id)=>{if(node.id===id)return node;for(const child of node.childNodes)if(child.nodeType===1){const found=find(child,id);if(found)return found;}return null;};
  Object.assign(document,{documentElement:tree,createElement:tag=>new Element(tag),getElementById:id=>find(tree,id),querySelector:query=>query==='#radar .rain-outlook'?outlook:null});
@@ -71,9 +73,9 @@ function create({savedPlace='parnu',initialModel='auto',storageBlocked=false,sta
   location:{href:'https://example.test/#radar'},history:{state:null,replaceState(){}},
   MutationObserver:class{constructor(callback){this.callback=callback;observers.push(this);}observe(){}},
   localStorage:{getItem(key){if(storageBlocked)throw Error('blocked');return storage.get(key)??null;},setItem(key,value){if(storageBlocked)throw Error('blocked');storage.set(key,String(value));}},
-  renderForecast,stateFixture,forecastModel:resolve,modelNames:Object.fromEntries(modelOptions.map(({id,label})=>[id,label])),fmt:value=>value.toFixed(1)
+  renderForecast,stateFixture,el:(p,t,c,x)=>{const n=new Element(t);n.className=c;if(x!==undefined)n.textContent=x;p.append(n);return n;},put:(id,x)=>{document.getElementById(id).textContent=x;},$:id=>document.getElementById(id),forecastModel:resolve,modelNames:Object.fromEntries(modelOptions.map(({id,label})=>[id,label])),fmt:value=>value.toFixed(1)
  });
- vm.runInContext(hostHelpers+(stateFixture?'\n'+hostModelSelection:''),context,{filename:'index.html:host-helpers'});
+ vm.runInContext(hostHelpers+(stateFixture?'\n'+hostModelSelection+'\n'+hostModelDetails:''),context,{filename:'index.html:host-helpers'});
  for(const name of ['i18n.js','i18n-static.js','i18n-main.js','i18n-radar.js','precip-start.js','weather-ux.js'])vm.runInContext(read(name),context,{filename:name});
  context.WeatherI18n.start();
  const get=id=>document.getElementById(id),change=select=>select.dispatchEvent(new Event('change'));
@@ -216,5 +218,30 @@ for(const [options,selection] of [
  equal(c.get('rain-model').value,selection,'a rejected package does not change the selected model');
  ok(c.get('rain-timeline').childNodes.every(cell=>cell.childNodes[1].textContent==='—'));
  ok(!c.get('rain-timeline-source').textContent.includes('Viimane salvestatud prognoos'),'missing data never keeps an old retained warning');
+}
+{
+ const data=fixture({ageHours:0});
+ const [preferred]=data.weather.places.parnu.models;
+ const freshOther={...preferred,id:'gfs_global',retained_previous:false,last_poll_failed:false,source_received_at_utc:iso(now-25*60000)};
+ data.weather.places.parnu.models.push(freshOther);
+ const c=create({stateFixture:data});
+ const auto=()=>vm.runInContext("forecastModel('parnu')?.id",c.context);
+ equal(auto(),'gfs_global','freshly received retained model cannot outrank fresh alternative');
+ preferred.retained_previous=false;
+ equal(auto(),'gfs_global','failed flag alone blocks automatic selection');
+ preferred.last_poll_failed=false;
+ equal(auto(),'icon_eu','successful replacement restores automatic priority');
+ const details=()=>{vm.runInContext("okfSelectedModelInfo('parnu')",c.context);return Object.fromEntries(c.get('okf-model-list').childNodes.map(row=>row.childNodes.map(n=>n.textContent)));};
+ let rows=details();
+ equal(rows['Mudeli lähtejooks'],'Teadmata');
+ equal(rows['Allika märgitud tulemuse aeg'],'Teadmata');
+ ok(rows['Andmed vastu võetud'].includes('min tagasi'));
+ ok(rows['Avaliku andmepaketi aeg']&&!rows['Avaliku andmepaketi aeg'].includes('min tagasi'));
+ ok(rows['Saadaolevad prognoosi kehtivusajad'].includes('12 h'));
+ Object.assign(preferred,{run_utc:iso(now-3*3600000),result_utc:iso(now-3600000)});
+ rows=details();
+ ok(rows['Mudeli lähtejooks']!==rows['Allika märgitud tulemuse aeg']);
+ preferred.result_utc=iso(now+3600000);
+ equal(details()['Allika märgitud tulemuse aeg'],'Kinnitamata');
 }
 console.log(`Weather UX: ${checks} assertions passed.`);

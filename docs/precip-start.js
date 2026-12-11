@@ -4,6 +4,10 @@
  const ids=['icon_eu','gfs_global','ecmwf_ifs025','metno_nordic','dmi_harmonie_arome_europe','fmi_meps'];
  const seconds=x=>typeof x==='string'?Date.parse(x)/1000:NaN;
  const fresh=(x,limit,now)=>Number.isFinite(x)&&now-x>=-300&&now-x<=limit;
+ const activeModel=(m,now)=>ids.includes(m?.id)&&m.retained_previous!==true&&m.last_poll_failed!==true&&
+  fresh(seconds(m.source_received_at_utc),m.id==='fmi_meps'?12600:14400,now)&&
+  (m.id!=='fmi_meps'||fresh(seconds(m.run_utc),32400,now));
+ const family=m=>m.related_meps===true||m.id==='metno_nordic'||m.id==='fmi_meps'?'meps':m.id;
  function codeType(code){
   if(!Number.isInteger(code))return null;
   if([51,53,55].includes(code))return 'Uduvihm';
@@ -16,17 +20,16 @@
  }
  function precipType(state,name,start,end,now=Date.now()/1000){
   if(state?.schema!==1||!fresh(seconds(state.published_at_utc),1800,now))return {label:'Liik teadmata',known:0};
-  const types=new Set(),seen=new Set();let known=0;
+  const types=new Set(),seen=new Set(),usedFamilies=new Set();
   const candidates=state.weather?.places?.[places[name]]?.models;
   for(const m of Array.isArray(candidates)?candidates:[]){
-   if(!ids.includes(m?.id)||seen.has(m.id)||!fresh(seconds(m.source_received_at_utc),m.id==='fmi_meps'?12600:14400,now))continue;
-   if(m.id==='fmi_meps'&&!fresh(seconds(m.run_utc),32400,now))continue;
+   if(!activeModel(m,now)||seen.has(m.id))continue;
    seen.add(m.id);
    const row=(Array.isArray(m.hours)?m.hours:[]).filter(h=>h&&Number.isFinite(h.t)&&h.t>start&&h.t-3600<end&&typeof h.precip==='number'&&h.precip>=0.1&&h.precip<=400).sort((a,b)=>a.t-b.t)[0];
    const type=codeType(row?.weather_code);
-   if(type){types.add(type);known++;}
+   if(type){types.add(type);usedFamilies.add(family(m));}
   }
-  return {label:types.size?[...types].sort().join(' või '):'Liik teadmata',known,mixed:types.size>1};
+  return {label:types.size?[...types].sort().join(' või '):'Liik teadmata',known:usedFamilies.size,mixed:types.size>1};
  }
  function estimate(radar,state,name,now=Date.now()/1000){
   const f=radar?.frame,t=radar?.targets?.find(x=>x.name===name);
@@ -43,11 +46,9 @@
   if(state?.schema!==1||!fresh(seconds(state.published_at_utc),1800,now))return {kind:'unavailable',reason,note:'Värsket mudeliprognoosi ei ole; algusaega ei saa praegu hinnata.'};
   const models=state.weather?.places?.[places[name]]?.models;
   const first=Math.floor(now/3600)*3600+3600,last=first+23*3600,starts=[];
-  let eligible=0,complete=0;
-  const seen=new Set();
+  const groups=new Map(),seen=new Set();
   for(const m of Array.isArray(models)?models:[]){
-   if(!ids.includes(m?.id)||seen.has(m.id)||!fresh(seconds(m.source_received_at_utc),m.id==='fmi_meps'?12600:14400,now))continue;
-   if(m.id==='fmi_meps'&&!fresh(seconds(m.run_utc),32400,now))continue;
+   if(!activeModel(m,now)||seen.has(m.id))continue;
    seen.add(m.id);
    const rows=(Array.isArray(m.hours)?m.hours:[]).filter(h=>h&&Number.isFinite(h.t)&&h.t>=first&&h.t<=last).sort((a,b)=>a.t-b.t);
    if(new Set(rows.map(h=>h.t)).size!==rows.length)continue;
@@ -56,14 +57,20 @@
    const prefix=[];
    for(const h of rows){if(h.t!==first+prefix.length*3600||typeof h.precip!=='number'||!Number.isFinite(h.precip)||h.precip<0||h.precip>400)break;prefix.push(h);}
    if(!prefix.length)continue;
-   eligible++;if(prefix.length===24)complete++;
-   const wet=prefix.find(h=>h.precip>=0.1);
-   if(wet)starts.push({id:m.id,start:Math.max(now,wet.t-3600),end:wet.t});
+   const wet=prefix.find(h=>h.precip>=0.1),key=family(m);
+   // Partial dry prefixes are inconclusive, not independent votes against rain.
+   if(!wet&&prefix.length!==24)continue;
+   const group=groups.get(key)||{wet:false,dry:false};
+   if(wet){group.wet=true;starts.push({start:Math.max(now,wet.t-3600),end:wet.t});}else group.dry=true;
+   groups.set(key,group);
   }
+  const supporting=[...groups.values()].filter(g=>g.wet).length;
+  const mixed=[...groups.values()].some(g=>g.wet&&g.dry);
   if(starts.length)return {kind:'model',source:'Mudelihinnang · järgmised 24 h',start:Math.min(...starts.map(x=>x.start)),end:Math.max(...starts.map(x=>x.end)),
-   supporting:starts.length,models:eligible,reason,note:`Sademete algust näitab ${starts.length}/${eligible} mudelit. Vahemik hõlmab nende esimesi vähemalt 0,1 mm sajutunde; see ei ole täpne minutiprognoos. Mudelid ei pruugi olla sõltumatud.`};
-  return {kind:complete?'no_start':'unavailable',source:complete?'Mudelihinnang · järgmised 24 h':null,reason,
-   note:complete?`${complete} täielikus mudeliprognoosis ei leitud järgmise 24 h jooksul vähemalt 0,1 mm sajutunni algust. Nõrgem või uus tekkiv sadu on siiski võimalik.`:'Mudeliprognoosi tunnid puuduvad või on puudulikud; algusaega ei saa hinnata.'};
+   supporting,models:groups.size,mixed,reason,note:'Vahemik hõlmab värskete mudelite esimesi vähemalt 0,1 mm sajutunde. Seotud MET Nordic ja FMI MEPS loetakse üheks mudelipereks.'+
+    (mixed?' Toetavas mudeliperes on ka sajuta prognoos.':'')};
+  return {kind:groups.size?'no_start':'unavailable',source:groups.size?'Mudelihinnang · järgmised 24 h':null,reason,
+   note:groups.size?'Täieliku 24 h katvusega mudelid ei näita vähemalt 0,1 mm sajutundi. Nõrgem või alles kujunev sadu on siiski võimalik.':'Mudeliprognoosi tunnid puuduvad või on puudulikud; algusaega ei saa hinnata.'};
  }
  function hourlyTimeline(model,now=Date.now()/1000){
   const first=Math.floor(now/3600)*3600+3600;

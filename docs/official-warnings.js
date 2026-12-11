@@ -7,10 +7,15 @@
  const SOURCE='https://www.ilmateenistus.ee/ilm/prognoosid/hoiatused/';
  const MAX_AGE=35*60000;
  const BANNER_LEAD_MS=3*60*60000;
- const areaPattern=/pärnu|liivi lah(?:t|e)|eesti tervikuna|kogu eesti|^eesti$/iu;
+ const areaKey=value=>value.trim().replace(/\s+/gu,' ').toLocaleLowerCase('et');
+ const countyAreas=new Set(['pärnu','pärnu linn','pärnu maakond','pärnumaa']);
+ const marineAreas=new Set(['liivi laht','liivi lahe põhjaosa']);
+ const nationalAreas=new Set(['eesti','eesti tervikuna','kogu eesti']);
+ const marineRelevant=area=>marineAreas.has(areaKey(area))||nationalAreas.has(areaKey(area));
+ const localRelevant=area=>countyAreas.has(areaKey(area))||marineRelevant(area);
  const texts={
-  et:{active:'Kehtib praegu',future:'Algab hiljem',unknown:'Kehtivusaeg kinnitamata',stale:'Hoiatusseis kontrollimata',none:'Pärnumaa ega Liivi lahe kohta ei ole voos kehtivat ega eelseisvat hoiatust.',loading:'Kontrollin hoiatusvoogu…',checked:'Hoiatusvoogu kontrollitud',source:'Ametlik hoiatuskaart ↗',other:'Teiste piirkondade hoiatused',panel:'Keskkonnaagentuuri ametlikud hoiatused',more:'Vaata hoiatusi →',until:'kuni',from:'alates',noSafety:'Ilmahoiatuseta ei pruugi olud olla ohutud.',unknownLink:'Vaata seisu Ilmateenistusest ↗',localTitle:'Ametlik hoiatus',eet:'Eesti aeg'},
-  en:{active:'Active now',future:'Starts later',unknown:'Validity period not confirmed',stale:'Warning status not verified',none:'The feed has no current or upcoming warning for Pärnu County or the Gulf of Riga.',loading:'Checking the warning feed…',checked:'Warning feed last checked',source:'Official warning map ↗',other:'Warnings for other areas',panel:'Official Environment Agency warnings',more:'View warnings →',until:'until',from:'from',noSafety:'No warning does not mean conditions are safe.',unknownLink:'Check the official weather service ↗',localTitle:'Official warning',eet:'Estonian time'}
+  et:{active:'Kehtib praegu',future:'Algab hiljem',unknown:'Kehtivusaeg kinnitamata',stale:'Hoiatusseis kontrollimata',none:'Pärnumaa ega Liivi lahe põhjaosa kohta ei ole voos kehtivat ega eelseisvat hoiatust.',loading:'Kontrollin hoiatusvoogu…',checked:'Hoiatusvoogu kontrollitud',source:'Ametlik hoiatuskaart ↗',other:'Teiste piirkondade hoiatused',panel:'Keskkonnaagentuuri ametlikud hoiatused',more:'Vaata hoiatusi →',until:'kuni',from:'alates',noSafety:'Ilmahoiatuseta ei pruugi olud olla ohutud.',unknownLink:'Vaata seisu Ilmateenistusest ↗',localTitle:'Ametlik hoiatus',eet:'Eesti aeg'},
+  en:{active:'Active now',future:'Starts later',unknown:'Validity period not confirmed',stale:'Warning status not verified',none:'The feed has no current or upcoming warning for Pärnu County or the northern Gulf of Riga.',loading:'Checking the warning feed…',checked:'Warning feed last checked',source:'Official warning map ↗',other:'Warnings for other areas',panel:'Official Environment Agency warnings',more:'View warnings →',until:'until',from:'from',noSafety:'No warning does not mean conditions are safe.',unknownLink:'Check the official weather service ↗',localTitle:'Official warning',eet:'Estonian time'}
  };
  function stamp(value){
   return typeof value==='string'&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:Z|\+00:00)$/.test(value)?Date.parse(value):NaN;
@@ -29,7 +34,7 @@
    const timed=Number.isFinite(start)&&Number.isFinite(end)&&start<end;
    if(timed&&end<=now)continue;
    const status=!timed?'unknown':start>now?'future':'active';
-   (areaPattern.test(item.area.trim())?local:other).push({...item,status,start,end});
+   (localRelevant(item.area)?local:other).push({...item,status,start,end});
   }
   const rank={active:0,future:1,unknown:2};
   const order=(a,b)=>rank[a.status]-rank[b.status]||((a.status==='active'?a.end:a.start)-(b.status==='active'?b.end:b.start))||0;
@@ -89,7 +94,7 @@
     bay.replaceChildren();
     if(next.status==='loading'||next.status==='stale')node(bay,'p','',l[next.status]);
     else{
-     const items=next.local.filter(item=>/liivi lah(?:t|e)|eesti tervikuna|kogu eesti|^eesti$/iu.test(item.area)&&!/lõunaosa/iu.test(item.area));
+     const items=next.local.filter(item=>marineRelevant(item.area));
      node(bay,'p','fineprint',l.checked+' '+fmt(next.checked)+' ('+l.eet+').');
      if(!items.length)node(bay,'p','',english?'No matching marine warning in the feed.':'Voos puudub selle mereala hoiatus.');
      items.forEach(item=>renderCard(bay,item,false));

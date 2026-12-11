@@ -121,7 +121,7 @@
    // Retain the details and summary nodes so an automatic refresh preserves
    // the reader's open explanation and keyboard focus.
    const view=cardFor(name);
-   const source=outlook.kind==='model'?'Mudel · '+outlook.supporting+'/'+outlook.models+' mudelit'+(outlook.supporting<outlook.models/2?' · vähene kooskõla':''):outlook.source;
+   const source=outlook.kind==='model'?'Mudel · '+outlook.supporting+'/'+outlook.models+' mudeliperet'+(outlook.supporting===1?' · ainult üks toetav pere':outlook.supporting<=outlook.models/2||outlook.mixed?' · vähene kooskõla':''):outlook.source;
    const differing=outlook.kind==='model'&&outlook.end-outlook.start>3*3600,hasType=['radar','model','ongoing'].includes(outlook.kind);
    if(differing){if(!view.note.parentNode)view.card.insertBefore(view.note,view.badge.parentNode?view.badge:view.explanation);}else view.note.remove();
    if(hasType){if(!view.badge.parentNode)view.card.insertBefore(view.badge,view.explanation);}else view.badge.remove();
