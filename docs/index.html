@@ -829,7 +829,7 @@ details.info p{font-size:11px;color:var(--muted)}
      <div id="station-list" class="station-grid road-mobile-cards"></div>
      <p class="fineprint">Jaamad on kinnitatud Pärnumaa maakonnapiiri järgi. Mõõtmiste värskuse piir on 50 minutit ning allika enda kontrolli aeg eraldi kuni 40 minutit. Punakas tabelirida ja ⚠ tähistavad värskel jaamamõõtmisel märgitud jääd või libedust. Teeilmajaama näit kirjeldab ainult mõõtmiskohta.</p>
      <p class="fineprint" id="road-camera-note" translate="no"></p>
-     <p class="fineprint"><a href="https://tik.teeilm.ee/allpics" target="_blank" rel="noopener noreferrer" translate="no">TIK · Kaamerapildid ↗</a></p>
+     <p class="fineprint"><a href="https://tik.teeilm.ee/allpics" target="_blank" rel="noopener noreferrer">TIK · Kaamerapildid ↗</a></p>
      <p class="fineprint road-temperature-note" id="road-temperature-note" translate="no">Miinuses teekate üksi ei tõenda libedust.</p>
      <p class="fineprint">Puuduv või vananenud mõõtmine ei tähenda ohutut teeolukorda. Liiklussündmusi avalikus vaates ei kuvata.</p>
     </article>
@@ -961,7 +961,7 @@ details.info p{font-size:11px;color:var(--muted)}
     <form class="panel feedback-form" id="feedback-form" method="post">
      <label>Millise lehe kohta?<select required name="Leht" id="feedback-page"><option value="">Vali leht</option></select></label>
      <label>Teema<select required name="Teema"><option value="">Vali teema</option><option>Teata veast</option><option>Tee ettepanek</option><option>Muu</option></select></label>
-     <fieldset id="road-feedback-fields" disabled hidden translate="no">
+     <fieldset id="road-feedback-fields" disabled hidden>
       <legend>Teeolude tähelepanek</legend>
       <label id="road-feedback-place-label">Koht<input id="road-feedback-place" type="text" required maxlength="100" placeholder="Näiteks Papiniidu rattatee"></label>
       <label>Vaatlusaeg (sinu seadme kohalik aeg)<input id="road-feedback-time" type="datetime-local" required></label>
@@ -1462,6 +1462,15 @@ function okfHourDays(hours,locale){
  return days;
 }
 globalThis.WeatherI18n?.add([
+ ["Allikakontroll: värskeid andmeid pole","Allikakontroll: värskeid andmeid pole","Source check: no recent data"],
+ ["Transpordiameti teeilmajaamade mõõtmised.","Transpordiameti teeilmajaamade mõõtmised.","Road weather observations from the Estonian Transport Administration."],
+ ["TIK · Kaamerapildid ↗","TIK · Kaamerapildid ↗","TIK · Road camera images ↗"],
+ ["Niiske","Niiske","Moist"],
+ ["Teeolude tähelepanek","Teeolude tähelepanek","Road conditions report"],
+ ["Koht","Koht","Location"],
+ ["Vaatlusaeg (sinu seadme kohalik aeg)","Vaatlusaeg (sinu seadme kohalik aeg)","Observation time (your device’s local time)"],
+ ["Näiteks Papiniidu rattatee","Näiteks Papiniidu rattatee","For example, the Papiniidu cycle path"],
+ ["Ära lisa nimesid, telefoninumbreid ega sõidukite numbreid. Teade läheb administraatorile ülevaatamiseks.","Ära lisa nimesid, telefoninumbreid ega sõidukite numbreid. Teade läheb administraatorile ülevaatamiseks.","Do not include names, phone numbers or vehicle registration numbers. The Weather Centre administrator will review your report."],
  ["Rannikujaamade mõõtmised","Rannikujaamade mõõtmised","Coastal station observations"],
  ["Ilmateenistuse 10 minuti tabel.","Ilmateenistuse 10 minuti tabel.","Estonian Weather Service 10-minute table."],
  ["põhijaama kinnitatud meretaseme mõõtmisaeg tuleb olemasolevast seirest.","põhijaama kinnitatud meretaseme mõõtmisaeg tuleb olemasolevast seirest.","uses the verified measurement time from the main sea-level station."],
@@ -1881,7 +1890,7 @@ function renderFamilySources(w){
  const entries=[['Pärnu sadama mõõtmised',a?'Värske mõõtmine '+local(a.observed_at_utc):'Värskeid mõõtmisi pole',!!a],
  ['Pärnu meretase EH2000',s?'Värske mõõtmine '+local(s.observed_at_utc):'Värskeid mõõtmisi pole',!!s],
  ['Pärnu tunnisadu',rain?'Kinnitatud periood '+local(rain.period_start_utc)+' – '+local(rain.observed_at_utc):'Tunnisaju viimase perioodi andmed puuduvad või aegunud',!!rain],
- ['Transpordiamet · DATEX II / Tark Tee',r?'Kontroll: '+roadCheckTimes(r)+' · '+r.stations.filter(stationFresh).length+'/'+publicRoadNames(r).length+' jaama':'Värsket mõõtmist ei saa kinnitada',!!r],
+ ['Transpordiamet · DATEX II / Tark Tee',r?roadText('Kontroll: ','Checks: ')+roadCheckTimes(r)+' · '+r.stations.filter(stationFresh).length+'/'+publicRoadNames(r).length+roadText(' jaama',' stations'):'Värsket mõõtmist ei saa kinnitada',!!r],
  ['Ilmamudelite vastuvõtt',model?'Andmed vastu võetud '+local(model.source_received_at_utc):'Värsket prognoosi pole',!!model]];
  for(const [title,detail,ok] of entries){
   const itemRoot=el(area,'div','source-entry'),div=el(itemRoot,'div');
@@ -2201,9 +2210,9 @@ feedbackForm.addEventListener('submit',event=>{
  const place=$('road-feedback-place'),time=$('road-feedback-time');
  const observed=new Date(time.value),age=Date.now()-observed;
  if(!Number.isFinite(age)||age < -120000||age>=7200000){
-  event.preventDefault();time.setCustomValidity('Vali viimase kahe tunni vaatlus­aeg.');time.reportValidity();return;
+  event.preventDefault();time.setCustomValidity(roadText('Vali viimase kahe tunni vaatlus­aeg.','Choose an observation time within the past two hours.'));time.reportValidity();return;
  }
- if(!place.value.trim()){event.preventDefault();place.setCustomValidity('Kirjuta vaatluskoht.');place.reportValidity();return;}
+ if(!place.value.trim()){event.preventDefault();place.setCustomValidity(roadText('Kirjuta vaatluskoht.','Enter where you made the observation.'));place.reportValidity();return;}
  const data=JSON.stringify({place:place.value.trim(),observed_at_utc:observed.toISOString(),text:feedbackMessage.value});
  // Use the existing four-field feedback endpoint. Restore editable text after
  // native submission so returning via browser history never shows raw metadata.
@@ -2363,6 +2372,7 @@ setInterval(tickClock,60000);setInterval(()=>{if(!document.hidden){load();void l
 <script src="./situation.js?v=20261211-nurme"></script>
 <script>
 document.addEventListener('weather-language-changed',()=>{
+ for(const id of ['road-feedback-time','road-feedback-place'])$(id).setCustomValidity('');
  show();renderRivers();tickClock();
 });
 WeatherI18n.start();
