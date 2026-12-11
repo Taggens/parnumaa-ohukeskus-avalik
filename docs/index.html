@@ -479,6 +479,11 @@ details.info p{font-size:11px;color:var(--muted)}
 .snow-fields label{min-width:9rem;display:grid;gap:.3rem}
 .snow-fields input,.snow-fields select{max-width:100%;color:inherit;background:#132d40;border:1px solid #547988;padding:.55rem;border-radius:.5rem}
 #snow summary{cursor:pointer;font-weight:650}
+.snow-guide{margin:.75rem 0;color:#c3d6e4}.snow-guide a{color:#b4eff2;text-decoration:underline;text-underline-offset:.18em}
+#snow-form button[type=submit]{min-height:44px;padding:.62rem 1rem;background:#abe5ec;color:#102b38;border:1px solid #abe5ec;border-radius:.55rem;font-weight:700}
+#snow-form button[type=submit]:hover:not(:disabled){background:#cdf5f7}
+#snow-form button[type=submit]:focus-visible{outline:2px solid #fff;outline-offset:3px}
+#snow-form button[type=submit]:disabled{opacity:1;color:#d4e4eb;background:#315262;border-color:#587986;cursor:default}
 @media(max-width:820px){.snow-columns{grid-template-columns:1fr}#snow-map{height:245px}}
 
 </style>
@@ -865,6 +870,7 @@ details.info p{font-size:11px;color:var(--muted)}
      <details id="snow-add"><summary>Lisa lumemõõtmine</summary>
       <p>Mõõda tasasel, tallamata kohal, mitte hanges. Ära sisesta koduaadressi ega nime.</p>
       <form id="snow-form">
+       <p class="snow-guide">Mõõda lund lagedal kohal, eemal lumehangedest ja tuisuvaaludest. <a href="https://www.ilmateenistus.ee/ilm/ilmavaatlused/sademed/#:~:text=Kuidas%20lumikatte%20paksust%20m%C3%B5%C3%B5ta%3F" target="_blank" rel="noopener noreferrer">Ilmateenistuse mõõtmisjuhis ↗</a></p>
        <div class="snow-fields"><label>Piirkond <select name="place" required><option value="">Vali piirkond</option></select></label>
        <label>Lumepaksus (cm) <input name="cm" type="number" min="0" max="150" step="1" inputmode="numeric" required></label>
        <label>Mõõtmisaeg (Eesti aeg) <input name="measured" type="datetime-local" required></label></div>
