@@ -4,12 +4,13 @@
  if(!section||!form)return;
  const DAY=86400000, label=el('snow-state'), formState=el('snow-form-status'), report=el('snow-report'), table=el('snow-table'), selection=el('snow-selected');
  const input=form.elements, send=form.querySelector('button[type="submit"]');
- const zone='Europe/Tallinn', stamp=new Intl.DateTimeFormat('et-EE',{timeZone:zone,day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+ const zone='Europe/Tallinn', stamps=['et-EE','en-GB'].map(l=>new Intl.DateTimeFormat(l,{timeZone:zone,day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}));
  const clock=new Intl.DateTimeFormat('en-CA',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
- const errorText={
-  invalid:'Kontrolli piirkonda, lumepaksust ja mõõtmisaega.',busy:'Vorm on hetkel hõivatud. Proovi mõne hetke pärast.',rate:'Siit on tulnud mitu teadet järjest. Proovi mõne minuti pärast.',unavailable:'Salvestamine ei õnnestunud. Proovi hiljem uuesti.'
- };
- let places={}, endpoint, rows=[], activeID, map, pins, loadMap, lastLoad=null, pending=false, revision=0, preparation, configured=false, busy=false, state='loading', renderKey=null;
+ const copy={"title":["Lumekaart","Snow map"],"period":["Kogukonna mõõtmised · viimased 24 tundi","Community measurements · last 24 hours"],"notice":["Näidud on kohalike inimeste mõõdetud, mitte ametlikud ilmajaamade andmed.","Readings are submitted by local residents, not by official weather stations."],"map":["Pärnumaa kogukonna lumekaart","Pärnu County community snow map"],"mapHint":["Täpil on lumepaksus sentimeetrites. Täpita piirkonnast pole värsket teadet.","Each marker shows snow depth in centimetres. No marker means there is no recent report for that area."],"recent":["Värsked mõõtmised","Recent measurements"],"placeCol":["Koht","Location"],"measuredCol":["Mõõdetud","Measured"],"report":["Teata kahtlasest näidust","Report a suspicious reading"],"add":["Lisa lumemõõtmine","Add a snow measurement"],"help":["Mõõda tasasel, tallamata kohal, mitte hanges. Ära sisesta koduaadressi ega nime.","Measure on flat, undisturbed ground, not in a drift. Do not enter your name or home address."],"guide":["Mõõda lund lagedal kohal, eemal lumehangedest ja tuisuvaaludest.","Measure in an open area, away from snowbanks and drifts."],"guideLink":["Ilmateenistuse mõõtmisjuhis ↗","Estonian Weather Service measurement guide (in Estonian) ↗"],"area":["Piirkond","Area"],"choose":["Vali piirkond","Select an area"],"depth":["Lumepaksus (cm)","Snow depth (cm)"],"time":["Mõõtmisaeg (Eesti aeg)","Measurement time (Estonian time)"],"honey":["Jäta tühjaks","Leave blank"],"submit":["Saada mõõtmine","Submit measurement"],"loading":["Laadin mõõtmisi…","Loading measurements…"],"offline":["Mõõtmisi ei saa praegu laadida.","Measurements could not be loaded."],"draft":["Lumekaart on ettevalmistamisel. Mõõtmiste saatmine pole veel avatud.","The snow map is being set up. Submissions are not open yet."],"empty":["Värskeid mõõtmisi veel pole.","No recent measurements yet."],"today":["Täna","Today"],"measured":["mõõdetud","measured"],"mapError":["Aluskaart ei laadinud. Vaata mõõtmisi tabelist.","The base map could not be loaded. See the table for measurements."],"notOpen":["Mõõtmiste saatmine ei ole veel avatud.","Submissions are not open yet."],"badTime":["Vali viimase 24 tunni mõõtmisaeg Eesti aja järgi. Tuleviku aega ei saa sisestada.","Choose a measurement time within the past 24 hours, in Estonian time. Future times are not accepted."],"sending":["Saadan mõõtmist…","Submitting measurement…"],"saved":["Mõõtmine salvestatud.","Measurement saved."],"invalid":["Kontrolli piirkonda, lumepaksust ja mõõtmisaega.","Check the area, snow depth and measurement time."],"busy":["Vorm on hetkel hõivatud. Proovi mõne hetke pärast.","The form is busy. Please try again shortly."],"rate":["Siit on tulnud mitu teadet järjest. Proovi mõne minuti pärast.","Too many reports were submitted in quick succession. Try again in a few minutes."],"unavailable":["Salvestamine ei õnnestunud. Proovi hiljem uuesti.","Your measurement could not be saved. Please try again later."],"flagged":["Teade saadetud.","Report sent."],"flagError":["Teatamine ei õnnestunud.","The report could not be sent."],"zoomIn":["Suurenda","Zoom in"],"zoomOut":["Vähenda","Zoom out"]};
+ const isEnglish=()=>globalThis.WeatherI18n?.language==='en';
+ const t=key=>copy[key][isEnglish()?1:0];
+ globalThis.WeatherI18n?.add([['Lumekaart',...copy.title]]);
+ let places={}, endpoint, rows=[], activeID, map, pins, loadMap, lastLoad=null, pending=false, revision=0, preparation, configured=false, busy=false, state='loading', renderKey=null, formMessage='', reportMessage='', mapFailed=false;
  const assets='https://unpkg.com/leaflet@1.9.4/dist/leaflet';
  const timeLocal=t=>{
   const parts=Object.fromEntries(clock.formatToParts(t).map(p=>[p.type,p.value]));
@@ -22,7 +23,7 @@
  }
  function fmt(ms){
   const n=Date.now(), day=timeLocal(ms).slice(0,10), current=timeLocal(n).slice(0,10);
-  return day===current ? 'Täna '+timeLocal(ms).slice(11) : stamp.format(ms);
+  return day===current ? t('today')+' '+timeLocal(ms).slice(11) : stamps[isEnglish()?1:0].format(ms);
  }
  async function api(url, body){
   const ctrl=new AbortController(), timeout=setTimeout(()=>ctrl.abort(),10000);
@@ -39,18 +40,30 @@
   return rows.filter(r=>r&&Object.hasOwn(places,r.place)&&/^[a-f0-9-]{36}$/.test(r.id)&&Number.isInteger(r.cm)&&r.cm>=0&&r.cm<=150&&Number.isInteger(r.measured)&&r.measured>now-DAY&&r.measured<=now)
    .sort((a,b)=>b.measured-a.measured).filter(r=>!p.has(r.place)&&p.add(r.place));
  }
- function detail(r){return places[r.place][0]+' · '+r.cm+' cm · mõõdetud '+fmt(r.measured);}
+ function detail(r){return places[r.place][0]+' · '+r.cm+' cm · '+t('measured')+' '+fmt(r.measured);}
  function select(r,skipPopup){
-  activeID=r.id;selection.textContent=detail(r);report.hidden=!endpoint;
+  if(activeID!==r.id)reportMessage='';activeID=r.id;selection.textContent=detail(r)+(reportMessage?' · '+t(reportMessage):'');report.hidden=!endpoint;
   pins?.eachLayer(m=>m.getElement()?.classList.toggle('snow-active',m.snowID===activeID));
   if(!skipPopup) pins?.eachLayer(m=>{if(m.snowID===activeID)m.openTooltip();});
  }
+ function setFormMessage(key){formMessage=key;formState.textContent=key?t(key):'';}
+ function localize(){
+  for(const node of section.querySelectorAll?.('[data-snow-text]')??[])node.textContent=t(node.dataset.snowText);
+  for(const node of section.querySelectorAll?.('[data-snow-label]')??[])node.setAttribute('aria-label',t(node.dataset.snowLabel));
+  if(mapFailed)el('snow-map').textContent=t('mapError');
+  for(const [suffix,key] of [['in','zoomIn'],['out','zoomOut']]){
+   const button=el('snow-map').querySelector?.('.leaflet-control-zoom-'+suffix);
+   if(button){button.title=t(key);button.setAttribute('aria-label',t(key));}
+  }
+  setFormMessage(formMessage);
+  render();
+ }
  function render(){
-  const shown=latest(), key=JSON.stringify([shown.map(r=>[r.id,r.place,r.cm,r.measured]),!!map,state,timeLocal(Date.now()).slice(0,10)]);
+  const shown=latest(), key=JSON.stringify([shown.map(r=>[r.id,r.place,r.cm,r.measured]),!!map,state,isEnglish(),timeLocal(Date.now()).slice(0,10)]);
   if(key===renderKey)return;renderKey=key;
-  label.textContent=state==='loading'?'Laadin mõõtmisi…':state==='offline'?'Mõõtmisi ei saa praegu laadida.':state==='draft'?'Lumekaart on ettevalmistamisel. Mõõtmiste saatmine pole veel avatud.':shown.length?'':'Värskeid mõõtmisi veel pole.';
+  label.textContent=state==='loading'?t('loading'):state==='offline'?t('offline'):state==='draft'?t('draft'):shown.length?'':t('empty');
   table.hidden=!shown.length;table.tBodies[0].replaceChildren();pins?.clearLayers();
-  if(!shown.some(r=>r.id===activeID)){activeID=null;selection.textContent='';report.hidden=true;}
+  if(!shown.some(r=>r.id===activeID)){activeID=null;reportMessage='';selection.textContent='';report.hidden=true;}
   for(const r of shown){
    const tr=table.tBodies[0].insertRow(), button=document.createElement('button');
    button.type='button';button.textContent=places[r.place][0];button.onclick=()=>select(r);
@@ -71,13 +84,13 @@
    const css=document.createElement('link'),js=document.createElement('script');
    css.rel='stylesheet';css.href=assets+'.css';js.src=assets+'.js';
    loadMap=js;js.onload=()=>{if(section.classList.contains('active'))initMap();};
-   js.onerror=()=>{loadMap=null;el('snow-map').textContent='Aluskaart ei laadinud. Vaata mõõtmisi tabelist.';};
+   js.onerror=()=>{loadMap=null;mapFailed=true;el('snow-map').textContent=t('mapError');};
    document.head.append(css,js);return;
   }
-  el('snow-map').textContent='';
+  mapFailed=false;el('snow-map').textContent='';
   map=L.map('snow-map',{scrollWheelZoom:false,zoomSnap:.25}).fitBounds([[57.88,23.48],[58.76,25.15]],{padding:[12,12]});
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
-  pins=L.layerGroup().addTo(map);render();
+  pins=L.layerGroup().addTo(map);localize();
  }
  async function update(force=false){
   if(!section.classList.contains('active')||document.hidden)return;
@@ -115,7 +128,7 @@
     input.place.append(...options);
     endpoint=/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(config.endpoint||'')?config.endpoint:null;
     configured=true;send.disabled=!endpoint;
-    if(!endpoint)formState.textContent='Mõõtmiste saatmine ei ole veel avatud.';
+    if(!endpoint)setFormMessage('notOpen');
    }).catch(error=>{preparation=null;throw error;});
   }
   return preparation;
@@ -126,14 +139,14 @@
   e.preventDefault();if(!endpoint||busy||!form.reportValidity())return;
   const measured=toTallinn(input.measured.value),now=Date.now();
   if(!Number.isFinite(measured)||measured>now||measured<=now-DAY){
-   formState.textContent='Vali viimase 24 tunni mõõtmisaeg Eesti aja järgi. Tuleviku aega ei saa sisestada.';return;
+   setFormMessage('badTime');return;
   }
-  busy=true;send.disabled=true;formState.textContent='Saadan mõõtmist…';
+  busy=true;send.disabled=true;setFormMessage('sending');
   try{
    const j=await api(endpoint,{action:'submit',place:input.place.value,cm:input.cm.valueAsNumber,measured,website:input.website.value});
    if(!j?.ok)throw Error(j?.error);
-   formState.textContent='Mõõtmine salvestatud.';input.cm.value='';await update(true);
-  }catch(e){formState.textContent=errorText[e.message]||'Salvestamine ei õnnestunud. Proovi hiljem uuesti.';}
+   setFormMessage('saved');input.cm.value='';await update(true);
+  }catch(e){setFormMessage(['invalid','busy','rate','unavailable'].includes(e.message)?e.message:'unavailable');}
   finally{busy=false;send.disabled=false;}
  });
  report.onclick=async()=>{
@@ -141,12 +154,13 @@
   const id=activeID;report.disabled=true;
   try{
    const j=await api(endpoint,{action:'report',id});if(!j?.ok)throw Error(j?.error);
-   if(activeID===id)selection.textContent+=' · Teade saadetud.';
-  }catch{if(activeID===id)selection.textContent+=' · Teatamine ei õnnestunud.';}
+   if(activeID===id){reportMessage='flagged';selection.textContent+=' · '+t(reportMessage);}
+  }catch{if(activeID===id){reportMessage='flagError';selection.textContent+=' · '+t(reportMessage);}}
   finally{report.disabled=false;}
  };
  new MutationObserver(()=>update()).observe(section,{attributeFilter:['class']});
  document.addEventListener('visibilitychange',()=>update());
+ document.addEventListener('weather-language-changed',localize);
  setInterval(()=>{if(section.classList.contains('active')){render();update();}},10000);
  send.disabled=true;
  update();

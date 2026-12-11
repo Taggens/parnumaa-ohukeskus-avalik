@@ -780,7 +780,7 @@ details.info p{font-size:11px;color:var(--muted)}
     <p class="okf-guide-note">Pärnu Ilmakeskus on informatiivne ilmaveeb. Ametlikke ilmahoiatusi vaata <a href="https://www.ilmateenistus.ee/ilm/prognoosid/hoiatused/" target="_blank" rel="noopener noreferrer">Ilmateenistusest</a>.</p>
    </div>
   </details>
-  <article class="okf-card okf-hour-card"><details class="reading-details"><summary>Mis kell rattaga minna?</summary><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem"><div><label>Esimene väljumine <select id="ride-a"></select></label><p id="ride-a-result"></p></div><div><label>Teine väljumine <select id="ride-b"></select></label><p id="ride-b-result"></p></div></div></details><div class="okf-title-line"><div><h3>◷ Tunniprognoos</h3><p class="okf-subtle">Valitud mudel · Eesti aeg · vasakule ja paremale keritav</p></div><label class="okf-hour-choice">Näita<select id="okf-hours"><option value="6">6 tundi</option><option value="12" selected>12 tundi</option><option value="24">24 tundi</option></select></label></div><div class="okf-scroll" tabindex="0" aria-label="Tunniprognoosi tabel, vajadusel keri horisontaalselt"><table id="okf-hour-table" class="okf-hour-table"><tbody><tr><td>Ootan prognoosi…</td></tr></tbody></table></div>
+  <article class="okf-card okf-hour-card"><details class="reading-details"><summary>Mis kell rattaga minna?</summary><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem"><div><label>Esimene väljumine <select id="ride-a"></select></label><p id="ride-a-result" translate="no"></p></div><div><label>Teine väljumine <select id="ride-b"></select></label><p id="ride-b-result" translate="no"></p></div></div></details><div class="okf-title-line"><div><h3>◷ Tunniprognoos</h3><p class="okf-subtle">Valitud mudel · Eesti aeg · vasakule ja paremale keritav</p></div><label class="okf-hour-choice">Näita<select id="okf-hours"><option value="6">6 tundi</option><option value="12" selected>12 tundi</option><option value="24">24 tundi</option></select></label></div><div class="okf-scroll" tabindex="0" aria-label="Tunniprognoosi tabel, vajadusel keri horisontaalselt"><table id="okf-hour-table" class="okf-hour-table"><tbody><tr><td>Ootan prognoosi…</td></tr></tbody></table></div>
   <p id="okf-extremes" class="okf-subtle" aria-live="polite"></p>
   <div id="okf-fog-summary" class="okf-fog-summary" role="status" aria-live="polite">Kontrollin mudelite uduprognoosi…</div>
   <p id="okf-visibility-note" class="okf-subtle">Mudelite nähtavuskauguse prognoos pole praeguses andmevoos saadaval.</p>
@@ -855,31 +855,31 @@ details.info p{font-size:11px;color:var(--muted)}
     </div>
    </section>
    <section id="snow" class="screen" aria-labelledby="snow-heading" translate="no">
-    <div class="section-header"><div><h2 id="snow-heading">Lumekaart</h2><p>Kogukonna mõõtmised · viimased 24 tundi</p></div></div>
-    <p>Näidud on kohalike inimeste mõõdetud, mitte ametlikud ilmajaamade andmed.</p>
+    <div class="section-header"><div><h2 id="snow-heading" data-snow-text="title">Lumekaart</h2><p data-snow-text="period">Kogukonna mõõtmised · viimased 24 tundi</p></div></div>
+    <p data-snow-text="notice">Näidud on kohalike inimeste mõõdetud, mitte ametlikud ilmajaamade andmed.</p>
     <div class="snow-columns">
      <article class="panel snow-panel">
-      <div id="snow-map" aria-label="Pärnumaa kogukonna lumekaart"></div>
-      <p class="fineprint">Täpil on lumepaksus sentimeetrites. Täpita piirkonnast pole värsket teadet.</p>
+      <div id="snow-map" data-snow-label="map" aria-label="Pärnumaa kogukonna lumekaart"></div>
+      <p class="fineprint" data-snow-text="mapHint">Täpil on lumepaksus sentimeetrites. Täpita piirkonnast pole värsket teadet.</p>
      </article>
      <article class="panel snow-panel">
-      <h3>Värsked mõõtmised</h3>
+      <h3 data-snow-text="recent">Värsked mõõtmised</h3>
       <p id="snow-state" role="status">Laadin mõõtmisi…</p>
-      <table id="snow-table" hidden><thead><tr><th scope="col">Koht</th><th scope="col">cm</th><th scope="col">Mõõdetud</th></tr></thead><tbody></tbody></table>
+      <table id="snow-table" hidden><thead><tr><th scope="col" data-snow-text="placeCol">Koht</th><th scope="col">cm</th><th scope="col" data-snow-text="measuredCol">Mõõdetud</th></tr></thead><tbody></tbody></table>
       <p id="snow-selected" aria-live="polite"></p>
-      <button id="snow-report" type="button" hidden>Teata kahtlasest näidust</button>
+      <button id="snow-report" type="button" hidden data-snow-text="report">Teata kahtlasest näidust</button>
      </article>
     </div>
     <article class="panel snow-panel">
-     <details id="snow-add"><summary>Lisa lumemõõtmine</summary>
-      <p>Mõõda tasasel, tallamata kohal, mitte hanges. Ära sisesta koduaadressi ega nime.</p>
+     <details id="snow-add"><summary data-snow-text="add">Lisa lumemõõtmine</summary>
+      <p data-snow-text="help">Mõõda tasasel, tallamata kohal, mitte hanges. Ära sisesta koduaadressi ega nime.</p>
       <form id="snow-form">
-       <p class="snow-guide">Mõõda lund lagedal kohal, eemal lumehangedest ja tuisuvaaludest. <a href="https://www.ilmateenistus.ee/ilm/ilmavaatlused/sademed/#:~:text=Kuidas%20lumikatte%20paksust%20m%C3%B5%C3%B5ta%3F" target="_blank" rel="noopener noreferrer">Ilmateenistuse mõõtmisjuhis ↗</a></p>
-       <div class="snow-fields"><label>Piirkond <select name="place" required><option value="">Vali piirkond</option></select></label>
-       <label>Lumepaksus (cm) <input name="cm" type="number" min="0" max="150" step="1" inputmode="numeric" required></label>
-       <label>Mõõtmisaeg (Eesti aeg) <input name="measured" type="datetime-local" required></label></div>
-       <div hidden><label>Jäta tühjaks <input name="website" tabindex="-1" autocomplete="off"></label></div>
-       <button type="submit" disabled>Saada mõõtmine</button>
+       <p class="snow-guide"><span data-snow-text="guide">Mõõda lund lagedal kohal, eemal lumehangedest ja tuisuvaaludest.</span> <a href="https://www.ilmateenistus.ee/ilm/ilmavaatlused/sademed/#:~:text=Kuidas%20lumikatte%20paksust%20m%C3%B5%C3%B5ta%3F" target="_blank" rel="noopener noreferrer" data-snow-text="guideLink">Ilmateenistuse mõõtmisjuhis ↗</a></p>
+       <div class="snow-fields"><label><span data-snow-text="area">Piirkond</span> <select name="place" required><option value="" data-snow-text="choose">Vali piirkond</option></select></label>
+       <label><span data-snow-text="depth">Lumepaksus (cm)</span> <input name="cm" type="number" min="0" max="150" step="1" inputmode="numeric" required></label>
+       <label><span data-snow-text="time">Mõõtmisaeg (Eesti aeg)</span> <input name="measured" type="datetime-local" required></label></div>
+       <div hidden><label><span data-snow-text="honey">Jäta tühjaks</span> <input name="website" tabindex="-1" autocomplete="off"></label></div>
+       <button type="submit" disabled data-snow-text="submit">Saada mõõtmine</button>
        <p id="snow-form-status" role="status"></p>
       </form>
      </details>
@@ -1461,6 +1461,17 @@ function okfHourDays(hours,locale){
  }
  return days;
 }
+WeatherI18n.add([
+ ["Rannikujaamade mõõtmised","Rannikujaamade mõõtmised","Coastal station observations"],
+ ["Ilmateenistuse 10 minuti tabel.","Ilmateenistuse 10 minuti tabel.","Estonian Weather Service 10-minute table."],
+ ["põhijaama kinnitatud meretaseme mõõtmisaeg tuleb olemasolevast seirest.","põhijaama kinnitatud meretaseme mõõtmisaeg tuleb olemasolevast seirest.","uses the verified measurement time from the main sea-level station."],
+ ["värske näit ja mõõtmisaeg tulevad võimalusel samast Ilmateenistuse 10 minuti tabeli reast. XML on varuallikas, mille puhul","värske näit ja mõõtmisaeg tulevad võimalusel samast Ilmateenistuse 10 minuti tabeli reast. XML on varuallikas, mille puhul","show the latest reading and its measurement time from the same row of the Estonian Weather Service 10-minute table when available. The XML feed is a fallback:"],
+ ["andmevoo aeg ei kinnita üksikjaama mõõtmishetke","andmevoo aeg ei kinnita üksikjaama mõõtmishetke","the feed timestamp does not verify each station’s measurement time"],
+ ["Pärnu varunäit ei käivita hoiatust. Kihnu puhul kasutame ilmajaama tuulenäite, mitte kinnitamata sadama meretaset. Kõik mereveetasemed on märgitud EH2000 sentimeetrites.","Pärnu varunäit ei käivita hoiatust. Kihnu puhul kasutame ilmajaama tuulenäite, mitte kinnitamata sadama meretaset. Kõik mereveetasemed on märgitud EH2000 sentimeetrites.","The Pärnu fallback reading does not trigger an alert. For Kihnu we use wind readings from the weather station, not an unverified harbour sea level. All sea levels are shown in centimetres relative to EH2000."],
+ ['Mis kell rattaga minna?','Mis kell rattaga minna?','What time should I go cycling?'],
+ ['Esimene väljumine','Esimene väljumine','First departure'],
+ ['Teine väljumine','Teine väljumine','Second departure'],
+]);
 function renderDepartures(hours){
  const choices=hours.slice(0,24);
  for(const [id,index] of [['ride-a',0],['ride-b',2]]){
@@ -1471,7 +1482,8 @@ function renderDepartures(hours){
   select.onchange=()=>{
    const h=choices.find(h=>String(h.t)===select.value);
    const reading=(v,unit)=>numeric(v)?fmt(v)+' '+unit:'—';
-   put(id+'-result',h?'Sadu '+reading(h.precip,'mm')+' · Tuul '+reading(h.wind,'m/s')+' · Puhangud '+reading(h.gust,'m/s'):'Prognoos puudub');
+   const en=globalThis.WeatherI18n?.language==='en';
+   put(id+'-result',h?(en?'Precipitation ':'Sadu ')+reading(h.precip,'mm')+(en?' · Wind ':' · Tuul ')+reading(h.wind,'m/s')+(en?' · Gusts ':' · Puhangud ')+reading(h.gust,'m/s'):(en?'Forecast unavailable':'Prognoos puudub'));
   };
   select.onchange();
  }
@@ -2347,7 +2359,7 @@ setInterval(tickClock,60000);setInterval(()=>{if(!document.hidden){load();void l
 <script src="./precip-start.js?v=20261211-family"></script>
 <script src="./weather-ux.js?v=20261129-ux-fixes"></script>
 <script src="./radar.js?v=20261211-eesti"></script>
-<script src="./snow.js?v=3"></script>
+<script src="./snow.js?v=4"></script>
 <script src="./situation.js?v=20261211-nurme"></script>
 <script>
 document.addEventListener('weather-language-changed',()=>{
