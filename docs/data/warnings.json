@@ -1,15 +1,15 @@
 {
   "schema": "official-warnings-v1",
   "status": "ok",
-  "checked_at_utc": "2026-12-11T11:46:18+00:00",
+  "checked_at_utc": "2026-12-11T12:01:16+00:00",
   "items": [
     {
       "area": "Peipsi järv",
-      "message": "Kagu-, idatuul 10, puhanguti kuni 13 m/s. laine kõrgus 0,7-1,3 m. 2026-12-11 05:00 - 2026-12-11 23:00",
+      "message": "Kagu-, idatuul 10, puhanguti kuni 13 m/s. laine kõrgus 0,7-1,3 m. 2026-12-11 05:00 - 2026-12-12 01:00",
       "area_en": "Lake Peipus",
-      "message_en": "Southeast, east 10, in gusts 13 m/s. Wave height 0.7-1.3 m.  2026-12-11 05:00 - 2026-12-11 23:00",
+      "message_en": "Southeast, east 10, in gusts 13 m/s. Wave height 0.7-1.3 m.  2026-12-11 05:00 - 2026-12-12 01:00",
       "starts_at_utc": "2026-12-11T03:00:00+00:00",
-      "ends_at_utc": "2026-12-11T21:00:00+00:00"
+      "ends_at_utc": "2026-12-11T23:00:00+00:00"
     },
     {
       "area": "Soome lahe lääneosa",
