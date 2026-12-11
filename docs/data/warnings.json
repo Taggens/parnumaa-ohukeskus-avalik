@@ -1,7 +1,7 @@
 {
   "schema": "official-warnings-v1",
   "status": "ok",
-  "checked_at_utc": "2026-12-11T11:31:16+00:00",
+  "checked_at_utc": "2026-12-11T11:46:18+00:00",
   "items": [
     {
       "area": "Peipsi järv",
@@ -21,11 +21,11 @@
     },
     {
       "area": "Läänemere põhjaosa",
-      "message": "Põhjaosas valdavalt ida-, kirdetuul 17, puhanguti kuni 23 m/s, Lõunavetes loode- ja läänetuul 15, puhanguti kuni 20 m/s. Laine kõrgus 2-4,5 m. 2026-12-11 06:00 - 2026-12-11 17:00",
+      "message": "Ida-, kirdetuul 17, puhanguti kuni 23, läänevetes valdavalt põhjatuul puhanguti kuni 25 m/s. Laine kõrgus 2,5-5 m. 2026-12-11 06:00 - 2026-12-12 02:00",
       "area_en": "Northern Baltic Sea",
-      "message_en": "In northern waters mainly east, northeast 17, in gusts to 23, in southern waters northwest, west 15, in gusts to 20 m/s. Wave height 2-4.5 m. 2026-12-11 06:00 - 2026-12-11 17:00",
+      "message_en": "East, northeast 17, in gusts to 23, in western waters mainly north in gusts to 25 m/s. Wave height 2.5-5 m. 2026-12-11 06:00 - 2026-12-12 02:00",
       "starts_at_utc": "2026-12-11T04:00:00+00:00",
-      "ends_at_utc": "2026-12-11T15:00:00+00:00"
+      "ends_at_utc": "2026-12-12T00:00:00+00:00"
     }
   ]
 }
