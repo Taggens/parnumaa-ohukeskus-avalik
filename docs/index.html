@@ -854,7 +854,9 @@ details.info p{font-size:11px;color:var(--muted)}
       <p class="fineprint">Täpil on lumepaksus sentimeetrites. Täpita piirkonnast pole värsket teadet.</p>
      </article>
      <article class="panel snow-panel">
-      <h3>Värsked mõõtmised</h3><p id="snow-state" role="status">Laadin mõõtmisi…</p>
+      <h3>Värsked mõõtmised</h3>
+      <button id="snow-refresh" type="button">Uuenda andmeid</button>
+      <p id="snow-state" role="status">Laadin mõõtmisi…</p>
       <table id="snow-table" hidden><thead><tr><th scope="col">Koht</th><th scope="col">cm</th><th scope="col">Mõõdetud</th></tr></thead><tbody></tbody></table>
       <p id="snow-selected" aria-live="polite"></p>
       <button id="snow-report" type="button" hidden>Teata kahtlasest näidust</button>
@@ -2336,7 +2338,7 @@ setInterval(tickClock,60000);setInterval(()=>{if(!document.hidden){load();void l
 <script src="./precip-start.js?v=20261211-family"></script>
 <script src="./weather-ux.js?v=20261129-ux-fixes"></script>
 <script src="./radar.js?v=20261211-eesti"></script>
-<script src="./snow.js?v=1"></script>
+<script src="./snow.js?v=2"></script>
 <script src="./situation.js?v=20261211-nurme"></script>
 <script>
 document.addEventListener('weather-language-changed',()=>{

@@ -9,7 +9,7 @@
  const errorText={
   invalid:'Kontrolli piirkonda, lumepaksust ja mõõtmisaega.',busy:'Vorm on hetkel hõivatud. Proovi mõne hetke pärast.',rate:'Siit on tulnud mitu teadet järjest. Proovi mõne minuti pärast.',unavailable:'Salvestamine ei õnnestunud. Proovi hiljem uuesti.'
  };
- let places={}, endpoint, rows=[], activeID, map, pins, loadMap, lastLoad=0, busy=false, state='loading', renderKey=null;
+ let places={}, endpoint, rows=[], activeID, map, pins, loadMap, lastLoad=null, pending=false, revision=0, preparation, configured=false, busy=false, state='loading', renderKey=null;
  const assets='https://unpkg.com/leaflet@1.9.4/dist/leaflet';
  const timeLocal=t=>{
   const parts=Object.fromEntries(clock.formatToParts(t).map(p=>[p.type,p.value]));
@@ -82,28 +82,45 @@
  async function update(force=false){
   if(!section.classList.contains('active')||document.hidden)return;
   initMap();
-  if(!endpoint||busy&&!force||!force&&Date.now()-lastLoad<45000){render();return;}
-  lastLoad=Date.now();
+  const now=Date.now(), interval=state==='offline'?15000:45000;
+  if(!force&&(pending||busy||lastLoad!==null&&now-lastLoad<interval)){render();return;}
+  if(configured&&!endpoint){render();return;}
+  const token=++revision;
+  lastLoad=now;pending=true;
+  const refresh=el('snow-refresh');
+  refresh.setAttribute('aria-busy','true');
   try{
-   const j=await api(endpoint+'?t='+lastLoad);
+   await prepare();
+   if(token!==revision)return;
+   if(!endpoint){state='draft';return;}
+   const j=await api(endpoint+'?t='+now+'-'+token);
+   if(token!==revision)return;
    if(j?.schema!=='community-snow-v1'||j.ok!==true||!Array.isArray(j.rows))throw Error('unavailable');
    rows=j.rows.slice(0,250);state='ready';
-  }catch{state='offline';}
-  render();
- }
- async function prepare(){
-  try{
-   const [list,config]=await Promise.all([api('./snow-places.json'),api('./snow-config.json')]);
-   places=list;
-   for(const [id,p] of Object.entries(places).sort((a,b)=>a[1][0].localeCompare(b[1][0],'et'))){
-    const option=document.createElement('option');option.value=id;option.textContent=p[0];input.place.append(option);
+  }catch{if(token===revision)state='offline';}
+  finally{
+   if(token===revision){
+    pending=false;refresh.removeAttribute('aria-busy');render();
    }
-   endpoint=/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(config.endpoint||'')?config.endpoint:null;
-   state=endpoint?'loading':'draft';send.disabled=!endpoint;
-   if(!endpoint)formState.textContent='Mõõtmiste saatmine ei ole veel avatud.';
-   await update();
-  }catch{state='offline';render();}
+  }
  }
+ function prepare(){
+  if(!preparation){
+   preparation=Promise.all([api('./snow-places.json'),api('./snow-config.json')]).then(([list,config])=>{
+    if(!list||typeof list!=='object'||Array.isArray(list)||!config||typeof config!=='object')throw Error('unavailable');
+    const options=Object.entries(list).sort((a,b)=>a[1][0].localeCompare(b[1][0],'et')).map(([id,p])=>{
+     const option=document.createElement('option');option.value=id;option.textContent=p[0];return option;
+    });
+    places=list;
+    input.place.append(...options);
+    endpoint=/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(config.endpoint||'')?config.endpoint:null;
+    configured=true;send.disabled=!endpoint;
+    if(!endpoint)formState.textContent='Mõõtmiste saatmine ei ole veel avatud.';
+   }).catch(error=>{preparation=null;throw error;});
+  }
+  return preparation;
+ }
+ el('snow-refresh').addEventListener('click',()=>update(true));
  el('snow-add').addEventListener('toggle',event=>{if(event.target.open && !input.measured.value)input.measured.value=timeLocal(Date.now());});
  form.addEventListener('submit',async e=>{
   e.preventDefault();if(!endpoint||busy||!form.reportValidity())return;
@@ -131,5 +148,6 @@
  new MutationObserver(()=>update()).observe(section,{attributeFilter:['class']});
  document.addEventListener('visibilitychange',()=>update());
  setInterval(()=>{if(section.classList.contains('active')){render();update();}},10000);
- prepare();
+ send.disabled=true;
+ update();
 })();
