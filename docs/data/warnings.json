@@ -1,7 +1,7 @@
 {
   "schema": "official-warnings-v1",
   "status": "ok",
-  "checked_at_utc": "2026-12-11T11:16:16+00:00",
+  "checked_at_utc": "2026-12-11T11:31:16+00:00",
   "items": [
     {
       "area": "Peipsi järv",
@@ -10,14 +10,6 @@
       "message_en": "Southeast, east 10, in gusts 13 m/s. Wave height 0.7-1.3 m.  2026-12-11 05:00 - 2026-12-11 23:00",
       "starts_at_utc": "2026-12-11T03:00:00+00:00",
       "ends_at_utc": "2026-12-11T21:00:00+00:00"
-    },
-    {
-      "area": "Soome lahe idaosa",
-      "message": "Kagu- ja idatuul puhanguti kuni 16 m/s. Laine kõrgus 1-2 m. 2026-12-11 09:00 - 2026-12-11 18:00",
-      "area_en": "Eastern Gulf of Finland",
-      "message_en": "Southeast, east in gusts to 16 m/s. Wave height 1-2 m. 2026-12-11 09:00 - 2026-12-11 18:00",
-      "starts_at_utc": "2026-12-11T07:00:00+00:00",
-      "ends_at_utc": "2026-12-11T16:00:00+00:00"
     },
     {
       "area": "Soome lahe lääneosa",
@@ -34,23 +26,6 @@
       "message_en": "In northern waters mainly east, northeast 17, in gusts to 23, in southern waters northwest, west 15, in gusts to 20 m/s. Wave height 2-4.5 m. 2026-12-11 06:00 - 2026-12-11 17:00",
       "starts_at_utc": "2026-12-11T04:00:00+00:00",
       "ends_at_utc": "2026-12-11T15:00:00+00:00"
-    },
-    {
-      "area": "Väinameri",
-      "message": "Lõuna- ja kagutuul 12, puhanguti kuni 18 m/s. Laine kõrgus 1-1,5 m.  2026-12-10 21:00 - 2026-12-11 14:00",
-      "area_en": "Moonsund",
-      "message_en": "South, southeast 12, in gusts to 18 m/s. Wave height 1-1.5 m. 2026-12-10 21:00 - 2026-12-11 14:00",
-      "starts_at_utc": "2026-12-10T19:00:00+00:00",
-      "ends_at_utc": "2026-12-11T12:00:00+00:00"
-    },
-    {
-      "area": "Liivi lahe põhjaosa",
-      "area_en": "Northern Gulf of Riga",
-      "message": "Lõuna- ja kagutuul 12, puhanguti kuni 18 m/s. Laine kõrgus 1-2,5 m.",
-      "message_en": "South, southeast, 12, in gusts to 18 m/s. Wave height 1-2.5 m.",
-      "starts_at_utc": "2026-12-10T19:00:00+00:00",
-      "ends_at_utc": "2026-12-11T12:00:00+00:00",
-      "source": "official_warning_map"
     }
   ]
 }
