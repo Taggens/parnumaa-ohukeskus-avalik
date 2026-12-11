@@ -27,9 +27,10 @@ def main():
     p.feed(html)
     duplicates=[key for key,n in Counter(p.ids).items() if n!=1]
     assert not duplicates, "duplicate IDs: "+str(duplicates)
-    expected={"live","forecast","roads","rivers","marine","sources","radar","feedback","situation"}
+    expected={"live","forecast","roads","rivers","marine","sources","radar","snow","feedback","situation"}
     assert set(p.buttons)==expected and set(p.screens)==expected
     assert len(p.buttons)==len(expected) and len(p.screens)==len(expected)
+    assert p.buttons[p.buttons.index("radar")+1]=="snow", "Lumekaart must follow Sajuradar"
     for id in ["marine-heading","marine-status","marine-feed-time","marine-levels"]:
         assert id in p.ids, "marine DOM ID missing: "+id
     assert "marine-weather" not in p.ids, "Weather belongs on the station cards"
@@ -54,7 +55,7 @@ def main():
         js.write_text("\n;\n".join(scripts),encoding="utf-8")
         result=run(["node","--check",str(js)],text=True,capture_output=True)
         assert result.returncode==0, result.stdout+result.stderr
-    print("OK: marine station-card checks + JS syntax + unique DOM IDs + nine menus")
+    print("OK: marine station-card checks + JS syntax + unique DOM IDs + public menus")
 if __name__=="__main__":
     main()
 
