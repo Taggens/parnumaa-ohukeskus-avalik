@@ -3,12 +3,6 @@
   "stations": {
     "taltech": [
       {
-        "time": "2026-12-11T16:25:00Z",
-        "temperature": -0.3,
-        "pressure": 991.9,
-        "humidity": 89.1
-      },
-      {
         "time": "2026-12-11T16:40:00Z",
         "temperature": -0.4,
         "pressure": 992.0,
@@ -97,15 +91,15 @@
         "temperature": -1.5,
         "pressure": 993.1,
         "humidity": 97.1
+      },
+      {
+        "time": "2026-12-11T20:25:00Z",
+        "temperature": -1.6,
+        "pressure": 993.2,
+        "humidity": 96.7
       }
     ],
     "coast": [
-      {
-        "time": "2026-12-11T16:31:21Z",
-        "temperature": -0.3,
-        "pressure": 994.9,
-        "humidity": 84.9
-      },
       {
         "time": "2026-12-11T16:36:55Z",
         "temperature": -0.3,
@@ -243,6 +237,12 @@
         "temperature": -1.4,
         "pressure": 996.1,
         "humidity": 92.1
+      },
+      {
+        "time": "2026-12-11T20:20:07Z",
+        "temperature": -1.4,
+        "pressure": 996.1,
+        "humidity": 92.1
       }
     ],
     "airport": [
@@ -283,10 +283,6 @@
       }
     ],
     "sea": [
-      {
-        "time": "2026-12-11T13:30:00Z",
-        "level": 28.0
-      },
       {
         "time": "2026-12-11T13:50:00Z",
         "level": 30.0
@@ -386,6 +382,10 @@
       {
         "time": "2026-12-11T19:50:00Z",
         "level": 30.0
+      },
+      {
+        "time": "2026-12-11T20:10:00Z",
+        "level": 29.0
       }
     ]
   }
