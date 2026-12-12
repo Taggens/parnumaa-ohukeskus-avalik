@@ -11,6 +11,40 @@
  const t=key=>copy[key][isEnglish()?1:0];
  globalThis.WeatherI18n?.add([['Lumekaart',...copy.title]]);
  let places={}, endpoint, rows=[], activeID, map, pins, loadMap, lastLoad=null, pending=false, revision=0, preparation, configured=false, busy=false, state='loading', renderKey=null, formMessage='', reportMessage='', mapFailed=false;
+ // Display groups only; the place IDs and coordinates sent to the map and service are unchanged.
+ const placeGroups=[
+  [["Pärnu linn","Pärnu city"],"kesklinn papiniidu raama raekyla rannarajoon vana-parnu ulejoe"],
+  [["Audru osavald","Audru district"],"audru lavassaare lindi"],
+  [["Paikuse osavald","Paikuse district"],"paikuse seljametsa"],
+  [["Tõstamaa osavald","Tõstamaa district"],"tostamaa pootsi"],
+  [["Häädemeeste vald","Häädemeeste municipality"],"haademeeste ikla kabli reiu soometsa uulu"],
+  [["Kihnu vald","Kihnu municipality"],"kihnu"],
+  [["Lääneranna vald","Lääneranna municipality"],"koonga lihula virtsu"],
+  [["Põhja-Pärnumaa vald","Põhja-Pärnumaa municipality"],"parnu-jaagupi tootsi vandra"],
+  [["Saarde vald","Saarde municipality"],"kilingi-nomme"],
+  [["Tori vald","Tori municipality"],"are sauga sindi tori"]
+ ];
+ const groupByPlace=new Map(placeGroups.flatMap(([labels,ids],i)=>ids.split(' ').map(id=>[id,i])));
+ const otherPlaces=['Muud piirkonnad','Other areas'];
+ const placeGroupNodes=[];
+ function renderPlaceOptions(list){
+  const buckets=placeGroups.map(()=>[]).concat([[]]);
+  for(const [id,p] of Object.entries(list).sort((a,b)=>a[1][0].localeCompare(b[1][0],'et'))){
+   const group=groupByPlace.get(id)??placeGroups.length;
+   const option=document.createElement('option');
+   option.value=id;
+   option.textContent=group===0?p[0].replace(/, Pärnu$/,''):p[0];
+   buckets[group].push(option);
+  }
+  for(const [i,options] of buckets.entries()){
+   if(!options.length)continue;
+   const group=document.createElement('optgroup'), labels=placeGroups[i]?.[0]??otherPlaces;
+   group.label=labels[isEnglish()?1:0];
+   group.append(...options);
+   placeGroupNodes.push([group,labels]);
+   input.place.append(group);
+  }
+ }
  const assets='https://unpkg.com/leaflet@1.9.4/dist/leaflet';
  const timeLocal=t=>{
   const parts=Object.fromEntries(clock.formatToParts(t).map(p=>[p.type,p.value]));
@@ -48,6 +82,7 @@
  }
  function setFormMessage(key){formMessage=key;formState.textContent=key?t(key):'';}
  function localize(){
+  for(const [group,labels] of placeGroupNodes)group.label=labels[isEnglish()?1:0];
   for(const node of section.querySelectorAll?.('[data-snow-text]')??[])node.textContent=t(node.dataset.snowText);
   for(const node of section.querySelectorAll?.('[data-snow-label]')??[])node.setAttribute('aria-label',t(node.dataset.snowLabel));
   if(mapFailed)el('snow-map').textContent=t('mapError');
@@ -121,11 +156,8 @@
   if(!preparation){
    preparation=Promise.all([api('./snow-places.json'),api('./snow-config.json')]).then(([list,config])=>{
     if(!list||typeof list!=='object'||Array.isArray(list)||!config||typeof config!=='object')throw Error('unavailable');
-    const options=Object.entries(list).sort((a,b)=>a[1][0].localeCompare(b[1][0],'et')).map(([id,p])=>{
-     const option=document.createElement('option');option.value=id;option.textContent=p[0];return option;
-    });
     places=list;
-    input.place.append(...options);
+    renderPlaceOptions(list);
     endpoint=/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(config.endpoint||'')?config.endpoint:null;
     configured=true;send.disabled=!endpoint;
     if(!endpoint)setFormMessage('notOpen');
