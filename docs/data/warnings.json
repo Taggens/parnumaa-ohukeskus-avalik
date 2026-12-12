@@ -1,7 +1,7 @@
 {
   "schema": "official-warnings-v1",
   "status": "ok",
-  "checked_at_utc": "2026-12-12T11:31:18+00:00",
+  "checked_at_utc": "2026-12-12T11:46:18+00:00",
   "items": [
     {
       "area": "Hiiu maakond",
@@ -29,11 +29,11 @@
     },
     {
       "area": "Soome lahe idaosa",
-      "message": "Ida- ja kirdetuul puhanguti 16 m/s. Laine kõrgus 1-2 m. 2026-12-12 03:00 - 2026-12-13 08:00",
+      "message": "Ida- ja kirdetuul 12, puhanguti 16 m/s. Laine kõrgus 1-2 m. 2026-12-12 13:00 - 2026-12-13 14:00",
       "area_en": "Eastern Gulf of Finland",
-      "message_en": "East, northeast in gusts 16 m/s. Wave height 1-2 m. 2026-12-12 03:00 - 2026-12-13 08:00",
-      "starts_at_utc": "2026-12-12T01:00:00+00:00",
-      "ends_at_utc": "2026-12-13T06:00:00+00:00"
+      "message_en": "East, northeast 12, in gusts 16 m/s. Wave height 1-2 m. 2026-12-12 13:00 - 2026-12-13 14:00",
+      "starts_at_utc": "2026-12-12T11:00:00+00:00",
+      "ends_at_utc": "2026-12-13T12:00:00+00:00"
     },
     {
       "area": "Soome lahe lääneosa",
