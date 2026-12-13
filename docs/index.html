@@ -1509,11 +1509,25 @@ function renderDepartures(hours){
   select.onchange();
  }
 }
+// Keep missing forecast hours visible in the table; these are UI-only slots.
+function okfTableSlots(hours,count){
+ const list=[];
+ for(const h of hours){
+  if(list.length>=count)break;
+  const previous=list.at(-1)?.t;
+  if(previous!==undefined&&h.t<=previous)continue;
+  if(previous!==undefined&&(h.t-previous)%3600===0){
+   for(let t=previous+3600;t<h.t&&list.length<count;t+=3600)list.push({t,missingForecastHour:true});
+  }
+  if(list.length<count)list.push(h);
+ }
+ return list;
+}
 function okfHourTable(hours,place){
  renderDepartures(hours);
  put('okf-flag-detail','Puuduta tingmärki, et lugeda selle selgitust. Märgid on mudelipõhised tähelepanutasemed. 0 °C ei kinnita teede jäätumist; puuduv märk ei tõenda ohutust.');
  const root=$('okf-hour-table');root.replaceChildren();
- const selected=Number($('okf-hours').value),list=hours.slice(0,selected);
+ const selected=Number($('okf-hours').value),list=okfTableSlots(hours,selected);
  const days=okfHourDays(list,globalThis.WeatherI18n?.locale||'et-EE');
  root.style.setProperty('--okf-hour-count',String(Math.max(1,list.length)));
  el(el(root,'colgroup'),'col','okf-hour-label-col');
@@ -1544,7 +1558,7 @@ function okfHourTable(hours,place){
  const body=el(root,'tbody');
  const build=(label,renderer)=>{
   const row=el(body,'tr');el(row,'th','okf-hour-row-label',label).scope='row';
-  for(const h of list){const td=el(row,'td',starts.has(h)?'okf-hour-day-start':'');renderer(h,td)}
+  for(const h of list){const td=el(row,'td',starts.has(h)?'okf-hour-day-start':'');if(h.missingForecastHour)td.textContent=label==='Ilm'?'Andmed puuduvad':'—';else renderer(h,td)}
  };
  build('Ilm',(h,td)=>{const w=okfWeatherAtTime(h,place);const holder=el(td,'span','okf-weather-symbol');okfSvgIcon(holder,w);el(td,'small','okf-small',w.kind==='unknown'?'Andmed puuduvad':w.label)});
  build('Temperatuur',(h,td)=>{td.textContent=numeric(h.temp)?fmt(h.temp,0)+' °C':'—'});
