@@ -1,24 +1,8 @@
 {
   "schema": "official-warnings-v1",
   "status": "ok",
-  "checked_at_utc": "2026-12-13T04:16:17+00:00",
+  "checked_at_utc": "2026-12-13T04:31:16+00:00",
   "items": [
-    {
-      "area": "Hiiu maakond",
-      "message": "Tugev lumi! 2026-12-13 00:00 - 2026-12-13 07:00",
-      "area_en": "Hiiu County",
-      "message_en": "Blizzard! 2026-12-13 00:00 - 2026-12-13 07:00",
-      "starts_at_utc": "2026-12-12T22:00:00+00:00",
-      "ends_at_utc": "2026-12-13T05:00:00+00:00"
-    },
-    {
-      "area": "Hiiu maakond",
-      "message": "Tuisk! 2026-12-13 00:00 - 2026-12-13 07:00",
-      "area_en": "Hiiu County",
-      "message_en": "Blizzard! 2026-12-13 00:00 - 2026-12-13 07:00",
-      "starts_at_utc": "2026-12-12T22:00:00+00:00",
-      "ends_at_utc": "2026-12-13T05:00:00+00:00"
-    },
     {
       "area": "Soome lahe idaosa",
       "message": "Ida- ja kirdetuul 12, puhanguti 16 m/s. Laine kõrgus 1-2 m. 2026-12-13 00:00 - 2026-12-13 14:00",
