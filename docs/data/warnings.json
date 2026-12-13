@@ -1,15 +1,6 @@
 {
   "schema": "official-warnings-v1",
   "status": "ok",
-  "checked_at_utc": "2026-12-13T17:31:20+00:00",
-  "items": [
-    {
-      "area": "Soome lahe lääneosa",
-      "message": "Kirdetuul- ja idatuul puhanguti kuni 16 m/s. Laine kõrgus 1-2,5 m. 2026-12-13 10:00 - 2026-12-13 19:00",
-      "area_en": "Western Gulf of Finland",
-      "message_en": "Northeast, east in gusts to 16 m/s. Wave height 1-2.5 m. 2026-12-13 10:00 - 2026-12-13 19:00",
-      "starts_at_utc": "2026-12-13T08:00:00+00:00",
-      "ends_at_utc": "2026-12-13T17:00:00+00:00"
-    }
-  ]
+  "checked_at_utc": "2026-12-13T17:46:17+00:00",
+  "items": []
 }
