@@ -851,7 +851,7 @@ details.info p{font-size:11px;color:var(--muted)}
     <div class="section-header"><div><h2 id="radar-heading">Millal sadu algab?</h2><p>Radari lähihinnang ja ilmamudelite 24 tunni algusprognoos</p></div></div>
     <article class="panel rain-outlook"><h3>Sadu järgmise 12 tunni jooksul</h3><p id="rain-timeline-source" class="fineprint">Kontrollin prognoosi…</p><div id="rain-timeline" tabindex="0" aria-label="Saju tunniprognoos, vajadusel keri horisontaalselt"></div></article>
     <div class="radar-layout">
-    <article class="panel radar-map-panel"><div class="radar-map-summary"><strong id="radar-time">Radarikaadri laadimine…</strong><p id="radar-parnu-arrival" translate="no" role="status">Pärnu linn · kontrollin sajuala</p></div><div><strong id="radar-history-mode" hidden></strong> <button id="radar-return-live" type="button" hidden>Tagasi viimasele kaadrile</button></div>
+    <article class="panel radar-map-panel"><div class="radar-map-summary"><strong id="radar-time">Radarikaadri laadimine…</strong><p id="radar-parnu-arrival" translate="no" role="status">Pärnu linn · kontrollin sajuala</p><p id="radar-echo-note" translate="no" hidden></p></div><div><strong id="radar-history-mode" hidden></strong> <button id="radar-return-live" type="button" hidden>Tagasi viimasele kaadrile</button></div>
     <div id="radar-map" aria-label="Eesti sajuradari kaart"></div>
     <p id="radar-layer-note" class="fineprint" translate="no" hidden></p>
 <div class="radar-history-box">
@@ -2396,7 +2396,7 @@ setInterval(tickClock,60000);setInterval(()=>{if(!document.hidden){load();void l
 </script>
 <script src="./precip-start.js?v=20261211-family"></script>
 <script src="./weather-ux.js?v=20261129-ux-fixes"></script>
-<script src="./radar.js?v=20261213-fallback"></script>
+<script src="./radar.js?v=20261213-echo-note"></script>
 <script src="./snow.js?v=5"></script>
 <script src="./situation.js?v=20261213-fallback"></script>
 <script>

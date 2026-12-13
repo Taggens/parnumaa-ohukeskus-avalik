@@ -15,10 +15,23 @@
   if(valid.length)return valid.slice().sort((a,b)=>a.frame-b.frame);
   return Number.isFinite(data?.frame)&&typeof data?.image==='string'?[{frame:data.frame,image:data.image}]:[];
  }
+ function freshNoEcho(name,now){
+  const age=now-data?.frame;
+  if(!Number.isFinite(age)||age < -120||age>900||!Array.isArray(data?.observations))return false;
+  const rows=data.observations.filter(x=>x?.name===name);
+  return rows.length===1&&rows[0].echo_detected===false&&Number.isInteger(rows[0].echo_pixels)&&rows[0].echo_pixels>=0&&rows[0].echo_pixels<7&&
+   !(Array.isArray(data.targets)&&data.targets.some(x=>x?.name===name&&x.status==='radarikaja kohal'));
+ }
  function renderMapArrival(historical,now=Date.now()/1000){
+  const note=document.getElementById('radar-echo-note'),en=globalThis.WeatherI18n?.language==='en';
+  if(note){
+   const show=!historical&&Object.keys(points).every(name=>freshNoEcho(name,now));
+   note.hidden=!show;
+   if(show)note.textContent=en?'No precipitation echo was detected at the five monitored locations. Very light precipitation may not appear on radar.':'Viies seirepunktis ei tuvastatud sajukaja. Väga nõrk sadu ei pruugi radarikajana nähtav olla.';
+  }
   const element=document.getElementById('radar-parnu-arrival');
   if(!element)return;
-  const en=globalThis.WeatherI18n?.language==='en',frame=data?.frame;
+  const frame=data?.frame;
   const title=en?'Pärnu city · ':'Pärnu linn · ';
   let line;
   if(historical)line=en?'Viewing an older frame; return to the latest for arrival info.':'Vaatad varasemat kaadrit. Saabumisinfo jaoks naase viimasele kaadrile.';
@@ -142,7 +155,9 @@
    const differing=outlook.kind==='model'&&outlook.end-outlook.start>3*3600,hasType=['radar','model','ongoing'].includes(outlook.kind);
    if(differing){if(!view.note.parentNode)view.card.insertBefore(view.note,view.badge.parentNode?view.badge:view.explanation);}else view.note.remove();
    if(hasType){if(!view.badge.parentNode)view.card.insertBefore(view.badge,view.explanation);}else view.badge.remove();
-   for(const [el,txt] of [[view.value,value],[view.source,outlook.source?source:'Prognoos puudub'],[view.note,differing?'Mudelite ajastus erineb':''],[view.badge,hasType?'Sajuliik (mudel): '+type.label:''],[view.detailNote,outlook.note],[view.reason,outlook.reason||'Värske KAIA radar · kaader '+clock(f)]]){
+   const quiet=freshNoEcho(name,now)&&data?.motion!==true;
+   const cause=quiet?(globalThis.WeatherI18n?.language==='en'?'No precipitation echo was detected near this location.':'Selle seirepunkti ümbruses ei tuvastatud sajukaja.'):(outlook.reason||'Värske KAIA radar · kaader '+clock(f));
+   for(const [el,txt] of [[view.value,value],[view.source,outlook.source?source:'Prognoos puudub'],[view.note,differing?'Mudelite ajastus erineb':''],[view.badge,hasType?'Sajuliik (mudel): '+type.label:''],[view.detailNote,outlook.note],[view.reason,cause]]){
     if(el.textContent!==txt)el.textContent=txt;
    }
   }

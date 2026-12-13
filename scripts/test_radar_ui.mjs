@@ -57,7 +57,7 @@ function harness(initial,leaflet){
  const document={hidden:false,listeners:new Map(),createElement(tag){return new Element(tag,this)},getElementById:id=>ids.get(id)??null,addEventListener:Element.prototype.addEventListener,dispatchEvent(event){events.push(event);return Element.prototype.dispatchEvent.call(this,event)}};
  document.documentElement=document.createElement('html');document.head=document.createElement('head');document.body=document.createElement('body');
  document.documentElement.append(document.head,document.body);document.activeElement=document.body;
- for(const id of ['radar','radar-cards','radar-history','radar-history-time','radar-history-note','radar-history-mode','radar-return-live','radar-history-start','radar-history-end','radar-layer-note','radar-map','radar-time','radar-parnu-arrival','refresh']){
+ for(const id of ['radar','radar-cards','radar-history','radar-history-time','radar-history-note','radar-history-mode','radar-return-live','radar-history-start','radar-history-end','radar-layer-note','radar-map','radar-time','radar-parnu-arrival','radar-echo-note','refresh']){
   const element=document.createElement(id==='radar-history'?'input':'div');ids.set(id,element);document.body.append(element);
  }
  ids.get('radar').className='active';
@@ -204,3 +204,21 @@ assert.equal(overlays.size,1);
 assert.match(coverageNote.textContent,/Hatched areas/);
 assert.doesNotMatch(coverageNote.textContent,/dashed line/);
 console.log('PASS: nationwide overlay is borderless; cropped history keeps its outline and bilingual coverage notes');
+
+const quietRows=names.map(name=>({name,echo_detected:false,echo_pixels:0}));
+const quietFrame={...initial,motion:false,observations:quietRows};
+const quiet=harness(quietFrame);await quiet.settle();
+assert.equal(quiet.get('radar-echo-note').hidden,false);
+assert.match(quiet.get('radar-echo-note').textContent,/Viies seirepunktis/);
+quiet.context.WeatherI18n.setLanguage('en',{remember:false});
+assert.match(quiet.get('radar-echo-note').textContent,/five monitored locations/);
+quiet.get('radar-history').value='0';quiet.get('radar-history').dispatchEvent({type:'input',target:quiet.get('radar-history')});
+assert.equal(quiet.get('radar-echo-note').hidden,true);
+for(const observations of [quietRows.slice(1),[...quietRows,{...quietRows[0],echo_detected:true,echo_pixels:11}],quietRows.map((x,i)=>i===0?{...x,echo_pixels:9}:x)]){
+ const uncertain=harness({...quietFrame,observations});await uncertain.settle();
+ assert.equal(uncertain.get('radar-echo-note').hidden,true);
+}
+quiet.get('radar-return-live').dispatchEvent({type:'click'});
+quiet.advance(601);quiet.dispatch('weather-data-updated');
+assert.equal(quiet.get('radar-echo-note').hidden,true);
+console.log('PASS: no-echo message requires all five fresh, unambiguous observations and hides on historical frames');
