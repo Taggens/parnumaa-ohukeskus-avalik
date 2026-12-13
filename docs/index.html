@@ -538,7 +538,7 @@ details.info p{font-size:11px;color:var(--muted)}
  <aside id="sidebar" class="sidebar" aria-label="Põhimenüü">
   <div class="branding"><div class="brand-icon" aria-hidden="true">◉</div><div><div class="brand-sub">Pärnu</div><div class="brand-title">Ilmakeskus</div></div></div>
   <nav class="nav" id="nav" aria-label="Jaotised">
-   <button type="button" class="nav-link active" data-section="live" aria-current="page"><span class="nav-icon">◉</span> Live-ilm</button>
+   <button type="button" class="nav-link active" data-section="live" aria-current="page"><span class="nav-icon">◉</span> Hetkeilm</button>
    <button type="button" class="nav-link" data-section="situation"><span class="nav-icon" aria-hidden="true">⚑</span> Olukord ja hoiatused <span id="situation-warning-count" class="warning-count" title="Piirkonna ametlikke hoiatusi" hidden></span></button>
    <button type="button" class="nav-link" data-section="forecast"><span class="nav-icon">≋</span> Ilmaprognoos</button>
    <button type="button" class="nav-link" data-section="radar"><span class="nav-icon">☂</span> Sajuradar</button>
@@ -557,7 +557,7 @@ details.info p{font-size:11px;color:var(--muted)}
  <div class="main-wrap">
   <header class="topbar"><div class="top-heading">
    <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Ava menüü" aria-controls="nav" aria-expanded="false">☰</button>
-   <div><div class="eyebrow">PÄRNU / AVALIK ILMASEIRE</div><h1 id="page-title" tabindex="-1">Live-ilm</h1></div>
+   <div><div class="eyebrow">PÄRNU / AVALIK ILMASEIRE</div><h1 id="page-title" tabindex="-1">Hetkeilm</h1></div>
   </div><div class="top-actions">
    <label class="language-choice" for="site-language" translate="no">Keel / Language <select id="site-language" aria-label="Keel / Language"><option value="et" lang="et">Eesti</option><option value="en" lang="en">English</option></select></label>
    <time id="clock" class="clock"></time><span class="role-indicator">Avalik vaade</span>
@@ -1007,7 +1007,7 @@ const stationNames=['Audru','Häädemeeste','Ikla','Kanaküla','Lihula','Nurme',
 const modelNames={ecmwf_ifs025:'ECMWF IFS',icon_eu:'DWD ICON-EU',gfs_global:'NOAA GFS',metno_nordic:'MET Nordic',dmi_harmonie_arome_europe:'DMI HARMONIE',fmi_meps:'FMI HARMONIE–MEPS'};
 const modelOrder=Object.keys(modelNames);
 const roadLabels={dry:'Kuiv',wet:'Märg',moist:'Niiske',ice:'Jää',slipperyRoad:'Libe',slushOnRoad:'Lörtsine',snowOnTheRoad:'Lumine'};
-const titles={live:'Live-ilm',situation:'Olukord ja hoiatused',forecast:'Ilmaprognoos',radar:'Sajuradar',snow:'Lumekaart',roads:'Teeolud',rivers:'Jõeseire',marine:'Mereseire',sources:'Andmeallikad',feedback:'Tagasiside'};
+const titles={live:'Hetkeilm',situation:'Olukord ja hoiatused',forecast:'Ilmaprognoos',radar:'Sajuradar',snow:'Lumekaart',roads:'Teeolud',rivers:'Jõeseire',marine:'Mereseire',sources:'Andmeallikad',feedback:'Tagasiside'};
 const $=id=>document.getElementById(id);
 const put=(id,str)=>{$(id).textContent=str};
 const el=(parent,tag,className,value)=>{const node=document.createElement(tag);if(className)node.className=className;if(value!==undefined)node.textContent=value;parent.append(node);return node};
@@ -1474,6 +1474,7 @@ function okfHourDays(hours,locale){
  return days;
 }
 globalThis.WeatherI18n?.add([
+ ["Hetkeilm","Hetkeilm","Current weather"],
  ["Allikakontroll: värskeid andmeid pole","Allikakontroll: värskeid andmeid pole","Source check: no recent data"],
  ["Transpordiameti teeilmajaamade mõõtmised.","Transpordiameti teeilmajaamade mõõtmised.","Road weather observations from the Estonian Transport Administration."],
  ["TIK · Kaamerapildid ↗","TIK · Kaamerapildid ↗","TIK · Road camera images ↗"],
