@@ -476,7 +476,12 @@ details.info p{font-size:11px;color:var(--muted)}
 #snow-table{width:100%;min-width:0;table-layout:fixed;font-size:.875rem;border-collapse:collapse}
 #snow-table th,#snow-table td{text-align:left;padding:.45rem .28rem;border-bottom:1px solid #345363}
 #snow-table th:first-child{width:43%}#snow-table th:nth-child(2){width:13%}#snow-table tbody button{max-width:100%;white-space:normal;overflow-wrap:anywhere}
-#snow-table tbody button{padding:.32rem;text-align:left;min-height:42px}
+#snow-table tbody button{padding:.32rem .55rem;text-align:left;min-height:44px}
+#snow-table tbody button,#snow-report{background:#15364a;border:1px solid #6ca5b5;border-radius:8px;color:#e4f7fb}
+#snow-report{padding:.42rem .65rem;min-height:44px}
+#snow-table tbody button:hover,#snow-report:hover:not(:disabled){background:#214c60}
+#snow-table tbody button:focus-visible,#snow-report:focus-visible{outline:2px solid #ade7f0;outline-offset:2px}
+#snow-report:disabled{opacity:.65;cursor:wait}
 .snow-marker{display:grid!important;place-items:center;background:#e6f4ff;color:#102637;border:2px solid #225d80;border-radius:50%;font-weight:750;font-size:.84rem;box-shadow:0 2px 6px #0005}
 .snow-marker.snow-active{background:#ffdf91;border-color:#805510}
 .snow-fields{display:flex;flex-wrap:wrap;gap:12px;margin:.7rem 0}
