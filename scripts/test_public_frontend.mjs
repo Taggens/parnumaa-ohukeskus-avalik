@@ -166,16 +166,18 @@ for(const clock of ['2026-11-28T12:00:00Z','2026-11-28T12:30:00Z','2026-11-28T12
  assert.match(html,/xmlAvailable=feedGood&&numeric/);
  assertions+=15;
 }
-// Run the real radar refresh function with a fetch that cannot complete until
-// its AbortSignal is triggered, then prove the next request can succeed.
+// Exercise the real radar refresh and shared transport against a hung primary,
+// then confirm the next request can succeed and stale Pages can use the mirror.
 let time=100000,attempts=0,timerId=0;
-const timers=new Map();
+const timers=new Map(),fetches=[];
 class Clock extends Date{static now(){return time}}
-const ctx=vm.createContext({Date:Clock,AbortController,document:{hidden:false},section:{classList:{contains:()=>true}},activateMap:()=>{},render:()=>{},setTimeout:(cb)=>{const id=++timerId;timers.set(id,cb);return id},clearTimeout:id=>timers.delete(id),fetch:(_url,options)=>{
- attempts++;assert.equal(options.credentials,'omit');assert.ok(options.signal);assertions+=2;
+const ctx=vm.createContext({Date:Clock,AbortController,CustomEvent:class{constructor(type,init){this.type=type;this.detail=init.detail}},document:{hidden:false,dispatchEvent(){}},section:{classList:{contains:()=>true}},activateMap:()=>{},render:()=>{},setTimeout:(cb)=>{const id=++timerId;timers.set(id,cb);return id},clearTimeout:id=>timers.delete(id),fetch:(url,options)=>{
+ attempts++;fetches.push(url);assert.equal(options.credentials,'omit');assert.equal(options.referrerPolicy,'no-referrer');assert.ok(options.signal);assertions+=3;
  if(attempts===1)return new Promise((resolve,reject)=>options.signal.addEventListener('abort',()=>reject(new Error('aborted')),{once:true}));
- return Promise.resolve({ok:true,json:async()=>({frame:123456,history:[]})});
+ const frame=attempts===3?Math.floor(time/1000)-2400:Math.floor(time/1000)-1;
+ return Promise.resolve({ok:true,json:async()=>({frame,image:'png',history:[]})});
 }});
+vm.runInContext(fs.readFileSync(new URL('../docs/public-data.js',import.meta.url),'utf8'),ctx);
 vm.runInContext('let loading=false,lastFetch=0,selectedFrame=null,data=null;'+slice(radar,'async function refresh(){'," document.getElementById('radar-history').addEventListener"),ctx);
 const pending=ctx.refresh();
 assert.equal(vm.runInContext('loading',ctx),true);assertions++;
@@ -183,7 +185,13 @@ await ctx.refresh();assert.equal(attempts,1);assertions++;
 for(const callback of [...timers.values()])callback();
 await pending;assert.equal(vm.runInContext('loading',ctx),false);assert.equal(timers.size,0);assertions+=2;
 time+=31000;await ctx.refresh();
-assert.equal(attempts,2);assert.equal(vm.runInContext('data.frame',ctx),123456);assert.equal(vm.runInContext('loading',ctx),false);assert.equal(timers.size,0);assertions+=4;
+assert.equal(attempts,2);assert.equal(vm.runInContext('data.frame',ctx),130);assert.equal(vm.runInContext('loading',ctx),false);assert.equal(timers.size,0);assertions+=4;
+time+=31000;await ctx.refresh();
+assert.equal(attempts,4);
+assert.ok(fetches[3].startsWith('https://raw.githubusercontent.com/Taggens/parnumaa-ohukeskus-avalik/main/docs/data/radar.json'));
+assert.equal(vm.runInContext('data.frame',ctx),161);
+assert.equal(ctx.PublicData.fromRepository('radar'),true);
+assert.equal(timers.size,0);assertions+=5;
 // Render both compasses against the real remaining DOM IDs: removing the
 // interpretation must not break measurements, missing data or airport mode.
 for(const prefix of ['', 'ka-']){
@@ -242,6 +250,6 @@ console.log(`PASS: ${assertions} public forecast, radar recovery and wind compas
  assert.equal(ctx.okfAttention(gfs.hours[0]).some(x=>x.label.includes('puhang')),false);
  assert.equal(ctx.okfAttention(gfs.hours[0]).some(x=>x.label.includes('keskmine tuul')),true);
  assert.equal(ctx.okfAttention(gfs.hours[1]).some(x=>x.label.includes('puhang')),true);
- assert.match(html,/state=raw&&raw\.schema===1\?normalizePublicForecast\(raw\):null/);
+ assert.match(html,/PublicData\.read\('state',[^\n]+\)[\s\S]*?timestamp\(raw\.published_at_utc\)>=timestamp\(state\.published_at_utc\)[\s\S]*?state=normalizePublicForecast\(raw\)/);
  console.log('PASS: conflicting GFS gust excluded from public forecast consumers, valid values and measured winds kept');
 }
