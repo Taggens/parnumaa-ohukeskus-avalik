@@ -5,6 +5,7 @@ on:
     paths:
       - 'docs/index.html'
       - 'docs/radar.js'
+      - 'docs/public-data.js'
       - 'docs/snow*.js'
       - 'docs/snow-*.json'
       - 'snow/**'
