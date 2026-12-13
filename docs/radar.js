@@ -155,12 +155,12 @@
   loading=true;lastFetch=Date.now();
   render();
   const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),12000);
-  try{const r=await fetch('./data/radar.json',{cache:'no-store',credentials:'omit',signal:controller.signal});if(r.ok){const j=await r.json();if(Number.isFinite(j.frame)){
+  try{const j=await PublicData.read('radar',{signal:controller.signal});if(!data||j.frame>=data.frame){
     const followLatest=selectedFrame===null||selectedFrame===data?.frame;
     data=j;
     document.dispatchEvent(new CustomEvent('radar-data-updated',{detail:j}));
     if(followLatest)selectedFrame=j.frame;
-   }}}catch{}finally{clearTimeout(timeout);loading=false;render();}
+   }}catch{}finally{clearTimeout(timeout);loading=false;render();}
  }
  document.getElementById('radar-history').addEventListener('input',event=>{
   const frames=history(),index=Number(event.target.value);

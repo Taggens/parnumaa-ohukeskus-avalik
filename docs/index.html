@@ -988,6 +988,7 @@ details.info p{font-size:11px;color:var(--muted)}
   </main>
  </div>
 </div>
+<script src="./public-data.js?v=20261213-fallback"></script>
 <script src="./road-observations.js?v=20261211-nurme"></script>
 <script src="./live-glance.js?v=20261203-3"></script>
 <script src="./sea-history.js?v=20261204-coastal"></script>
@@ -1016,7 +1017,7 @@ const fresh=(v,minutes)=>{const t=timestamp(v),diff=t===null?Infinity:Date.now()
 const local=v=>{const t=timestamp(v);return t===null?'—':new Intl.DateTimeFormat((globalThis.WeatherI18n?.locale||'et-EE'),{timeZone:'Europe/Tallinn',hour12:false,day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}).format(new Date(t))};
 const temp=v=>numeric(v)?fmt(v)+' °C':'—';
 const wind=v=>numeric(v)?fmt(v)+' m/s':'—';
-let state=null,loading=false,observationHistory=null,publicDataAttempted=false;
+let state=null,stateViaRepository=false,loading=false,observationHistory=null,publicDataAttempted=false;
 // Open-Meteo's gust maximum covers the preceding hour; wind is an
 // instantaneous value at the labelled hour. A conflicting GFS pair is not
 // usable for gust summaries/attention. Keep the published source JSON intact.
@@ -1047,9 +1048,7 @@ async function loadRoadsFallback(){
  if(roadsFallbackPending)return;
  roadsFallbackPending=true;
  try{
-  const response=await fetch('./data/roads-fallback.json?v='+Date.now(),{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(8000)});
-  if(!response.ok)throw Error('road fallback HTTP');
-  const data=await response.json();
+  const data=await PublicData.read('roads-fallback',{signal:AbortSignal.timeout(9000)});
   if(data?.schema==='tark-tee-roads-v1'&&Array.isArray(data.stations))roadsFallback=data;
  }catch(e){/* Existing measurement and source timestamps expire independently. */}
  finally{roadsFallbackPending=false;renderRoadStationViews();renderSources();renderFamilySources(weather());document.dispatchEvent(new Event('road-observations-updated'));}
@@ -2066,7 +2065,7 @@ async function loadMarine(){
  if(loadMarinePending)return;
  loadMarinePending=true;
  const c=new AbortController(),to=setTimeout(()=>c.abort(),12000);
- try{const r=await fetch('./data/marine.json?v='+Date.now(),{cache:'no-store',credentials:'omit',signal:c.signal});if(!r.ok)throw Error('marine HTTP');const v=await r.json();marineState=v?.schema==='marine-monitor-v1'?v:null}
+ try{const v=await PublicData.read('marine',{signal:c.signal});marineState=v?.schema==='marine-monitor-v1'?v:null}
  catch(e){/* Keep the last response with its original timestamps. */}finally{loadMarinePending=false;clearTimeout(to);renderMarine();document.dispatchEvent(new Event('marine-data-updated'))}
 }
 
@@ -2146,7 +2145,7 @@ async function loadRivers(){
  if(loadRiversPending)return;
  loadRiversPending=true;
  const c=new AbortController(),timeout=setTimeout(()=>c.abort(),12000);
- try{const r=await fetch('./data/rivers.json?v='+Date.now(),{cache:'no-store',credentials:'omit',signal:c.signal});if(!r.ok)throw Error('load');const j=await r.json();riverState=j?.schema==='river-monitor-v1'?j:null}
+ try{const j=await PublicData.read('rivers',{signal:c.signal});riverState=j?.schema==='river-monitor-v1'?j:null}
  catch(e){/* Keep the last response with its original timestamps. */}finally{loadRiversPending=false;clearTimeout(timeout);renderRivers()}
 }
 function renderCommunityRoads(){
@@ -2175,7 +2174,7 @@ function renderCommunityRoads(){
 function show(){
  const ok=active(),a=air(),s=sea(),r=displayRoads();
  put('footer-updated',state&&timestamp(state.published_at_utc)!==null?
-  roadText('Põhiandmete ekspordi aeg: ','Main data export time: ')+local(state.published_at_utc):
+  roadText('Põhiandmete ekspordi aeg: ','Main data export time: ')+local(state.published_at_utc)+(stateViaRepository?roadText(' · varutee',' · fallback delivery'):''):
   roadText('Põhiandmete ekspordi aeg teadmata','Main data export time unknown'));
  $('data-message').hidden=ok;
  const first=$('data-message').querySelector('strong'),detail=$('data-message').querySelector('p');
@@ -2352,9 +2351,10 @@ async function load(){
  const historyCtrl=new AbortController(),historyTimeout=setTimeout(()=>historyCtrl.abort(),12000);
  void loadObservationHistory(historyCtrl.signal).finally(()=>clearTimeout(historyTimeout));
  try{
-  const response=await fetch('./data/state.json?v='+Date.now(),{cache:'no-store',credentials:'omit',signal:ctrl.signal});
-  if(!response.ok)throw Error('public data HTTP');
-  const raw=await response.json();state=raw&&raw.schema===1?normalizePublicForecast(raw):null;
+  const raw=await PublicData.read('state',{signal:ctrl.signal});
+  if(!state||timestamp(raw.published_at_utc)>=timestamp(state.published_at_utc)){
+   state=normalizePublicForecast(raw);stateViaRepository=PublicData.fromRepository('state');
+  }
  }catch(e){/* Existing age checks expire the last successful response. */}finally{clearTimeout(timeout);loading=false;publicDataAttempted=true;$('refresh').disabled=false;show()}
 }
 function refreshPublicData(){
@@ -2379,9 +2379,9 @@ setInterval(tickClock,60000);setInterval(()=>{if(!document.hidden){load();void l
 </script>
 <script src="./precip-start.js?v=20261211-family"></script>
 <script src="./weather-ux.js?v=20261129-ux-fixes"></script>
-<script src="./radar.js?v=20261211-eesti-raamita"></script>
+<script src="./radar.js?v=20261213-fallback"></script>
 <script src="./snow.js?v=5"></script>
-<script src="./situation.js?v=20261211-nurme"></script>
+<script src="./situation.js?v=20261213-fallback"></script>
 <script>
 document.addEventListener('weather-language-changed',()=>{
  for(const id of ['road-feedback-time','road-feedback-place'])$(id).setCustomValidity('');
@@ -2389,7 +2389,7 @@ document.addEventListener('weather-language-changed',()=>{
 });
 WeatherI18n.start();
 </script>
-<script src="./official-warnings.js?v=20261211-areas"></script>
+<script src="./official-warnings.js?v=20261213-fallback"></script>
 <script src="./visit-statistics.js?v=20261201-consent-v2"></script>
 </body>
 </html>

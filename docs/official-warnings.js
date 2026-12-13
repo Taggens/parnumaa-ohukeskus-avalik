@@ -132,9 +132,12 @@
    pending=true;
    const ctrl=new AbortController(),timer=win.setTimeout(()=>ctrl.abort(),10000);
    try{
-    const response=await win.fetch('./data/warnings.json?v='+Date.now(),{cache:'no-store',credentials:'omit',signal:ctrl.signal});
-    if(!response.ok)throw Error('Warning feed HTTP error');
-    feed=await response.json();
+    if(win.PublicData)feed=await win.PublicData.read('warnings',{signal:ctrl.signal});
+    else{
+     const response=await win.fetch('./data/warnings.json?v='+Date.now(),{cache:'no-store',credentials:'omit',signal:ctrl.signal});
+     if(!response.ok)throw Error('Warning feed HTTP error');
+     feed=await response.json();
+    }
    }catch(_){feed=null}
    finally{win.clearTimeout(timer);pending=false;started=true;render()}
   }

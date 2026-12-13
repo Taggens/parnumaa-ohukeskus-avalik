@@ -181,9 +181,7 @@ function situationView(warning,{signals,localChecked}){
   if(pending)return;pending=true;
   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);
   try{
-   const response=await fetch('./data/power.json?v='+Date.now(),{cache:'no-store',credentials:'omit',signal:controller.signal});
-   if(!response.ok)throw Error('power HTTP');
-   power=await response.json();transportFailed=false;
+   power=await PublicData.read('power',{signal:controller.signal});transportFailed=false;
   }catch{transportFailed=true; /* Never show retained counts as a verified current situation. */ }
   finally{pending=false;clearTimeout(timer);render();}
  }
