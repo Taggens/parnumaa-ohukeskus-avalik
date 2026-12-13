@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'docs/**'
+      - 'scripts/check_published_snapshot.py'
       - '.github/workflows/publish-pages-serial.yml'
   schedule:
     - cron: '2-59/5 * * * *'
@@ -39,20 +40,12 @@ jobs:
         run: |
           set -euo pipefail
           test -s docs/index.html
-          python3 - <<'PY'
-          import json
-          from pathlib import Path
-          required = ("state", "radar", "marine", "power", "rivers", "roads-fallback", "warnings")
-          for name in required:
-              path = Path("docs/data") / f"{name}.json"
-              document = json.loads(path.read_text(encoding="utf-8"))
-              if not isinstance(document, dict) or not document:
-                  raise SystemExit(f"Invalid public data file: {path}")
-          PY
-          git log -1 --format='Published snapshot: %H'
+          python3 -B scripts/check_published_snapshot.py prepare
       - uses: actions/upload-pages-artifact@v4
         with:
           path: docs
       - name: Avalda GitHub Pagesis
         id: deployment
         uses: actions/deploy-pages@v5
+      - name: Võrdle avalikku lehte avaldatud andmepakiga
+        run: python3 -B -u scripts/check_published_snapshot.py verify

@@ -1,13 +1,9 @@
 name: Avaliku andmeedastuse kontroll
 on:
   workflow_dispatch:
-  workflow_run:
-    workflows: ['Ilmakeskuse avaldamine']
-    types: [completed]
-    branches: [main]
   push:
     branches: [main]
-    paths: ['.github/workflows/check-public-delivery.yml', 'scripts/check_public_delivery.py', 'scripts/test_public_delivery.py']
+    paths: ['.github/workflows/check-public-delivery.yml', 'scripts/check_public_delivery.py', 'scripts/test_public_delivery.py', 'scripts/check_published_snapshot.py', 'scripts/test_published_snapshot.py']
   schedule:
     - cron: '17,47 * * * *'
 permissions:
@@ -17,15 +13,16 @@ concurrency:
   cancel-in-progress: false
 jobs:
   verify:
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || 'main' }}
+          ref: main
       - name: Kontrolli edastuskontrolli regressioonikatseid
-        run: python3 -B -m unittest discover -s scripts -p test_public_delivery.py -v
+        run: |
+          python3 -B -m unittest discover -s scripts -p test_public_delivery.py -v
+          python3 -B -m unittest discover -s scripts -p test_published_snapshot.py -v
       - name: Võrdle avalike JSON-failide edastamist
         run: python3 -B -u scripts/check_public_delivery.py
 
