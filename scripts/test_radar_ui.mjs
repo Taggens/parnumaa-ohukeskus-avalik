@@ -69,7 +69,7 @@ function harness(initial,leaflet){
   state:{},PrecipStart:{estimate:(data,_state,name)=>data?.outlooks?.[name]??{kind:'unknown',note:'Ootel',reason:'Puudub'},precipType:()=>({label:payload.type??'Vihm'})},
   fetch:async(url,options)=>{fetches.push({url,options});const result=payload;return {ok:true,json:async()=>result}}
  });
- for(const file of ['i18n.js','i18n-radar.js','radar.js'])vm.runInContext(source(file),context,{filename:file});
+ for(const file of ['i18n.js','i18n-radar.js','public-data.js','radar.js'])vm.runInContext(source(file),context,{filename:file});
  return {document,context,intervals,fetches,events,timers,get:id=>ids.get(id),advance:seconds=>{now+=seconds},respond:next=>{payload=next},dispatch:type=>document.dispatchEvent({type}),settle:()=>new Promise(resolve=>setImmediate(resolve))};
 }
 
