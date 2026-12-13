@@ -86,9 +86,9 @@ globalThis.WeatherI18n.add([
   "Refresh data"
  ],
  [
-  "Võrguühendus puudub. Viimaseid tulemusi ei esitata hetkeolukorrana.",
-  "Võrguühendus puudub. Viimaseid tulemusi ei esitata hetkeolukorrana.",
-  "You are offline. Previous results are not shown as current conditions."
+  "Võrguühendus puudub. Andmeid ei õnnestunud uuendada.",
+  "Võrguühendus puudub. Andmeid ei õnnestunud uuendada.",
+  "You are offline. The data could not be refreshed."
  ],
  [
   "Kontrollin andmeid…",
@@ -287,9 +287,9 @@ globalThis.WeatherI18n.add([
   "Awaiting observations to assess conditions"
  ],
  [
-  "Värskeid mõõtmisi ei ole veel kontrollitud. Puuduv näit ei tähenda ohutut olukorda.",
-  "Värskeid mõõtmisi ei ole veel kontrollitud. Puuduv näit ei tähenda ohutut olukorda.",
-  "Recent observations have not yet been verified. A missing reading does not mean conditions are safe."
+  "Värskeid mõõtmisi ei ole veel kontrollitud.",
+  "Värskeid mõõtmisi ei ole veel kontrollitud.",
+  "Recent observations have not yet been verified."
  ],
  [
   "TalTechi täiendavad sademenäidud (mõõteperiood kinnitamata)",
@@ -302,7 +302,7 @@ globalThis.WeatherI18n.add([
   "Precipitation total · period unknown"
  ],
  [
-  "Sademete kestvus · periood teadmata",
+  "Sademete kestus · periood teadmata",
   "Sademete kestus · periood teadmata",
   "Precipitation duration · period unknown"
  ],
@@ -312,7 +312,7 @@ globalThis.WeatherI18n.add([
   "Mõõtmiste tehnilised piirangud ja algallikas",
   "Measurement limitations and original source"
  ],
- ["Live-lehe kohalik tuule tähelepanupiir 15 m/s põhineb ainult värskel keskmise tuule mõõtmisel, mitte puhangul. Avalikus vaates puuduvad administraatori teavitusseaded. TalTechi mõõtmise puudumine või vananemine ei tähenda vaikimisi ohutuid olusid. Jaamanäit ei ole prognoos.","Kohalik tuulepiir 15 m/s kehtib värske keskmise tuulekiiruse, mitte puhangute kohta. Jaamanäit kirjeldab mõõtmiskohta, mitte tulevast ilma. Puuduv või aegunud näit ei kinnita ohutust.","The local 15 m/s threshold uses recent mean wind speed, not gusts. Station readings describe observed conditions, not future weather. Missing or outdated readings do not establish safety."],
+ ["Kohalik tuulepiir 15 m/s käib värske keskmise tuule, mitte puhangute kohta. Jaamanäit ei ole prognoos. See leht ei saada tõuketeavitusi.","Kohalik tuulepiir 15 m/s käib värske keskmise tuule, mitte puhangute kohta. Jaamanäit ei ole prognoos. See leht ei saada tõuketeavitusi.","The local 15 m/s threshold uses recent mean wind speed, not gusts. A station reading is not a forecast. This site does not send push notifications."],
  [
   "Ava TalTechi algne leht ja graafikud ↗",
   "Ava TalTechi algne leht ja graafikud ↗",
@@ -955,9 +955,9 @@ globalThis.WeatherI18n.add([
   "Search road weather stations"
  ],
  [
-  "Puuduv või vananenud mõõtmine ei tähenda ohutut teeolukorda. Liiklussündmusi avalikus vaates ei kuvata.",
-  "Puuduv või aegunud mõõtmine ei tähenda ohutuid teeolusid. Liiklussündmusi avalikus vaates ei kuvata.",
-  "Missing or outdated observations do not mean road conditions are safe. Traffic incidents are not shown in this public view."
+  "Liiklussündmusi siin ei kuvata.",
+  "Liiklussündmusi siin ei kuvata.",
+  "Traffic incidents are not shown here."
  ],
  [
   "Millal sadu algab?",
@@ -1122,9 +1122,9 @@ globalThis.WeatherI18n.add([
   "hydrological history API"
  ],
  [
-  ". Vanad või puuduvad andmed ei tähenda ohutuid olusid. Ametlikud hoiatused:",
-  ". Vanad või puuduvad andmed ei tähenda ohutuid olusid. Ametlikud hoiatused:",
-  ". Outdated or missing data does not mean conditions are safe. Official warnings:"
+  ". Ametlikud hoiatused:",
+  ". Ametlikud hoiatused:",
+  ". Official warnings:"
  ],
  [
   "Ilmateenistus",
@@ -1282,9 +1282,9 @@ globalThis.WeatherI18n.add([
   "Pärnu sea level source"
  ],
  [
-  "ja olemasolev TalTechi sadamajaama mõõtevoog. Puuduv või aegunud näit ei tähenda ohutut olukorda. Ametlikud hoiatused:",
-  "ja olemasolev TalTechi sadamajaama mõõtevoog. Puuduv või aegunud näit ei tähenda ohutut olukorda. Ametlikud hoiatused:",
-  "and the existing TalTech harbour station data feed. Missing or outdated readings do not mean conditions are safe. Official warnings:"
+  "ja TalTechi sadamajaama mõõtevoog. Ametlikud hoiatused:",
+  "ja TalTechi sadamajaama mõõtevoog. Ametlikud hoiatused:",
+  "and the TalTech harbour station feed. Official warnings:"
  ],
  [
   "Andmeallikad",
@@ -1403,7 +1403,7 @@ globalThis.WeatherI18n.add([
   "Model and area check times"
  ],
  [
-  "Sarnane perelehe Allikate jaotise tabeliga",
+  "Millal iga mudeli ja piirkonna andmed viimati vastu võeti",
   "Millal iga mudeli ja piirkonna andmed viimati vastu võeti",
   "When data for each model and area was last received"
  ],

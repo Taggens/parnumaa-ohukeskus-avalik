@@ -473,6 +473,7 @@ details.info p{font-size:11px;color:var(--muted)}
 .snow-columns{display:grid;grid-template-columns:1.04fr 1fr;gap:12px;margin:12px 0}
 .snow-panel{min-width:0;padding:14px}
 #snow-map{height:310px;isolation:isolate;border-radius:10px;background:#d9e7ee}
+#snow .snow-honeypot{display:none!important}
 #snow-table{width:100%;min-width:0;table-layout:fixed;font-size:.875rem;border-collapse:collapse}
 #snow-table th,#snow-table td{text-align:left;padding:.45rem .28rem;border-bottom:1px solid #345363}
 #snow-table th:first-child{width:43%}#snow-table th:nth-child(2){width:13%}#snow-table tbody button{max-width:100%;white-space:normal;overflow-wrap:anywhere}
@@ -564,7 +565,7 @@ details.info p{font-size:11px;color:var(--muted)}
   </div></header>
   <main class="content">
    <aside id="live-official-warnings" class="live-official-warnings" role="status" aria-live="polite" translate="no" hidden></aside>
-   <div id="offline-banner" class="banner" hidden>Võrguühendus puudub. Viimaseid tulemusi ei esitata hetkeolukorrana.</div>
+   <div id="offline-banner" class="banner" hidden>Võrguühendus puudub. Andmeid ei õnnestunud uuendada.</div>
    <div id="data-message" class="banner" role="status"><strong>Kontrollin andmeid…</strong><p>Andmefaili laadimine ja värskuskontroll.</p></div>
 
    <section id="live" class="screen active" aria-label="Pärnu ilmajaamade mõõtmised">
@@ -708,18 +709,18 @@ details.info p{font-size:11px;color:var(--muted)}
     </div>
     <div id="live-situation" class="situation-banner incomplete" role="status" aria-live="polite">
      <strong id="live-situation-title">Olukorra hindamiseks ootan mõõteandmeid</strong>
-     <p id="live-situation-detail">Värskeid mõõtmisi ei ole veel kontrollitud. Puuduv näit ei tähenda ohutut olukorda.</p>
+     <p id="live-situation-detail">Värskeid mõõtmisi ei ole veel kontrollitud.</p>
     </div>
     <article class="panel live-panel">
 
      <details class="reading-details extra-measurements"><summary>TalTechi täiendavad sademenäidud (mõõteperiood kinnitamata)</summary>
       <div class="live-grid">
        <div class="live-tile"><div class="live-label">Sademete hulk · periood teadmata</div><strong id="live-precip">—</strong><small class="observation-stamp" id="live-precip-age">Mõõtmine ootel</small></div>
-       <div class="live-tile"><div class="live-label">Sademete kestvus · periood teadmata</div><strong id="live-precip-duration">—</strong><small class="observation-stamp" id="live-precip-duration-age">Mõõtmine ootel</small></div>
+       <div class="live-tile"><div class="live-label">Sademete kestus · periood teadmata</div><strong id="live-precip-duration">—</strong><small class="observation-stamp" id="live-precip-duration-age">Mõõtmine ootel</small></div>
       </div>
       <p class="fineprint">Kui TalTechi sademenäidu mõõteperioodi pole kinnitatud, ei tohi seda käsitleda viimase tunni sajukogusena ega kasutada tunnisaju hoiatusena.</p>
      </details>
-     <details class="reading-details technical-details"><summary>Mõõtmiste tehnilised piirangud ja algallikas</summary><p>Live-lehe kohalik tuule tähelepanupiir 15 m/s põhineb ainult värskel keskmise tuule mõõtmisel, mitte puhangul. Avalikus vaates puuduvad administraatori teavitusseaded. TalTechi mõõtmise puudumine või vananemine ei tähenda vaikimisi ohutuid olusid. Jaamanäit ei ole prognoos.</p><p><a href="https://on-line.msi.ttu.ee/parnu/" target="_blank" rel="noopener noreferrer">Ava TalTechi algne leht ja graafikud ↗</a></p></details>
+     <details class="reading-details technical-details"><summary>Mõõtmiste tehnilised piirangud ja algallikas</summary><p>Kohalik tuulepiir 15 m/s käib värske keskmise tuule, mitte puhangute kohta. Jaamanäit ei ole prognoos. See leht ei saada tõuketeavitusi.</p><p><a href="https://on-line.msi.ttu.ee/parnu/" target="_blank" rel="noopener noreferrer">Ava TalTechi algne leht ja graafikud ↗</a></p></details>
     </article>
     <div class="live-priority-grid">
      <article class="panel priority-reading" id="hourly-rain-card">
@@ -843,7 +844,7 @@ details.info p{font-size:11px;color:var(--muted)}
      <p class="fineprint" id="road-camera-note" translate="no"></p>
      <p class="fineprint"><a href="https://tik.teeilm.ee/allpics" target="_blank" rel="noopener noreferrer">TIK · Kaamerapildid ↗</a></p>
      <p class="fineprint road-temperature-note" id="road-temperature-note" translate="no">Miinuses teekate üksi ei tõenda libedust.</p>
-     <p class="fineprint">Puuduv või vananenud mõõtmine ei tähenda ohutut teeolukorda. Liiklussündmusi avalikus vaates ei kuvata.</p>
+     <p class="fineprint">Liiklussündmusi siin ei kuvata.</p>
     </article>
    </section>
    <section id="radar" class="screen" aria-labelledby="radar-heading">
@@ -890,7 +891,7 @@ details.info p{font-size:11px;color:var(--muted)}
        <div class="snow-fields"><label><span data-snow-text="area">Piirkond</span> <select name="place" required><option value="" data-snow-text="choose">Vali piirkond</option></select></label>
        <label><span data-snow-text="depth">Lumepaksus (cm)</span> <input name="cm" type="number" min="0" max="150" step="1" inputmode="numeric" required></label>
        <label><span data-snow-text="time">Mõõtmisaeg (Eesti aeg)</span> <input name="measured" type="datetime-local" required></label></div>
-       <div hidden><label><span data-snow-text="honey">Jäta tühjaks</span> <input name="website" tabindex="-1" autocomplete="off"></label></div>
+       <div class="snow-honeypot" hidden aria-hidden="true"><label><span data-snow-text="honey">Jäta tühjaks</span> <input name="website" tabindex="-1" autocomplete="off"></label></div>
        <button type="submit" disabled data-snow-text="submit">Saada mõõtmine</button>
        <p id="snow-form-status" role="status"></p>
       </form>
@@ -906,7 +907,7 @@ details.info p{font-size:11px;color:var(--muted)}
     <div id="rivers-history" class="rivers-grid" aria-labelledby="rivers-trend-title" translate="no"></div>
     <details class="panel reading-details water-guide"><summary>Kuidas näitu lugeda?</summary>
     <p class="fineprint"><strong>Operatiivne XML ei kinnita üksikjaama mõõtmise aega.</strong> Kuva allika väljastatud viimane teadaolev näit, mitte sõltumatult tõendatud hetkeseis. Ajalugu (WL avg) uueneb üldjuhul kord ööpäevas. Operatiivse XML-i veetaseme võrdlusnivoo on allika dokumentatsiooni järgi Amsterdami null, ajaloolistel kirjetel jaama graafiku null. Neid ei võrrelda omavahel. Meretaseme EH2000 tähelepanupiirid ei kehti jõgedele; jõeseire ei saada üleujutuse tõuketeavitusi.</p></details>
-    <p class="fineprint">Allikad: <a target="_blank" rel="noopener noreferrer" href="https://www.ilmateenistus.ee/teenused/ilmainfo/eesti-vaatlusandmed-xml/">Keskkonnaagentuuri XML</a> ja <a target="_blank" rel="noopener noreferrer" href="https://keskkonnaandmed.envir.ee/f_hydroseire">hüdroloogia ajaloo API</a>. Vanad või puuduvad andmed ei tähenda ohutuid olusid. Ametlikud hoiatused: <a href="https://www.ilmateenistus.ee/ilm/prognoosid/hoiatused/" target="_blank" rel="noopener noreferrer">Ilmateenistus</a>.</p>
+    <p class="fineprint">Allikad: <a target="_blank" rel="noopener noreferrer" href="https://www.ilmateenistus.ee/teenused/ilmainfo/eesti-vaatlusandmed-xml/">Keskkonnaagentuuri XML</a> ja <a target="_blank" rel="noopener noreferrer" href="https://keskkonnaandmed.envir.ee/f_hydroseire">hüdroloogia ajaloo API</a>. Ametlikud hoiatused: <a href="https://www.ilmateenistus.ee/ilm/prognoosid/hoiatused/" target="_blank" rel="noopener noreferrer">Ilmateenistus</a>.</p>
    </section>
 
    <section id="marine" class="screen" aria-labelledby="marine-heading">
@@ -923,7 +924,7 @@ details.info p{font-size:11px;color:var(--muted)}
      <p class="fineprint"><strong>NEMO meretasemeprognoosi</strong> ja <strong>SWAN laineprognoosi</strong> ei kuvata enne, kui NetCDF muutujad, Pärnu lahe mudelivõrk, ajatemplid ja kõrgussüsteem on kontrollitud. <strong>Munalaiu</strong> sadama mõõteandmete automaatset liidest pole veel kinnitatud. Kihnu ilmajaam ei võrdu kinnitatud Munalaiu sadamajaamaga.</p><p><a href="https://on-line.msi.ttu.ee/munalaid/" target="_blank" rel="noopener noreferrer">TalTech · Munalaiu sadam ↗</a> · <a href="https://on-line.msi.ttu.ee/kihnu/" target="_blank" rel="noopener noreferrer">TalTech · Kihnu sadam ↗</a> (nende lehtede näite me veel automaatselt ei avalda).</p>
      <p><a href="https://www.ilmateenistus.ee/meri/vaatlusandmed/kogu-rannik/andmed-tabelis/" target="_blank" rel="noopener noreferrer">Keskkonnaagentuuri rannikuvaatlused ↗</a> · <a href="https://keskkonnaportaal.ee/et/avaandmed/ilma-mudelprognoosid" target="_blank" rel="noopener noreferrer">NEMO ja SWAN andmeallikad ↗</a></p>
     </article>
-    <p class="fineprint">Allikad: <a href="https://www.ilmateenistus.ee/teenused/ilmainfo/eesti-vaatlusandmed-xml/" target="_blank" rel="noopener noreferrer">Keskkonnaagentuuri XML-dokumentatsioon</a>, <a href="https://on-line.msi.ttu.ee/meretase/graph.php?jaam=parnu" target="_blank" rel="noopener noreferrer">Pärnu meretaseme allikas</a> ja olemasolev TalTechi sadamajaama mõõtevoog. Puuduv või aegunud näit ei tähenda ohutut olukorda. Ametlikud hoiatused: <a href="https://www.ilmateenistus.ee/ilm/prognoosid/hoiatused/" target="_blank" rel="noopener noreferrer">Ilmateenistus</a>.</p>
+    <p class="fineprint">Allikad: <a href="https://www.ilmateenistus.ee/teenused/ilmainfo/eesti-vaatlusandmed-xml/" target="_blank" rel="noopener noreferrer">Keskkonnaagentuuri XML-dokumentatsioon</a>, <a href="https://on-line.msi.ttu.ee/meretase/graph.php?jaam=parnu" target="_blank" rel="noopener noreferrer">Pärnu meretaseme allikas</a> ja TalTechi sadamajaama mõõtevoog. Ametlikud hoiatused: <a href="https://www.ilmateenistus.ee/ilm/prognoosid/hoiatused/" target="_blank" rel="noopener noreferrer">Ilmateenistus</a>.</p>
    </section>
    <section id="situation" class="screen" aria-labelledby="situation-heading">
     <div class="section-header"><div><h2 id="situation-heading">Olukord ja hoiatused</h2></div></div>
@@ -961,13 +962,13 @@ details.info p{font-size:11px;color:var(--muted)}
      <article class="panel"><div class="panel-title"><div><h3>Teeilma mõõtmised</h3><p>Transpordiamet · DATEX II / Tark Tee</p></div></div><p>11 kontrollitud Pärnumaa teeilmajaama. Mõõtmisajad ja andmete olemasolu võivad jaamade lõikes erineda.</p><div class="stat-foot" id="sources-roads-time">Viimane kontroll: kinnitamata</div><p><a target="_blank" rel="noopener noreferrer" href="https://tarktee.ee/">Ametlik teeinfo ↗</a></p></article>
      <article class="panel"><div class="panel-title"><div><h3>Ametlikud hoiatused</h3><p>Hoiatusi ei järeldata teeilma- ega mudeliandmetest</p></div></div><p>Olukorra lehel kuvatakse ametliku hoiatusvoo kirjed koos viimase kontrolliajaga. Puuduv piirkonnakirje ei tõenda ohutut olukorda. Kehtivaid hoiatusi kontrolli ka otse Ilmateenistusest.</p><p><a target="_blank" rel="noopener noreferrer" href="https://www.ilmateenistus.ee/ilm/prognoosid/hoiatused/">Ilmateenistuse hoiatused ↗</a></p></article>
     </div>
-    <article class="panel"><div class="panel-title"><div><h3>Mudelite ja piirkondade kontrolliajad</h3><p>Sarnane perelehe Allikate jaotise tabeliga</p></div></div>
+    <article class="panel"><div class="panel-title"><div><h3>Mudelite ja piirkondade kontrolliajad</h3><p>Millal iga mudeli ja piirkonna andmed viimati vastu võeti</p></div></div>
       <details class="info"><summary>Ava kuue mudeli allikate ajad</summary><div class="table-scroll" style="margin-top:14px"><table><thead><tr><th>Mudel</th><th>Piirkond</th><th>Värskus</th><th>Viimati vastu võetud</th></tr></thead><tbody id="sources-model-table"><tr><td colspan="4">Ootan prognoose…</td></tr></tbody></table></div>
        <p class="fineprint">Vastuvõtuaeg ei ole mudeli lähtejooksu aeg. Tabel ei ole mudelite tulemuste võrdlus.</p>
       </details>
     </article>
    </section>
-   <footer id="page-footer" class="footer"><span>Pärnu Ilmakeskus · Avalik vaade · Andmete puudumine ≠ ohutu olukord · <a href="https://m.me/ch/Tfgs2U37qe5dkC1e/" target="_blank" rel="noopener noreferrer" aria-label="Pärnu Ilmakeskuse Messengeri chat">💬 Ilmakeskuse Messenger</a></span><span id="footer-updated" translate="no">—</span></footer>
+   <footer id="page-footer" class="footer"><span>Pärnu Ilmakeskus · Avalik vaade · Andmete puudumine ≠ ohutu olukord · <a href="https://m.me/ch/Tfgs2U37qe5dkC1e/" target="_blank" rel="noopener noreferrer" aria-label="Pärnu Ilmakeskuse Messengeri chat">💬 Ilmakeskuse Messenger</a></span> <span id="footer-updated" translate="no">&nbsp;—</span></footer>
    <section id="feedback" class="screen" aria-labelledby="feedback-heading">
     <div class="section-header"><h2 id="feedback-heading">Tagasiside</h2></div>
     <form class="panel feedback-form" id="feedback-form" method="post">
@@ -994,8 +995,8 @@ details.info p{font-size:11px;color:var(--muted)}
 <script src="./sea-history.js?v=20261204-coastal"></script>
 <script src="./river-trend.js?v=20261203-1"></script>
 <script src="./i18n.js?v=20261129-concise"></script>
-<script src="./i18n-static.js?v=20261129-concise"></script>
-<script src="./i18n-main.js?v=20261211-model-times"></script>
+<script src="./i18n-static.js?v=20261213-public-copy"></script>
+<script src="./i18n-main.js?v=20261213-public-copy"></script>
 <script src="./i18n-radar.js?v=20261211-family"></script>
 <script src="./temperature-summary.js?v=1"></script>
 <script src="./model-range.js?v=20261211-fresh"></script>
@@ -1017,7 +1018,7 @@ const fresh=(v,minutes)=>{const t=timestamp(v),diff=t===null?Infinity:Date.now()
 const local=v=>{const t=timestamp(v);return t===null?'—':new Intl.DateTimeFormat((globalThis.WeatherI18n?.locale||'et-EE'),{timeZone:'Europe/Tallinn',hour12:false,day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}).format(new Date(t))};
 const temp=v=>numeric(v)?fmt(v)+' °C':'—';
 const wind=v=>numeric(v)?fmt(v)+' m/s':'—';
-let state=null,stateViaRepository=false,loading=false,observationHistory=null,publicDataAttempted=false;
+let state=null,stateViaRepository=false,loading=false,mainTransportFailed=false,observationHistory=null,publicDataAttempted=false;
 // Open-Meteo's gust maximum covers the preceding hour; wind is an
 // instantaneous value at the labelled hour. A conflicting GFS pair is not
 // usable for gust summaries/attention. Keep the published source JSON intact.
@@ -1270,7 +1271,7 @@ function renderLive(){
  el(risk,'h3','','Avalikus Live-ilmas jälgitavad kohalikud tähelepanupiirid');
  el(risk,'p','',freshAir&&hasWind?'Keskmine tuul: '+fmt(a.wind_ms)+' m/s; tähelepanupiir 15 m/s.':'Keskmise tuule tähelepanupiiri ei saa värske mõõtmise puudumisel kontrollida.');
  el(risk,'p','',level===null?(isSeaStale?'Meretase: viimane kontrollitud mõõtmine '+local(s.observed_at_utc)+' on aegunud; kohalikke tähelepanupiire selle põhjal ei hinnata.':'Meretase: värske kontrollitud mõõtmine puudub; kohalikke tähelepanupiire ei saa hinnata.'):'Meretase: '+(level>=0?'+':'')+fmt(level,0)+' cm EH2000; kohalikud tähelepanupiirid +100, +150 ja +180 cm.');
- el(risk,'p','','Tunnisadu kuvatakse ainult kinnitatud mõõteperioodi korral. Administraatori teavitusseaded ei ole avalikud. Näidatud tasemed ei ole ametlikud hoiatused.');
+ el(risk,'p','','Tunnisadu kuvatakse ainult kinnitatud mõõteperioodi korral.');
 }
 
 function okfWeather(h){
@@ -2178,8 +2179,10 @@ function show(){
   roadText('Põhiandmete ekspordi aeg teadmata','Main data export time unknown'));
  $('data-message').hidden=ok;
  const first=$('data-message').querySelector('strong'),detail=$('data-message').querySelector('p');
+ if(publicDataAttempted){
  first.textContent=ok?'Põhiandmete eksport on ajakohane':'Põhiandmete eksport puudub või on aegunud';
  detail.textContent=ok?'Mõõtmistel ja teistel andmeallikatel on oma ajatemplid.':'Ära tõlgenda puuduvaid või aegunud näite ohutute oludena. Vaata ametlikke allikaid.';
+ }
  renderRoadStationViews(r);renderCommunityRoads();
  renderLive();renderForecast();renderSources();renderFamilySources(weather());renderMarine();
  document.dispatchEvent(new Event('weather-data-updated'));
@@ -2346,16 +2349,16 @@ async function loadObservationHistory(signal){
  }catch(e){/* Existing comparisons are still validated against the current observation. */}
 }
 async function load(){
- if(loading)return;loading=true;$('refresh').disabled=true;
+ if(loading)return;loading=true;$('refresh').disabled=true;updateOnline();
  const ctrl=new AbortController(),timeout=setTimeout(()=>ctrl.abort(),12000);
  const historyCtrl=new AbortController(),historyTimeout=setTimeout(()=>historyCtrl.abort(),12000);
  void loadObservationHistory(historyCtrl.signal).finally(()=>clearTimeout(historyTimeout));
  try{
-  const raw=await PublicData.read('state',{signal:ctrl.signal});
+  const raw=await PublicData.read('state',{signal:ctrl.signal});mainTransportFailed=false;
   if(!state||timestamp(raw.published_at_utc)>=timestamp(state.published_at_utc)){
    state=normalizePublicForecast(raw);stateViaRepository=PublicData.fromRepository('state');
   }
- }catch(e){/* Existing age checks expire the last successful response. */}finally{clearTimeout(timeout);loading=false;publicDataAttempted=true;$('refresh').disabled=false;show()}
+ }catch(e){mainTransportFailed=true;/* Keep original timestamps on the last response. */}finally{clearTimeout(timeout);loading=false;publicDataAttempted=true;$('refresh').disabled=false;updateOnline();show()}
 }
 function refreshPublicData(){
  void loadRoadsFallback();
@@ -2372,7 +2375,7 @@ const originalHash=location.hash.slice(1);
 let preferredView='live';try{const saved=localStorage.getItem('parnu-view');if(sections.includes(saved))preferredView=saved}catch{}
 const initialView=sections.includes(originalHash)?originalHash:preferredView;
 if(originalHash==='feedback/roads')restoreSection();else if(originalHash==='sea-history-details')openSeaGraph();else if(!openMeasurement(location.hash)){selectSection(initialView,false);if(!sections.includes(originalHash))history.replaceState(null,'','#'+initialView);}
-function updateOnline(){ $('offline-banner').hidden=navigator.onLine!==false }
+function updateOnline(){ $('offline-banner').hidden=!(publicDataAttempted&&!loading&&mainTransportFailed&&navigator.onLine===false) }
 window.addEventListener('online',updateOnline);window.addEventListener('offline',updateOnline);updateOnline();
 tickClock();load();loadRivers();loadMarine();void loadRoadsFallback();
 setInterval(tickClock,60000);setInterval(()=>{if(!document.hidden){load();void loadRoadsFallback();}},120000);setInterval(show,60000);setInterval(()=>{if(!document.hidden)loadRivers()},600000);setInterval(()=>{if(!document.hidden)loadMarine()},300000);
