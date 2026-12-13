@@ -1,0 +1,58 @@
+name: Ilmakeskuse avaldamine
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/**'
+      - '.github/workflows/publish-pages-serial.yml'
+  schedule:
+    - cron: '2-59/5 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Keep one running deployment and at most one waiting. Never interrupt a
+# running deployment. Read the current main only after acquiring this slot.
+concurrency:
+  group: ilmakeskus-pages-serial
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Kontrolli avaldatavat andmepaketti
+        run: |
+          set -euo pipefail
+          test -s docs/index.html
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          required = ("state", "radar", "marine", "power", "rivers", "roads-fallback", "warnings")
+          for name in required:
+              path = Path("docs/data") / f"{name}.json"
+              document = json.loads(path.read_text(encoding="utf-8"))
+              if not isinstance(document, dict) or not document:
+                  raise SystemExit(f"Invalid public data file: {path}")
+          PY
+          git log -1 --format='Published snapshot: %H'
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: docs
+      - name: Avalda GitHub Pagesis
+        id: deployment
+        uses: actions/deploy-pages@v5
