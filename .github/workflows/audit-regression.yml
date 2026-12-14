@@ -41,6 +41,11 @@ on:
       - 'scripts/test_public_health.py'
       - '.github/workflows/check-public-delivery.yml'
       - '.github/workflows/check-public-health.yml'
+      - 'scripts/check_published_snapshot.py'
+      - 'scripts/test_published_snapshot.py'
+      - 'scripts/deploy_pages.cjs'
+      - 'scripts/test_deploy_pages.cjs'
+      - '.github/workflows/publish-pages-serial.yml'
       - '.github/workflows/audit-regression.yml'
   pull_request:
   workflow_dispatch:
@@ -61,6 +66,8 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: '24'
+      - run: node --test scripts/test_deploy_pages.cjs
+      - run: python -B -m unittest discover -s scripts -p test_published_snapshot.py
       - run: python -m pip install numpy h5py Pillow pyproj
       - run: node scripts/test_public_frontend.mjs
       - run: node scripts/test_precip_start.mjs
