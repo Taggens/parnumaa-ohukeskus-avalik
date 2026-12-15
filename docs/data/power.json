@@ -1,6 +1,6 @@
 {
   "schema": "power-monitor-v1",
-  "attempted_at_utc": "2026-12-15T08:16:14+00:00",
+  "attempted_at_utc": "2026-12-15T08:30:44+00:00",
   "status": "ok",
   "source": "https://rikkekaart.elektrilevi.ee/geoserver-api/GetApplicationData",
   "map": "https://elektrilevi.ee/et/katkestused/katkestuste-kaart",
@@ -9,7 +9,7 @@
     "faults": 1,
     "fault_customers": 1,
     "planned": 5,
-    "planned_customers": 149
+    "planned_customers": 370
   },
   "municipalities": [
     {
@@ -17,7 +17,7 @@
       "faults": 0,
       "fault_customers": 0,
       "planned": 5,
-      "planned_customers": 149
+      "planned_customers": 370
     },
     {
       "name": "Häädemeeste vald",
@@ -62,5 +62,5 @@
       "planned_customers": 0
     }
   ],
-  "checked_at_utc": "2026-12-15T08:16:14+00:00"
+  "checked_at_utc": "2026-12-15T08:30:45+00:00"
 }
