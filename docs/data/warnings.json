@@ -1,7 +1,7 @@
 {
   "schema": "official-warnings-v1",
   "status": "ok",
-  "checked_at_utc": "2026-12-15T19:47:19+00:00",
+  "checked_at_utc": "2026-12-15T20:18:38+00:00",
   "items": [
     {
       "area": "Harju maakond",
@@ -31,25 +31,9 @@
       "area": "Hiiu maakond",
       "message": "Libedad teed. 2026-12-15 15:00 - 2026-12-16 08:00",
       "area_en": "Hiiu County",
-      "message_en": "",
+      "message_en": "Slippery roads. 2026-12-15 15:00 - 2026-12-16 08:00",
       "starts_at_utc": "2026-12-15T13:00:00+00:00",
       "ends_at_utc": "2026-12-16T06:00:00+00:00"
-    },
-    {
-      "area": "Hiiu maakond",
-      "message": "Lumi, lörts.  2026-12-15 15:00 - 2026-12-15 20:00",
-      "area_en": "Hiiu County",
-      "message_en": "",
-      "starts_at_utc": "2026-12-15T13:00:00+00:00",
-      "ends_at_utc": "2026-12-15T18:00:00+00:00"
-    },
-    {
-      "area": "Hiiu maakond",
-      "message": "Tuisk. 2026-12-15 15:00 - 2026-12-15 21:00",
-      "area_en": "Hiiu County",
-      "message_en": "Blowing snow. 2026-12-15 15:00 - 2026-12-15 21:00",
-      "starts_at_utc": "2026-12-15T13:00:00+00:00",
-      "ends_at_utc": "2026-12-15T19:00:00+00:00"
     },
     {
       "area": "Ida-Viru maakond",
@@ -247,25 +231,9 @@
       "area": "Saare maakond",
       "message": "Libedad teed. 2026-12-15 15:00 - 2026-12-16 08:00",
       "area_en": "Saare County",
-      "message_en": "",
+      "message_en": "Slippery roads. 2026-12-15 15:00 - 2026-12-16 08:00",
       "starts_at_utc": "2026-12-15T13:00:00+00:00",
       "ends_at_utc": "2026-12-16T06:00:00+00:00"
-    },
-    {
-      "area": "Saare maakond",
-      "message": "Lumi, lörts.  2026-12-15 15:00 - 2026-12-15 20:00",
-      "area_en": "Saare County",
-      "message_en": "",
-      "starts_at_utc": "2026-12-15T13:00:00+00:00",
-      "ends_at_utc": "2026-12-15T18:00:00+00:00"
-    },
-    {
-      "area": "Saare maakond",
-      "message": "Tuisk. 2026-12-15 15:00 - 2026-12-15 21:00",
-      "area_en": "Saare County",
-      "message_en": "Blowing snow. 2026-12-15 15:00 - 2026-12-15 21:00",
-      "starts_at_utc": "2026-12-15T13:00:00+00:00",
-      "ends_at_utc": "2026-12-15T19:00:00+00:00"
     },
     {
       "area": "Tartu maakond",
@@ -386,14 +354,6 @@
       "message_en": "South, southwest 12, in gusts to 17 m/s. Wave height 1-2 m.  2026-12-15 15:00 - 2026-12-16 01:00",
       "starts_at_utc": "2026-12-15T13:00:00+00:00",
       "ends_at_utc": "2026-12-15T23:00:00+00:00"
-    },
-    {
-      "area": "Läänemere põhjaosa",
-      "message": "Lääne- ja loodetuul puhanguti 16 m/s. Laine kõrgus 1-2,5 m.  2026-12-15 18:00 - 2026-12-15 23:00",
-      "area_en": "Northern Baltic Sea",
-      "message_en": "West, northwest in gusts to 16 m/s. Wave height 1-2.5 m.    2026-12-15 18:00 - 2026-12-15 23:00",
-      "starts_at_utc": "2026-12-15T16:00:00+00:00",
-      "ends_at_utc": "2026-12-15T21:00:00+00:00"
     },
     {
       "area": "Väinameri",
