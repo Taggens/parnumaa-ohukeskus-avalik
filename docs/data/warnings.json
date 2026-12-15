@@ -1,8 +1,368 @@
 {
   "schema": "official-warnings-v1",
   "status": "ok",
-  "checked_at_utc": "2026-12-15T06:31:24+00:00",
+  "checked_at_utc": "2026-12-15T06:46:21+00:00",
   "items": [
+    {
+      "area": "Harju maakond",
+      "message": "Libedad teed. 2026-12-15 16:00 - 2026-12-16 08:00",
+      "area_en": "Harju County",
+      "message_en": "",
+      "starts_at_utc": "2026-12-15T14:00:00+00:00",
+      "ends_at_utc": "2026-12-16T06:00:00+00:00"
+    },
+    {
+      "area": "Harju maakond",
+      "message": "Lumi, lörts. 2026-12-15 16:00 - 2026-12-16 02:00",
+      "area_en": "Harju County",
+      "message_en": "Tuisk. 2026-12-15 16:00 - 2026-12-16 02:00",
+      "starts_at_utc": "2026-12-15T14:00:00+00:00",
+      "ends_at_utc": "2026-12-16T00:00:00+00:00"
+    },
+    {
+      "area": "Harju maakond",
+      "message": "Tuisk. 2026-12-15 16:00 - 2026-12-16 02:00",
+      "area_en": "Harju County",
+      "message_en": "Tuisk. 2026-12-15 16:00 - 2026-12-16 02:00",
+      "starts_at_utc": "2026-12-15T14:00:00+00:00",
+      "ends_at_utc": "2026-12-16T00:00:00+00:00"
+    },
+    {
+      "area": "Hiiu maakond",
+      "message": "Libedad teed. 2026-12-15 15:00 - 2026-12-16 08:00",
+      "area_en": "Hiiu County",
+      "message_en": "",
+      "starts_at_utc": "2026-12-15T13:00:00+00:00",
+      "ends_at_utc": "2026-12-16T06:00:00+00:00"
+    },
+    {
+      "area": "Hiiu maakond",
+      "message": "Lumi, lörts.  2026-12-15 15:00 - 2026-12-15 20:00",
+      "area_en": "Hiiu County",
+      "message_en": "",
+      "starts_at_utc": "2026-12-15T13:00:00+00:00",
+      "ends_at_utc": "2026-12-15T18:00:00+00:00"
+    },
+    {
+      "area": "Hiiu maakond",
+      "message": "Tuisk. 2026-12-15 15:00 - 2026-12-15 21:00",
+      "area_en": "Hiiu County",
+      "message_en": "Blowing snow. 2026-12-15 15:00 - 2026-12-15 21:00",
+      "starts_at_utc": "2026-12-15T13:00:00+00:00",
+      "ends_at_utc": "2026-12-15T19:00:00+00:00"
+    },
+    {
+      "area": "Ida-Viru maakond",
+      "message": "Libedad teed. Jäävihm! 2026-12-15 20:00 - 2026-12-16 15:00",
+      "area_en": "Ida-Viru County",
+      "message_en": "",
+      "starts_at_utc": "2026-12-15T18:00:00+00:00",
+      "ends_at_utc": "2026-12-16T13:00:00+00:00"
+    },
+    {
+      "area": "Ida-Viru maakond",
+      "message": "Lumi, lörts. 2026-12-15 20:00 - 2026-12-16 06:00",
+      "area_en": "Ida-Viru County",
+      "message_en": "Blowing snow. 2026-12-15 20:00 - 2026-12-16 06:00",
+      "starts_at_utc": "2026-12-15T18:00:00+00:00",
+      "ends_at_utc": "2026-12-16T04:00:00+00:00"
+    },
+    {
+      "area": "Ida-Viru maakond",
+      "message": "Tuisk. 2026-12-15 20:00 - 2026-12-16 06:00",
+      "area_en": "Ida-Viru County",
+      "message_en": "Blowing snow. 2026-12-15 20:00 - 2026-12-16 06:00",
+      "starts_at_utc": "2026-12-15T18:00:00+00:00",
+      "ends_at_utc": "2026-12-16T04:00:00+00:00"
+    },
+    {
+      "area": "Jõgeva maakond",
+      "message": "Libedad teed. Jäävihm! 2026-12-15 20:00 - 2026-12-16 15:00",
+      "area_en": "Jõgeva County",
+      "message_en": "",
+      "starts_at_utc": "2026-12-15T18:00:00+00:00",
+      "ends_at_utc": "2026-12-16T13:00:00+00:00"
+    },
+    {
+      "area": "Jõgeva maakond",
+      "message": "Lumi, lörts. 2026-12-15 20:00 - 2026-12-16 06:00",
+      "area_en": "Jõgeva County",
+      "message_en": "Blowing snow. 2026-12-15 20:00 - 2026-12-16 06:00",
+      "starts_at_utc": "2026-12-15T18:00:00+00:00",
+      "ends_at_utc": "2026-12-16T04:00:00+00:00"
+    },
+    {
+      "area": "Jõgeva maakond",
+      "message": "Tuisk. 2026-12-15 20:00 - 2026-12-16 06:00",
+      "area_en": "Jõgeva County",
+      "message_en": "Blowing snow. 2026-12-15 20:00 - 2026-12-16 06:00",
+      "starts_at_utc": "2026-12-15T18:00:00+00:00",
+      "ends_at_utc": "2026-12-16T04:00:00+00:00"
+    },
+    {
+      "area": "Järva maakond",
+      "message": "Libedad teed. 2026-12-15 18:00 - 2026-12-16 12:00",
+      "area_en": "Järva County",
+      "message_en": "",
+      "starts_at_utc": "2026-12-15T16:00:00+00:00",
+      "ends_at_utc": "2026-12-16T10:00:00+00:00"
+    },
+    {
+      "area": "Järva maakond",
+      "message": "Lumi, lörts. 2026-12-15 18:00 - 2026-12-16 03:00",
+      "area_en": "Järva County",
+      "message_en": "Blowing snow. 2026-12-15 18:00 - 2026-12-16 03:00",
+      "starts_at_utc": "2026-12-15T16:00:00+00:00",
+      "ends_at_utc": "2026-12-16T01:00:00+00:00"
+    },
+    {
+      "area": "Järva maakond",
+      "message": "Tuisk. 2026-12-15 18:00 - 2026-12-16 03:00",
+      "area_en": "Järva County",
+      "message_en": "Blowing snow. 2026-12-15 18:00 - 2026-12-16 03:00",
+      "starts_at_utc": "2026-12-15T16:00:00+00:00",
+      "ends_at_utc": "2026-12-16T01:00:00+00:00"
+    },
+    {
+      "area": "Lääne maakond",
+      "message": "Libedad teed. 2026-12-15 16:00 - 2026-12-16 08:00",
+      "area_en": "Lääne County",
+      "message_en": "",
+      "starts_at_utc": "2026-12-15T14:00:00+00:00",
+      "ends_at_utc": "2026-12-16T06:00:00+00:00"
+    },
+    {
+      "area": "Lääne maakond",
+      "message": "Lumi, lörts. 2026-12-15 16:00 - 2026-12-16 02:00",
+      "area_en": "Lääne County",
+      "message_en": "Tuisk. 2026-12-15 16:00 - 2026-12-16 02:00",
+      "starts_at_utc": "2026-12-15T14:00:00+00:00",
+      "ends_at_utc": "2026-12-16T00:00:00+00:00"
+    },
+    {
+      "area": "Lääne maakond",
+      "message": "Tuisk. 2026-12-15 16:00 - 2026-12-16 02:00",
+      "area_en": "Lääne County",
+      "message_en": "Tuisk. 2026-12-15 16:00 - 2026-12-16 02:00",
+      "starts_at_utc": "2026-12-15T14:00:00+00:00",
+      "ends_at_utc": "2026-12-16T00:00:00+00:00"
+    },
+    {
+      "area": "Lääne-Viru maakond",
+      "message": "Libedad teed. 2026-12-15 18:00 - 2026-12-16 12:00",
+      "area_en": "Lääne-Viru County",
+      "message_en": "",
+      "starts_at_utc": "2026-12-15T16:00:00+00:00",
+      "ends_at_utc": "2026-12-16T10:00:00+00:00"
+    },
+    {
+      "area": "Lääne-Viru maakond",
+      "message": "Lumi, lörts. 2026-12-15 18:00 - 2026-12-16 03:00",
+      "area_en": "Lääne-Viru County",
+      "message_en": "Blowing snow. 2026-12-15 18:00 - 2026-12-16 03:00",
+      "starts_at_utc": "2026-12-15T16:00:00+00:00",
+      "ends_at_utc": "2026-12-16T01:00:00+00:00"
+    },
+    {
+      "area": "Lääne-Viru maakond",
+      "message": "Tuisk. 2026-12-15 18:00 - 2026-12-16 03:00",
+      "area_en": "Lääne-Viru County",
+      "message_en": "Blowing snow. 2026-12-15 18:00 - 2026-12-16 03:00",
+      "starts_at_utc": "2026-12-15T16:00:00+00:00",
+      "ends_at_utc": "2026-12-16T01:00:00+00:00"
+    },
+    {
+      "area": "Põlva maakond",
+      "message": "Libedad teed. Jäävihm! 2026-12-15 20:00 - 2026-12-16 15:00",
+      "area_en": "Põlva County",
+      "message_en": "",
+      "starts_at_utc": "2026-12-15T18:00:00+00:00",
+      "ends_at_utc": "2026-12-16T13:00:00+00:00"
+    },
+    {
+      "area": "Põlva maakond",
+      "message": "Lumi, lörts. 2026-12-15 20:00 - 2026-12-16 06:00",
+      "area_en": "Põlva County",
+      "message_en": "Blowing snow. 2026-12-15 20:00 - 2026-12-16 06:00",
+      "starts_at_utc": "2026-12-15T18:00:00+00:00",
+      "ends_at_utc": "2026-12-16T04:00:00+00:00"
+    },
+    {
+      "area": "Põlva maakond",
+      "message": "Tuisk. 2026-12-15 20:00 - 2026-12-16 06:00",
+      "area_en": "Põlva County",
+      "message_en": "Blowing snow. 2026-12-15 20:00 - 2026-12-16 06:00",
+      "starts_at_utc": "2026-12-15T18:00:00+00:00",
+      "ends_at_utc": "2026-12-16T04:00:00+00:00"
+    },
+    {
+      "area": "Pärnu maakond",
+      "message": "Libedad teed. 2026-12-15 16:00 - 2026-12-16 08:00",
+      "area_en": "Pärnu County",
+      "message_en": "",
+      "starts_at_utc": "2026-12-15T14:00:00+00:00",
+      "ends_at_utc": "2026-12-16T06:00:00+00:00"
+    },
+    {
+      "area": "Pärnu maakond",
+      "message": "Lumi, lörts. 2026-12-15 16:00 - 2026-12-16 02:00",
+      "area_en": "Pärnu County",
+      "message_en": "Tuisk. 2026-12-15 16:00 - 2026-12-16 02:00",
+      "starts_at_utc": "2026-12-15T14:00:00+00:00",
+      "ends_at_utc": "2026-12-16T00:00:00+00:00"
+    },
+    {
+      "area": "Pärnu maakond",
+      "message": "Tuisk. 2026-12-15 16:00 - 2026-12-16 02:00",
+      "area_en": "Pärnu County",
+      "message_en": "Tuisk. 2026-12-15 16:00 - 2026-12-16 02:00",
+      "starts_at_utc": "2026-12-15T14:00:00+00:00",
+      "ends_at_utc": "2026-12-16T00:00:00+00:00"
+    },
+    {
+      "area": "Rapla maakond",
+      "message": "Libedad teed. 2026-12-15 16:00 - 2026-12-16 08:00",
+      "area_en": "Rapla County",
+      "message_en": "",
+      "starts_at_utc": "2026-12-15T14:00:00+00:00",
+      "ends_at_utc": "2026-12-16T06:00:00+00:00"
+    },
+    {
+      "area": "Rapla maakond",
+      "message": "Lumi, lörts. 2026-12-15 16:00 - 2026-12-16 02:00",
+      "area_en": "Rapla County",
+      "message_en": "Tuisk. 2026-12-15 16:00 - 2026-12-16 02:00",
+      "starts_at_utc": "2026-12-15T14:00:00+00:00",
+      "ends_at_utc": "2026-12-16T00:00:00+00:00"
+    },
+    {
+      "area": "Rapla maakond",
+      "message": "Tuisk. 2026-12-15 16:00 - 2026-12-16 02:00",
+      "area_en": "Rapla County",
+      "message_en": "Tuisk. 2026-12-15 16:00 - 2026-12-16 02:00",
+      "starts_at_utc": "2026-12-15T14:00:00+00:00",
+      "ends_at_utc": "2026-12-16T00:00:00+00:00"
+    },
+    {
+      "area": "Saare maakond",
+      "message": "Libedad teed. 2026-12-15 15:00 - 2026-12-16 08:00",
+      "area_en": "Saare County",
+      "message_en": "",
+      "starts_at_utc": "2026-12-15T13:00:00+00:00",
+      "ends_at_utc": "2026-12-16T06:00:00+00:00"
+    },
+    {
+      "area": "Saare maakond",
+      "message": "Lumi, lörts.  2026-12-15 15:00 - 2026-12-15 20:00",
+      "area_en": "Saare County",
+      "message_en": "",
+      "starts_at_utc": "2026-12-15T13:00:00+00:00",
+      "ends_at_utc": "2026-12-15T18:00:00+00:00"
+    },
+    {
+      "area": "Saare maakond",
+      "message": "Tuisk. 2026-12-15 15:00 - 2026-12-15 21:00",
+      "area_en": "Saare County",
+      "message_en": "Blowing snow. 2026-12-15 15:00 - 2026-12-15 21:00",
+      "starts_at_utc": "2026-12-15T13:00:00+00:00",
+      "ends_at_utc": "2026-12-15T19:00:00+00:00"
+    },
+    {
+      "area": "Tartu maakond",
+      "message": "Libedad teed. Jäävihm! 2026-12-15 20:00 - 2026-12-16 15:00",
+      "area_en": "Tartu County",
+      "message_en": "",
+      "starts_at_utc": "2026-12-15T18:00:00+00:00",
+      "ends_at_utc": "2026-12-16T13:00:00+00:00"
+    },
+    {
+      "area": "Tartu maakond",
+      "message": "Lumi, lörts. 2026-12-15 20:00 - 2026-12-16 06:00",
+      "area_en": "Tartu County",
+      "message_en": "Blowing snow. 2026-12-15 20:00 - 2026-12-16 06:00",
+      "starts_at_utc": "2026-12-15T18:00:00+00:00",
+      "ends_at_utc": "2026-12-16T04:00:00+00:00"
+    },
+    {
+      "area": "Tartu maakond",
+      "message": "Tuisk. 2026-12-15 20:00 - 2026-12-16 06:00",
+      "area_en": "Tartu County",
+      "message_en": "Blowing snow. 2026-12-15 20:00 - 2026-12-16 06:00",
+      "starts_at_utc": "2026-12-15T18:00:00+00:00",
+      "ends_at_utc": "2026-12-16T04:00:00+00:00"
+    },
+    {
+      "area": "Valga maakond",
+      "message": "Libedad teed. 2026-12-15 18:00 - 2026-12-16 12:00",
+      "area_en": "Valga County",
+      "message_en": "",
+      "starts_at_utc": "2026-12-15T16:00:00+00:00",
+      "ends_at_utc": "2026-12-16T10:00:00+00:00"
+    },
+    {
+      "area": "Valga maakond",
+      "message": "Lumi, lörts. 2026-12-15 18:00 - 2026-12-16 03:00",
+      "area_en": "Valga County",
+      "message_en": "Blowing snow. 2026-12-15 18:00 - 2026-12-16 03:00",
+      "starts_at_utc": "2026-12-15T16:00:00+00:00",
+      "ends_at_utc": "2026-12-16T01:00:00+00:00"
+    },
+    {
+      "area": "Valga maakond",
+      "message": "Tuisk. 2026-12-15 18:00 - 2026-12-16 03:00",
+      "area_en": "Valga County",
+      "message_en": "Blowing snow. 2026-12-15 18:00 - 2026-12-16 03:00",
+      "starts_at_utc": "2026-12-15T16:00:00+00:00",
+      "ends_at_utc": "2026-12-16T01:00:00+00:00"
+    },
+    {
+      "area": "Viljandi maakond",
+      "message": "Libedad teed. 2026-12-15 18:00 - 2026-12-16 12:00",
+      "area_en": "Viljandi County",
+      "message_en": "",
+      "starts_at_utc": "2026-12-15T16:00:00+00:00",
+      "ends_at_utc": "2026-12-16T10:00:00+00:00"
+    },
+    {
+      "area": "Viljandi maakond",
+      "message": "Lumi, lörts. 2026-12-15 18:00 - 2026-12-16 03:00",
+      "area_en": "Viljandi County",
+      "message_en": "Blowing snow. 2026-12-15 18:00 - 2026-12-16 03:00",
+      "starts_at_utc": "2026-12-15T16:00:00+00:00",
+      "ends_at_utc": "2026-12-16T01:00:00+00:00"
+    },
+    {
+      "area": "Viljandi maakond",
+      "message": "Tuisk. 2026-12-15 18:00 - 2026-12-16 03:00",
+      "area_en": "Viljandi County",
+      "message_en": "Blowing snow. 2026-12-15 18:00 - 2026-12-16 03:00",
+      "starts_at_utc": "2026-12-15T16:00:00+00:00",
+      "ends_at_utc": "2026-12-16T01:00:00+00:00"
+    },
+    {
+      "area": "Võru maakond",
+      "message": "Libedad teed. Jäävihm! 2026-12-15 20:00 - 2026-12-16 15:00",
+      "area_en": "Võru County",
+      "message_en": "",
+      "starts_at_utc": "2026-12-15T18:00:00+00:00",
+      "ends_at_utc": "2026-12-16T13:00:00+00:00"
+    },
+    {
+      "area": "Võru maakond",
+      "message": "Lumi, lörts. 2026-12-15 20:00 - 2026-12-16 06:00",
+      "area_en": "Võru County",
+      "message_en": "Blowing snow. 2026-12-15 20:00 - 2026-12-16 06:00",
+      "starts_at_utc": "2026-12-15T18:00:00+00:00",
+      "ends_at_utc": "2026-12-16T04:00:00+00:00"
+    },
+    {
+      "area": "Võru maakond",
+      "message": "Tuisk. 2026-12-15 20:00 - 2026-12-16 06:00",
+      "area_en": "Võru County",
+      "message_en": "Blowing snow. 2026-12-15 20:00 - 2026-12-16 06:00",
+      "starts_at_utc": "2026-12-15T18:00:00+00:00",
+      "ends_at_utc": "2026-12-16T04:00:00+00:00"
+    },
     {
       "area": "Peipsi järv",
       "message": "Lõuna, edela 9, puhanguti 13 m/s. Laine kõrgus 0,7-1,2 m.   2026-12-15 14:00 - 2026-12-16 07:00",
@@ -29,11 +389,11 @@
     },
     {
       "area": "Läänemere põhjaosa",
-      "message": "Lõuna- ja edelatuul 12, puhanguti 18 m/s. Laine kõrgus 1-3 m.  2026-12-15 11:00 - 2026-12-15 18:00",
+      "message": "Lääne- ja loodetuul puhanguti 16 m/s. Laine kõrgus 1-2,5 m.  2026-12-15 18:00 - 2026-12-15 23:00",
       "area_en": "Northern Baltic Sea",
-      "message_en": "South, southwest 12, in gusts to 18 m/s. Wave height 1-3 m.  2026-12-15 11:00 - 2026-12-15 18:00",
-      "starts_at_utc": "2026-12-15T09:00:00+00:00",
-      "ends_at_utc": "2026-12-15T16:00:00+00:00"
+      "message_en": "West, northwest in gusts to 16 m/s. Wave height 1-2.5 m.    2026-12-15 18:00 - 2026-12-15 23:00",
+      "starts_at_utc": "2026-12-15T16:00:00+00:00",
+      "ends_at_utc": "2026-12-15T21:00:00+00:00"
     },
     {
       "area": "Väinameri",
