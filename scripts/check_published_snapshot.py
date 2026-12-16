@@ -1,6 +1,7 @@
 """Identify and verify the exact public Pages artifact, not the triggering commit."""
 import hashlib
 import json
+import os
 import re
 import subprocess
 import sys
@@ -51,15 +52,29 @@ def download(name):
         return response.read()
 
 
+def already_published(expected, read):
+    # Multiple producers may finish during one deployment. Only skip the next
+    # one after verifying the live manifest and every file against current main.
+    try:
+        return not compare(expected, read)
+    except (OSError, ValueError):
+        return False
+
+
 def main(mode):
     revision = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
     expected = describe(DATA, revision)
-    if mode == "prepare":
+    if mode == "prepare-if-needed" and already_published(expected, download):
+        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+            print("current=true", file=out)
+        print(f"Already verified the exact published snapshot {revision}: {len(FILES)} data files")
+        return
+    if mode in ("prepare", "prepare-if-needed"):
         (DATA / MANIFEST).write_text(json.dumps(expected, sort_keys=True) + "\n", encoding="utf-8")
         print(f"Prepared public snapshot: {revision}")
         return
     if mode != "verify":
-        raise SystemExit("Use prepare or verify")
+        raise SystemExit("Use prepare, prepare-if-needed or verify")
     if json.loads((DATA / MANIFEST).read_bytes()) != expected:
         raise SystemExit("The local artifact no longer matches the checkout")
     deadline = time.monotonic() + 75
