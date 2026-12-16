@@ -1,7 +1,7 @@
 {
   "schema": "official-warnings-v1",
   "status": "ok",
-  "checked_at_utc": "2026-12-16T10:31:20+00:00",
+  "checked_at_utc": "2026-12-16T10:46:19+00:00",
   "items": [
     {
       "area": "Harju maakond",
@@ -188,12 +188,36 @@
       "ends_at_utc": "2026-12-17T15:00:00+00:00"
     },
     {
+      "area": "Soome lahe lääneosa",
+      "message": "Lõuna- ja edelatuul puhanguti 15 m/s. Laine kõrgus 1-2 m. 2026-12-16 15:00 - 2026-12-16 21:00",
+      "area_en": "Western Gulf of Finland",
+      "message_en": "South, southwest in gusts 15 m/s. Wave height 1-2 m. 2026-12-16 15:00 - 2026-12-16 21:00",
+      "starts_at_utc": "2026-12-16T13:00:00+00:00",
+      "ends_at_utc": "2026-12-16T19:00:00+00:00"
+    },
+    {
       "area": "Läänemere põhjaosa",
       "message": "Edelatuul puhanguti 15 m/s. Laine kõrgus 1-2,5 m. 2026-12-16 14:00 - 2026-12-17 04:00",
       "area_en": "Northern Baltic Sea",
       "message_en": "Southwest in gusts 15 m/s. Wave height 1-2.5 m. 2026-12-16 14:00 - 2026-12-17 04:00",
       "starts_at_utc": "2026-12-16T12:00:00+00:00",
       "ends_at_utc": "2026-12-17T02:00:00+00:00"
+    },
+    {
+      "area": "Väinameri",
+      "message": "Edelatuul puhanguti 15 m/s. Laine kõrgus 0,4-0,8 m. 2026-12-17 07:00 - 2026-12-17 12:00",
+      "area_en": "Moonsund",
+      "message_en": "Southwest in gusts 15 m/s. Wave height 0.4-0.8 m. 2026-12-17 07:00 - 2026-12-17 12:00",
+      "starts_at_utc": "2026-12-17T05:00:00+00:00",
+      "ends_at_utc": "2026-12-17T10:00:00+00:00"
+    },
+    {
+      "area": "Liivi lahe põhjaosa",
+      "message": "Lõuna- ja edelatuul puhanguti 15 m/s. Laine kõrgus 1-2 m. 2026-12-16 16:00 - 2026-12-16 22:00",
+      "area_en": "Northern Gulf of Riga",
+      "message_en": "South, southwest in gusts 15 m/s. Wave height 1-2 m. 2026-12-16 16:00 - 2026-12-16 22:00",
+      "starts_at_utc": "2026-12-16T14:00:00+00:00",
+      "ends_at_utc": "2026-12-16T20:00:00+00:00"
     }
   ]
 }
