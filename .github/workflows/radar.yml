@@ -6,7 +6,7 @@ on:
     # for that data-only commit races with the same process updating radar.json
     # and leaves the job in a rebase conflict. The five-minute schedule below
     # already refreshes radar independently.
-    paths: ['scripts/update_public_radar.py', 'scripts/test_audit_backend.py', '.github/workflows/radar.yml']
+    paths: ['scripts/update_public_radar.py', 'scripts/publish_radar.py', 'scripts/test_audit_backend.py', '.github/workflows/radar.yml']
   # Catch a missed individual cron when another trusted scheduled monitor runs.
   # Scheduled source runs only: do not chain a Pages deployment back into itself.
   workflow_run:
@@ -65,13 +65,4 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add docs/data/radar.json
-          git diff --cached --quiet && exit 0
-          git commit -m 'Uuenda KAIA radarikaadrit ja saabumishinnanguid'
-          for attempt in 1 2 3 4; do
-            git pull --rebase origin main
-            if git push origin HEAD:main; then exit 0; fi
-            sleep 3
-          done
-          exit 1
-
+          python -B scripts/publish_radar.py
