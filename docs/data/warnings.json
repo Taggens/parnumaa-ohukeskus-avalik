@@ -1,8 +1,16 @@
 {
   "schema": "official-warnings-v1",
   "status": "ok",
-  "checked_at_utc": "2026-12-16T10:01:31+00:00",
+  "checked_at_utc": "2026-12-16T10:16:19+00:00",
   "items": [
+    {
+      "area": "Harju maakond",
+      "message": "Udu nähtavusega 200 m või vähem 2026-12-16 19:00 - 2026-12-17 10:00",
+      "area_en": "Harju County",
+      "message_en": "Fog with visibility 200 m or less 2026-12-16 19:00 - 2026-12-17 10:00",
+      "starts_at_utc": "2026-12-16T17:00:00+00:00",
+      "ends_at_utc": "2026-12-17T08:00:00+00:00"
+    },
     {
       "area": "Ida-Viru maakond",
       "message": "Libedad teed.  2026-12-16 10:00 - 2026-12-16 22:00",
@@ -10,6 +18,14 @@
       "message_en": "Slippery roads.  2026-12-16 10:00 - 2026-12-16 22:00",
       "starts_at_utc": "2026-12-16T08:00:00+00:00",
       "ends_at_utc": "2026-12-16T20:00:00+00:00"
+    },
+    {
+      "area": "Ida-Viru maakond",
+      "message": "Udu nähtavusega 200 m või vähem 2026-12-16 19:00 - 2026-12-17 10:00",
+      "area_en": "Ida-Viru County",
+      "message_en": "Fog with visibility 200 m or less 2026-12-16 19:00 - 2026-12-17 10:00",
+      "starts_at_utc": "2026-12-16T17:00:00+00:00",
+      "ends_at_utc": "2026-12-17T08:00:00+00:00"
     },
     {
       "area": "Jõgeva maakond",
@@ -20,12 +36,36 @@
       "ends_at_utc": "2026-12-16T20:00:00+00:00"
     },
     {
+      "area": "Jõgeva maakond",
+      "message": "Udu nähtavusega 200 m või vähem 2026-12-16 19:00 - 2026-12-17 10:00",
+      "area_en": "Jõgeva County",
+      "message_en": "Fog with visibility 200 m or less 2026-12-16 19:00 - 2026-12-17 10:00",
+      "starts_at_utc": "2026-12-16T17:00:00+00:00",
+      "ends_at_utc": "2026-12-17T08:00:00+00:00"
+    },
+    {
       "area": "Järva maakond",
       "message": "Libedad teed. 2026-12-16 10:00 - 2026-12-16 16:00",
       "area_en": "Järva County",
       "message_en": "Slippery roads. 2026-12-16 10:00 - 2026-12-16 16:00",
       "starts_at_utc": "2026-12-16T08:00:00+00:00",
       "ends_at_utc": "2026-12-16T14:00:00+00:00"
+    },
+    {
+      "area": "Järva maakond",
+      "message": "Udu nähtavusega 200 m või vähem 2026-12-16 19:00 - 2026-12-17 10:00",
+      "area_en": "Järva County",
+      "message_en": "Fog with visibility 200 m or less 2026-12-16 19:00 - 2026-12-17 10:00",
+      "starts_at_utc": "2026-12-16T17:00:00+00:00",
+      "ends_at_utc": "2026-12-17T08:00:00+00:00"
+    },
+    {
+      "area": "Lääne maakond",
+      "message": "Udu nähtavusega 200 m või vähem 2026-12-16 19:00 - 2026-12-17 10:00",
+      "area_en": "Lääne County",
+      "message_en": "Fog with visibility 200 m or less 2026-12-16 19:00 - 2026-12-17 10:00",
+      "starts_at_utc": "2026-12-16T17:00:00+00:00",
+      "ends_at_utc": "2026-12-17T08:00:00+00:00"
     },
     {
       "area": "Lääne-Viru maakond",
@@ -36,12 +76,44 @@
       "ends_at_utc": "2026-12-16T14:00:00+00:00"
     },
     {
+      "area": "Lääne-Viru maakond",
+      "message": "Udu nähtavusega 200 m või vähem 2026-12-16 19:00 - 2026-12-17 10:00",
+      "area_en": "Lääne-Viru County",
+      "message_en": "Fog with visibility 200 m or less 2026-12-16 19:00 - 2026-12-17 10:00",
+      "starts_at_utc": "2026-12-16T17:00:00+00:00",
+      "ends_at_utc": "2026-12-17T08:00:00+00:00"
+    },
+    {
       "area": "Põlva maakond",
       "message": "Libedad teed.  2026-12-16 10:00 - 2026-12-16 22:00",
       "area_en": "Põlva County",
       "message_en": "Slippery roads.  2026-12-16 10:00 - 2026-12-16 22:00",
       "starts_at_utc": "2026-12-16T08:00:00+00:00",
       "ends_at_utc": "2026-12-16T20:00:00+00:00"
+    },
+    {
+      "area": "Põlva maakond",
+      "message": "Udu nähtavusega 200 m või vähem 2026-12-16 19:00 - 2026-12-17 10:00",
+      "area_en": "Põlva County",
+      "message_en": "Fog with visibility 200 m or less 2026-12-16 19:00 - 2026-12-17 10:00",
+      "starts_at_utc": "2026-12-16T17:00:00+00:00",
+      "ends_at_utc": "2026-12-17T08:00:00+00:00"
+    },
+    {
+      "area": "Pärnu maakond",
+      "message": "Udu nähtavusega 200 m või vähem 2026-12-16 19:00 - 2026-12-17 10:00",
+      "area_en": "Pärnu County",
+      "message_en": "Fog with visibility 200 m or less 2026-12-16 19:00 - 2026-12-17 10:00",
+      "starts_at_utc": "2026-12-16T17:00:00+00:00",
+      "ends_at_utc": "2026-12-17T08:00:00+00:00"
+    },
+    {
+      "area": "Rapla maakond",
+      "message": "Udu nähtavusega 200 m või vähem 2026-12-16 19:00 - 2026-12-17 10:00",
+      "area_en": "Rapla County",
+      "message_en": "Fog with visibility 200 m or less 2026-12-16 19:00 - 2026-12-17 10:00",
+      "starts_at_utc": "2026-12-16T17:00:00+00:00",
+      "ends_at_utc": "2026-12-17T08:00:00+00:00"
     },
     {
       "area": "Tartu maakond",
@@ -52,12 +124,28 @@
       "ends_at_utc": "2026-12-16T20:00:00+00:00"
     },
     {
+      "area": "Tartu maakond",
+      "message": "Udu nähtavusega 200 m või vähem 2026-12-16 19:00 - 2026-12-17 10:00",
+      "area_en": "Tartu County",
+      "message_en": "Fog with visibility 200 m or less 2026-12-16 19:00 - 2026-12-17 10:00",
+      "starts_at_utc": "2026-12-16T17:00:00+00:00",
+      "ends_at_utc": "2026-12-17T08:00:00+00:00"
+    },
+    {
       "area": "Valga maakond",
       "message": "Libedad teed. 2026-12-16 10:00 - 2026-12-16 16:00",
       "area_en": "Valga County",
       "message_en": "Slippery roads. 2026-12-16 10:00 - 2026-12-16 16:00",
       "starts_at_utc": "2026-12-16T08:00:00+00:00",
       "ends_at_utc": "2026-12-16T14:00:00+00:00"
+    },
+    {
+      "area": "Valga maakond",
+      "message": "Udu nähtavusega 200 m või vähem 2026-12-16 19:00 - 2026-12-17 10:00",
+      "area_en": "Valga County",
+      "message_en": "Fog with visibility 200 m or less 2026-12-16 19:00 - 2026-12-17 10:00",
+      "starts_at_utc": "2026-12-16T17:00:00+00:00",
+      "ends_at_utc": "2026-12-17T08:00:00+00:00"
     },
     {
       "area": "Viljandi maakond",
@@ -68,12 +156,28 @@
       "ends_at_utc": "2026-12-16T14:00:00+00:00"
     },
     {
+      "area": "Viljandi maakond",
+      "message": "Udu nähtavusega 200 m või vähem 2026-12-16 19:00 - 2026-12-17 10:00",
+      "area_en": "Viljandi County",
+      "message_en": "Fog with visibility 200 m or less 2026-12-16 19:00 - 2026-12-17 10:00",
+      "starts_at_utc": "2026-12-16T17:00:00+00:00",
+      "ends_at_utc": "2026-12-17T08:00:00+00:00"
+    },
+    {
       "area": "Võru maakond",
       "message": "Libedad teed.  2026-12-16 10:00 - 2026-12-16 22:00",
       "area_en": "Võru County",
       "message_en": "Slippery roads.  2026-12-16 10:00 - 2026-12-16 22:00",
       "starts_at_utc": "2026-12-16T08:00:00+00:00",
       "ends_at_utc": "2026-12-16T20:00:00+00:00"
+    },
+    {
+      "area": "Võru maakond",
+      "message": "Udu nähtavusega 200 m või vähem 2026-12-16 19:00 - 2026-12-17 10:00",
+      "area_en": "Võru County",
+      "message_en": "Fog with visibility 200 m or less 2026-12-16 19:00 - 2026-12-17 10:00",
+      "starts_at_utc": "2026-12-16T17:00:00+00:00",
+      "ends_at_utc": "2026-12-17T08:00:00+00:00"
     },
     {
       "area": "Peipsi järv",
