@@ -1,7 +1,7 @@
 {
   "schema": "official-warnings-v1",
   "status": "ok",
-  "checked_at_utc": "2026-12-16T03:16:19+00:00",
+  "checked_at_utc": "2026-12-16T03:31:18+00:00",
   "items": [
     {
       "area": "Harju maakond",
@@ -122,14 +122,6 @@
       "message_en": "Slippery roads. Freezing rain. 2026-12-16 02:00 - 2026-12-16 15:00",
       "starts_at_utc": "2026-12-16T00:00:00+00:00",
       "ends_at_utc": "2026-12-16T13:00:00+00:00"
-    },
-    {
-      "area": "Peipsi järv",
-      "message": "Lõuna, edela 9, puhanguti kuni 13 m/s. Laine kõrgus 0,7-1,2 m.   2026-12-16 02:00 - 2026-12-16 07:00",
-      "area_en": "Lake Peipus",
-      "message_en": "South, southwest 9, in gusts to 13 m/s. Wave height 0.7-1.2 m.  2026-12-16 02:00 - 2026-12-16 07:00",
-      "starts_at_utc": "2026-12-16T00:00:00+00:00",
-      "ends_at_utc": "2026-12-16T05:00:00+00:00"
     },
     {
       "area": "Läänemere põhjaosa",
