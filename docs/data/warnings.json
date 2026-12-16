@@ -1,7 +1,7 @@
 {
   "schema": "official-warnings-v1",
   "status": "ok",
-  "checked_at_utc": "2026-12-16T12:01:20+00:00",
+  "checked_at_utc": "2026-12-16T12:16:20+00:00",
   "items": [
     {
       "area": "Harju maakond",
@@ -205,21 +205,11 @@
     },
     {
       "area": "Liivi lahe põhjaosa",
+      "message": "Lõuna- ja edelatuul puhanguti 15 m/s. Laine kõrgus 1-2 m. 2026-12-16 16:00 - 2026-12-16 22:00",
       "area_en": "Northern Gulf of Riga",
-      "message": "Lõuna- ja edelatuul puhanguti 15 m/s. Laine kõrgus 1-2 m.",
-      "message_en": "South, southwest in gusts 15 m/s. Wave height 1-2 m.",
+      "message_en": "South, southwest in gusts 15 m/s. Wave height 1-2 m. 2026-12-16 16:00 - 2026-12-16 22:00",
       "starts_at_utc": "2026-12-16T14:00:00+00:00",
-      "ends_at_utc": "2026-12-16T20:00:00+00:00",
-      "source": "official_warning_map"
-    },
-    {
-      "area": "Liivi lahe põhjaosa",
-      "area_en": "Northern Gulf of Riga",
-      "message": "Edelatuul 12, puhanguti kuni 18 m/s. Laine kõrgus 1-2 m.",
-      "message_en": "Southwest 12, in gusts to 18 m/s. Wave height 1-2 m.",
-      "starts_at_utc": "2026-12-17T04:00:00+00:00",
-      "ends_at_utc": "2026-12-17T14:00:00+00:00",
-      "source": "official_warning_map"
+      "ends_at_utc": "2026-12-16T20:00:00+00:00"
     }
   ]
 }
