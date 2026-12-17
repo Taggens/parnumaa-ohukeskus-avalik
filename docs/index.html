@@ -632,7 +632,7 @@ details.info p{font-size:11px;color:var(--muted)}
         <p class="observation-stamp live-glance-meta" id="marine-freshness">Mõõtmisaeg kontrollimata</p>
        </div>
        <div class="live-glance-trend"><svg id="glance-sea-arrow" viewBox="0 0 66 20" aria-hidden="true" focusable="false" hidden><path id="glance-sea-line"/></svg>
-        <p class="reading-trend" id="marine-trend">Tunnimuutus: kinnitamata</p>
+        <p class="reading-trend" id="marine-trend">Meretaseme muutus: kinnitamata</p>
        </div>
       </div>
       <details id="sea-history-details" class="reading-details" translate="no"><summary id="sea-history-title">Viimase 6 tunni mõõtegraafik</summary>
@@ -900,8 +900,8 @@ details.info p{font-size:11px;color:var(--muted)}
    </section>
    <section id="rivers" class="screen" aria-labelledby="rivers-heading">
     <div class="section-header"><div><h2 id="rivers-heading">🌊 Pärnumaa jõeseire</h2><p>Viimati avaldatud ametliku XML-voo jõenäidud ja ajaloolised tunnikeskmised.</p></div><span class="kicker">KESKKONNAAGENTUUR</span></div>
-    <p class="fineprint" id="rivers-status">Jõeseireandmete laadimine…</p>
     <p id="rivers-feed" class="fineprint">XML-andmevoo aeg kontrollimisel…</p>
+    <p class="fineprint" id="rivers-status">Jõeseireandmete laadimine…</p>
     <h3 class="rivers-subtitle" id="rivers-trend-title" translate="no">Jaamade veetase ja 72 tunni graafikud</h3>
     <p class="fineprint" id="rivers-trend-help" translate="no">Igal kaardil on viimane avaldatud XML-näit ja ajalooline graafik eraldi. Nende nullpunktid erinevad, seega numbreid otse ei võrrelda. Lünk graafikus tähendab, et tunnikeskmist pole.</p>
     <div id="rivers-history" class="rivers-grid" aria-labelledby="rivers-trend-title" translate="no"></div>
@@ -995,8 +995,8 @@ details.info p{font-size:11px;color:var(--muted)}
 <script src="./sea-history.js?v=20261204-coastal"></script>
 <script src="./river-trend.js?v=20261203-1"></script>
 <script src="./i18n.js?v=20261129-concise"></script>
-<script src="./i18n-static.js?v=20261213-public-copy"></script>
-<script src="./i18n-main.js?v=20261213-public-copy"></script>
+<script src="./i18n-static.js?v=20261217-observation-times"></script>
+<script src="./i18n-main.js?v=20261217-observation-times"></script>
 <script src="./i18n-radar.js?v=20261211-family"></script>
 <script src="./temperature-summary.js?v=1"></script>
 <script src="./model-range.js?v=20261211-fresh"></script>
@@ -1227,8 +1227,8 @@ function renderLive(){
  const trendGap=comparisonTime!==null&&measuredTime!==null?(measuredTime-comparisonTime)/60000:null;
  const confirmedTrend=hasSea&&!isSeaStale&&s.trend_verified===true&&numeric(s.change_last_hour_cm)&&
     Math.abs(s.change_last_hour_cm)<=1100&&trendGap!==null&&trendGap>=50&&trendGap<=70;
- put('marine-trend',isSeaStale?'Tunnimuutus: vananenud mõõtmise põhjal ei kuvata':confirmedTrend?(s.change_last_hour_cm>0?'↑ ':s.change_last_hour_cm<0?'↓ ':'→ ')+(s.change_last_hour_cm>0?'+':'')+fmt(s.change_last_hour_cm,1)+' cm / '+Math.round(trendGap)+' min':'Tunnimuutus: võrreldavad mõõtmised puuduvad');
- put('marine-meta',hasSea?(isSeaStale?'Viimane kontrollitud mõõtmine '+local(s.observed_at_utc)+'. Kõrgussüsteem '+s.vertical_datum+'. See on varasem näit, mitte hetketase, ja seda ei kasutata ohu tähelepanupiiride kontrolliks.':'Mõõtmine '+local(s.observed_at_utc)+'. Kõrgussüsteem '+s.vertical_datum+'.'+(confirmedTrend?' Tunnimuutus võrreldud sama jaama mõõtmisega '+local(s.comparison_time_utc)+'.':' Tunnimuutust ei ole kinnitatud.')):'Meretaseme värske mõõtmine puudub või on aegunud.');
+ put('marine-trend',isSeaStale?'Meretaseme muutust aegunud mõõtmise põhjal ei kuvata':confirmedTrend?(s.change_last_hour_cm>0?'↑ ':s.change_last_hour_cm<0?'↓ ':'→ ')+(s.change_last_hour_cm>0?'+':'')+fmt(s.change_last_hour_cm,1)+' cm · '+Math.round(trendGap)+' min jooksul':'Meretaseme muutus: võrreldavad mõõtmised puuduvad');
+ put('marine-meta',hasSea?(isSeaStale?'Viimane kontrollitud mõõtmine '+local(s.observed_at_utc)+'. Kõrgussüsteem '+s.vertical_datum+'. See on varasem näit, mitte hetketase, ja seda ei kasutata ohu tähelepanupiiride kontrolliks.':'Mõõtmine '+local(s.observed_at_utc)+'. Kõrgussüsteem '+s.vertical_datum+'.'+(confirmedTrend?' Võrdlus sama jaama varasema mõõtmisega: '+local(s.comparison_time_utc)+'.':' Meretaseme muutust ei ole kinnitatud.')):'Meretaseme värske mõõtmine puudub või on aegunud.');
  globalThis.LiveGlance?.renderSea(document,confirmedTrend?s.change_last_hour_cm:null);
  const level=hasSea&&!isSeaStale?s.level_cm:null;
  const marineCard=$('sea-risk-card');
@@ -2106,7 +2106,7 @@ function renderRiverCards(host,source,observations,feedGood){
   const xml=el(card,'div','river-xml-reading'+(xmlAvailable?'':' is-missing'));
   el(xml,'p','',label('Viimane avaldatud XML-näit','Latest published XML reading'));
   el(xml,'strong','river-xml-value',xmlAvailable?fmt(op.cm,0)+' cm':'—');
-  const xmlNote=xmlAvailable?label('Amsterdami null · mõõtmisaeg kinnitamata.','Amsterdam datum · observation time unverified.'):
+  const xmlNote=xmlAvailable?label('Jaama mõõtmisaeg: allikas ei anna · Amsterdami null.','Station observation time: not provided · Amsterdam datum.'):
    feedGood?label('Jaama näitu pole avaldatud.','No station reading has been published.'):
    label('Värske XML-näit puudub.','No recent XML reading.');
   el(xml,'p','',xmlNote);
@@ -2149,11 +2149,11 @@ function renderRivers(){
  }
  const feed=x.observations||{},hours=riverAge(feed.feed_timestamp_utc),fileHours=riverAge(x.generated_at_utc);
  const feedGood=hours>=0&&hours<=2&&fileHours>=0&&fileHours<=3&&feed.source_status==='ok';
- put('rivers-status','Jõeseirefaili koostamisaeg: '+riverDate(x.generated_at_utc)+(fileHours>3||fileHours<0?' · andmefail aegunud või kontrollimata':' · andmefail ajakohane'));
+ put('rivers-status','Ilmakeskuse faili koostamisaeg: '+riverDate(x.generated_at_utc)+(fileHours>3||fileHours<0?' · andmefail aegunud või kontrollimata':' · andmefail ajakohane'));
  if(['error','partial'].includes(x.history?.last_attempt_status)){
   $('rivers-status').textContent+=' · Ajaloo viimane päring '+riverDate(x.history.last_attempt_at_utc)+(x.history.last_attempt_status==='partial'?' oli osaline.':' ebaõnnestus.')+(x.history.retained_previous?' Kuvame säilinud ajalooandmeid nende algsete aegadega.':' Ajalooandmed võivad puududa.');
  }
- put('rivers-feed','Keskkonnaagentuuri XML-voog avaldatud: '+riverDate(feed.feed_timestamp_utc)+'. '+(feedGood?'Üksikjaamade mõõtmise täpsed kellaajad on kinnitamata.':'Voog puudub või on vananenud; näite ei esitata värskena.'));
+ put('rivers-feed','Keskkonnaagentuuri XML-voog avaldatud: '+riverDate(feed.feed_timestamp_utc)+'. '+(feedGood?'See on voo avaldamise aeg, mitte jaama mõõtmisaeg.':'Voog puudub või on vananenud; näite ei esitata värskena.'));
  renderRiverCards(history,x.history,feed,feedGood);
 }
 let loadRiversPending=false;
