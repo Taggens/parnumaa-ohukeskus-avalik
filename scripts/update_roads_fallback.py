@@ -2,6 +2,9 @@
 import argparse
 from datetime import datetime, timedelta, timezone
 import json
+import time
+from http.client import IncompleteRead
+from urllib.error import HTTPError, URLError
 from pathlib import Path
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
@@ -52,13 +55,34 @@ def parse(payload, now):
     return {'schema':'tark-tee-roads-v1','checked_at_utc':now.isoformat(),
             'stations':[rows[n] for n in STATIONS.values() if n in rows]}
 
+def download(request, wait=time.sleep):
+    # Leave room for validation and git retries within the four-minute job.
+    for attempt, delay in enumerate((10, 30, None), 1):
+        try:
+            with urlopen(request, timeout=25) as response:
+                return response.read(250001)
+        except (HTTPError, URLError, TimeoutError, ConnectionError, IncompleteRead) as exc:
+            if delay is None:
+                raise
+            if isinstance(exc, HTTPError):
+                exc.close()
+                if exc.code not in (408, 429, 500, 502, 503, 504):
+                    raise
+                retry = (exc.headers or {}).get('Retry-After')
+                if retry:
+                    if not retry.isdigit() or int(retry) > 40:
+                        raise
+                    delay = max(delay, int(retry))
+            print(f'Tark Tee attempt {attempt}: {exc}; retrying in {delay}s', flush=True)
+            wait(delay)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, default=Path('docs/data/roads-fallback.json'))
     args = parser.parse_args()
     request = Request(BASE+'?'+urlencode(PARAMS),headers={'Accept':'application/json','Cache-Control':'no-cache','User-Agent':'Parnu-Ilmakeskus/1.0'})
-    with urlopen(request,timeout=16) as response:
-        raw = response.read(250001)
+    raw = download(request)
     if len(raw)>250000:
         raise ValueError('Unexpected response size')
     result = parse(json.loads(raw),datetime.now(timezone.utc))

@@ -1,6 +1,31 @@
 import unittest
 from datetime import datetime, timezone
-from update_roads_fallback import parse
+from io import BytesIO
+from unittest.mock import patch
+from urllib.error import HTTPError
+from update_roads_fallback import parse, download
+
+class DownloadTests(unittest.TestCase):
+    @patch('update_roads_fallback.urlopen')
+    def test_midnight_timeout_then_success(self, open_url):
+        open_url.side_effect = [TimeoutError(), HTTPError('url', 503, '', {}, None), BytesIO(b'ok')]
+        waits = []
+        self.assertEqual(download('url', waits.append), b'ok')
+        self.assertEqual(waits, [10, 30])
+
+    @patch('update_roads_fallback.urlopen')
+    def test_bounded_failure(self, open_url):
+        open_url.side_effect = TimeoutError()
+        with self.assertRaises(TimeoutError):
+            download('url', lambda _: None)
+        self.assertEqual(open_url.call_count, 3)
+
+    @patch('update_roads_fallback.urlopen')
+    def test_permanent_error_is_not_retried(self, open_url):
+        open_url.side_effect = HTTPError('url', 400, '', {}, None)
+        with self.assertRaises(HTTPError):
+            download('url', self.fail)
+        self.assertEqual(open_url.call_count, 1)
 
 class TestRoadsFallback(unittest.TestCase):
     now = datetime(2026,12,6,12,tzinfo=timezone.utc)

@@ -21,6 +21,8 @@ on:
       - 'scripts/test_official_warnings.py'
       - 'scripts/test_official_warnings_ui.mjs'
       - '.github/workflows/official-warnings.yml'
+      - 'scripts/update_roads_fallback.py'
+      - 'scripts/test_roads_fallback.py'
       - 'scripts/update_power.py'
       - 'scripts/test_power.py'
       - 'scripts/test_situation.mjs'
@@ -85,6 +87,7 @@ jobs:
       - run: node scripts/test_radar_ui.mjs
       - run: node snow/test.cjs
       - run: node scripts/test_weather_ux.mjs
+      - run: python -B -m unittest discover -s scripts -p test_roads_fallback.py -v
       - run: python -B -m unittest discover -s scripts -p test_power.py -v
       - run: python scripts/test_audit_backend.py
       - run: python scripts/update_marine.py --selftest
