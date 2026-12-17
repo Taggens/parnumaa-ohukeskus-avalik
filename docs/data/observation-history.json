@@ -91,15 +91,15 @@
         "temperature": 4.4,
         "pressure": 1001.8,
         "humidity": 99.1
+      },
+      {
+        "time": "2026-12-17T09:10:00Z",
+        "temperature": 4.5,
+        "pressure": 1001.8,
+        "humidity": 98.9
       }
     ],
     "coast": [
-      {
-        "time": "2026-12-17T05:16:21Z",
-        "temperature": 3.2,
-        "pressure": 1004.9,
-        "humidity": 99.7
-      },
       {
         "time": "2026-12-17T05:31:22Z",
         "temperature": 3.4,
@@ -188,6 +188,12 @@
         "time": "2026-12-17T09:01:20Z",
         "temperature": 3.5,
         "pressure": 1004.8,
+        "humidity": 96.7
+      },
+      {
+        "time": "2026-12-17T09:10:03Z",
+        "temperature": 3.5,
+        "pressure": 1004.9,
         "humidity": 96.7
       }
     ],
@@ -337,6 +343,10 @@
       {
         "time": "2026-12-17T08:40:00Z",
         "level": 49.0
+      },
+      {
+        "time": "2026-12-17T09:00:00Z",
+        "level": 46.0
       }
     ]
   }
