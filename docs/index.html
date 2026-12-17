@@ -996,7 +996,7 @@ details.info p{font-size:11px;color:var(--muted)}
 <script src="./river-trend.js?v=20261203-1"></script>
 <script src="./i18n.js?v=20261129-concise"></script>
 <script src="./i18n-static.js?v=20261217-observation-times"></script>
-<script src="./i18n-main.js?v=20261217-observation-times"></script>
+<script src="./i18n-main.js?v=20261217-hourly-rain-notice"></script>
 <script src="./i18n-radar.js?v=20261211-family"></script>
 <script src="./temperature-summary.js?v=1"></script>
 <script src="./model-range.js?v=20261211-fresh"></script>
@@ -1247,7 +1247,7 @@ function renderLive(){
  // never repurposed as the official Pärnu full-hour accumulation.
  put('hourly-rain-value',rain?fmt(rain.value_mm,1)+' mm':'—');
  put('hourly-rain-freshness',rain?(rain.retained_previous===true?'⚠ Varasem kinnitatud mõõtmine ':'Mõõdetud ')+local(rain.observed_at_utc)+' (Eesti aeg)':'Kinnitatud täistunni mõõtmine puudub');
- put('hourly-rain-time',rain?'Mõõteperiood: '+local(rain.period_start_utc)+' – '+local(rain.observed_at_utc)+' (Eesti aeg).'+(rain.retained_previous===true?' Uue täistunni mõõtmine on ootel; see ei ole hetkesadu.':''):'Tunnisadu ei ole avalikus andmevoos praegu kinnitatud.');
+ put('hourly-rain-time',rain?'Mõõteperiood: '+local(rain.period_start_utc)+' – '+local(rain.observed_at_utc)+' (Eesti aeg).'+(rain.retained_previous===true?' Uue täistunni sajunäit on ootel. Varasem näit ei kirjelda hetkesadu.':''):'Tunnisadu ei ole avalikus andmevoos praegu kinnitatud.');
 
  const missing=[];
  if(isAirStale)missing.push('värsked sadamajaama mõõtmised');
@@ -1258,15 +1258,15 @@ function renderLive(){
  }
  if(!freshSea||!numeric(freshSea.level_cm))missing.push('värske meretase');
  if(!rain)missing.push('tunnisadu');
- else if(rain.retained_previous===true)missing.push('uue täistunni sademenäitu');
+ const rainPending=rain?.retained_previous===true;
  const events=[];
  if(freshAir&&hasWind&&a.wind_ms>=15)events.push('Keskmine tuul vähemalt 15 m/s ('+fmt(a.wind_ms)+' m/s)');
  if(level!==null&&level>=100)events.push('Meretase üle kohaliku +'+(level>=180?'180':level>=150?'150':'100')+' cm piiri ('+fmt(level,0)+' cm)');
  const situation=$('live-situation');
  situation.classList.remove('normal','watch','incomplete');
- situation.classList.add(events.length?'watch':missing.length?'incomplete':'normal');
- put('live-situation-title',events.length?'⚠ Kohalik tähelepanupiir on saavutatud või ületatud':missing.length?'Andmed on osalised · ohutut olukorda ei saa kinnitada':'Jälgitavad kohalikud tähelepanupiirid pole ületatud');
- put('live-situation-detail',(events.length?events.join(' · ')+'. ':'')+(missing.length?'Puuduvad või aegunud: '+missing.join(', ')+'. ':'')+'Need on kohalikud tähelepanupiirid, mitte ametlikud hoiatused.');
+ situation.classList.add(events.length?'watch':missing.length||rainPending?'incomplete':'normal');
+ put('live-situation-title',events.length?'⚠ Kohalik tähelepanupiir on saavutatud või ületatud':missing.length?'Andmed on osalised · ohutut olukorda ei saa kinnitada':rainPending?'Uue täistunni sajunäit on ootel':'Jälgitavad kohalikud tähelepanupiirid pole ületatud');
+ put('live-situation-detail',(events.length?events.join(' · ')+'. ':'')+(missing.length?'Puuduvad või aegunud: '+missing.join(', ')+'. ':'')+(rainPending?(events.length||missing.length?'Uue täistunni sajunäit on ootel. ':'Kuvatud on viimane kinnitatud tunninäit, mitte hetkesadu. '):'')+'Need on kohalikud tähelepanupiirid, mitte ametlikud hoiatused.');
  const risk=$('live-risk-summary');risk.replaceChildren();
  el(risk,'h3','','Avalikus Live-ilmas jälgitavad kohalikud tähelepanupiirid');
  el(risk,'p','',freshAir&&hasWind?'Keskmine tuul: '+fmt(a.wind_ms)+' m/s; tähelepanupiir 15 m/s.':'Keskmise tuule tähelepanupiiri ei saa värske mõõtmise puudumisel kontrollida.');
