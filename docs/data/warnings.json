@@ -1,7 +1,7 @@
 {
   "schema": "official-warnings-v1",
   "status": "ok",
-  "checked_at_utc": "2026-12-17T14:01:23+00:00",
+  "checked_at_utc": "2026-12-17T14:16:23+00:00",
   "items": [
     {
       "area": "Harju maakond",
@@ -53,11 +53,11 @@
     },
     {
       "area": "Pärnu maakond",
-      "message": "Udu nähtavusega kuni 200 m. 2026-12-18 03:00 - 2026-12-18 18:00",
+      "message": "Udu nähtavusega kuni 200 m. 2026-12-18 00:00 - 2026-12-18 16:00",
       "area_en": "Pärnu County",
-      "message_en": "Fog with visibility up to 200 m. 2026-12-18 03:00 - 2026-12-18 18:00",
-      "starts_at_utc": "2026-12-18T01:00:00+00:00",
-      "ends_at_utc": "2026-12-18T16:00:00+00:00"
+      "message_en": "Fog with visibility up to 200 m. 2026-12-18 00:00 - 2026-12-18 16:00",
+      "starts_at_utc": "2026-12-17T22:00:00+00:00",
+      "ends_at_utc": "2026-12-18T14:00:00+00:00"
     },
     {
       "area": "Rapla maakond",
@@ -109,19 +109,20 @@
     },
     {
       "area": "Soome lahe idaosa",
-      "message": "Edelatuul 12, puhanguti kuni 17 m/s. Laine kõrgus 1-2 m. 2026-12-17 10:00 - 2026-12-17 17:00",
+      "message": "Edelatuul 12, puhanguti kuni 17 m/s. Laine kõrgus 1-2 m. 2026-12-17 10:00 - 2026-12-17 18:00",
       "area_en": "Eastern Gulf of Finland",
-      "message_en": "Southwest 12, in gusts to 17 m/s. Wave height 1-2 m. 2026-12-17 10:00 - 2026-12-17 17:00",
+      "message_en": "Southwest 12, in gusts to 17 m/s. Wave height 1-2 m. 2026-12-17 10:00 - 2026-12-17 18:00",
       "starts_at_utc": "2026-12-17T08:00:00+00:00",
-      "ends_at_utc": "2026-12-17T15:00:00+00:00"
+      "ends_at_utc": "2026-12-17T16:00:00+00:00"
     },
     {
       "area": "Liivi lahe põhjaosa",
-      "message": "Edelatuul 12, puhanguti kuni 18 m/s. Laine kõrgus 1-2 m. 2026-12-17 06:00 - 2026-12-17 16:00",
       "area_en": "Northern Gulf of Riga",
-      "message_en": "Southwest 12, in gusts to 18 m/s. Wave height 1-2 m. 2026-12-17 06:00 - 2026-12-17 16:00",
+      "message": "Edelatuul 12, puhanguti kuni 17 m/s. Laine kõrgus 1-2 m.",
+      "message_en": "Southwest 12, in gusts to 17 m/s. Wave height 1-2 m.",
       "starts_at_utc": "2026-12-17T04:00:00+00:00",
-      "ends_at_utc": "2026-12-17T14:00:00+00:00"
+      "ends_at_utc": "2026-12-17T16:00:00+00:00",
+      "source": "official_warning_map"
     }
   ]
 }
