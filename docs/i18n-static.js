@@ -355,9 +355,9 @@ globalThis.WeatherI18n.add([
   "Sea level · Pärnu"
  ],
  [
-  "Tunnimuutus: kinnitamata",
-  "Tunnimuutus: kinnitamata",
-  "Hourly change: unverified"
+  "Meretaseme muutus: kinnitamata",
+  "Meretaseme muutus: kinnitamata",
+  "Sea level change: unverified"
  ],
  [
   "Piirid, allikas ja selgitus",
