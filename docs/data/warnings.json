@@ -1,7 +1,7 @@
 {
   "schema": "official-warnings-v1",
   "status": "ok",
-  "checked_at_utc": "2026-12-17T15:46:28+00:00",
+  "checked_at_utc": "2026-12-17T16:01:19+00:00",
   "items": [
     {
       "area": "Harju maakond",
@@ -101,28 +101,11 @@
     },
     {
       "area": "Peipsi järv",
-      "message": "Edela- ja lõunatuul 8, puhanguti 12 m/s. Laine kõrgus 0,7-1,2 m. 2026-12-17 00:00 - 2026-12-17 17:00",
+      "message": "Edelatuul 8, puhanguti kuni 12 m/s. Laine kõrgus 0,7-1,2 m. 2026-12-17 00:00 - 2026-12-17 23:00",
       "area_en": "Lake Peipus",
-      "message_en": "Southwest, south 8, in gusts 12 m/s. Wave height 0.7-1.2 m. 2026-12-17 00:00 - 2026-12-17 17:00",
+      "message_en": "Southwest 8, in gusts to 12 m/s. Wave height 0.7-1.2 m. 2026-12-17 00:00 - 2026-12-17 23:00",
       "starts_at_utc": "2026-12-16T22:00:00+00:00",
-      "ends_at_utc": "2026-12-17T15:00:00+00:00"
-    },
-    {
-      "area": "Soome lahe idaosa",
-      "message": "Edelatuul 12, puhanguti kuni 17 m/s. Laine kõrgus 1-2 m. 2026-12-17 10:00 - 2026-12-17 18:00",
-      "area_en": "Eastern Gulf of Finland",
-      "message_en": "Southwest 12, in gusts to 17 m/s. Wave height 1-2 m. 2026-12-17 10:00 - 2026-12-17 18:00",
-      "starts_at_utc": "2026-12-17T08:00:00+00:00",
-      "ends_at_utc": "2026-12-17T16:00:00+00:00"
-    },
-    {
-      "area": "Liivi lahe põhjaosa",
-      "area_en": "Northern Gulf of Riga",
-      "message": "Edelatuul 12, puhanguti kuni 17 m/s. Laine kõrgus 1-2 m.",
-      "message_en": "Southwest 12, in gusts to 17 m/s. Wave height 1-2 m.",
-      "starts_at_utc": "2026-12-17T04:00:00+00:00",
-      "ends_at_utc": "2026-12-17T16:00:00+00:00",
-      "source": "official_warning_map"
+      "ends_at_utc": "2026-12-17T21:00:00+00:00"
     }
   ]
 }
