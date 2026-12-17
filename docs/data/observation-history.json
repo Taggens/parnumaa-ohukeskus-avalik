@@ -91,6 +91,12 @@
         "temperature": 5.0,
         "pressure": 1003.3,
         "humidity": 100.0
+      },
+      {
+        "time": "2026-12-17T18:55:00Z",
+        "temperature": 4.7,
+        "pressure": 1003.6,
+        "humidity": 100.0
       }
     ],
     "coast": [
@@ -195,6 +201,12 @@
         "temperature": 4.0,
         "pressure": 1006.4,
         "humidity": 98.3
+      },
+      {
+        "time": "2026-12-17T18:56:11Z",
+        "temperature": 4.3,
+        "pressure": 1006.5,
+        "humidity": 98.7
       }
     ],
     "airport": [
@@ -232,13 +244,14 @@
         "time": "2026-12-17T18:20:00Z",
         "temperature": 6.0,
         "pressure": 1006.0
+      },
+      {
+        "time": "2026-12-17T18:50:00Z",
+        "temperature": 5.0,
+        "pressure": 1006.0
       }
     ],
     "sea": [
-      {
-        "time": "2026-12-17T12:00:00Z",
-        "level": 49.0
-      },
       {
         "time": "2026-12-17T12:10:00Z",
         "level": 49.0
@@ -342,6 +355,10 @@
       {
         "time": "2026-12-17T18:30:00Z",
         "level": 54.0
+      },
+      {
+        "time": "2026-12-17T18:50:00Z",
+        "level": 52.0
       }
     ]
   }
