@@ -1,7 +1,7 @@
 {
   "schema": "official-warnings-v1",
   "status": "ok",
-  "checked_at_utc": "2026-12-17T09:46:20+00:00",
+  "checked_at_utc": "2026-12-17T10:01:29+00:00",
   "items": [
     {
       "area": "Peipsi järv",
@@ -37,11 +37,11 @@
     },
     {
       "area": "Väinameri",
-      "message": "Edelatuul puhanguti 15 m/s. Laine kõrgus 0,4-0,8 m. 2026-12-17 07:00 - 2026-12-17 12:00",
+      "message": "Edelatuul puhanguti 15 m/s. Laine kõrgus 0,4-0,8 m. 2026-12-17 07:00 - 2026-12-17 14:00",
       "area_en": "Moonsund",
-      "message_en": "Southwest in gusts 15 m/s. Wave height 0.4-0.8 m. 2026-12-17 07:00 - 2026-12-17 12:00",
+      "message_en": "Southwest in gusts 15 m/s. Wave height 0.4-0.8 m. 2026-12-17 07:00 - 2026-12-17 14:00",
       "starts_at_utc": "2026-12-17T05:00:00+00:00",
-      "ends_at_utc": "2026-12-17T10:00:00+00:00"
+      "ends_at_utc": "2026-12-17T12:00:00+00:00"
     },
     {
       "area": "Liivi lahe põhjaosa",
