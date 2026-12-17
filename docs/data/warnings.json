@@ -1,6 +1,128 @@
 {
   "schema": "official-warnings-v1",
-  "status": "unavailable",
-  "checked_at_utc": "2026-12-17T12:31:19+00:00",
-  "items": null
+  "status": "ok",
+  "checked_at_utc": "2026-12-17T12:46:21+00:00",
+  "items": [
+    {
+      "area": "Harju maakond",
+      "message": "Udu nähtavusega kuni 200 m. 2026-12-18 00:00 - 2026-12-18 16:00",
+      "area_en": "Harju County",
+      "message_en": "Fog with visibility up to 200 m. 2026-12-18 00:00 - 2026-12-18 16:00",
+      "starts_at_utc": "2026-12-17T22:00:00+00:00",
+      "ends_at_utc": "2026-12-18T14:00:00+00:00"
+    },
+    {
+      "area": "Jõgeva maakond",
+      "message": "Udu nähtavusega kuni 200 m. 2026-12-18 03:00 - 2026-12-18 18:00",
+      "area_en": "Jõgeva County",
+      "message_en": "Fog with visibility up to 200 m. 2026-12-18 03:00 - 2026-12-18 18:00",
+      "starts_at_utc": "2026-12-18T01:00:00+00:00",
+      "ends_at_utc": "2026-12-18T16:00:00+00:00"
+    },
+    {
+      "area": "Järva maakond",
+      "message": "Udu nähtavusega kuni 200 m. 2026-12-18 00:00 - 2026-12-18 16:00",
+      "area_en": "Järva County",
+      "message_en": "Fog with visibility up to 200 m. 2026-12-18 00:00 - 2026-12-18 16:00",
+      "starts_at_utc": "2026-12-17T22:00:00+00:00",
+      "ends_at_utc": "2026-12-18T14:00:00+00:00"
+    },
+    {
+      "area": "Lääne maakond",
+      "message": "Udu nähtavusega kuni 200 m. 2026-12-18 00:00 - 2026-12-18 16:00",
+      "area_en": "Lääne County",
+      "message_en": "Fog with visibility up to 200 m. 2026-12-18 00:00 - 2026-12-18 16:00",
+      "starts_at_utc": "2026-12-17T22:00:00+00:00",
+      "ends_at_utc": "2026-12-18T14:00:00+00:00"
+    },
+    {
+      "area": "Lääne-Viru maakond",
+      "message": "Udu nähtavusega kuni 200 m. 2026-12-18 00:00 - 2026-12-18 16:00",
+      "area_en": "Lääne-Viru County",
+      "message_en": "Fog with visibility up to 200 m. 2026-12-18 00:00 - 2026-12-18 16:00",
+      "starts_at_utc": "2026-12-17T22:00:00+00:00",
+      "ends_at_utc": "2026-12-18T14:00:00+00:00"
+    },
+    {
+      "area": "Põlva maakond",
+      "message": "Udu nähtavusega kuni 200 m. 2026-12-18 03:00 - 2026-12-18 18:00",
+      "area_en": "Põlva County",
+      "message_en": "Fog with visibility up to 200 m. 2026-12-18 03:00 - 2026-12-18 18:00",
+      "starts_at_utc": "2026-12-18T01:00:00+00:00",
+      "ends_at_utc": "2026-12-18T16:00:00+00:00"
+    },
+    {
+      "area": "Pärnu maakond",
+      "message": "Udu nähtavusega kuni 200 m. 2026-12-18 03:00 - 2026-12-18 18:00",
+      "area_en": "Pärnu County",
+      "message_en": "Fog with visibility up to 200 m. 2026-12-18 03:00 - 2026-12-18 18:00",
+      "starts_at_utc": "2026-12-18T01:00:00+00:00",
+      "ends_at_utc": "2026-12-18T16:00:00+00:00"
+    },
+    {
+      "area": "Rapla maakond",
+      "message": "Udu nähtavusega kuni 200 m. 2026-12-18 00:00 - 2026-12-18 16:00",
+      "area_en": "Rapla County",
+      "message_en": "Fog with visibility up to 200 m. 2026-12-18 00:00 - 2026-12-18 16:00",
+      "starts_at_utc": "2026-12-17T22:00:00+00:00",
+      "ends_at_utc": "2026-12-18T14:00:00+00:00"
+    },
+    {
+      "area": "Tartu maakond",
+      "message": "Udu nähtavusega kuni 200 m. 2026-12-18 03:00 - 2026-12-18 18:00",
+      "area_en": "Tartu County",
+      "message_en": "Fog with visibility up to 200 m. 2026-12-18 03:00 - 2026-12-18 18:00",
+      "starts_at_utc": "2026-12-18T01:00:00+00:00",
+      "ends_at_utc": "2026-12-18T16:00:00+00:00"
+    },
+    {
+      "area": "Valga maakond",
+      "message": "Udu nähtavusega kuni 200 m. 2026-12-18 03:00 - 2026-12-18 18:00",
+      "area_en": "Valga County",
+      "message_en": "Fog with visibility up to 200 m. 2026-12-18 03:00 - 2026-12-18 18:00",
+      "starts_at_utc": "2026-12-18T01:00:00+00:00",
+      "ends_at_utc": "2026-12-18T16:00:00+00:00"
+    },
+    {
+      "area": "Viljandi maakond",
+      "message": "Udu nähtavusega kuni 200 m. 2026-12-18 03:00 - 2026-12-18 18:00",
+      "area_en": "Viljandi County",
+      "message_en": "Fog with visibility up to 200 m. 2026-12-18 03:00 - 2026-12-18 18:00",
+      "starts_at_utc": "2026-12-18T01:00:00+00:00",
+      "ends_at_utc": "2026-12-18T16:00:00+00:00"
+    },
+    {
+      "area": "Võru maakond",
+      "message": "Udu nähtavusega kuni 200 m. 2026-12-18 03:00 - 2026-12-18 18:00",
+      "area_en": "Võru County",
+      "message_en": "Fog with visibility up to 200 m. 2026-12-18 03:00 - 2026-12-18 18:00",
+      "starts_at_utc": "2026-12-18T01:00:00+00:00",
+      "ends_at_utc": "2026-12-18T16:00:00+00:00"
+    },
+    {
+      "area": "Peipsi järv",
+      "message": "Edela- ja lõunatuul 8, puhanguti 12 m/s. Laine kõrgus 0,7-1,2 m. 2026-12-17 00:00 - 2026-12-17 17:00",
+      "area_en": "Lake Peipus",
+      "message_en": "Southwest, south 8, in gusts 12 m/s. Wave height 0.7-1.2 m. 2026-12-17 00:00 - 2026-12-17 17:00",
+      "starts_at_utc": "2026-12-16T22:00:00+00:00",
+      "ends_at_utc": "2026-12-17T15:00:00+00:00"
+    },
+    {
+      "area": "Soome lahe idaosa",
+      "message": "Edelatuul 12, puhanguti kuni 17 m/s. Laine kõrgus 1-2 m. 2026-12-17 10:00 - 2026-12-17 17:00",
+      "area_en": "Eastern Gulf of Finland",
+      "message_en": "Southwest 12, in gusts to 17 m/s. Wave height 1-2 m. 2026-12-17 10:00 - 2026-12-17 17:00",
+      "starts_at_utc": "2026-12-17T08:00:00+00:00",
+      "ends_at_utc": "2026-12-17T15:00:00+00:00"
+    },
+    {
+      "area": "Liivi lahe põhjaosa",
+      "area_en": "Northern Gulf of Riga",
+      "message": "Edelatuul 12, puhanguti kuni 18 m/s. Laine kõrgus 1-2 m.",
+      "message_en": "Southwest 12, in gusts to 18 m/s. Wave height 1-2 m.",
+      "starts_at_utc": "2026-12-17T04:00:00+00:00",
+      "ends_at_utc": "2026-12-17T14:00:00+00:00",
+      "source": "official_warning_map"
+    }
+  ]
 }
