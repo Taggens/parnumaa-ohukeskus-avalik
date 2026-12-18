@@ -1,6 +1,15 @@
 {
   "schema": "official-warnings-v1",
   "status": "ok",
-  "checked_at_utc": "2026-12-18T09:46:36+00:00",
-  "items": []
+  "checked_at_utc": "2026-12-18T10:01:23+00:00",
+  "items": [
+    {
+      "area": "Peipsi järv",
+      "message": "Kagutuul 10, puhanguti 13 m/s. 2026-12-19 06:00 - 2026-12-19 23:00",
+      "area_en": "Lake Peipus",
+      "message_en": "Southeast 10, in gusts 13 m/s.  2026-12-19 06:00 - 2026-12-19 23:00",
+      "starts_at_utc": "2026-12-19T04:00:00+00:00",
+      "ends_at_utc": "2026-12-19T21:00:00+00:00"
+    }
+  ]
 }
