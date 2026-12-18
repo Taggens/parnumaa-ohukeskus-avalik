@@ -1,9 +1,9 @@
 {
   "schema": "marine-monitor-v1",
-  "generated_at_utc": "2026-12-18T16:16:22Z",
+  "generated_at_utc": "2026-12-18T16:21:54Z",
   "official_observations": {
     "source_status": "ok",
-    "feed_timestamp_utc": "2026-12-18T16:16:23Z",
+    "feed_timestamp_utc": "2026-12-18T16:21:55Z",
     "station_measurement_time_verified": false,
     "hydro_air_temperature": [
       {
@@ -128,10 +128,6 @@
   "published_levels": {
     "86031": [
       {
-        "time": "2026-12-18T10:16:35Z",
-        "level": 31.0
-      },
-      {
         "time": "2026-12-18T10:31:37Z",
         "level": 29.0
       },
@@ -229,15 +225,15 @@
       },
       {
         "time": "2026-12-18T16:16:23Z",
+        "level": 31.0
+      },
+      {
+        "time": "2026-12-18T16:21:55Z",
         "level": 31.0
       }
     ],
     "26128": [
       {
-        "time": "2026-12-18T10:16:35Z",
-        "level": 28.0
-      },
-      {
         "time": "2026-12-18T10:31:37Z",
         "level": 28.0
       },
@@ -335,6 +331,10 @@
       },
       {
         "time": "2026-12-18T16:16:23Z",
+        "level": 29.0
+      },
+      {
+        "time": "2026-12-18T16:21:55Z",
         "level": 29.0
       }
     ]
@@ -404,12 +404,12 @@
   },
   "airport": {
     "code": "EEPU",
-    "observed_at_utc": "2026-12-18T15:50:00Z",
+    "observed_at_utc": "2026-12-18T16:20:00Z",
     "air_temperature_c": 2.0,
     "dewpoint_c": 1.0,
     "wind_ms": 2.06,
     "gust_ms": null,
-    "wind_direction_deg": 170.0,
+    "wind_direction_deg": 130.0,
     "pressure_hpa": 1017.0,
     "reported_fog": null
   }
