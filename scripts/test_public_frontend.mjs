@@ -310,3 +310,38 @@ console.log(`PASS: ${assertions} public forecast, radar recovery and wind compas
  assert.match(html,/renderMarine\(\);renderLive\(\);document\.dispatchEvent\(new Event\('marine-data-updated'\)\)/);
  console.log('PASS: timed Pärnu EH2000 backup uses 40-minute limit; alerts and trends stay separate');
 }
+
+// Automatic forecast selection fills near-term gaps, but only within the existing freshness group.
+{
+ const now=Date.parse('2026-12-18T21:53:00Z');
+ class FrozenDate extends Date{static now(){return now}}
+ const first=Math.ceil((now/1000-60)/3600)*3600;
+ const good=Array.from({length:6},(_,i)=>({t:first+i*3600,temp:2,wind:3,gust:5,precip:0}));
+ const broken=good.map((h,i)=>i<3?{...h,precip:null}:h);
+ const stamp=(minutes)=>new Date(now-minutes*60000).toISOString();
+ const pool={places:{h:{models:[]}}};
+ const ids=['ecmwf_ifs025','icon_eu','metno_nordic'];
+ const [IFS,ICON,MET]=ids;
+ const m=(id,hours,min=5,more={})=>({id,hours,source_received_at_utc:stamp(min),...more});
+ const ctx=vm.createContext({Date:FrozenDate,modelOrder:ids,weather:()=>pool,numeric:Number.isFinite,
+  timestamp:t=>Date.parse(t),fresh:(t,minutes)=>now-Date.parse(t)<=minutes*60000});
+ vm.runInContext(slice(html,'function forecastModel(','function sourceAgeLabel('),ctx);
+ const models=(...value)=>{pool.places.h.models=value};
+ const chosen=(choice='auto')=>ctx.forecastModel('h',choice)?.id;
+ models(m(IFS,broken),m(ICON,good,10),m(MET,good,8));assert.equal(chosen(),ICON);
+ assert.equal(chosen(IFS),IFS);
+ models(m(IFS,good),m(ICON,good,1));assert.equal(chosen(),IFS);
+ models(m(IFS,broken),m(ICON,good,36));assert.equal(chosen(),IFS);
+ models(m(IFS,broken),m(ICON,good,35));assert.equal(chosen(),ICON);
+ models(m(IFS,broken),m(ICON,good,5,{retained_previous:true}));assert.equal(chosen(),IFS);
+ models(m(IFS,broken),m(ICON,good,5,{last_poll_failed:true}));assert.equal(chosen(),IFS);
+ models(m(IFS,broken),m(ICON,broken));assert.equal(chosen(),IFS);
+ models(m(IFS,good.slice(1)),m(ICON,good));assert.equal(chosen(),ICON);
+ models(m(IFS,good.concat(good[0])),m(ICON,good));assert.equal(chosen(),ICON);
+ for(const field of ['temp','wind','gust','precip']){
+  models(m(IFS,[{...good[0],[field]:null},...good.slice(1)]),m(ICON,good));
+  assert.equal(chosen(),ICON);
+ }
+
+ console.log('PASS: auto uses complete six-hour forecasts within the 30-minute reception group; manual, zero and stale handling unchanged');
+}
