@@ -188,6 +188,94 @@ def daily_extrema(now, previous=None, fetch_hour=fetch_extrema_hour):
             'stations': summaries, 'hours': dict(sorted(hours.items()))}
 
 
+
+RAIN_SCHEMA = 'parnu-hourly-rain-history-v1'
+RAIN_STATION = 'Pärnu'
+RAIN_SOURCE = 'Keskkonnaagentuur'
+RAIN_RETENTION_DAYS = 7
+RAIN_MAX_BACKFILL_HOURS = 50
+HOUR = timedelta(hours=1)
+
+
+def aware_utc(value):
+    try:
+        stamp = datetime.fromisoformat(value)
+        return stamp.astimezone(timezone.utc) if stamp.tzinfo is not None else None
+    except (TypeError, ValueError, OverflowError):
+        return None
+
+
+def verified_rain_hour(row, now, published_at=None):
+    if (not isinstance(row, dict) or row.get('station') != RAIN_STATION or
+            row.get('unit') != 'mm' or row.get('timestamp_verified') is not True or
+            type(row.get('period_hours')) is not int or row['period_hours'] != 1):
+        return None
+    value = row.get('value_mm')
+    if type(value) not in (int, float) or not 0 <= value <= 250:
+        return None
+    start, end, received = (aware_utc(row.get(k)) for k in
+                           ('period_start_utc', 'observed_at_utc', 'source_received_at_utc'))
+    if (start is None or end is None or received is None or
+            end - start != HOUR or end.minute or end.second or end.microsecond or
+            not now - timedelta(days=RAIN_RETENTION_DAYS) < end <= received <= now or
+            (published_at is not None and not received <= published_at <= now)):
+        return None
+    return {'station': RAIN_STATION, 'unit': 'mm', 'period_hours': 1,
+            'timestamp_verified': True, 'period_start_utc': iso(start),
+            'observed_at_utc': iso(end), 'source_received_at_utc': received.isoformat().replace('+00:00', 'Z'),
+            'value_mm': value}
+
+
+def rain_from_snapshot(data, now):
+    if not isinstance(data, dict) or data.get('schema') != 1:
+        return None
+    weather = data.get('weather')
+    published = aware_utc(data.get('published_at_utc'))
+    if not isinstance(weather, dict) or published is None:
+        return None
+    return verified_rain_hour(weather.get('hourly_rain'), now, published_at=published)
+
+
+def collect_rain(now, rev, prior=None):
+    """Keep verified official hours, independently of any open browser."""
+    rows = {}
+
+    def add(row):
+        if not row:
+            return
+        end = row['observed_at_utc']
+        old = rows.get(end)
+        if old is None or aware_utc(old['source_received_at_utc']) < aware_utc(row['source_received_at_utc']):
+            rows[end] = row
+
+    if (isinstance(prior, dict) and prior.get('schema') == RAIN_SCHEMA and
+            prior.get('source') == RAIN_SOURCE and isinstance(prior.get('hours'), list)):
+        for row in prior['hours']:
+            add(verified_rain_hour(row, now))
+
+    # Read a rolling overlap for recoverable delays; fill the current day on
+    # first run or after a prolonged gap. Use no experimental or model data.
+    _, midnight, _ = day_slots(now)
+    latest = aware_utc(max(rows)) if rows else None
+    lookback_start = (min(midnight, now - 4 * HOUR) if latest is None else
+                      min(now - 4 * HOUR, latest - 2 * HOUR))
+    since = max(now - RAIN_MAX_BACKFILL_HOURS * HOUR, lookback_start)
+    try:
+        refs = git('log', '-n', '250', '--since-as-filter=' + iso(since),
+                   '--format=%H', rev, '--', AIR).splitlines()
+    except (OSError, subprocess.CalledProcessError):
+        refs = []
+    for ref in dict.fromkeys([rev, *refs]):
+        try:
+            snapshot = json.loads(git('show', f'{ref}:{AIR}'))
+        except (OSError, ValueError, subprocess.CalledProcessError):
+            continue
+        add(rain_from_snapshot(snapshot, now))
+    return {'schema': RAIN_SCHEMA, 'station': RAIN_STATION, 'unit': 'mm',
+            'source': RAIN_SOURCE, 'retention_days': RAIN_RETENTION_DAYS,
+            'hours': [rows[t] for t in sorted(rows)]}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--ref', default='HEAD')
@@ -199,9 +287,12 @@ def main():
         prior = json.loads(args.output.read_text(encoding='utf-8'))
     except (OSError, ValueError):
         prior = {}
-    data['daily_extrema'] = daily_extrema(now, prior.get('daily_extrema') if isinstance(prior, dict) else None)
+    prior = prior if isinstance(prior, dict) else {}
+    data['daily_extrema'] = daily_extrema(now, prior.get('daily_extrema'))
+    data['hourly_rain_history'] = collect_rain(now, args.ref, prior.get('hourly_rain_history'))
     args.output.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
-    print({key: len(rows) for key, rows in data['stations'].items()})
+    print({**{key: len(rows) for key, rows in data['stations'].items()},
+           'hourly_rain_history': len(data['hourly_rain_history']['hours'])})
 
 
 if __name__ == '__main__':
