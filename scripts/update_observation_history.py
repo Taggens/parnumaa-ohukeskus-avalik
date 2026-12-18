@@ -169,13 +169,24 @@ def daily_extrema(now, previous=None, fetch_hour=fetch_extrema_hour):
     hours = {iso(t): {code: pair for code, pair in cache[iso(t)].items()
                       if code in allowed and extrema_pair(pair)}
              for t in slots if isinstance(cache.get(iso(t)), dict)}
+    # The latest table can already exist (and carry the correct UTC hour)
+    # before its measurements arrive. Retry all today's incomplete slots, not
+    # only missing keys; merge only validated station pairs into the cache.
     with ThreadPoolExecutor(max_workers=4) as pool:
-        jobs = {pool.submit(fetch_hour, t): iso(t) for t in slots[-MAX_HOUR_CACHE:] if iso(t) not in hours}
+        jobs = {pool.submit(fetch_hour, t): iso(t) for t in reversed(slots[-MAX_HOUR_CACHE:])
+                if hours.get(iso(t), {}).keys() != allowed}
         for job in as_completed(jobs):
             try:
-                hours[jobs[job]] = job.result()
+                fresh = job.result()
             except (OSError, ValueError):
                 continue
+            if not isinstance(fresh, dict):
+                continue
+            cached = hours.get(jobs[job], {})
+            added = {code: pair for code, pair in fresh.items()
+                     if code in allowed and code not in cached and extrema_pair(pair)}
+            if added:
+                hours[jobs[job]] = {**cached, **added}
     summaries = {}
     for code in sorted(allowed):
         values = [hours[iso(t)][code] for t in slots if code in hours.get(iso(t), {})]

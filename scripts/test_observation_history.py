@@ -71,9 +71,43 @@ class DailyExtrema(unittest.TestCase):
                          {'observed_hours': 3, 'complete': True, 'min_c': -23, 'max_c': 25})
         self.assertEqual(first['stations']['41174'],
                          {'observed_hours': 2, 'complete': False, 'min_c': None, 'max_c': None})
-        self.assertEqual(daily_extrema(self.now, first, fetch_hour=lambda _: self.fail('unexpected fetch')), first)
+        self.assertEqual(daily_extrema(self.now, first, fetch_hour=lambda _: {}), first)
         rolled = daily_extrema(self.now+timedelta(days=1),first,fetch_hour=lambda _:{})
         self.assertIsNone(rolled['stations']['41803']['max_c'])
+
+    def test_retries_cached_empty_and_partial_slots(self):
+        slots = day_slots(self.now)[2]
+        complete = {code: [0, 0] for code in ('41803', '41196', '86031', '26226',
+                                             '41197', '26128', '41127', '41174')}
+        prior = {'local_date': '2026-12-18', 'hours': {
+            iso(slots[0]): complete,
+            iso(slots[1]): {'41803': [1, 2]},
+            iso(slots[2]): {},
+        }}
+        calls = []
+        def read(end):
+            calls.append(end)
+            if end == slots[1]:
+                return {'41803': [-9, 3], '86031': [-1, 1],
+                        '41174': [2, -2], 'not-approved': [1, 2]}
+            return complete
+        result = daily_extrema(self.now, prior, fetch_hour=read)
+        self.assertCountEqual(calls, slots[1:])
+        self.assertEqual(result['hours'][iso(slots[1])],
+                         {'41803': [1, 2], '86031': [-1, 1]})
+        self.assertEqual(result['hours'][iso(slots[2])], complete)
+        self.assertEqual(result['stations']['41803'],
+                         {'observed_hours': 3, 'complete': True, 'min_c': 0, 'max_c': 2})
+        self.assertEqual(result['stations']['41174'],
+                         {'observed_hours': 2, 'complete': False, 'min_c': None, 'max_c': None})
+
+    def test_empty_station_table_is_not_marked_as_collected(self):
+        t = day_slots(self.now)[2][-1]
+        first = daily_extrema(self.now, fetch_hour=lambda _: {})
+        self.assertEqual(first['hours'], {})
+        later = daily_extrema(self.now, first,
+                              fetch_hour=lambda end: {'41803': [0, 0]} if end == t else {})
+        self.assertEqual(later['hours'], {iso(t): {'41803': [0, 0]}})
 
     def test_parser_refuses_wrong_time_duplicates_and_mixed_metrics(self):
         when = self.now.replace(minute=0)
