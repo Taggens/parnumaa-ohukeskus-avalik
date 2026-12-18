@@ -2128,6 +2128,7 @@ function renderRiverCards(host,source,observations,feedGood){
  for(const [code,name,water] of riverInfo.slice().sort((a,b)=>priority(a[0])-priority(b[0]))){
   const st=stations.find(row=>row&&String(row.code)===code);
   const graph=globalThis.RiverTrend?.build(st?.hours);
+  const historyDelayed=!!graph?.latest&&Date.now()-graph.latest.t>=24*3600000;
   const card=el(host,'article','panel river-card river-history-card'),top=el(card,'div','river-cardtop');
   card.dataset.station=code;
   el(top,'strong','',name+' · '+water);
@@ -2142,14 +2143,14 @@ function renderRiverCards(host,source,observations,feedGood){
   el(xml,'p','',xmlNote);
   el(card,'p','river-history-label',label('72 h ajalugu · jaama graafiku null','72 h history · station chart datum'));
   const historical=el(card,'div','river-history-value');
-  el(historical,'span',graph?.latest&&!graph.old?'river-status':'river-status river-old',!graph?.latest?label('Ajalugu puudub','No history'):graph.old?label('Ajalugu vananenud','Outdated history'):label('Ajalooline','Historical'));
+  el(historical,'span',graph?.latest&&!historyDelayed?'river-status':'river-status river-old',!graph?.latest?label('Ajalugu puudub','No history'):historyDelayed?label('Ajalooandmed hilinevad','Historical observations delayed'):label('Ajalooline','Historical'));
   if(!graph?.latest)continue;
   const value=el(card,'div','river-history-value');
   el(value,'p','river-big',fmt(graph.latest.cm,1)+' cm');
-  const change=graph.change;
+  const change=historyDelayed?null:graph.change;
   const direction=change===null?null:change>0?label('↑ Tõusis','↑ Rose'):change<0?label('↓ Langes','↓ Fell'):label('→ Püsis','→ Steady');
   const text=direction?direction+(change===0?'':' '+fmt(Math.abs(change),1)+' cm')+' / 24 h':
-    graph.old?label('Värsket trendi ei saa hinnata','No recent trend estimate'):label('24 h muutuseks ei piisa andmetest','Insufficient data for a 24 h change');
+    historyDelayed?label('Värsket trendi ei saa hinnata','No recent trend estimate'):label('24 h muutuseks ei piisa andmetest','Insufficient data for a 24 h change');
   el(value,'span','river-trend-change'+(direction?'':' is-unknown'),text);
   const stamp=riverDate(new Date(graph.latest.t).toISOString());
   el(card,'p','fineprint',label('Graafiku viimane mõõtepunkt: ','Last observation in the chart: ')+stamp.replace(' (Eesti aeg)',label(' (Eesti aeg)',' (Estonian time)'))+

@@ -345,3 +345,32 @@ console.log(`PASS: ${assertions} public forecast, radar recovery and wind compas
 
  console.log('PASS: auto uses complete six-hour forecasts within the 30-minute reception group; manual, zero and stale handling unchanged');
 }
+
+// A delayed official daily history can still be read, but its trend is not current.
+{
+ const now=Date.parse('2026-12-18T21:59:00Z');
+ class FrozenDate extends Date{static now(){return now}}
+ const station={code:'41183',hours:[]};
+ const source={unit:'cm',datum:'jaama graafiku null',is_live:false,stations:[station]};
+ const xml={stations:[{code:'41183',cm:131}]};
+ let pointAge=24*3600000; const lines=[];
+ const ctx=vm.createContext({Date:FrozenDate,riverInfo:[['41183','Audru','Audru jõgi']],
+  WeatherI18n:{language:'et'},RiverTrend:{build:()=>({latest:{t:now-pointAge,cm:25},old:false,change:4,points:[{}]}),render:()=>lines.push('GRAPH')},
+  numeric:Number.isFinite,fmt:v=>String(v),riverDate:t=>t,riverAge:()=>Infinity,document:{},
+  el:(host,tag,klass,value)=>{if(value)lines.push(value);return {dataset:{}}}
+ });
+ vm.runInContext(slice(html,'function renderRiverCards(','function renderRivers()'),ctx);
+ ctx.renderRiverCards({},source,xml,true);
+ assert.ok(lines.includes('Ajalooandmed hilinevad'));
+ assert.ok(lines.includes('Värsket trendi ei saa hinnata'));
+ assert.ok(lines.includes('GRAPH'));
+ assert.ok(lines.includes('131 cm')&&lines.includes('25 cm'));
+ assert.ok(!lines.some(s=>s.includes('↑ Tõusis')));
+ ctx.WeatherI18n.language='en';lines.length=0;ctx.renderRiverCards({},source,xml,true);
+ assert.ok(lines.includes('Historical observations delayed'));
+ assert.ok(lines.includes('No recent trend estimate'));
+ pointAge-=1;lines.length=0;ctx.renderRiverCards({},source,xml,true);
+ assert.ok(lines.includes('Historical'));
+ assert.ok(lines.includes('↑ Rose 4 cm / 24 h'));
+ console.log('PASS: delayed river chart labeled at 24 h with no stale trend; historical and XML datums remain separate');
+}
