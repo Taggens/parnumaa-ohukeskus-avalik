@@ -1057,6 +1057,19 @@ async function loadRoadsFallback(){
 
 function air(){const w=weather();return w.live&&fresh(w.live.observed_at_utc,30)?w.live:null}
 function sea(){const w=weather();return w.sea&&w.sea.vertical_datum==='EH2000'&&fresh(w.sea.observed_at_utc,40)?w.sea:null}
+// Display-only backup. Never derive alerts, trends, or history by combining the two feeds.
+function marineDisplayReading(primary,marine,now=Date.now()){
+ const readTime=v=>typeof v==='string'&&/(?:Z|[+-]00:00)$/.test(v)?Date.parse(v):NaN;
+ const within=(v)=>Number.isFinite(v)&&v>=-500&&v<=600;
+ const current=t=>Number.isFinite(t)&&t<=now&&now-t<=40*60000;
+ if(primary?.vertical_datum==='EH2000'&&within(primary.level_cm)&&current(readTime(primary.observed_at_utc)))return primary;
+ if(marine?.schema!=='marine-monitor-v1')return null;
+ const station=marine.timed_coastal?.['41803'];
+ if(station?.source!=='https://www.ilmateenistus.ee/meri/vaatlusandmed/parnu-sadam/10-minuti-andmed/')return null;
+ const row=station.level, at=readTime(row?.observed_at_utc), made=readTime(marine.generated_at_utc);
+ if(!current(at)||!Number.isFinite(made)||at>made||made>now||!within(row?.sea_level_eh2000_cm))return null;
+ return {level_cm:row.sea_level_eh2000_cm,vertical_datum:'EH2000',observed_at_utc:row.observed_at_utc,coastal_backup:true};
+}
 function hourlyRain(){
  const r=weather().hourly_rain;
  if(!r||r.station!=='Pärnu'||r.unit!=='mm'||r.timestamp_verified!==true||r.period_hours!==1||
@@ -1191,7 +1204,8 @@ function renderLive(){
  // mõõtmine võib jääda nähtavaks AINULT varasema näiduna, mitte hoiatusalusena.
  const freshSea=sea(),pastSea=!freshSea&&state?.schema===1&&state.weather?.sea&&
    state.weather.sea.vertical_datum==='EH2000'&&fresh(state.weather.sea.observed_at_utc,120)?state.weather.sea:null;
- const s=freshSea||pastSea,isSeaStale=!!(s&&!freshSea);
+ const shownSea=marineDisplayReading(freshSea,marineState),s=shownSea||pastSea,isSeaStale=!!(s&&!shownSea);
+ const backupSea=s?.coastal_backup===true;
  const rain=hourlyRain(),hasWind=!!(a&&numeric(a.wind_ms)&&a.wind_ms>=0&&a.wind_ms<=100);
  const hasGust=!!(a&&numeric(a.gust_ms)&&a.gust_ms>=0&&a.gust_ms<=100);
  const hasTemp=!!(a&&numeric(a.temperature_c)),hasPressure=!!(a&&numeric(a.pressure_hpa)&&a.pressure_hpa>=800&&a.pressure_hpa<=1100);
@@ -1219,18 +1233,18 @@ function renderLive(){
  renderBayCompass('',a,hasDirection&&!isAirStale,isAirStale,hasWind,hasGust,airStamp);
  put('marine-value',hasSea?(s.level_cm>=0?'+':'')+fmt(s.level_cm,0)+' cm':'—');
  const lastSea=state?.weather?.sea;
- const knownSea=lastSea?.vertical_datum==='EH2000'&&numeric(lastSea.level_cm)?lastSea.observed_at_utc:null;
+ const knownSea=backupSea?s.observed_at_utc:lastSea?.vertical_datum==='EH2000'&&numeric(lastSea.level_cm)?lastSea.observed_at_utc:null;
  applyLiveStatus('live-sea-status',hasSea?(isSeaStale?'earlier':'fresh'):'missing',knownSea);
- put('marine-freshness',hasSea?(isSeaStale?'Varasem mõõtmine ':'Mõõdetud ')+local(s.observed_at_utc)+' (Eesti aeg)':timestamp(knownSea)!==null&&timestamp(knownSea)<=Date.now()?'Viimane teadaolev mõõtmine '+local(knownSea)+' (Eesti aeg)':'Mõõtmisaeg puudub');
+ put('marine-freshness',hasSea?(isSeaStale?'Varasem mõõtmine ':'Mõõdetud ')+local(s.observed_at_utc)+' (Eesti aeg)'+(backupSea?' · '+roadText('Ilmateenistus (varuallikas)','Estonian Weather Service (backup)'):''):timestamp(knownSea)!==null&&timestamp(knownSea)<=Date.now()?'Viimane teadaolev mõõtmine '+local(knownSea)+' (Eesti aeg)':'Mõõtmisaeg puudub');
  const comparisonTime=hasSea?timestamp(s.comparison_time_utc):null;
  const measuredTime=hasSea?timestamp(s.observed_at_utc):null;
  const trendGap=comparisonTime!==null&&measuredTime!==null?(measuredTime-comparisonTime)/60000:null;
- const confirmedTrend=hasSea&&!isSeaStale&&s.trend_verified===true&&numeric(s.change_last_hour_cm)&&
+ const confirmedTrend=hasSea&&!isSeaStale&&!backupSea&&s.trend_verified===true&&numeric(s.change_last_hour_cm)&&
     Math.abs(s.change_last_hour_cm)<=1100&&trendGap!==null&&trendGap>=50&&trendGap<=70;
  put('marine-trend',isSeaStale?'Meretaseme muutust aegunud mõõtmise põhjal ei kuvata':confirmedTrend?(s.change_last_hour_cm>0?'↑ ':s.change_last_hour_cm<0?'↓ ':'→ ')+(s.change_last_hour_cm>0?'+':'')+fmt(s.change_last_hour_cm,1)+' cm · '+Math.round(trendGap)+' min jooksul':'Meretaseme muutus: võrreldavad mõõtmised puuduvad');
- put('marine-meta',hasSea?(isSeaStale?'Viimane kontrollitud mõõtmine '+local(s.observed_at_utc)+'. Kõrgussüsteem '+s.vertical_datum+'. See on varasem näit, mitte hetketase, ja seda ei kasutata ohu tähelepanupiiride kontrolliks.':'Mõõtmine '+local(s.observed_at_utc)+'. Kõrgussüsteem '+s.vertical_datum+'.'+(confirmedTrend?' Võrdlus sama jaama varasema mõõtmisega: '+local(s.comparison_time_utc)+'.':' Meretaseme muutust ei ole kinnitatud.')):'Meretaseme värske mõõtmine puudub või on aegunud.');
+ put('marine-meta',backupSea?roadText('Pärnu rannikujaama varunäit (EH2000). Ei kasutata kohalike tähelepanupiiride kontrolliks.','Pärnu coastal station backup (EH2000). Not used to check local thresholds.'):hasSea?(isSeaStale?'Viimane kontrollitud mõõtmine '+local(s.observed_at_utc)+'. Kõrgussüsteem '+s.vertical_datum+'. See on varasem näit, mitte hetketase, ja seda ei kasutata ohu tähelepanupiiride kontrolliks.':'Mõõtmine '+local(s.observed_at_utc)+'. Kõrgussüsteem '+s.vertical_datum+'.'+(confirmedTrend?' Võrdlus sama jaama varasema mõõtmisega: '+local(s.comparison_time_utc)+'.':' Meretaseme muutust ei ole kinnitatud.')):'Meretaseme värske mõõtmine puudub või on aegunud.');
  globalThis.LiveGlance?.renderSea(document,confirmedTrend?s.change_last_hour_cm:null);
- const level=hasSea&&!isSeaStale?s.level_cm:null;
+ const level=freshSea&&numeric(freshSea.level_cm)?freshSea.level_cm:null;
  const marineCard=$('sea-risk-card');
  marineCard.classList.remove('risk-watch','risk-high','risk-severe');
  marineCard.classList.toggle('is-stale',isSeaStale);
@@ -2082,7 +2096,7 @@ async function loadMarine(){
  loadMarinePending=true;
  const c=new AbortController(),to=setTimeout(()=>c.abort(),12000);
  try{const v=await PublicData.read('marine',{signal:c.signal});marineState=v?.schema==='marine-monitor-v1'?v:null}
- catch(e){/* Keep the last response with its original timestamps. */}finally{loadMarinePending=false;clearTimeout(to);renderMarine();document.dispatchEvent(new Event('marine-data-updated'))}
+ catch(e){/* Keep the last response with its original timestamps. */}finally{loadMarinePending=false;clearTimeout(to);renderMarine();renderLive();document.dispatchEvent(new Event('marine-data-updated'))}
 }
 
 let riverState=null;
