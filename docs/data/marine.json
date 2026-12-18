@@ -1,9 +1,9 @@
 {
   "schema": "marine-monitor-v1",
-  "generated_at_utc": "2026-12-18T11:01:41Z",
+  "generated_at_utc": "2026-12-18T11:16:29Z",
   "official_observations": {
     "source_status": "ok",
-    "feed_timestamp_utc": "2026-12-18T11:01:43Z",
+    "feed_timestamp_utc": "2026-12-18T11:16:31Z",
     "station_measurement_time_verified": false,
     "stations": [
       {
@@ -11,12 +11,12 @@
         "name": "Pärnu",
         "kind": "coast",
         "station_measurement_time_verified": false,
-        "sea_level_eh2000_cm": 30.0,
-        "water_temperature_c": 1.7,
-        "air_temperature_c": 2.3,
-        "wind_ms": 0.9,
-        "gust_ms": 1.8,
-        "wind_direction_deg": 136.0
+        "sea_level_eh2000_cm": 29.0,
+        "water_temperature_c": 1.8,
+        "air_temperature_c": 2.5,
+        "wind_ms": 1.4,
+        "gust_ms": 2.0,
+        "wind_direction_deg": 135.0
       },
       {
         "code": "86031",
@@ -26,9 +26,9 @@
         "sea_level_eh2000_cm": 31.0,
         "water_temperature_c": 3.8,
         "air_temperature_c": 3.0,
-        "wind_ms": 1.1,
-        "gust_ms": 2.1,
-        "wind_direction_deg": 244.0
+        "wind_ms": 2.2,
+        "gust_ms": 3.3,
+        "wind_direction_deg": 190.0
       },
       {
         "code": "26128",
@@ -38,9 +38,9 @@
         "sea_level_eh2000_cm": 27.0,
         "water_temperature_c": 2.9,
         "air_temperature_c": 3.5,
-        "wind_ms": 0.9,
-        "gust_ms": 1.4,
-        "wind_direction_deg": 200.0
+        "wind_ms": 2.1,
+        "gust_ms": 3.0,
+        "wind_direction_deg": 211.0
       },
       {
         "code": "26226",
@@ -49,21 +49,21 @@
         "station_measurement_time_verified": false,
         "sea_level_eh2000_cm": null,
         "water_temperature_c": null,
-        "air_temperature_c": 3.2,
-        "wind_ms": 1.1,
-        "gust_ms": 1.8,
-        "wind_direction_deg": 242.0
+        "air_temperature_c": 3.3,
+        "wind_ms": 0.9,
+        "gust_ms": 1.3,
+        "wind_direction_deg": 231.0
       }
     ],
     "local_weather_stations": [
       {
-        "water_temperature_c": 1.7,
-        "air_temperature_c": 2.3,
-        "wind_ms": 0.9,
-        "gust_ms": 1.8,
-        "wind_direction_deg": 136.0,
+        "water_temperature_c": 1.8,
+        "air_temperature_c": 2.5,
+        "wind_ms": 1.4,
+        "gust_ms": 2.0,
+        "wind_direction_deg": 135.0,
         "pressure_hpa": 1017.0,
-        "humidity_pct": 94.1,
+        "humidity_pct": 92.8,
         "code": "41803",
         "name": "Pärnu"
       },
@@ -90,8 +90,8 @@
         "name": "Audru"
       },
       {
-        "water_temperature_c": 2.5,
-        "air_temperature_c": 2.5,
+        "water_temperature_c": 2.6,
+        "air_temperature_c": 2.2,
         "wind_ms": null,
         "gust_ms": null,
         "wind_direction_deg": null,
@@ -112,14 +112,6 @@
   "published_levels": {
     "86031": [
       {
-        "time": "2026-12-18T05:01:44Z",
-        "level": 33.0
-      },
-      {
-        "time": "2026-12-18T05:16:23Z",
-        "level": 32.0
-      },
-      {
         "time": "2026-12-18T05:31:40Z",
         "level": 33.0
       },
@@ -213,19 +205,15 @@
       },
       {
         "time": "2026-12-18T11:01:43Z",
+        "level": 31.0
+      },
+      {
+        "time": "2026-12-18T11:16:31Z",
         "level": 31.0
       }
     ],
     "26128": [
       {
-        "time": "2026-12-18T05:01:44Z",
-        "level": 31.0
-      },
-      {
-        "time": "2026-12-18T05:16:23Z",
-        "level": 31.0
-      },
-      {
         "time": "2026-12-18T05:31:40Z",
         "level": 30.0
       },
@@ -319,6 +307,10 @@
       },
       {
         "time": "2026-12-18T11:01:43Z",
+        "level": 27.0
+      },
+      {
+        "time": "2026-12-18T11:16:31Z",
         "level": 27.0
       }
     ]
@@ -327,62 +319,62 @@
     "41803": {
       "source": "https://www.ilmateenistus.ee/meri/vaatlusandmed/parnu-sadam/10-minuti-andmed/",
       "level": {
-        "observed_at_utc": "2026-12-18T10:50:00Z",
-        "sea_level_eh2000_cm": 30.0,
-        "water_temperature_c": 1.7,
-        "wind_ms": 0.9,
-        "gust_ms": 1.8,
-        "wind_direction_deg": 145.0
+        "observed_at_utc": "2026-12-18T11:10:00Z",
+        "sea_level_eh2000_cm": 29.0,
+        "water_temperature_c": 1.8,
+        "wind_ms": 1.4,
+        "gust_ms": 2.0,
+        "wind_direction_deg": 140.0
       },
       "weather": {
-        "observed_at_utc": "2026-12-18T10:50:00Z",
-        "sea_level_eh2000_cm": 30.0,
-        "water_temperature_c": 1.7,
-        "wind_ms": 0.9,
-        "gust_ms": 1.8,
-        "wind_direction_deg": 145.0
+        "observed_at_utc": "2026-12-18T11:10:00Z",
+        "sea_level_eh2000_cm": 29.0,
+        "water_temperature_c": 1.8,
+        "wind_ms": 1.4,
+        "gust_ms": 2.0,
+        "wind_direction_deg": 140.0
       }
     },
     "86031": {
       "source": "https://www.ilmateenistus.ee/meri/vaatlusandmed/haademeeste/10-minuti-andmed/",
       "level": {
-        "observed_at_utc": "2026-12-18T10:50:00Z",
+        "observed_at_utc": "2026-12-18T11:10:00Z",
         "sea_level_eh2000_cm": 31.0,
         "water_temperature_c": 3.8,
         "air_temperature_c": 3.0,
-        "wind_ms": 1.1,
-        "gust_ms": 2.1,
-        "wind_direction_deg": 268.0
+        "wind_ms": 2.2,
+        "gust_ms": 3.3,
+        "wind_direction_deg": 212.0
       },
       "weather": {
-        "observed_at_utc": "2026-12-18T10:50:00Z",
+        "observed_at_utc": "2026-12-18T11:10:00Z",
         "sea_level_eh2000_cm": 31.0,
         "water_temperature_c": 3.8,
         "air_temperature_c": 3.0,
-        "wind_ms": 1.1,
-        "gust_ms": 2.1,
-        "wind_direction_deg": 268.0
+        "wind_ms": 2.2,
+        "gust_ms": 3.3,
+        "wind_direction_deg": 212.0
       }
     },
     "26128": {
       "source": "https://www.ilmateenistus.ee/meri/vaatlusandmed/virtsu/10-minuti-andmed/",
       "level": {
-        "observed_at_utc": "2026-12-18T10:50:00Z",
+        "observed_at_utc": "2026-12-18T11:10:00Z",
         "sea_level_eh2000_cm": 27.0,
         "water_temperature_c": 2.9,
         "air_temperature_c": 3.5,
-        "wind_ms": 0.9,
-        "gust_ms": 1.4,
-        "wind_direction_deg": 207.0
+        "wind_ms": 2.1,
+        "gust_ms": 3.0,
+        "wind_direction_deg": 211.0
       },
       "weather": {
-        "observed_at_utc": "2026-12-18T10:50:00Z",
+        "observed_at_utc": "2026-12-18T11:10:00Z",
         "sea_level_eh2000_cm": 27.0,
         "water_temperature_c": 2.9,
         "air_temperature_c": 3.5,
-        "wind_ms": 0.9,
-        "gust_ms": 1.4,
-        "wind_direction_deg": 207.0
+        "wind_ms": 2.1,
+        "gust_ms": 3.0,
+        "wind_direction_deg": 211.0
       }
     }
   },
