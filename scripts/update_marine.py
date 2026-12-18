@@ -18,6 +18,7 @@ import json
 import math
 import os
 import re
+import subprocess
 import xml.etree.ElementTree as ET
 
 UTC = timezone.utc
@@ -97,7 +98,7 @@ def local_utc(naive):
     return valid[0] if len(valid) == 1 else None
 
 
-def parse_coast_table(raw, now):
+def parse_coast_table(raw, now, include_samples=False):
     doc = raw.decode("utf-8")
     headings = re.findall(r">\s*(\d{2}\.\d{2}\.\d{4})\s+kell\s+(\d{2}:\d{2})\s*</span>", doc)
     if len(headings) != 1:
@@ -127,24 +128,119 @@ def parse_coast_table(raw, now):
         if naive > anchor_local:
             naive -= timedelta(days=1)
         at = local_utc(naive)
-        if at is None or not timedelta(0) <= anchor-at <= timedelta(hours=3) or not timedelta(0) <= now-at <= timedelta(minutes=45):
+        if at is None or not timedelta(0) <= anchor-at <= timedelta(hours=3) or not timedelta(0) <= now-at <= timedelta(hours=3):
             continue
         data = {field: value(row[i], lo, hi) for i, key in enumerate(header)
                 if key in TABLE_COLUMNS for field, lo, hi in (TABLE_COLUMNS[key],)}
         if any(v is not None for v in data.values()):
             points[at] = {"observed_at_utc": stamp(at), **data}
-    level = next((points[t] for t in sorted(points, reverse=True)
-                  if points[t].get("sea_level_eh2000_cm") is not None), None)
-    weather = next((points[t] for t in sorted(points, reverse=True)
+    fresh = [t for t in sorted(points, reverse=True) if now-t <= timedelta(minutes=45)]
+    level = next((points[t] for t in fresh if points[t].get("sea_level_eh2000_cm") is not None), None)
+    weather = next((points[t] for t in fresh
                     if points[t].get("wind_ms") is not None and points[t].get("gust_ms") is not None), None)
-    return {"level": level, "weather": weather}
+    result = {"level": level, "weather": weather}
+    if include_samples:
+        result["samples"] = [points[t] for t in sorted(points)]
+    return result
 
 
-def timed_coastal(now):
-    def collect(code):
-        url = "https://www.ilmateenistus.ee/meri/vaatlusandmed/" + COAST_TABLES[code] + "/10-minuti-andmed/"
+
+COAST_HISTORY_CODES = ("86031", "26128")
+COAST_HISTORY_SCHEMA = "parnu-coastal-day-history-v1"
+COAST_HISTORY_PATH = "docs/data/marine.json"
+COAST_HISTORY_FIELDS = ("waterlevel_eh2000", "windspeed", "windspeedmax")
+
+
+def coastal_table_url(code):
+    return "https://www.ilmateenistus.ee/meri/vaatlusandmed/" + COAST_TABLES[code] + "/10-minuti-andmed/"
+
+
+def coastal_measurement(row, now):
+    if not isinstance(row, dict):
+        return None
+    t = row.get("observed_at_utc")
+    if not isinstance(t, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:Z|\+00:00)", t):
+        return None
+    try:
+        dt = datetime.fromisoformat(t.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    if not timedelta(0) <= now - dt <= timedelta(hours=49) or dt.minute % 10 or dt.second:
+        return None
+    values = {}
+    for key in COAST_HISTORY_FIELDS:
+        field, lo, hi = FIELDS[key]
+        v = row.get(field)
+        if type(v) in (float, int) and lo <= v <= hi:
+            values[field] = v
+    return {"observed_at_utc": stamp(dt), **values} if values else None
+
+
+def coastal_snapshot_bootstrap(now):
+    """Use published, timestamped table measurements when switching on the archive."""
+    local = now.astimezone(TALLINN)
+    start = local.replace(hour=0, minute=0, second=0, microsecond=0)
+    try:
+        refs = subprocess.check_output(
+            ("git", "log", "-n", "125", "--since-as-filter=" + stamp(start - timedelta(hours=1)),
+             "--format=%H", "HEAD", "--", COAST_HISTORY_PATH), text=True, timeout=8,
+             stderr=subprocess.DEVNULL).splitlines()
+    except (OSError, subprocess.SubprocessError):
+        return
+    for ref in reversed(refs):
         try:
-            return code, {"source": url, **parse_coast_table(request(url), now_utc())}
+            snapshot = json.loads(subprocess.check_output(
+                ("git", "show", f"{ref}:{COAST_HISTORY_PATH}"), text=True, timeout=2,
+                stderr=subprocess.DEVNULL))
+        except (OSError, ValueError, subprocess.SubprocessError):
+            continue
+        if isinstance(snapshot, dict) and snapshot.get("schema") == "marine-monitor-v1":
+            observed = snapshot.get("timed_coastal")
+            if isinstance(observed, dict):
+                yield observed
+
+
+def coastal_day_history(previous, current, now, bootstrap=coastal_snapshot_bootstrap):
+    rows = {code: {} for code in COAST_HISTORY_CODES}
+    old = previous.get("coastal_day_history") if isinstance(previous, dict) else None
+
+    def add(code, raw):
+        row = coastal_measurement(raw, now)
+        if row:
+            t = row["observed_at_utc"]
+            rows[code].setdefault(t, {}).update(row)
+
+    def add_stations(stations, archive=False):
+        for code in COAST_HISTORY_CODES:
+            s = stations.get(code)
+            # Do not let XML or another station fill a timed series.
+            if not isinstance(s, dict) or s.get("source") != coastal_table_url(code):
+                continue
+            if not archive:
+                for key in ("level", "weather"):
+                    add(code, s.get(key))
+            if isinstance(s.get("samples"), list):
+                for row in s["samples"]:
+                    add(code, row)
+
+    if (isinstance(old, dict) and old.get("schema") == COAST_HISTORY_SCHEMA and
+            old.get("vertical_datum") == "EH2000" and isinstance(old.get("stations"), dict)):
+        add_stations(old["stations"], archive=True)
+    if any(not series for series in rows.values()):
+        for historical in bootstrap(now):
+            add_stations(historical)
+    add_stations(current)
+    return {"schema": COAST_HISTORY_SCHEMA, "vertical_datum": "EH2000", "stations": {
+        code: {"source": coastal_table_url(code), "samples": [series[t] for t in sorted(series)]}
+        for code, series in rows.items()
+    }}
+
+
+def timed_coastal(now, include_samples=False):
+    def collect(code):
+        url = coastal_table_url(code)
+        try:
+            return code, {"source": url, **parse_coast_table(request(url), now_utc(), include_samples and code in COAST_HISTORY_CODES)}
         except (HTTPException, OSError, ValueError, UnicodeError) as err:
             print("Coastal table unavailable:", code, type(err).__name__)
             return code, {"source": url, "level": None, "weather": None}
@@ -350,6 +446,28 @@ def selftest():
         else:
             raise AssertionError("Unexpected table accepted")
     assert local_utc(datetime(2026,10,25,3,20)) is None
+
+    earlier_rows = [("22:30","29","2","3"), *rows]
+    series = parse_coast_table(table("11.12.2026","00:00",earlier_rows),tm,include_samples=True)
+    assert series["level"] == checked["level"] and series["weather"] == checked["weather"]
+    assert len(series["samples"]) == 3 and series["samples"][0]["sea_level_eh2000_cm"] == 29
+    source_a, source_b = coastal_table_url("86031"), coastal_table_url("26128")
+    seed = {"86031":{"source":source_a,"level":series["samples"][0]},
+            "26128":{"source":source_b,"weather":{**series["samples"][0],"wind_ms":0,"gust_ms":0}}}
+    current = {"86031":{"source":source_a,**series},
+               "26128":{"source":source_a,"samples":series["samples"]}}
+    archive = coastal_day_history({},current,tm,bootstrap=lambda _: [seed])
+    assert len(archive["stations"]["86031"]["samples"]) == 3
+    assert len(archive["stations"]["26128"]["samples"]) == 1
+    assert archive["stations"]["26128"]["samples"][0]["wind_ms"] == 0
+    assert coastal_day_history({"coastal_day_history":archive},{},tm,
+        bootstrap=lambda _: (_ for _ in ()).throw(AssertionError("unexpected bootstrap"))) == archive
+    assert coastal_measurement({"observed_at_utc":"2026-12-10T22:10:00","gust_ms":1},tm) is None
+    assert coastal_measurement({"observed_at_utc":"2026-12-10T22:20:00Z","gust_ms":1},tm) is None
+    assert coastal_measurement({"observed_at_utc":"2026-12-10T22:10:00Z","gust_ms":True},tm) is None
+    assert not coastal_day_history({"coastal_day_history":archive},{},tm+timedelta(days=3),
+                                   bootstrap=lambda _: [])["stations"]["86031"]["samples"]
+    print("OK: Häädemeeste ja Virtsu ajatempliga rannikuarhiiv, allika eristus ja säilitus")
     print("OK: METAR-i udukoodid, lennujaam ja värskus")
     print("OK: 15 rannikujaama XML-kontrolli (aeg, jaama identiteet, duplikaat, ühik, null, väärnäit, Kihnu, veaolek, teavitused)")
 AIRPORT_SOURCE = "https://aviationweather.gov/api/data/metar?ids=EEPU&format=json&hours=3"
@@ -392,7 +510,10 @@ def main():
     except (OSError, ValueError):
         previous = {}
     d["published_levels"] = coastal_history(previous, d, now)
-    d["timed_coastal"] = timed_coastal(now)
+    timed = timed_coastal(now, include_samples=True)
+    d["coastal_day_history"] = coastal_day_history(previous, timed, now_utc())
+    d["timed_coastal"] = {code: {k: v for k, v in row.items() if k != "samples"}
+                         for code, row in timed.items()}
     try:
         d["airport"] = airport_observation(request(AIRPORT_SOURCE), now_utc())
     except (HTTPException, OSError, ValueError):
