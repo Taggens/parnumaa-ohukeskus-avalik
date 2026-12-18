@@ -28,6 +28,7 @@ STATIONS = {
     "26128": ("Virtsu", "coast"),
     "26226": ("Kihnu", "weather"),
 }
+HYDRO_AIR_STATIONS = {"41127": "Oore", "41174": "Kaansoo"}
 FIELDS = {
     "waterlevel_eh2000": ("sea_level_eh2000_cm", -500, 1000),
     "watertemperature": ("water_temperature_c", -5, 40),
@@ -173,6 +174,7 @@ def empty(status):
         "source_status":status,
         "feed_timestamp_utc":None,
         "station_measurement_time_verified":False,
+        "hydro_air_temperature": [],
         "stations":[{"code":c, "name":n, "kind":kind, "station_measurement_time_verified":False,
                      **{k[0]:None for k in FIELDS.values()}}
                     for c,(n,kind) in STATIONS.items()],
@@ -221,6 +223,18 @@ def parse_xml(raw, now):
                    for field, (target, low, high) in local_fields.items()}
             sites.append(dict(row, code=code, name=name))
     result["local_weather_stations"] = sites
+    if fresh:
+        for code, name in HYDRO_AIR_STATIONS.items():
+            nodes = [node for node in root.findall("station")
+                     if (node.findtext("wmocode") or "").strip() == code]
+            if len(nodes) != 1 or (nodes[0].findtext("name") or "").strip() != name:
+                continue
+            temperature = value(nodes[0].findtext("airtemperature"), -70, 60)
+            if temperature is not None:
+                result["hydro_air_temperature"].append({
+                    "code": code, "name": name, "air_temperature_c": temperature,
+                    "observed_at_utc": None, "station_measurement_time_verified": False,
+                })
     result["source_url"]=SOURCE
     result["note"]="XML avaldamisaeg ei kinnita üksikjaama mõõtmisaega. Meretase on EH2000 sentimeetrites."
     return result
@@ -289,6 +303,21 @@ def selftest():
     assert value("-12.5",-500,1000)==-12.5
     assert next(s for s in parse_xml(wrap(row("26226","Kihnu","25","3")).encode(),n)["stations"] if s["code"]=="26226")["sea_level_eh2000_cm"] is None
     assert build(n,reader=lambda: b"<invalid/>")["official_observations"]["source_status"]=="error"
+    hydro = (row("41127", "Oore", "20", "3").replace("<airtemperature>2", "<airtemperature>-1,6")
+             + row("41174", "Kaansoo", "25", "3").replace("<airtemperature>2", "<airtemperature>0"))
+    parsed = parse_xml(wrap(hydro).encode(), n)
+    assert parsed["feed_timestamp_utc"] == stamp(n)
+    assert [(s["code"], s["air_temperature_c"]) for s in parsed["hydro_air_temperature"]] == [
+        ("41127", -1.6), ("41174", 0)]
+    assert all(s["observed_at_utc"] is None and not s["station_measurement_time_verified"]
+               for s in parsed["hydro_air_temperature"])
+    assert {s["code"] for s in parsed["stations"]} == set(STATIONS)
+    for invalid in (row("41127", "Kaansoo", "20", "3"),
+                    row("41127", "Oore", "20", "3").replace("<airtemperature>2", "<airtemperature>NaN"),
+                    row("41174", "Kaansoo", "20", "3") * 2):
+        assert parse_xml(wrap(invalid).encode(), n)["hydro_air_temperature"] == []
+    assert parse_xml(wrap(hydro, n-timedelta(hours=3)).encode(), n)["hydro_air_temperature"] == []
+    assert build(n,reader=lambda: b"<invalid/>")["official_observations"]["hydro_air_temperature"] == []
     assert build(n,reader=lambda: wrap(row("26128","Virtsu","46","4")).encode())["automatic_alerts"] is False
     assert all(s["station_measurement_time_verified"] is False for s in a["stations"])
     metar = {"icaoId":"EEPU", "metarType":"METAR", "obsTime":int(n.timestamp())}
