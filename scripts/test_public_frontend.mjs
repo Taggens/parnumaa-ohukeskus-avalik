@@ -253,3 +253,60 @@ console.log(`PASS: ${assertions} public forecast, radar recovery and wind compas
  assert.match(html,/PublicData\.read\('state',[^\n]+\)[\s\S]*?timestamp\(raw\.published_at_utc\)>=timestamp\(state\.published_at_utc\)[\s\S]*?state=normalizePublicForecast\(raw\)/);
  console.log('PASS: conflicting GFS gust excluded from public forecast consumers, valid values and measured winds kept');
 }
+
+// A stale TalTech snapshot may only be replaced on screen by a timed Pärnu EH2000 reading.
+{
+ const now=Date.parse('2026-12-18T21:31:30Z');
+ class FrozenDate extends Date{static now(){return now}}
+ const output=new Map(),nodes=new Map(),classes=new Set();
+ const old={level_cm:22,observed_at_utc:'2026-12-18T20:50:00+00:00',vertical_datum:'EH2000'};
+ const primary={...old,observed_at_utc:'2026-12-18T21:10:00+00:00'};
+ const level={observed_at_utc:'2026-12-18T21:20:00Z',sea_level_eh2000_cm:20};
+ const station={source:'https://www.ilmateenistus.ee/meri/vaatlusandmed/parnu-sadam/10-minuti-andmed/',level};
+ const marine={schema:'marine-monitor-v1',generated_at_utc:'2026-12-18T21:25:00Z',timed_coastal:{41803:station}};
+ const withLevel=patch=>({...marine,timed_coastal:{41803:{...station,level:{...level,...patch}}}});
+ const noop=()=>{};
+ const numeric=Number.isFinite,timestamp=t=>Number.isFinite(Date.parse(t))?Date.parse(t):null;
+ const ctx=vm.createContext({Date:FrozenDate,numeric,timestamp,state:{schema:1,weather:{sea:old}},marineState:marine,document:{},
+  weather:()=>({sea:ctx.state.weather.sea}),fresh:(t,mins)=>now-Date.parse(t)<=mins*60000&&now>=Date.parse(t),
+  hourlyRain:()=>({value_mm:0}),air:()=>null,active:()=>true,local:t=>t,roadText:et=>et,fmt:(v,p=1)=>v.toFixed(p),
+  put:(id,value)=>output.set(id,value),applyLiveStatus:noop,renderTalTechTrends:noop,setTemperatureClass:noop,
+  renderBayCompass:noop,el:noop,LiveGlance:{renderSea:(_doc,change)=>output.set('sea-trend-value',change)},
+  $(id){if(!nodes.has(id))nodes.set(id,{dataset:{},replaceChildren:noop,classList:{
+   add:k=>classes.add(id+':'+k),remove:(...keys)=>keys.forEach(k=>classes.delete(id+':'+k)),toggle:noop}});
+   return nodes.get(id);}
+ });
+ vm.runInContext(slice(html,'function sea(){','function hourlyRain(){'),ctx);
+ vm.runInContext(slice(html,'function renderLive(){','function okfWeather('),ctx);
+ const select=ctx.marineDisplayReading;
+ assert.equal(select(primary,marine,now),primary);
+ assert.equal(select(old,marine,now).level_cm,20);
+ assert.equal(select(null,withLevel({sea_level_eh2000_cm:0}),now).level_cm,0);
+ assert.equal(select(null,withLevel({sea_level_eh2000_cm:'20'}),now),null);
+ assert.equal(select(null,withLevel({sea_level_eh2000_cm:null}),now),null);
+ assert.equal(select(null,withLevel({sea_level_eh2000_cm:601}),now),null);
+ assert.equal(select(null,withLevel({observed_at_utc:'2026-12-18T20:51:30Z'}),now).level_cm,20);
+ assert.equal(select(null,withLevel({observed_at_utc:'2026-12-18T20:51:29Z'}),now),null);
+ assert.equal(select(null,withLevel({observed_at_utc:'2026-12-18T21:32:00Z'}),now),null);
+ assert.equal(select(null,withLevel({observed_at_utc:'2026-12-18T21:26:00Z'}),now),null);
+ assert.equal(select(null,withLevel({observed_at_utc:'2026-12-18T21:20:00'}),now),null);
+ assert.equal(select(null,{...marine,generated_at_utc:'2026-12-18T21:32:00Z'},now),null);
+ assert.equal(select(null,{...marine,timed_coastal:{86031:station}},now),null);
+ assert.equal(select(null,{...marine,timed_coastal:{41803:{...station,source:'unverified'}}},now),null);
+ assert.equal(select(null,{...marine,timed_coastal:{},official_observations:{stations:[level]}},now),null);
+ ctx.renderLive();
+ assert.equal(output.get('marine-value'),'+20 cm');
+ assert.match(output.get('marine-freshness'),/21:20.*Ilmateenistus \(varuallikas\)/);
+ ctx.marineState=withLevel({sea_level_eh2000_cm:181});ctx.renderLive();
+ assert.equal(output.get('marine-value'),'+181 cm');
+ assert.equal(output.get('sea-trend-value'),null);
+ assert.match(output.get('live-situation-detail'),/Puuduvad või aegunud:.*värske meretase/);
+ assert.equal(classes.has('sea-risk-card:risk-severe'),false);
+ ctx.state.weather.sea=primary;ctx.renderLive();
+ assert.equal(output.get('marine-value'),'+22 cm');
+ assert.doesNotMatch(output.get('marine-freshness'),/varuallikas/);
+ ctx.state.weather.sea=old;ctx.marineState=null;ctx.renderLive();
+ assert.match(output.get('marine-freshness'),/^Varasem mõõtmine/);
+ assert.match(html,/renderMarine\(\);renderLive\(\);document\.dispatchEvent\(new Event\('marine-data-updated'\)\)/);
+ console.log('PASS: timed Pärnu EH2000 backup uses 40-minute limit; alerts and trends stay separate');
+}
