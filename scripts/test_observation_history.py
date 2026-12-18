@@ -3,7 +3,7 @@ import json
 import unittest
 from unittest.mock import patch
 
-from update_observation_history import AIR, COAST, collect, observations, daily_extrema, day_slots, parse_extrema_table
+from update_observation_history import AIR, COAST, collect, observations, daily_extrema, day_slots, parse_extrema_table, collect_rain, rain_from_snapshot, iso
 
 
 class ObservationHistory(unittest.TestCase):
@@ -87,6 +87,74 @@ class DailyExtrema(unittest.TestCase):
         self.assertEqual(parse_extrema_table(markup, when), {'41803': [-0.1, 1.6]})
         with self.assertRaises(ValueError):
             parse_extrema_table(markup, when+timedelta(hours=1))
+
+
+
+class HourlyRainHistory(unittest.TestCase):
+    now = datetime(2026, 12, 18, 20, 25, tzinfo=timezone.utc)
+
+    def state(self, end, value=0, latency=12, **row_override):
+        received = end + timedelta(minutes=latency)
+        return {'schema': 1, 'published_at_utc': iso(received + timedelta(minutes=1)),
+                'weather': {'hourly_rain': {
+                    'station': 'Pärnu', 'unit': 'mm', 'timestamp_verified': True,
+                    'period_hours': 1, 'period_start_utc': iso(end - timedelta(hours=1)),
+                    'observed_at_utc': iso(end), 'source_received_at_utc': iso(received),
+                    'value_mm': value, **row_override}}}
+
+    def from_repo(self, states, prior=None, now=None):
+        ordered = dict(zip(['HEAD', *(str(i) for i in range(len(states)-1))], states))
+        def fake_git(*args):
+            if args[0] == 'log':
+                return '\n'.join(ordered)
+            return json.dumps(ordered[args[1].split(':', 1)[0]])
+        with patch('update_observation_history.git', side_effect=fake_git):
+            return collect_rain(now or self.now, 'HEAD', prior)
+
+    def test_refuses_unverified_invalid_or_future_measurements(self):
+        end = self.now.replace(minute=0)
+        self.assertEqual(rain_from_snapshot(self.state(end), self.now)['value_mm'], 0)
+        for bad in ({'station': 'Häädemeeste'}, {'timestamp_verified': 1}, {'timestamp_verified': False},
+                    {'unit': 'cm'}, {'period_hours': True}, {'period_hours': 24},
+                    {'period_start_utc': iso(end - timedelta(minutes=54))},
+                    {'observed_at_utc': iso(end + timedelta(minutes=1))},
+                    {'source_received_at_utc': iso(end - timedelta(minutes=1))},
+                    {'source_received_at_utc': iso(self.now + timedelta(seconds=1))},
+                    {'value_mm': True}, {'value_mm': -0.1}, {'value_mm': float('nan')}):
+            with self.subTest(bad=bad):
+                self.assertIsNone(rain_from_snapshot(dict(self.state(end), weather={'hourly_rain': {**self.state(end)['weather']['hourly_rain'], **bad}}), self.now))
+        self.assertIsNone(rain_from_snapshot(self.state(end + timedelta(hours=1)), self.now))
+
+    def test_reconstructs_missing_hours_without_filling_gaps_and_keeps_corrections(self):
+        end = self.now.replace(minute=0)
+        older = end - timedelta(hours=2)
+        first = self.from_repo([self.state(end, 0), self.state(older, 0.3), self.state(end, 0.5, 5)])
+        self.assertEqual([x['observed_at_utc'] for x in first['hours']], [iso(older), iso(end)])
+        self.assertEqual([x['value_mm'] for x in first['hours']], [0.3, 0])
+        second = self.from_repo([self.state(end, 0.2, 20), self.state(end, 0.5, 5)], first)
+        self.assertEqual([x['value_mm'] for x in second['hours']], [0.3, 0.2])
+        self.assertEqual(self.from_repo([{}], second), second)
+
+    def test_exact_utc_slots_survive_midnight_and_repeated_local_hour(self):
+        midnight = datetime(2026, 12, 18, 22, tzinfo=timezone.utc)
+        now = midnight + timedelta(hours=1, minutes=23)
+        out = self.from_repo([self.state(midnight+timedelta(hours=1)), self.state(midnight)], now=now)
+        self.assertEqual([x['observed_at_utc'] for x in out['hours']],
+                         ['2026-12-18T22:00:00Z', '2026-12-18T23:00:00Z'])
+        dst = datetime(2026, 10, 25, 1, tzinfo=timezone.utc)
+        out = self.from_repo([self.state(dst), self.state(dst-timedelta(hours=1))],
+                             now=dst+timedelta(minutes=30))
+        self.assertEqual(len(out['hours']), 2)
+
+    def test_rolling_retention_and_bad_prior(self):
+        end = self.now.replace(minute=0)
+        keep = self.from_repo([self.state(end)])
+        stale_end = end-timedelta(days=8)
+        row = self.state(stale_end)['weather']['hourly_rain']
+        keep['hours'].append(row)
+        self.assertEqual(len(self.from_repo([{}], keep)['hours']), 1)
+        keep['source'] = 'model'
+        self.assertFalse(self.from_repo([{}], keep)['hours'])
 
 
 if __name__ == '__main__':
