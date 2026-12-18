@@ -1,9 +1,9 @@
 {
   "schema": "marine-monitor-v1",
-  "generated_at_utc": "2026-12-18T21:53:44Z",
+  "generated_at_utc": "2026-12-18T21:54:04Z",
   "official_observations": {
     "source_status": "ok",
-    "feed_timestamp_utc": "2026-12-18T21:53:46Z",
+    "feed_timestamp_utc": "2026-12-18T21:54:06Z",
     "station_measurement_time_verified": false,
     "hydro_air_temperature": [
       {
@@ -251,6 +251,10 @@
       {
         "time": "2026-12-18T21:53:46Z",
         "level": 22.0
+      },
+      {
+        "time": "2026-12-18T21:54:06Z",
+        "level": 22.0
       }
     ],
     "26128": [
@@ -384,6 +388,10 @@
       },
       {
         "time": "2026-12-18T21:53:46Z",
+        "level": 22.0
+      },
+      {
+        "time": "2026-12-18T21:54:06Z",
         "level": 22.0
       }
     ]
