@@ -1100,7 +1100,23 @@ function forecastModel(place,selected='auto'){
  // This is source reception time, never an inferred model-run time.
  const newest=Math.max(...valid.map(m=>timestamp(m.source_received_at_utc)));
  const recent=valid.filter(m=>newest-timestamp(m.source_received_at_utc)<=30*60000);
- return modelOrder.map(id=>recent.find(m=>m.id===id)).find(Boolean)||null;
+ const ranked=modelOrder.map(id=>recent.find(m=>m.id===id)).filter(Boolean);
+ // Compare the first six displayed hours on the same UTC grid as the hourly table.
+ // A missing field is not zero. Keep the existing order if no equally fresh model covers this window.
+ function hasNearForecastCoverage(model,now){
+  const first=Math.ceil((now-60)/3600)*3600,end=first+6*3600;
+  const readings=new Map();
+  for(const h of model.hours){
+   if(!h||!Number.isInteger(h.t)||h.t%3600||h.t<first||h.t>=end)continue;
+   const valid=Number.isFinite(h.precip)&&h.precip>=0&&h.precip<=350&&
+     Number.isFinite(h.temp)&&h.temp>=-90&&h.temp<=65&&
+     Number.isFinite(h.wind)&&h.wind>=0&&h.wind<=100&&
+     Number.isFinite(h.gust)&&h.gust>=0&&h.gust<=125;
+   readings.set(h.t,!readings.has(h.t)&&valid);
+  }
+  return readings.size===6&&[...readings.values()].every(Boolean);
+ }
+ return ranked.find(m=>hasNearForecastCoverage(m,now))||ranked[0]||null;
 }
 function sourceAgeLabel(sourceTime){
  const ms=timestamp(sourceTime);
@@ -1635,7 +1651,7 @@ function okfSelectedModelInfo(place){
  const futureTimes=[...new Set((model?.hours||[]).filter(h=>h&&numeric(h.t)&&h.t>Date.now()/1000).map(h=>h.t))].sort((a,b)=>a-b);
  if(futureTimes.length)timeRow('Saadaolevad prognoosi kehtivusajad',local(futureTimes[0])+' – '+local(futureTimes[futureTimes.length-1])+' · '+futureTimes.length+' h');
  const note=!model?(raw?'Selle mudeli viimane andmepakett võeti vastu '+local(raw.source_received_at_utc)+' ('+sourceAgeLabel(raw.source_received_at_utc)+'). Uuendatud prognoosi pole kinnitatud; proovi Automaatset valikut.':'Valitud mudeli värskeid prognoosiandmeid ei ole.'):model.related_meps===true?'Mudeli seos: MEPS-perekond. See ei ole teisest sõltumatu kinnitav prognoos.':'Mudeli vastuvõtuaeg ja tegelik lähtejooks võivad erineda.';
- put('okf-model-note',note+(model&&(model.retained_previous===true||model.last_poll_failed===true)?' Kuvatud on viimati salvestatud prognoos. Automaatvalik ja koondhinnangud seda ei kasuta.':'')+(choice==='auto'?' Automaatvalik eelistab viimase 30 minuti kõige värskemat andmepaketi rühma.':''));
+ put('okf-model-note',note+(model&&(model.retained_previous===true||model.last_poll_failed===true)?' Kuvatud on viimati salvestatud prognoos. Automaatvalik ja koondhinnangud seda ei kasuta.':'')+(choice==='auto'?(globalThis.WeatherI18n?.language==='en'?' Automatic selection prefers complete data for the first six hours among models received within 30 minutes of the newest one.':' Automaatvalik eelistab kuni 30-minutilise vastuvõtuvahega mudelite seast seda, mille andmed on esimesel kuuel tunnil täielikud.'):''));
 }
 $('okf-accuracy-sort').addEventListener('change',()=>renderForecastAccuracy($('okf-place').value));
 function renderForecastAccuracy(place){
