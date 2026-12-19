@@ -5749,11 +5749,15 @@ document.addEventListener('keydown',event=>{
 });
 mobileNavigation.addEventListener('change',()=>closeMenu(false));
 syncMenuAccessibility();
-function openSeaGraph(){
- selectSection('stations',false);
+function openSeaGraph(landing=false){
+ if(!landing)selectSection('stations',false);
  const graph=$('sea-history-details');
  requestAnimationFrame(()=>{
   if(location.hash!=='#sea-history-details')return;
+  // Initial native fragment scrolling can reset focus after the first frame.
+  // Never replace focus if the visitor has already moved to another control.
+  const active=document.activeElement;
+  if(landing&&active&&active!==document.body&&active!==document.documentElement&&active!==graph)return;
   const wrapper=$('vstation-details');if(wrapper?.contains(graph))wrapper.open=true;
   graph.open=true;
   $('sea-history-title').focus({preventScroll:true});
@@ -5799,6 +5803,9 @@ function restoreSection(){
  const section=location.hash.slice(1);selectSection(sections.includes(section)?section:'live',false);
 }
 window.addEventListener('hashchange',restoreSection);window.addEventListener('popstate',restoreSection);
+window.addEventListener('pageshow',event=>{
+ if(!event.persisted&&location.hash==='#sea-history-details')openSeaGraph(true);
+},{once:true});
 $('okf-place').addEventListener('change',renderForecast);
 $('okf-model').addEventListener('change',renderForecast);
 $('okf-hours').addEventListener('change',renderForecast);
