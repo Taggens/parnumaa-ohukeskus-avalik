@@ -14,6 +14,8 @@ function setup(mobile=false){
  class Node {
   constructor(id){this.id=id;this.attrs=new Map();this.listeners={};this.classes=new Set();this.dataset={};this.textContent='';this.inert=false;this.children=[];
    this.classList={contains:c=>this.classes.has(c),add:c=>this.classes.add(c),remove:c=>this.classes.delete(c),toggle:(c,yes)=>{yes?this.classes.add(c):this.classes.delete(c);}};}
+  querySelectorAll(){return this.children;}
+  querySelector(){return this;}
   setAttribute(k,v){this.attrs.set(k,String(v));}
   getAttribute(k){return this.attrs.get(k)??null;}
   removeAttribute(k){this.attrs.delete(k);}
@@ -24,6 +26,7 @@ function setup(mobile=false){
   scrollIntoView(options){this.scrollOptions=options;}
   click(){this.listeners.click?.();}
  }
+ document.documentElement=new Node('html');
  const titles={live:'Live',situation:'Situation',forecast:'Forecast',radar:'Radar',roads:'Roads',rivers:'Rivers',marine:'Marine',sources:'Sources',feedback:'Feedback'};
  const sections=Object.keys(titles),nodes=new Map();
  const $=id=>{if(!nodes.has(id))nodes.set(id,new Node(id));return nodes.get(id);};
@@ -36,13 +39,13 @@ function setup(mobile=false){
   buttons.find(b=>selector.includes('"'+b.dataset.section+'"'));
  const media={matches:mobile,addEventListener(_name,cb){this.change=cb;}};
  const location={hash:'#live'},history={calls:[],pushState(_s,_t,url){this.calls.push(url);location.hash=url;}};
- const window={scrollY:600,listeners:{},matchMedia:()=>media,scrollTo(options){this.scrollY=options.top;},addEventListener(name,cb){this.listeners[name]=cb;}};
+ const window={scrollY:600,listeners:{},matchMedia:q=>q==='all'?{matches:true,addEventListener(){}}:media,scrollTo(options){this.scrollY=options.top;},addEventListener(name,cb){this.listeners[name]=cb;}};
  const context=vm.createContext({CustomEvent,document,window,location,history,titles,sections,$,stationNames:['Papiniidu','Ünnaste'],renderLocalStations:()=>{},requestAnimationFrame:cb=>cb(),put:(id,text)=>{$(id).textContent=text;},localStorage:{setItem(){}}});
  vm.runInContext(source,context);
  return {context,document,window,media,location,history,$,buttons,shortcut,call:code=>vm.runInContext(code,context),key(key,shiftKey=false){let prevented=false;document.listeners.keydown({key,shiftKey,preventDefault(){prevented=true;}});return prevented;}};
 }
 {
- const a=setup();equal(a.$('sidebar').inert,false);
+ const a=setup();equal(a.$('sidebar').inert,true);
  a.buttons[2].click();equal(a.document.events.at(-1).type,'weather-section-changed');equal(a.document.events.at(-1).detail,'forecast');equal(a.window.scrollY,0,'new section starts at top');
  equal(a.document.activeElement,a.$('page-title'),'destination heading gets keyboard focus');
  equal(a.$('forecast').classList.contains('active'),true);equal(a.location.hash,'#forecast');
@@ -57,14 +60,14 @@ function setup(mobile=false){
  const a=setup(true);equal(a.$('sidebar').inert,true,'closed drawer is inert');equal(a.$('sidebar').getAttribute('aria-hidden'),'true');
  a.$('menu-toggle').click();equal(a.$('sidebar').inert,false);equal(a.$('sidebar').getAttribute('aria-hidden'),null);
  equal(a.document.activeElement,a.buttons[0]);equal(a.$('menu-toggle').getAttribute('aria-expanded'),'true');
- a.buttons.at(-1).focus();equal(a.key('Tab'),true);equal(a.document.activeElement,a.buttons[0]);
+ a.buttons.at(-1).focus();equal(a.key('Tab'),true);equal(a.document.activeElement,a.$('phone-menu-close'));
  equal(a.key('Tab',true),true);equal(a.document.activeElement,a.buttons.at(-1));
- equal(a.key('Escape'),true);equal(a.document.activeElement,a.$('menu-toggle'));equal(a.$('sidebar').inert,true);
+ equal(a.key('Escape'),true);equal(a.document.activeElement,a.$('phone-more'));equal(a.$('sidebar').inert,true);
  equal(a.$('menu-toggle').getAttribute('aria-expanded'),'false');
  a.$('menu-toggle').click();a.buttons[3].click();equal(a.document.activeElement,a.$('page-title'));
  equal(a.$('sidebar').inert,true);equal(a.window.scrollY,0);
- a.$('menu-toggle').click();a.$('drawer-scrim').click();equal(a.document.activeElement,a.$('menu-toggle'));equal(a.$('sidebar').inert,true);
- a.media.matches=false;a.media.change();equal(a.$('sidebar').inert,false,'desktop menu stays available after resize');equal(a.$('sidebar').getAttribute('aria-hidden'),null);
+ a.$('menu-toggle').click();a.$('drawer-scrim').click();equal(a.document.activeElement,a.$('phone-more'));equal(a.$('sidebar').inert,true);
+ a.media.matches=false;a.media.change();equal(a.$('sidebar').inert,true,'collapsed desktop drawer remains inert');equal(a.$('sidebar').getAttribute('aria-hidden'),'true');
  a.media.matches=true;a.media.change();equal(a.$('sidebar').inert,true);
 }
 {

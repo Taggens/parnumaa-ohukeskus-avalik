@@ -49,6 +49,7 @@ assert.equal(view({...feed,items:[make('Liivi laht',now-1,now+1)]},now).local.le
 assert.deepEqual(view({...feed,items:[southern,active,past]},now+2000).other,[]);
 const html=fs.readFileSync(new URL('../docs/index.html',import.meta.url),'utf8');
 assert.match(html,/<main class="content">\s*<aside id="live-official-warnings"/);
-assert.match(html,/src="\.\/official-warnings\.js\?/);
+assert.match(html,/feed\?\.schema!=='official-warnings-v1'/);
+assert.match(html,/PublicData\.read\('warnings'/);
 assert.doesNotMatch(html,/marineState\?\.warnings/);
 console.log('PASS: independent official warning feed, timing, grouping and placement');
