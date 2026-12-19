@@ -6159,10 +6159,18 @@ setInterval(tickClock,60000);setInterval(()=>{if(!document.hidden){load();void l
   }
   drawMap();
  }
+ function radarPollDelay(full,frame,now){
+  if(full||!Number.isFinite(frame))return 30000;
+  const age=now-frame*1000;
+  // Look for a replacement around the freshness deadline, then back off.
+  if(age>=14*60000&&age<18*60000)return 30000;
+  return 120000;
+ }
  async function refresh(){
   const full=section.classList.contains('active'), mini=document.getElementById('live').classList.contains('active');
   if(document.hidden||(!full&&!mini))return;
-  if(loading||Date.now()-lastFetch<(full?30000:120000)){if(full)render();return;}
+  const now=Date.now();
+  if(loading||now-lastFetch<radarPollDelay(full,data?.frame,now)){if(full)render();return;}
   loading=true;lastFetch=Date.now();if(full)render();
   const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),12000);
   try{
@@ -7198,7 +7206,7 @@ function miniRadarNote(){
  const ageMs=Date.now()-frame.frame*1000, aged=ageMs>900000;
  const live=frame.frame===latest.frame, sample=live&&!aged&&ageMs>=-120000&&Array.isArray(latest.observations)?latest.observations.filter(x=>x?.name==='Pärnu linn'):[];
  const echo=sample.length===1?sample[0].echo_detected:undefined;
- const info=!live?L('Ajalookaader','Historical frame'):aged?L('Aegunud kaader','Stale frame'):L('Uusim kaader','Latest frame');
+ const info=!live?L('Ajalookaader','Historical frame'):aged?L('Aegunud kaader · ootan uut radaripilti','Stale frame · waiting for a new radar image'):L('Uusim kaader','Latest frame');
  const detail=echo===true?L('Pärnu ümbruses on sajukaja.','Precipitation echoes near Pärnu.'):echo===false?L('Pärnu ümbruses ei tuvastatud sajukaja.','No precipitation echoes detected near Pärnu.'):'';
  el('vrnote').style.color=live&&aged?'#ffd18e':'';
  put('vrnote',info+' · '+stamp(frame.frame*1000)+' · '+L('Ilmateenistus / KAIA','Estonian Weather Service / KAIA')+(detail?' · '+detail:''));
