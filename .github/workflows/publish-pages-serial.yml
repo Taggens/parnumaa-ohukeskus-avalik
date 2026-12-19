@@ -39,14 +39,14 @@ jobs:
       group: ilmakeskus-pages-serial
       cancel-in-progress: false
     runs-on: ubuntu-latest
-    timeout-minutes: 18
+    timeout-minutes: 25
     permissions:
       contents: read
       pages: write
       id-token: write
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.retry_deployment.outputs.page_url || steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -80,7 +80,42 @@ jobs:
           script: |
             const deploy = require('./scripts/deploy_pages.cjs');
             const { revision } = require('./docs/data/publication.json');
+            await deploy({ github, core, repo: context.repo, revision, artifactId: process.env.PAGES_ARTIFACT_ID, allowRetry: true });
+      # Keep the same deployment slot during the retry so a newer publication
+      # cannot be overwritten by this run's original artifact.
+      - name: Oota enne korduskatset
+        if: steps.deployment.outputs.retryable == 'true'
+        run: sleep 60
+      - name: Võta korduskatseks värske main
+        if: steps.deployment.outputs.retryable == 'true'
+        uses: actions/checkout@v6
+        with:
+          ref: main
+          clean: true
+          persist-credentials: false
+      - name: Kontrolli korduskatse andmepaketti
+        id: retry_snapshot
+        if: steps.deployment.outputs.retryable == 'true'
+        run: python3 -B scripts/check_published_snapshot.py prepare-if-needed
+      - name: Laadi üles korduskatse andmepakett
+        id: retry_upload
+        if: steps.deployment.outputs.retryable == 'true' && steps.retry_snapshot.outputs.current != 'true'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: docs
+          name: github-pages-retry
+      - name: Avalda uuesti GitHub Pagesis
+        id: retry_deployment
+        if: steps.deployment.outputs.retryable == 'true' && steps.retry_snapshot.outputs.current != 'true'
+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8.0.0
+        env:
+          PAGES_ARTIFACT_ID: ${{ steps.retry_upload.outputs.artifact_id }}
+        with:
+          retries: 0
+          script: |
+            const deploy = require('./scripts/deploy_pages.cjs');
+            const { revision } = require('./docs/data/publication.json');
             await deploy({ github, core, repo: context.repo, revision, artifactId: process.env.PAGES_ARTIFACT_ID });
       - name: Võrdle avalikku lehte avaldatud andmepakiga
-        if: steps.snapshot.outputs.current != 'true'
+        if: steps.snapshot.outputs.current != 'true' && steps.retry_snapshot.outputs.current != 'true'
         run: python3 -B -u scripts/check_published_snapshot.py verify

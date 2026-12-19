@@ -7,8 +7,9 @@ const failed = new Set([
 ]);
 
 // A run-scoped artifact listing can be empty even after a successful upload.
-// Submit the exact upload ID once. Only status reads may be repeated.
-module.exports = async function deploy({ github, core, repo, revision, artifactId, wait = sleep }) {
+// Submit each exact upload ID once. An explicit terminal failure may request
+// one fresh snapshot from the caller; never resubmit on an ambiguous API error.
+module.exports = async function deploy({ github, core, repo, revision, artifactId, allowRetry = false, wait = sleep }) {
   if (!/^[1-9]\d*$/.test(artifactId) || !Number.isSafeInteger(Number(artifactId))) {
     throw new Error('Missing or invalid Pages upload ID');
   }
@@ -53,6 +54,11 @@ module.exports = async function deploy({ github, core, repo, revision, artifactI
     core.info('Pages status: ' + status);
     if (status === 'succeed') {
       core.setOutput('page_url', created.page_url);
+      return;
+    }
+    if (status === 'deployment_failed' && allowRetry) {
+      core.warning('Pages deployment failed; retry once with a fresh snapshot.');
+      core.setOutput('retryable', 'true');
       return;
     }
     if (failed.has(status)) throw new Error('Pages deployment ended: ' + status);

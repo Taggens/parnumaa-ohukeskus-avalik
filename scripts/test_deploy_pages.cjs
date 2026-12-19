@@ -26,8 +26,8 @@ function fixture(...responses) {
       return { data };
     }
   };
-  const run = (artifactId = '16785015170') => deploy({
-    github, core, repo, revision, artifactId, wait: async ms => delays.push(ms)
+  const run = (artifactId = '16785015170', allowRetry = false) => deploy({
+    github, core, repo, revision, artifactId, allowRetry, wait: async ms => delays.push(ms)
   });
   return { run, calls, outputs, delays };
 }
@@ -71,4 +71,20 @@ test('terminal states and repeated read errors do not report success', async () 
   const { run, calls } = fixture({ page_url }, ...Array(5).fill(failure(503)));
   await assert.rejects(run(), /503/);
   assert.equal(calls.length, 6);
+});
+
+test('only an opted-in, explicit Pages deployment failure asks for a fresh attempt', async () => {
+  const { run, calls, outputs } = fixture({ page_url }, { status: 'deployment_failed' });
+  await run('16785015170', true);
+  assert.deepEqual(calls.map(c => c.route), ['POST ' + path, 'GET ' + path + '/{id}']);
+  assert.deepEqual(outputs, [['retryable', 'true']]);
+  for (const status of ['deployment_content_failed', 'deployment_cancelled', 'deployment_lost']) {
+    const next = fixture({ page_url }, { status });
+    await assert.rejects(next.run('16785015171', true), new RegExp(status));
+    assert.deepEqual(next.outputs, []);
+  }
+  const unknown = fixture(failure(502));
+  await assert.rejects(unknown.run('16785015171', true), /502/);
+  assert.deepEqual(unknown.outputs, []);
+  assert.equal(unknown.calls.length, 1);
 });
