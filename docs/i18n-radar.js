@@ -20,6 +20,7 @@ globalThis.WeatherI18n.add([
  ['Aluskaardi laadimine ebaõnnestus.','Aluskaardi laadimine ebaõnnestus.','The base map could not be loaded.'],
  ['KAIA radarikaader ','KAIA radarikaader ','KAIA radar frame '],
  [' min tagasi',' min tagasi',' min ago'],
+ [' · viivitusega',' · viivitusega',' · delayed'],
  [' · aegunud või kinnitamata',' · aegunud või kinnitamata',' · outdated or unverified'],
  ['Värske radarikaader puudub.','Värske radarikaader puudub.','No recent radar frame available.'],
  ['Sadu võib olla juba alanud','Sadu võib olla juba alanud','Precipitation may have already started'],

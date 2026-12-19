@@ -3,7 +3,7 @@
  const mirror='https://raw.githubusercontent.com/Taggens/parnumaa-ohukeskus-avalik/main/docs/data/';
  const files={
   state:[d=>d?.schema===1&&!!d.weather&&!!d.roads,d=>Date.parse(d.published_at_utc),18,30,5],
-  radar:[d=>Number.isFinite(d?.frame)&&typeof d.image==='string'&&d.image.length>0,d=>d.frame*1000,9,15,2],
+  radar:[d=>Number.isFinite(d?.frame)&&typeof d.image==='string'&&d.image.length>0,d=>d.frame*1000,9,20,2],
   'roads-fallback':[d=>d?.schema==='tark-tee-roads-v1'&&Array.isArray(d.stations),d=>Date.parse(d.checked_at_utc),20,40,5],
   marine:[d=>d?.schema==='marine-monitor-v1'&&!!d.official_observations,d=>Date.parse(d.generated_at_utc),22,90,5],
   rivers:[d=>d?.schema==='river-monitor-v1'&&!!d.observations,d=>Date.parse(d.generated_at_utc),22,180,0],

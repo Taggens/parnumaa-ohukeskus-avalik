@@ -187,7 +187,7 @@ def assess(snapshots, now):
     radar = mapping(snapshots.get('radar'))
     frame = timestamp(radar.get('frame'), epoch=True)
     problems = [(message.replace('Andmed on', 'Kaader on').replace('min vanad', 'min vana'), urgent)
-                for message, urgent in c.age(radar.get('frame'), 15, 60, epoch=True, future_allowance=120)]
+                for message, urgent in c.age(radar.get('frame'), 20, 60, epoch=True, future_allowance=120)]
     has_image = isinstance(radar.get('image'), str) and bool(radar['image'])
     if not has_image:
         problems.append(('Radaripilt puudub', False))

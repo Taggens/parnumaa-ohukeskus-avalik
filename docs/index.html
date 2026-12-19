@@ -1817,7 +1817,7 @@ html body,#app,.main-wrap,#app .main-wrap .topbar{background-color:var(--lv-page
  const mirror='https://raw.githubusercontent.com/Taggens/parnumaa-ohukeskus-avalik/main/docs/data/';
  const files={
   state:[d=>d?.schema===1&&!!d.weather&&!!d.roads,d=>Date.parse(d.published_at_utc),18,30,5],
-  radar:[d=>Number.isFinite(d?.frame)&&((typeof d.image==='string'&&d.image.length>0)||(Array.isArray(d.history)&&d.history.some(x=>x?.frame===d.frame&&typeof x.image==='string'&&x.image.length>0))),d=>d.frame*1000,9,15,2],
+  radar:[d=>Number.isFinite(d?.frame)&&((typeof d.image==='string'&&d.image.length>0)||(Array.isArray(d.history)&&d.history.some(x=>x?.frame===d.frame&&typeof x.image==='string'&&x.image.length>0))),d=>d.frame*1000,9,20,2],
   'roads-fallback':[d=>d?.schema==='tark-tee-roads-v1'&&Array.isArray(d.stations),d=>Date.parse(d.checked_at_utc),20,40,5],
   marine:[d=>d?.schema==='marine-monitor-v1'&&!!d.official_observations,d=>Date.parse(d.generated_at_utc),22,90,5],
   rivers:[d=>d?.schema==='river-monitor-v1'&&!!d.observations,d=>Date.parse(d.generated_at_utc),22,180,0],
@@ -4088,6 +4088,7 @@ globalThis.WeatherI18n.add([
  ['Aluskaardi laadimine ebaõnnestus.','Aluskaardi laadimine ebaõnnestus.','The base map could not be loaded.'],
  ['KAIA radarikaader ','KAIA radarikaader ','KAIA radar frame '],
  [' min tagasi',' min tagasi',' min ago'],
+ [' · viivitusega',' · viivitusega',' · delayed'],
  [' · aegunud või kinnitamata',' · aegunud või kinnitamata',' · outdated or unverified'],
  ['Värske radarikaader puudub.','Värske radarikaader puudub.','No recent radar frame available.'],
  ['Sadu võib olla juba alanud','Sadu võib olla juba alanud','Precipitation may have already started'],
@@ -6136,7 +6137,10 @@ setInterval(tickClock,60000);setInterval(()=>{if(!document.hidden){load();void l
   // latency. Twenty minutes avoids a false stale warning at the 15-minute
   // boundary while still making a real interruption visible promptly.
   const fresh=Number.isFinite(f)&&now-f>=-120&&now-f<=1200;
-  document.getElementById('radar-time').textContent=f?'KAIA radarikaader '+clock(f)+' · '+Math.max(0,age)+' min tagasi'+(fresh?'':' · aegunud või kinnitamata'):loading?'Radarikaadri laadimine…':'Värske radarikaader puudub.';
+  const delayed=fresh&&now-f>900;
+  const radarTime=document.getElementById('radar-time');
+  radarTime.setAttribute('style',!f?'':'color:'+(!fresh?'#ff9b94':delayed?'#ffd18e':'#8de6da'));
+  radarTime.textContent=f?'KAIA radarikaader '+clock(f)+' · '+Math.max(0,age)+' min tagasi'+(!fresh?' · aegunud või kinnitamata':delayed?' · viivitusega':''):loading?'Radarikaadri laadimine…':'Värske radarikaader puudub.';
   renderHistory();
   for(const name of Object.keys(points)){
    const outlook=globalThis.PrecipStart.estimate(data,typeof state==='object'?state:null,name,now);
@@ -6163,7 +6167,7 @@ setInterval(tickClock,60000);setInterval(()=>{if(!document.hidden){load();void l
   if(full||!Number.isFinite(frame))return 30000;
   const age=now-frame*1000;
   // Look for a replacement around the freshness deadline, then back off.
-  if(age>=14*60000&&age<18*60000)return 30000;
+  if(age>=14*60000&&age<21*60000)return 30000;
   return 120000;
  }
  async function refresh(){
@@ -7203,13 +7207,13 @@ installMiniRadarGestures(el('mini-radar-map'),el('mini-radar-reset'));
 function miniRadarNote(){
  const frame=frames[+range.value], latest=V4.radar;
  if(!frame){put('vrnote',L('Radarikaader puudub.','No radar frame available.'));return}
- const ageMs=Date.now()-frame.frame*1000, aged=ageMs>900000;
- const live=frame.frame===latest.frame, sample=live&&!aged&&ageMs>=-120000&&Array.isArray(latest.observations)?latest.observations.filter(x=>x?.name==='Pärnu linn'):[];
+ const ageMs=Date.now()-frame.frame*1000, aged=ageMs>1200000||ageMs< -120000, delayed=!aged&&ageMs>900000;
+ const live=frame.frame===latest.frame, sample=live&&!aged&&!delayed&&ageMs>=-120000&&Array.isArray(latest.observations)?latest.observations.filter(x=>x?.name==='Pärnu linn'):[];
  const echo=sample.length===1?sample[0].echo_detected:undefined;
- const info=!live?L('Ajalookaader','Historical frame'):aged?L('Aegunud kaader · ootan uut radaripilti','Stale frame · waiting for a new radar image'):L('Uusim kaader','Latest frame');
+ const info=!live?L('Ajalookaader','Historical frame'):aged?L('Aegunud kaader · ootan uut radaripilti','Stale frame · waiting for a new radar image'):delayed?L('Viivitusega kaader','Delayed frame'):L('Uusim kaader','Latest frame');
  const detail=echo===true?L('Pärnu ümbruses on sajukaja.','Precipitation echoes near Pärnu.'):echo===false?L('Pärnu ümbruses ei tuvastatud sajukaja.','No precipitation echoes detected near Pärnu.'):'';
- el('vrnote').style.color=live&&aged?'#ffd18e':'';
- put('vrnote',info+' · '+stamp(frame.frame*1000)+' · '+L('Ilmateenistus / KAIA','Estonian Weather Service / KAIA')+(detail?' · '+detail:''));
+ el('vrnote').style.color=!live?'':aged?'#ff9b94':delayed?'#ffd18e':'#8de6da';
+ put('vrnote',info+(live?' · '+Math.max(0,Math.floor(ageMs/60000))+' min':'')+' · '+stamp(frame.frame*1000)+' · '+L('Ilmateenistus / KAIA','Estonian Weather Service / KAIA')+(detail?' · '+detail:''));
 }
 function frame(){let r=frames[+range.value];if(!r)return;el('vrimg').setAttribute('href','data:image/png;base64,'+r.image);put('vrtime',time(r.frame*1000));miniRadarNote()}
 function stop(){clearInterval(timer);timer=null;put('vplay','▶')}
@@ -7336,7 +7340,8 @@ el('mini-radar-map').setAttribute('aria-label',L('Hetkeilma sajuradari kaart','C
 const radarFrames=v5RadarFrames(r), radarSignature=radarFrames.map(x=>x.frame+':'+x.image.length).join(',');
 if(r.frame!==frameKey||radarSignature!==miniFrameSignature){const old=frames[+range.value]?.frame,wasHistory=old!=null&&old!==frameKey;stop();frameKey=r.frame;miniFrameSignature=radarSignature;frames=radarFrames;range.max=Math.max(0,frames.length-1);range.disabled=frames.length<2;el('vplay').disabled=frames.length<2;const prior=wasHistory?frames.findIndex(x=>x.frame===old):-1;range.value=prior>=0?prior:range.max;if(frames.length)frame();else{el('vrimg').removeAttribute('href');put('vrtime','—')}}
 miniRadarNote()
-html('vfresh','<h3>'+L('Andmete värskus','Data freshness')+'</h3><small>'+L('Eesti aeg · vanus minutites','Estonian time · age in minutes')+'</small>'+[[L('Sadam','Harbour'),t,30],[L('Rannikujaam · XML','Coastal feed'),m.official_observations?.feed_timestamp_utc,60],[L('Meretase','Sea level'),w.sea?.observed_at_utc,60],[L('Sademed','Rain'),w.hourly_rain?.observed_at_utc,90],['Radar',r.frame*1000,15],[L('Hoiatuste kontroll','Warning check'),Number(el('official-warnings')?.dataset.verifiedCheck)||null,35]].map(([a,b,c])=>{let age=Math.floor((Date.now()-new Date(b))/60000);return item(a,b&&Number.isFinite(age)&&age>=-2?'<span style="color:'+(age>c?'#ffd18e':'#8de6da')+'">'+time(b)+' · '+Math.max(0,age)+' min</span>':'—')}).join(''))
+html('vfresh','<h3>'+L('Andmete värskus','Data freshness')+'</h3><small>'+L('Eesti aeg · vanus minutites','Estonian time · age in minutes')+'</small>'+[[L('Sadam','Harbour'),t,30],[L('Rannikujaam · XML','Coastal feed'),m.official_observations?.feed_timestamp_utc,60],[L('Meretase','Sea level'),w.sea?.observed_at_utc,60],[L('Sademed','Rain'),w.hourly_rain?.observed_at_utc,90],['Radar',r.frame*1000,20],[L('Hoiatuste kontroll','Warning check'),Number(el('official-warnings')?.dataset.verifiedCheck)||null,35]].map(([a,b,c])=>{const minutes=(Date.now()-new Date(b))/60000,age=Math.floor(minutes),radar=a==='Radar',late=radar&&minutes>15,stale=radar&&minutes>c;
+return item(a,b&&Number.isFinite(age)&&minutes>=-2?'<span style="color:'+(stale?'#ff9b94':late||age>c?'#ffd18e':'#8de6da')+'">'+time(b)+' · '+Math.max(0,age)+' min'+(stale?L(' · aegunud',' · stale'):late?L(' · viivitusega',' · delayed'):'')+'</span>':'—')}).join(''))
 compare()
 }
 function compare(){

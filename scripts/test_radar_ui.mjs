@@ -165,8 +165,11 @@ assert.equal(empty.get('radar-history').getAttribute('aria-valuetext'),'No radar
 const borderlineFrame=Date.parse('2026-11-28T11:42:00Z')/1000;
 const borderline=harness({...initial,frame:borderlineFrame,history:[{frame:borderlineFrame,image:'borderline-image'}]});
 await borderline.settle();
-assert.doesNotMatch(borderline.get('radar-time').textContent,/aegunud või kinnitamata/,'an 18-minute frame remains fresh while deployment catches up');
-borderline.advance(181);borderline.dispatch('weather-data-updated');
+assert.doesNotMatch(borderline.get('radar-time').textContent,/aegunud või kinnitamata/,'an 18-minute frame is not stale');
+assert.match(borderline.get('radar-time').textContent,/viivitusega/);
+borderline.advance(120);borderline.dispatch('weather-data-updated');
+assert.match(borderline.get('radar-time').textContent,/viivitusega/);
+borderline.advance(1);borderline.dispatch('weather-data-updated');
 assert.match(borderline.get('radar-time').textContent,/aegunud või kinnitamata/,'a frame older than 20 minutes is marked stale');
 console.log('PASS: radar refresh preserves explanation nodes, open state and keyboard focus; text updates safely and history values are translated');
 

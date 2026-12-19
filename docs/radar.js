@@ -140,7 +140,10 @@
   // latency. Twenty minutes avoids a false stale warning at the 15-minute
   // boundary while still making a real interruption visible promptly.
   const fresh=Number.isFinite(f)&&now-f>=-120&&now-f<=1200;
-  document.getElementById('radar-time').textContent=f?'KAIA radarikaader '+clock(f)+' · '+Math.max(0,age)+' min tagasi'+(fresh?'':' · aegunud või kinnitamata'):loading?'Radarikaadri laadimine…':'Värske radarikaader puudub.';
+  const delayed=fresh&&now-f>900;
+  const radarTime=document.getElementById('radar-time');
+  radarTime.setAttribute('style',!f?'':'color:'+(!fresh?'#ff9b94':delayed?'#ffd18e':'#8de6da'));
+  radarTime.textContent=f?'KAIA radarikaader '+clock(f)+' · '+Math.max(0,age)+' min tagasi'+(!fresh?' · aegunud või kinnitamata':delayed?' · viivitusega':''):loading?'Radarikaadri laadimine…':'Värske radarikaader puudub.';
   renderHistory();
   for(const name of Object.keys(points)){
    const outlook=globalThis.PrecipStart.estimate(data,typeof state==='object'?state:null,name,now);
