@@ -12,7 +12,9 @@ import tempfile
 import time
 from urllib.request import Request, urlopen
 
-PUBLIC = 'https://taggens.github.io/parnumaa-ohukeskus-avalik/data/'
+from public_site import public_data_url
+
+PUBLIC = public_data_url()
 NAMES = ('radar','power','warnings','roads-fallback','rivers','marine','observation-history','state')
 SCRIPTS = {
     'radar': (('radar',), (('update_public_radar.py','docs/data/radar.json'),), 0),

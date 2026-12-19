@@ -6,7 +6,9 @@ import time
 from pathlib import Path
 from urllib.request import Request, urlopen
 
-BASE = 'https://taggens.github.io/parnumaa-ohukeskus-avalik/data/'
+from public_site import public_data_url
+
+BASE = public_data_url()
 FILES = ('state', 'radar', 'marine', 'rivers', 'power', 'warnings', 'roads-fallback')
 MAX_WAIT_SECONDS = 8 * 60
 POLL_SECONDS = 30

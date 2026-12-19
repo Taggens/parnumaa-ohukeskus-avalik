@@ -47,6 +47,7 @@ on:
       - '.github/workflows/check-public-delivery.yml'
       - '.github/workflows/check-public-health.yml'
       - 'scripts/check_published_snapshot.py'
+      - 'scripts/public_site.py'
       - 'scripts/test_published_snapshot.py'
       - 'scripts/deploy_pages.cjs'
       - 'scripts/test_deploy_pages.cjs'

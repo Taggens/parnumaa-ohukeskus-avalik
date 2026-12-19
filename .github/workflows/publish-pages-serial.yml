@@ -6,6 +6,7 @@ on:
     paths:
       - 'docs/**'
       - 'scripts/check_published_snapshot.py'
+      - 'scripts/public_site.py'
       - 'scripts/deploy_pages.cjs'
       - '.github/workflows/publish-pages-serial.yml'
   # Producer commits made with GITHUB_TOKEN do not trigger another push workflow.
@@ -25,6 +26,9 @@ on:
 
 permissions:
   contents: read
+
+env:
+  PUBLIC_SITE_URL: ${{ vars.PUBLIC_SITE_URL }}
 
 jobs:
   publish:
