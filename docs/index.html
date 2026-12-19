@@ -413,6 +413,16 @@ details.info p{font-size:11px;color:var(--muted)}
 
  .rivers-subtitle{margin:22px 0 8px}.rivers-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.river-card{min-width:0}.river-cardtop{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.river-status{font-size:.76rem;color:#b5eee2;border:1px solid #48796f;border-radius:7px;padding:3px 7px}.river-old{color:#f5ca91;border-color:#8d7155}.river-big{font-size:1.7rem;font-weight:750;font-variant-numeric:tabular-nums;margin:9px 0}.rivers-chart{display:block;width:100%;height:auto}@media(max-width:850px){.rivers-grid{grid-template-columns:1fr}}
  #rivers-trend-title{scroll-margin-top:12px}
+ #rivers .river-archive{margin-top:12px;border-top:1px solid var(--lv-rule,#37566a)}
+ #rivers .river-archive>summary{box-sizing:border-box;min-height:44px;padding:11px 2px;cursor:pointer;color:var(--lv-focus,#a5edd5);font-weight:650}
+ #rivers .river-archive>summary>.river-old{display:inline-block;margin-left:6px;vertical-align:1px;font-weight:500}
+ #rivers .river-archive .fineprint{margin:6px 0}
+ #rivers .river-current{display:flex;align-items:baseline;gap:4px 12px;flex-wrap:wrap;margin:8px 0 0}
+ #rivers .river-current .river-big{margin:0;font-size:1.55rem}
+ #rivers .river-current .fineprint{margin:0}
+ #rivers .river-xml-reading{margin:8px 0 0}
+ #rivers .river-xml-reading .river-xml-value{display:inline-block;margin:0 6px 2px 0;font-size:1rem}
+ #rivers .river-xml-reading .river-xml-label{display:inline;color:var(--lv-secondary,#bfd6e1)}
  .river-xml-reading{margin:11px 0 12px;padding:8px 10px;background:#102b3b;border:1px solid #37566a;border-radius:8px}
  .river-xml-reading p,.river-history-label{margin:0;font-size:.78rem;line-height:1.35;color:#bfd6e1}
  .river-xml-reading .river-xml-value{display:block;color:#eafaff;font-size:1.22rem;font-variant-numeric:tabular-nums;margin:3px 0}
@@ -1693,15 +1703,15 @@ html body,#app,.main-wrap,#app .main-wrap .topbar{background-color:var(--lv-page
     </article>
    </section>
    <section id="rivers" class="screen lv-view" aria-labelledby="rivers-heading">
-    <div class="section-header lv-header"><div class="lv-heading-group"><span class="lv-cap" aria-hidden="true" translate="no"><span lang="et">SISEVEED</span><span lang="en">RIVERS</span></span><h2 id="rivers-heading">Pärnumaa jõeseire</h2><p>Viimati avaldatud ametliku XML-voo jõenäidud ja ajaloolised tunnikeskmised.</p></div><span class="kicker">KESKKONNAAGENTUUR</span></div>
+    <div class="section-header lv-header"><div class="lv-heading-group"><span class="lv-cap" aria-hidden="true" translate="no"><span lang="et">SISEVEED</span><span lang="en">RIVERS</span></span><h2 id="rivers-heading">Pärnumaa jõeseire</h2><p id="rivers-intro" translate="no">Värskeimad tunninäidud ja veetaseme muutus viimase 72 tunni jooksul.</p></div><span class="kicker">KESKKONNAAGENTUUR</span></div>
     <p id="rivers-feed" class="fineprint">XML-andmevoo aeg kontrollimisel…</p>
     <p class="fineprint" id="rivers-status">Jõeseireandmete laadimine…</p>
     <h3 class="rivers-subtitle" id="rivers-trend-title" translate="no">Jaamade veetase ja 72 tunni graafikud</h3>
-    <p class="fineprint" id="rivers-trend-help" translate="no">Igal kaardil on viimane avaldatud XML-näit ja ajalooline graafik eraldi. Nende nullpunktid erinevad, seega numbreid otse ei võrrelda. Lünk graafikus tähendab, et tunnikeskmist pole.</p>
+    <p class="fineprint" id="rivers-trend-help" translate="no">Operatiivgraafikul on Keskkonnaagentuuri tabeli tunninäidud. XML-näidud ja „Ajaloo“ all olevad tunnikeskmised on eraldi. Eri allikate näite ei võrrelda otse. Lünk tähendab, et selle tunni näit puudub.</p>
     <div id="rivers-history" class="rivers-grid" aria-labelledby="rivers-trend-title" translate="no"></div>
     <details class="panel reading-details water-guide"><summary>Kuidas näitu lugeda?</summary>
     <p class="fineprint"><strong>Operatiivne XML ei kinnita üksikjaama mõõtmise aega.</strong> Kuva allika väljastatud viimane teadaolev näit, mitte sõltumatult tõendatud hetkeseis. Ajalugu (WL avg) uueneb üldjuhul kord ööpäevas. Operatiivse XML-i veetaseme võrdlusnivoo on allika dokumentatsiooni järgi Amsterdami null, ajaloolistel kirjetel jaama graafiku null. Neid ei võrrelda omavahel. Meretaseme EH2000 tähelepanupiirid ei kehti jõgedele; jõeseire ei saada üleujutuse tõuketeavitusi.</p></details>
-    <p class="fineprint">Allikad: <a target="_blank" rel="noopener noreferrer" href="https://www.ilmateenistus.ee/teenused/ilmainfo/eesti-vaatlusandmed-xml/">Keskkonnaagentuuri XML</a> ja <a target="_blank" rel="noopener noreferrer" href="https://keskkonnaandmed.envir.ee/f_hydroseire">hüdroloogia ajaloo API</a>. Ametlikud hoiatused: <a href="https://www.ilmateenistus.ee/ilm/prognoosid/hoiatused/" target="_blank" rel="noopener noreferrer">Ilmateenistus</a>.</p>
+    <p class="fineprint"><span id="rivers-source-label" translate="no">Allikad:</span> <a id="rivers-table-link" translate="no" target="_blank" rel="noopener noreferrer" href="https://www.ilmateenistus.ee/siseveed/vaatlusandmed/tabel/">Keskkonnaagentuuri operatiivtabel</a> · <a target="_blank" rel="noopener noreferrer" href="https://www.ilmateenistus.ee/teenused/ilmainfo/eesti-vaatlusandmed-xml/">Keskkonnaagentuuri XML</a> · <a target="_blank" rel="noopener noreferrer" href="https://keskkonnaandmed.envir.ee/f_hydroseire">hüdroloogia ajaloo API</a>. Ametlikud hoiatused: <a href="https://www.ilmateenistus.ee/ilm/prognoosid/hoiatused/" target="_blank" rel="noopener noreferrer">Ilmateenistus</a>.</p>
    </section>
 
    <section id="marine" class="screen lv-view" aria-labelledby="marine-heading">
@@ -5470,7 +5480,7 @@ let riverState=null;
 const riverInfo=[['41137','Aesoo','Navesti'],['41183','Audru','Audru jõgi'],['41174','Kaansoo','Saarjõgi'],['41197','Laadi','Reiu'],['41198','Nurme','Sauga'],['41127','Oore','Pärnu jõgi'],['41140','Riisa','Halliste'],['41126','Tahkuse','Pärnu jõgi']];
 function riverAge(t){const x=Date.parse(t||'');return Number.isFinite(x)?(Date.now()-x)/3600000:Infinity}
 function riverDate(t){return riverAge(t)!==Infinity?new Intl.DateTimeFormat((globalThis.WeatherI18n?.locale||'et-EE'),{timeZone:'Europe/Tallinn',hour12:false,day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}).format(new Date(t))+' (Eesti aeg)':'teadmata'}
-function renderRiverCards(host,source,observations,feedGood,operational){
+function renderRiverCards(host,source,observations,feedGood,operational,ui={}){
  const language=globalThis.WeatherI18n?.language,en=language==='en';
  const order=['41183','41126','41174'];
  const priority=code=>order.includes(code)?order.indexOf(code):order.length;
@@ -5485,13 +5495,6 @@ function renderRiverCards(host,source,observations,feedGood,operational){
   el(top,'strong','',name+' · '+water);
   const op=Array.isArray(observations?.stations)?observations.stations.find(row=>row&&String(row.code)===code):null;
   const xmlAvailable=feedGood&&numeric(op?.cm)&&op.cm>=-5000&&op.cm<=30000;
-  const xml=el(card,'div','river-xml-reading'+(xmlAvailable?'':' is-missing'));
-  el(xml,'p','',label('Viimane avaldatud XML-näit','Latest published XML reading'));
-  el(xml,'strong','river-xml-value',xmlAvailable?fmt(op.cm,0)+' cm':'—');
-  const xmlNote=xmlAvailable?label('Jaama mõõtmisaeg: allikas ei anna · Amsterdami null.','Station observation time: not provided · Amsterdam datum.'):
-   feedGood?label('Jaama näitu pole avaldatud.','No station reading has been published.'):
-   label('Värske XML-näit puudub.','No recent XML reading.');
-  el(xml,'p','',xmlNote);
   if(operational?.source==='https://www.ilmateenistus.ee/siseveed/vaatlusandmed/tabel/'&&
       operational?.unit==='cm'&&[12,72].includes(operational?.window_hours)&&Array.isArray(operational.stations)){
    const records=operational.stations.find(row=>row?.code===code)?.hours;
@@ -5502,8 +5505,9 @@ function renderRiverCards(host,source,observations,feedGood,operational){
    el(card,'p','river-history-label',label('Keskkonnaagentuuri operatiivtabel','Environment Agency operational table')+' · '+windowHours+' h');
    if(recent?.latest){
     const isRecent=now-recent.latest.t<=3*hour;
-    el(card,'strong','river-xml-value',fmt(recent.latest.cm,0)+' cm');
-    el(card,'p','fineprint',label(isRecent?'Tabeli viimane näit: ':'Tabeli varasem näit: ',isRecent?'Latest table reading: ':'Earlier table reading: ')+riverDate(new Date(recent.latest.t).toISOString()));
+    const current=el(card,'div','river-current');
+    el(current,'strong','river-big',fmt(recent.latest.cm,0)+' cm');
+    el(current,'p','fineprint',label(isRecent?'Tabeli viimane näit: ':'Tabeli varasem näit: ',isRecent?'Latest table reading: ':'Earlier table reading: ')+riverDate(new Date(recent.latest.t).toISOString()));
     globalThis.RiverTrend.render(document,card,{...recent,start,end},language,true);
    }else{
     el(card,'p','fineprint',label('Selles ajavahemikus näite pole.','No readings in this time window.'));
@@ -5511,15 +5515,24 @@ function renderRiverCards(host,source,observations,feedGood,operational){
    const count=recent?.points.length??0,gaps=windowHours-count;
    el(card,'p','fineprint',count+'/'+windowHours+' '+label('tunninäitu','hourly readings')+
     (gaps?label(' · puuduvaid tunde: ',' · missing hours: ')+gaps:''));
-   const meta=el(card,'p','fineprint',label('Tabeli näidud on eraldi tunnikeskmistest ja XML-näitudest. ','Table readings are separate from hourly means and XML readings. '));
-   const a=el(meta,'a','',label('Ametlik tabel ↗','Official table ↗'));
-   a.href=operational.source;a.target='_blank';a.rel='noopener noreferrer';
+  }else{
+   el(card,'p','fineprint',label('Operatiivtabeli tunninäidud puuduvad.','Hourly readings from the operational table are unavailable.'));
   }
-  el(card,'p','river-history-label',label('72 h ajalugu · jaama graafiku null','72 h history · station chart datum'));
-  const historical=el(card,'div','river-history-value');
-  el(historical,'span',graph?.latest&&!historyDelayed?'river-status':'river-status river-old',!graph?.latest?label('Ajalugu puudub','No history'):historyDelayed?label('Ajalooandmed hilinevad','Historical observations delayed'):label('Ajalooline','Historical'));
+  const xml=el(card,'div','river-xml-reading'+(xmlAvailable?'':' is-missing'));
+  el(xml,'strong','river-xml-value',xmlAvailable?fmt(op.cm,0)+' cm':'—');
+  el(xml,'span','river-xml-label',label('Viimane avaldatud XML-näit','Latest published XML reading'));
+  const xmlNote=xmlAvailable?label('Jaama mõõtmisaeg: allikas ei anna · Amsterdami null.','Station observation time: not provided · Amsterdam datum.'):
+   feedGood?label('Jaama näitu pole avaldatud.','No station reading has been published.'):
+   label('Värske XML-näit puudub.','No recent XML reading.');
+  el(xml,'p','',xmlNote);
+  const archive=el(card,'details','river-archive');
+  archive.open=ui.open?.has(code)===true;
+  const summary=el(archive,'summary','',label('Ajalugu · 72 h tunnikeskmised','History · 72 h of hourly means'));
+  summary.id='river-archive-'+code;
+  if(historyDelayed)el(summary,'span','river-status river-old',label('Andmed hilinevad','Data delayed'));
+  else if(!graph?.latest)el(summary,'span','river-status river-old',label('Ajalugu puudub','No history'));
   if(!graph?.latest)continue;
-  const value=el(card,'div','river-history-value');
+  const value=el(archive,'div','river-history-value');
   el(value,'p','river-big',fmt(graph.latest.cm,1)+' cm');
   const change=historyDelayed?null:graph.change;
   const direction=change===null?null:change>0?label('↑ Tõusis','↑ Rose'):change<0?label('↓ Langes','↓ Fell'):label('→ Püsis','→ Steady');
@@ -5527,30 +5540,41 @@ function renderRiverCards(host,source,observations,feedGood,operational){
     historyDelayed?label('Värsket trendi ei saa hinnata','No recent trend estimate'):label('24 h muutuseks ei piisa andmetest','Insufficient data for a 24 h change');
   el(value,'span','river-trend-change'+(direction?'':' is-unknown'),text);
   const stamp=riverDate(new Date(graph.latest.t).toISOString());
-  el(card,'p','fineprint',label('Graafiku viimane mõõtepunkt: ','Last observation in the chart: ')+stamp.replace(' (Eesti aeg)',label(' (Eesti aeg)',' (Estonian time)'))+
+  el(archive,'p','fineprint',label('Graafiku viimane mõõtepunkt: ','Last observation in the chart: ')+stamp.replace(' (Eesti aeg)',label(' (Eesti aeg)',' (Estonian time)'))+
    label(' · jaama graafiku null.',' · station chart datum.'));
-  globalThis.RiverTrend.render(document,card,graph,language);
+  globalThis.RiverTrend.render(document,archive,graph,language);
   const gaps=72-graph.points.length;
-  el(card,'p','fineprint',graph.points.length+'/72 '+label('tunnikeskmist','hourly means')+
+  el(archive,'p','fineprint',graph.points.length+'/72 '+label('tunnikeskmist','hourly means')+
    (gaps?label(' · lüngad: ',' · missing hours: ')+gaps:''));
   const ageHours=Math.floor(Math.max(0,Date.now()-graph.latest.t)/3600000);
- el(card,'p','fineprint',ageHours<1?label('Viimane punkt on alla tunni vana.','The last point is less than an hour old.'):
+  el(archive,'p','fineprint',ageHours<1?label('Viimane punkt on alla tunni vana.','The last point is less than an hour old.'):
   label('Viimase punkti vanus: ','Age of the last point: ')+ageHours+' h'+'.');
- if(st?.retained_previous===true)el(card,'p','fineprint',label('Kuvame varem saadud ajalugu.','Showing previously received history.'));
- const fetched=st?.generated_at_utc;
-  if(riverAge(fetched)!==Infinity)el(card,'p','fineprint',label('Ajalooandmed saadud: ','History data received: ')+
+  if(st?.retained_previous===true)el(archive,'p','fineprint',label('Kuvame varem saadud ajalugu.','Showing previously received history.'));
+  const fetched=st?.generated_at_utc;
+  if(riverAge(fetched)!==Infinity)el(archive,'p','fineprint',label('Ajalooandmed saadud: ','History data received: ')+
    riverDate(fetched).replace(' (Eesti aeg)',label(' (Eesti aeg)',' (Estonian time)')));
  }
 }
 function renderRivers(){
  const en=globalThis.WeatherI18n?.language==='en';
  put('rivers-trend-title',en?'Station levels and 72-hour charts':'Jaamade veetase ja 72 tunni graafikud');
- put('rivers-trend-help',en?'Each card separates the latest published XML reading from the historical chart. They use different datums, so do not compare the values directly. A gap means an hourly mean is missing.':'Igal kaardil on viimane avaldatud XML-näit ja ajalooline graafik eraldi. Nende nullpunktid erinevad, seega numbreid otse ei võrrelda. Lünk graafikus tähendab, et tunnikeskmist pole.');
- const history=$('rivers-history');history.replaceChildren();
+ put('rivers-intro',en?'Latest hourly readings and water level changes over the past 72 hours.':'Värskeimad tunninäidud ja veetaseme muutus viimase 72 tunni jooksul.');
+ put('rivers-trend-help',en?'The live chart shows hourly readings from the Environment Agency table. XML readings and hourly means under History are separate. Do not compare values directly across sources. A gap means that hour’s reading is missing.':'Operatiivgraafikul on Keskkonnaagentuuri tabeli tunninäidud. XML-näidud ja „Ajaloo“ all olevad tunnikeskmised on eraldi. Eri allikate näite ei võrrelda otse. Lünk tähendab, et selle tunni näit puudub.');
+ put('rivers-source-label',en?'Sources:':'Allikad:');
+ put('rivers-table-link',en?'Environment Agency operational table':'Keskkonnaagentuuri operatiivtabel');
+ const history=$('rivers-history');
+ const open=new Set([...history.querySelectorAll('.river-archive[open]')].map(e=>e.closest('[data-station]').dataset.station));
+ const active=document.activeElement;
+ const focused=history.contains(active)&&active.matches('.river-archive>summary')?active.id:null;
+ const paint=(source,feed,good,op)=>{
+  history.replaceChildren();
+  renderRiverCards(history,source,feed,good,op,{open});
+  if(focused)document.getElementById(focused)?.focus({preventScroll:true});
+ };
  const x=riverState;
  if(!x||x.schema!=='river-monitor-v1'){
   put('rivers-status','Jõeseire andmefail puudub või on vigane. Jõgedel võib siiski oht esineda.');
-  put('rivers-feed','Allika andmeid ei saa kinnitada.');renderRiverCards(history,null,null,false);return;
+  put('rivers-feed','Allika andmeid ei saa kinnitada.');paint(null,null,false);return;
  }
  const feed=x.observations||{},hours=riverAge(feed.feed_timestamp_utc),fileHours=riverAge(x.generated_at_utc);
  const feedGood=hours>=0&&hours<=2&&fileHours>=0&&fileHours<=3&&feed.source_status==='ok';
@@ -5559,7 +5583,7 @@ function renderRivers(){
   $('rivers-status').textContent+=' · Ajaloo viimane päring '+riverDate(x.history.last_attempt_at_utc)+(x.history.last_attempt_status==='partial'?' oli osaline.':' ebaõnnestus.')+(x.history.retained_previous?' Kuvame säilinud ajalooandmeid nende algsete aegadega.':' Ajalooandmed võivad puududa.');
  }
  put('rivers-feed','Keskkonnaagentuuri XML-voog avaldatud: '+riverDate(feed.feed_timestamp_utc)+'. '+(feedGood?'See on voo avaldamise aeg, mitte jaama mõõtmisaeg.':'Voog puudub või on vananenud; näite ei esitata värskena.'));
- renderRiverCards(history,x.history,feed,feedGood,x.operational);
+ paint(x.history,feed,feedGood,x.operational);
 }
 let loadRiversPending=false;
 async function loadRivers(){
