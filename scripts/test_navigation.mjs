@@ -26,7 +26,7 @@ function setup(mobile=false,queuedFrames=null){
   scrollIntoView(options){this.scrollOptions=options;}
   click(){this.listeners.click?.();}
  }
- document.documentElement=new Node('html');
+ document.documentElement=new Node('html');document.body=new Node('body');
  const titles={live:'Live',situation:'Situation',forecast:'Forecast',radar:'Radar',roads:'Roads',rivers:'Rivers',marine:'Marine',sources:'Sources',feedback:'Feedback',stations:'Stations'};
  const sections=Object.keys(titles),nodes=new Map();
  const $=id=>{if(!nodes.has(id))nodes.set(id,new Node(id));return nodes.get(id);};
@@ -110,6 +110,12 @@ function setup(mobile=false,queuedFrames=null){
  equal(prevented,1,'same-fragment click handles focus without adding a history entry');
  equal(a.document.activeElement,summary);
  equal(a.history.calls.length,0);
+ a.document.body.focus();a.window.listeners.pageshow({persisted:false});
+ equal(a.document.activeElement,summary,'native initial fragment focus reset is repaired');
+ a.$('other-control').focus();a.window.listeners.pageshow({persisted:false});
+ equal(a.document.activeElement,a.$('other-control'),'initial focus repair leaves visitor focus alone');
+ a.document.body.focus();a.window.listeners.pageshow({persisted:true});
+ equal(a.document.activeElement,a.document.body,'back-forward cache preserves restored focus');
  const frames=[],b=setup(false,frames);
  b.location.hash='#sea-history-details';b.window.listeners.hashchange();
  b.location.hash='#forecast';b.window.listeners.hashchange();frames.shift()();
