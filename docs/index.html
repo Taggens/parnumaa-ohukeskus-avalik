@@ -1703,7 +1703,7 @@ html body,#app,.main-wrap,#app .main-wrap .topbar{background-color:var(--lv-page
     </article>
    </section>
    <section id="rivers" class="screen lv-view" aria-labelledby="rivers-heading">
-    <div class="section-header lv-header"><div class="lv-heading-group"><span class="lv-cap" aria-hidden="true" translate="no"><span lang="et">SISEVEED</span><span lang="en">RIVERS</span></span><h2 id="rivers-heading">Pärnumaa jõeseire</h2><p id="rivers-intro" translate="no">Värskeimad tunninäidud ja veetaseme muutus viimase 72 tunni jooksul.</p></div><span class="kicker">KESKKONNAAGENTUUR</span></div>
+    <div class="section-header lv-header"><div class="lv-heading-group"><span class="lv-cap" aria-hidden="true" translate="no"><span lang="et">SISEVEED</span><span lang="en">RIVERS</span></span><h2 id="rivers-heading" translate="no">Pärnumaa jõeseire</h2><p id="rivers-intro" translate="no">Värskeimad tunninäidud ja veetaseme muutus viimase 72 tunni jooksul.</p></div><span class="kicker">KESKKONNAAGENTUUR</span></div>
     <p id="rivers-feed" class="fineprint">XML-andmevoo aeg kontrollimisel…</p>
     <p class="fineprint" id="rivers-status">Jõeseireandmete laadimine…</p>
     <h3 class="rivers-subtitle" id="rivers-trend-title" translate="no">Jaamade veetase ja 72 tunni graafikud</h3>
@@ -5529,6 +5529,7 @@ function renderRiverCards(host,source,observations,feedGood,operational,ui={}){
   archive.open=ui.open?.has(code)===true;
   const summary=el(archive,'summary','',label('Ajalugu · 72 h tunnikeskmised','History · 72 h of hourly means'));
   summary.id='river-archive-'+code;
+  summary.ariaLabel=[name,summary.textContent,historyDelayed?label('Andmed hilinevad','Data delayed'):!graph?.latest?label('Ajalugu puudub','No history'):''].filter(Boolean).join(' · ');
   if(historyDelayed)el(summary,'span','river-status river-old',label('Andmed hilinevad','Data delayed'));
   else if(!graph?.latest)el(summary,'span','river-status river-old',label('Ajalugu puudub','No history'));
   if(!graph?.latest)continue;
@@ -5558,6 +5559,7 @@ function renderRiverCards(host,source,observations,feedGood,operational,ui={}){
 function renderRivers(){
  const en=globalThis.WeatherI18n?.language==='en';
  put('rivers-trend-title',en?'Station levels and 72-hour charts':'Jaamade veetase ja 72 tunni graafikud');
+ put('rivers-heading',en?'Pärnumaa river monitoring':'Pärnumaa jõeseire');
  put('rivers-intro',en?'Latest hourly readings and water level changes over the past 72 hours.':'Värskeimad tunninäidud ja veetaseme muutus viimase 72 tunni jooksul.');
  put('rivers-trend-help',en?'The live chart shows hourly readings from the Environment Agency table. XML readings and hourly means under History are separate. Do not compare values directly across sources. A gap means that hour’s reading is missing.':'Operatiivgraafikul on Keskkonnaagentuuri tabeli tunninäidud. XML-näidud ja „Ajaloo“ all olevad tunnikeskmised on eraldi. Eri allikate näite ei võrrelda otse. Lünk tähendab, et selle tunni näit puudub.');
  put('rivers-source-label',en?'Sources:':'Allikad:');
