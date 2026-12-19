@@ -353,24 +353,28 @@ console.log(`PASS: ${assertions} public forecast, radar recovery and wind compas
  const station={code:'41183',hours:[]};
  const source={unit:'cm',datum:'jaama graafiku null',is_live:false,stations:[station]};
  const xml={stations:[{code:'41183',cm:131}]};
- let pointAge=24*3600000; const lines=[];
+ let pointAge=24*3600000; const lines=[],nodes=[];
  const ctx=vm.createContext({Date:FrozenDate,riverInfo:[['41183','Audru','Audru jõgi']],
   WeatherI18n:{language:'et'},RiverTrend:{build:()=>({latest:{t:now-pointAge,cm:25},old:false,change:4,points:[{}]}),render:()=>lines.push('GRAPH')},
   numeric:Number.isFinite,fmt:v=>String(v),riverDate:t=>t,riverAge:()=>Infinity,document:{},
-  el:(host,tag,klass,value)=>{if(value)lines.push(value);return {dataset:{}}}
+  el:(host,tag,klass,value)=>{if(value)lines.push(value);const node={host,tag,klass,value,dataset:{}};nodes.push(node);return node;}
  });
  vm.runInContext(slice(html,'function renderRiverCards(','function renderRivers()'),ctx);
  ctx.renderRiverCards({},source,xml,true);
- assert.ok(lines.includes('Ajalooandmed hilinevad'));
+ assert.ok(lines.includes('Andmed hilinevad'));
+ assert.ok(lines.includes('Ajalugu · 72 h tunnikeskmised'));
+ assert.equal(nodes.find(n=>n.tag==='details').open,false);
+ assert.equal(nodes.find(n=>n.tag==='summary').id,'river-archive-41183');
  assert.ok(lines.includes('Värsket trendi ei saa hinnata'));
  assert.ok(lines.includes('GRAPH'));
  assert.ok(lines.includes('131 cm')&&lines.includes('25 cm'));
  assert.ok(!lines.some(s=>s.includes('↑ Tõusis')));
  ctx.WeatherI18n.language='en';lines.length=0;ctx.renderRiverCards({},source,xml,true);
- assert.ok(lines.includes('Historical observations delayed'));
+ assert.ok(lines.includes('Data delayed'));
+ assert.ok(lines.includes('History · 72 h of hourly means'));
  assert.ok(lines.includes('No recent trend estimate'));
  pointAge-=1;lines.length=0;ctx.renderRiverCards({},source,xml,true);
- assert.ok(lines.includes('Historical'));
+ assert.ok(!lines.includes('Data delayed'));
  assert.ok(lines.includes('↑ Rose 4 cm / 24 h'));
  // Show independent operational readings regardless of archive freshness.
  ctx.WeatherI18n.language='et';pointAge=25*3600000;
@@ -384,13 +388,16 @@ console.log(`PASS: ${assertions} public forecast, radar recovery and wind compas
  ctx.RiverTrend=createRequire(import.meta.url)('../docs/river-trend.js');
  const origBuild=ctx.RiverTrend.build;
  const renderCalls=[];
- ctx.RiverTrend={build:(rows,at=now)=>rows===station.hours?{latest:{t:now-pointAge,cm:25},change:4,points:[{}]}:origBuild(rows,at),render:(doc,host,result,lang,mode)=>renderCalls.push({result,mode})};
- lines.length=0;ctx.renderRiverCards({},source,xml,true,operational);
+ ctx.RiverTrend={build:(rows,at=now)=>rows===station.hours?{latest:{t:now-pointAge,cm:25},change:4,points:[{}]}:origBuild(rows,at),render:(doc,host,result,lang,mode)=>renderCalls.push({host,result,mode})};
+ lines.length=0;nodes.length=0;ctx.renderRiverCards({},source,xml,true,operational,{open:new Set(['41183'])});
  assert.ok(lines.includes('Keskkonnaagentuuri operatiivtabel · 72 h'));
  assert.ok(lines.includes('2/72 tunninäitu · puuduvaid tunde: 70'));
  assert.ok(lines.includes('0 cm')&&lines.includes('25 cm')&&lines.includes('131 cm'));
  assert.equal(renderCalls.length,2);
  assert.equal(renderCalls[0].mode,true);
+ assert.equal(renderCalls[0].host.tag,'article');
+ assert.equal(renderCalls[1].host.tag,'details');
+ assert.equal(renderCalls[1].host.open,true);
  assert.equal(renderCalls[0].result.runs.length,2);
  assert.equal(renderCalls[0].result.start,t-71*3600000);
  assert.equal(renderCalls[0].result.end,t);
@@ -398,7 +405,7 @@ console.log(`PASS: ${assertions} public forecast, radar recovery and wind compas
  assert.ok(!lines.some(s=>s.includes('↑ Tõusis')));
  pointAge=23*3600000;lines.length=0;ctx.renderRiverCards({},source,xml,true,operational);
  assert.ok(lines.includes('Keskkonnaagentuuri operatiivtabel · 72 h'));
- assert.ok(lines.includes('Ajalooline'));
+ assert.ok(!lines.includes('Andmed hilinevad'));
  ctx.WeatherI18n.language='en';lines.length=0;ctx.renderRiverCards({},source,xml,true,{...operational,stations:[]});
  assert.ok(lines.includes('Environment Agency operational table · 72 h'));
  assert.ok(lines.includes('0/72 hourly readings · missing hours: 72'));
