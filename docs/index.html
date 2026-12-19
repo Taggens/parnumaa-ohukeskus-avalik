@@ -7248,6 +7248,54 @@ function drawSix(){
  if(el('v6-note').textContent!==note)put('v6-note',note);
  return slots;
 }
+const skyLocalTime=new Intl.DateTimeFormat('en-GB',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+function skyLocalHour(dayUtc,hour){
+ const wall=dayUtc+hour*3600000;
+ let at=wall;
+ for(let i=0;i<2;i++){
+  const p=Object.fromEntries(skyLocalTime.formatToParts(at).map(({type,value})=>[type,Number(value)]));
+  at+=wall-Date.UTC(p.year,p.month-1,p.day,p.hour,p.minute);
+ }
+ return at;
+}
+function skyPaths(now,lat,lon){
+ const dayUtc=Date.parse(localISO(now)+'T00:00:00Z');
+ const from=skyLocalHour(dayUtc,0),to=skyLocalHour(dayUtc+86400000,0);
+ const x=t=>+(22+286*(t-from)/(to-from)).toFixed(2);
+ const y=alt=>+(72-.68*alt).toFixed(2);
+ const altitude=(method,t)=>SunCalc[method](new Date(t),lat,lon).altitude*180/Math.PI;
+ const dotX=x(+now);
+ const bodies=[['getPosition','#ffce80'],['getMoonPosition','#a9e0fb']].map(([method,color])=>{
+  const alt=altitude(method,+now),dotY=y(alt),below=alt<0;
+  const path=Array.from({length:145},(_,i)=>{
+   const at=from+(to-from)*i/144;
+   return (i?'L':'M')+x(at)+' '+y(altitude(method,at));
+  }).join('');
+  const style='stroke="'+color+'" stroke-width="1.7" fill="none"';
+  const lines='<path '+style+' d="'+path+'" clip-path="url(#sky-above5)"/><path '+style+' d="'+path+'" clip-path="url(#sky-below5)" stroke-dasharray="3 4" opacity=".56"/>';
+  const markerStyle=' fill="'+(below?'#10262c':color)+'" stroke="'+color+'" stroke-width="1.5"';
+  const marker=method==='getPosition'?'<circle cx="'+dotX+'" cy="'+dotY+'" r="5.8"'+markerStyle+'/>':'<path d="M'+dotX+' '+(dotY-4.2)+' l4.2 4.2 -4.2 4.2 -4.2 -4.2 Z"'+markerStyle+'/>';
+  return {alt,below,color,lines,marker};
+ });
+ const ticks=[0,6,12,18,24].map(h=>'<text x="'+(h===24?308:x(skyLocalHour(dayUtc,h)))+'" y="151" text-anchor="middle" fill="#b5cfd0" font-size="10">'+String(h).padStart(2,'0')+'</text>').join('');
+ const svg='<svg class="sky-paths5" viewBox="0 0 320 157" width="100%" aria-hidden="true" focusable="false" style="display:block;margin-top:8px"><defs><clipPath id="sky-above5"><rect width="320" height="72"/></clipPath><clipPath id="sky-below5"><rect y="72" width="320" height="69"/></clipPath></defs><rect x="22" y="72" width="286" height="68" rx="3" fill="#000" opacity=".14"/><path d="M22 72H308" stroke="#799aa4"/><text x="1" y="75" fill="#b5cfd0" font-size="10">0°</text><path d="M'+dotX+' 9V139" stroke="#9fc5ce" stroke-dasharray="2 4" opacity=".6"/>'+bodies.map(b=>b.lines).join('')+bodies.map(b=>b.marker).join('')+ticks+'</svg>';
+ return {svg,bodies,dayUtc};
+}
+function drawSky5(place,lat,lon,now=new Date()){
+ const {svg,bodies,dayUtc}=skyPaths(now,lat,lon);
+ // Local noon picks the correct sunrise/sunset day even just after midnight.
+ const sun=SunCalc.getTimes(new Date(skyLocalHour(dayUtc,12)),lat,lon);
+ const moon=SunCalc.getMoonIllumination(now),minutes=Math.round((sun.sunset-sun.sunrise)/60000);
+ const labels=[L('Päike','Sun'),L('Kuu','Moon')];
+ const status=bodies.map(({alt,below,color},i)=>item('<span style="color:'+color+'"><span aria-hidden="true">'+(i?'◆':'●')+'</span> '+labels[i]+'</span>',num(Math.abs(alt))+'° '+(below?L('horisondi all','below the horizon'):L('horisondi kohal','above the horizon')))).join('');
+ html('vsun','<h3>'+L('Päike ja kuu','Sun and moon')+'</h3><small>'+place+' · '+date(now)+'</small>'+svg+
+  '<small>'+L('Arvutuslik asend kell ','Calculated position at ')+time(now)+' · '+L('Eesti aeg','Estonian time')+'</small>'+status+
+  item(L('Päikesetõus / loojang','Sunrise / sunset'),time(sun.sunrise)+' / '+time(sun.sunset))+
+  item(L('Päeva pikkus','Daylight'),Number.isFinite(minutes)?Math.floor(minutes/60)+' h '+minutes%60+' min':'—')+
+  item(L('Õhtuhämariku lõpp','Civil dusk'),time(sun.dusk))+
+  item(L('Kuu faas','Moon phase'),(moon.phase<.5?L('Kasvav','Waxing'):L('Kahanev','Waning'))+' · '+Math.round(moon.fraction*100)+' %'));
+}
+
 function draw(){
 let s=V4.state??{},w=s.weather??{},p=w.live??{},m=V4.marine??{},r=V4.radar??{},
 t=p.observed_at_utc,age=(Date.now()-Date.parse(t))/60000
@@ -7272,8 +7320,7 @@ put('vday-label',L('Piirkond','Area'));put('vday-heading',L('Täna mõõdetud','
 const extraExtrema=collectExtraExtrema(s,V4['observation-history'],hourlyRain());
 html('vday-values',regionExtrema(chosen,extraExtrema,m));drawDayRain(extraExtrema);
 const matchedRow=window.v5DailyStationRows?.().find(r=>r[0]===chosen[1]);
-let now=new Date(),sun=SunCalc.getTimes(now,chosen[2]??matchedRow?.[1]??58.385,chosen[3]??matchedRow?.[2]??24.5),moon=SunCalc.getMoonIllumination(now),minutes=Math.round((sun.sunset-sun.sunrise)/60000)
-html('vsun','<h3>'+L('Päike ja kuu','Sun and moon')+'</h3><small>'+chosen[0]+' · '+date(now)+'</small><svg viewBox="0 0 320 78" width="100%"><path d="M12 67Q160 -49 308 67" stroke="#f6c889" stroke-dasharray="4 5" fill="none"/><path d="M8 67H312" stroke="#638697"/><circle cx="160" cy="9" r="8" fill="#ffce80"/></svg>'+item(L('Päikesetõus / loojang','Sunrise / sunset'),time(sun.sunrise)+' / '+time(sun.sunset))+item(L('Päeva pikkus','Daylight'),Math.floor(minutes/60)+' h '+minutes%60+' min')+item(L('Õhtuhämariku lõpp','Civil dusk'),time(sun.dusk))+item(L('Kuu','Moon'),(moon.phase<.5?L('Kasvav','Waxing'):L('Kahanev','Waning'))+' · '+Math.round(moon.fraction*100)+' %'))
+drawSky5(chosen[0],chosen[2]??matchedRow?.[1]??58.385,chosen[3]??matchedRow?.[2]??24.5);
 put('vrtitle',L('Sajuradar','Rain radar'));put('vrmore',L('Ava radar ↗','Full radar ↗'))
 el('vplay').ariaLabel=L('Esita või peata','Play or pause')
 put('mini-radar-reset',L('Kogu Eesti','All of Estonia'));
