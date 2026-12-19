@@ -9,7 +9,7 @@ const start=html.indexOf('/* Section navigation and the mobile drawer');
 const source=html.slice(start,html.indexOf("$('okf-place').addEventListener('change',renderForecast);",start));
 let checks=0;
 const equal=(actual,want,message)=>{assert.equal(actual,want,message);checks++;};
-function setup(mobile=false){
+function setup(mobile=false,queuedFrames=null){
  const document={activeElement:null,events:[],dispatchEvent(event){this.events.push(event);return true;},listeners:{},addEventListener(name,cb){this.listeners[name]=cb;}};
  class Node {
   constructor(id){this.id=id;this.attrs=new Map();this.listeners={};this.classes=new Set();this.dataset={};this.textContent='';this.inert=false;this.children=[];
@@ -21,13 +21,13 @@ function setup(mobile=false){
   removeAttribute(k){this.attrs.delete(k);}
   addEventListener(name,cb){this.listeners[name]=cb;}
   contains(node){return node===this||this.children.includes(node);}
-  focus(){document.activeElement=this;}
+  focus(options){document.activeElement=this;this.focusOptions=options;}
   getClientRects(){return this.hidden?[]:[{}];}
   scrollIntoView(options){this.scrollOptions=options;}
   click(){this.listeners.click?.();}
  }
  document.documentElement=new Node('html');
- const titles={live:'Live',situation:'Situation',forecast:'Forecast',radar:'Radar',roads:'Roads',rivers:'Rivers',marine:'Marine',sources:'Sources',feedback:'Feedback'};
+ const titles={live:'Live',situation:'Situation',forecast:'Forecast',radar:'Radar',roads:'Roads',rivers:'Rivers',marine:'Marine',sources:'Sources',feedback:'Feedback',stations:'Stations'};
  const sections=Object.keys(titles),nodes=new Map();
  const $=id=>{if(!nodes.has(id))nodes.set(id,new Node(id));return nodes.get(id);};
  const buttons=sections.map(section=>{const n=new Node(section+'-button');n.dataset.section=section;return n;});
@@ -40,7 +40,7 @@ function setup(mobile=false){
  const media={matches:mobile,addEventListener(_name,cb){this.change=cb;}};
  const location={hash:'#live'},history={calls:[],pushState(_s,_t,url){this.calls.push(url);location.hash=url;}};
  const window={scrollY:600,listeners:{},matchMedia:q=>q==='all'?{matches:true,addEventListener(){}}:media,scrollTo(options){this.scrollY=options.top;},addEventListener(name,cb){this.listeners[name]=cb;}};
- const context=vm.createContext({CustomEvent,document,window,location,history,titles,sections,$,stationNames:['Papiniidu','Ünnaste'],renderLocalStations:()=>{},requestAnimationFrame:cb=>cb(),put:(id,text)=>{$(id).textContent=text;},localStorage:{setItem(){}}});
+ const context=vm.createContext({CustomEvent,document,window,location,history,titles,sections,$,stationNames:['Papiniidu','Ünnaste'],renderLocalStations:()=>{},requestAnimationFrame:cb=>queuedFrames?queuedFrames.push(cb):cb(),put:(id,text)=>{$(id).textContent=text;},localStorage:{setItem(){}}});
  vm.runInContext(source,context);
  return {context,document,window,media,location,history,$,buttons,shortcut,call:code=>vm.runInContext(code,context),key(key,shiftKey=false){let prevented=false;document.listeners.keydown({key,shiftKey,preventDefault(){prevented=true;}});return prevented;}};
 }
@@ -89,6 +89,32 @@ function setup(mobile=false){
  for(const hash of ['#roads/%','#roads/Unknown']){
   a.location.hash=hash;equal(a.call('openMeasurement(location.hash)'),false);
  }
+}
+{
+ const a=setup(),graph=a.$('sea-history-details'),summary=a.$('sea-history-title'),wrapper=a.$('vstation-details');
+ wrapper.children.push(graph);
+ a.location.hash='#sea-history-details';a.window.listeners.hashchange();
+ equal(a.$('stations').classList.contains('active'),true);
+ equal(a.location.hash,'#sea-history-details','published deep link is unchanged');
+ equal(wrapper.open,true);equal(graph.open,true);
+ equal(a.document.activeElement,summary);
+ equal(summary.focusOptions.preventScroll,true);
+ equal(graph.scrollOptions.block,'start');
+ const click=a.$('sea-history-link').listeners.click;
+ let prevented=0;
+ a.$('sea-history-link').focus();
+ click({button:0,ctrlKey:true,preventDefault(){prevented++;}});
+ equal(prevented,0,'modified clicks are left to the browser');
+ equal(a.document.activeElement,a.$('sea-history-link'));
+ click({button:0,preventDefault(){prevented++;}});
+ equal(prevented,1,'same-fragment click handles focus without adding a history entry');
+ equal(a.document.activeElement,summary);
+ equal(a.history.calls.length,0);
+ const frames=[],b=setup(false,frames);
+ b.location.hash='#sea-history-details';b.window.listeners.hashchange();
+ b.location.hash='#forecast';b.window.listeners.hashchange();frames.shift()();
+ equal(b.document.activeElement,null,'no delayed focus transfer after leaving the link target');
+ equal(b.$('sea-history-details').open,undefined);
 }
 console.log(`Navigation: ${checks} assertions passed.`);
 {
