@@ -372,5 +372,23 @@ console.log(`PASS: ${assertions} public forecast, radar recovery and wind compas
  pointAge-=1;lines.length=0;ctx.renderRiverCards({},source,xml,true);
  assert.ok(lines.includes('Historical'));
  assert.ok(lines.includes('↑ Rose 4 cm / 24 h'));
- console.log('PASS: delayed river chart labeled at 24 h with no stale trend; historical and XML datums remain separate');
+ // A separate operational series opens only while history is delayed.
+ ctx.WeatherI18n.language='et';pointAge=25*3600000;
+ const t=Math.floor(now/3600000)*3600000;
+ const operational={source:'https://www.ilmateenistus.ee/siseveed/vaatlusandmed/tabel/',unit:'cm',window_hours:12,
+  stations:[{code:'41183',hours:[{t:new Date(t-2*3600000).toISOString(),cm:8},{t:new Date(t).toISOString(),cm:0}]}]};
+ ctx.RiverTrend=createRequire(import.meta.url)('../docs/river-trend.js');
+ const origBuild=ctx.RiverTrend.build;
+ const renderCalls=[];
+ ctx.RiverTrend={build:(rows,at=now)=>rows===station.hours?{latest:{t:now-pointAge,cm:25},change:4,points:[{}]}:origBuild(rows,at),render:(doc,host,result,lang,mode)=>renderCalls.push({result,mode})};
+ lines.length=0;ctx.renderRiverCards({},source,xml,true,operational);
+ assert.ok(lines.includes('Keskkonnaagentuuri operatiivtabel'));
+ assert.ok(lines.includes('0 cm')&&lines.includes('25 cm')&&lines.includes('131 cm'));
+ assert.equal(renderCalls.length,2);
+ assert.equal(renderCalls[0].mode,true);
+ assert.equal(renderCalls[0].result.runs.length,2);
+ assert.ok(!lines.some(s=>s.includes('↑ Tõusis')));
+ pointAge=23*3600000;lines.length=0;ctx.renderRiverCards({},source,xml,true,operational);
+ assert.ok(!lines.includes('Keskkonnaagentuuri operatiivtabel'));
+ console.log('PASS: delayed chart separated from dated operational readings, gaps and XML preserved');
 }
