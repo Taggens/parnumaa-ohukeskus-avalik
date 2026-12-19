@@ -134,7 +134,7 @@ class RiverFallbackTests(unittest.TestCase):
              '<station><wmocode>41140</wmocode><name>Riisa</name><waterlevel>120</waterlevel></station>'
              '</observations>').encode()
         with patch.object(rivers,'fetch_history_station',side_effect=OSError('fixture')):
-            result=rivers.collect(self.now,xml_fetch=lambda:raw)
+            result=rivers.collect(self.now,xml_fetch=lambda:raw,operational_fetch=lambda _: {})
         self.assertEqual(result['observations']['source_status'],'ok')
         self.assertEqual(next(s['cm'] for s in result['observations']['stations'] if s['code']=='41140'),120)
         self.assertEqual(result['history']['last_attempt_status'],'error')
@@ -145,7 +145,7 @@ class RiverFallbackTests(unittest.TestCase):
     def test_unexpected_history_exception_cannot_discard_xml(self):
         raw=('<observations timestamp="'+str(int(self.now.timestamp()))+'"></observations>').encode()
         def fail(*args):raise ValueError('fixture')
-        result=rivers.collect(self.now,xml_fetch=lambda:raw,history_fetch=fail)
+        result=rivers.collect(self.now,xml_fetch=lambda:raw,history_fetch=fail,operational_fetch=lambda _: {})
         self.assertEqual(result['observations']['source_status'],'ok')
         self.assertEqual(result['history']['last_attempt_status'],'error')
 
@@ -153,7 +153,7 @@ class RiverFallbackTests(unittest.TestCase):
         raw=('<observations timestamp="'+str(int(self.now.timestamp()))+'"></observations>').encode()
         previous={'schema':'river-monitor-v1','history':{'stations':None}}
         with patch.object(rivers,'fetch_history_station',side_effect=OSError('fixture')):
-            result=rivers.collect(self.now,previous,xml_fetch=lambda:raw)
+            result=rivers.collect(self.now,previous,xml_fetch=lambda:raw,operational_fetch=lambda _: {})
         self.assertEqual(result['observations']['source_status'],'ok')
         self.assertEqual(len(result['history']['stations']),8)
         self.assertEqual(result['history']['last_attempt_status'],'error')
