@@ -2137,7 +2137,7 @@ html body,#app,.main-wrap,#app .main-wrap .topbar{background-color:var(--lv-page
   const x=t=>42+(t-data.start)/(data.end-data.start)*268;
   const y=v=>9+(ceil-v)/(ceil-floor)*76;
   const label=(operational?(en?'Operational table · ':'Operatiivtabel · '):(en?'Historical hourly means · ':'Ajaloolised tunnikeskmised · '))+date(data.start)+' – '+date(data.end)+
-   ' · '+data.points.length+(operational?'':'/72')+' · '+number(low)+'…'+number(high)+' cm';
+   ' · '+data.points.length+'/'+(operational?Math.round((data.end-data.start)/HOUR)+1:WINDOW)+' · '+number(low)+'…'+number(high)+' cm';
   const fig=svg('svg',{viewBox:'0 0 322 113',role:'img','aria-label':label,class:'rivers-chart river-trend-chart'});
   for(const value of [floor,ceil]){
    const yy=y(value);
@@ -2145,6 +2145,7 @@ html body,#app,.main-wrap,#app .main-wrap .topbar{background-color:var(--lv-page
   }
   const midpoint=data.start+Math.round((data.end-data.start)/2/HOUR)*HOUR;
   for(const [t,pos,align] of [[data.start,42,'start'],[midpoint,x(midpoint),'middle'],[data.end,310,'end']]){
+   if(align==='middle'&&(t<=data.start||t>=data.end))continue;
    const stamp=svg('text',{x:pos,y:103,'text-anchor':align,class:'river-trend-axis'},date(t));
    fig.append(stamp);
   }
@@ -5491,24 +5492,28 @@ function renderRiverCards(host,source,observations,feedGood,operational){
    feedGood?label('Jaama näitu pole avaldatud.','No station reading has been published.'):
    label('Värske XML-näit puudub.','No recent XML reading.');
   el(xml,'p','',xmlNote);
-  if((historyDelayed||!graph?.latest)&&operational?.source==='https://www.ilmateenistus.ee/siseveed/vaatlusandmed/tabel/'&&
-      operational?.unit==='cm'&&operational?.window_hours===12&&Array.isArray(operational.stations)){
+  if(operational?.source==='https://www.ilmateenistus.ee/siseveed/vaatlusandmed/tabel/'&&
+      operational?.unit==='cm'&&[12,72].includes(operational?.window_hours)&&Array.isArray(operational.stations)){
    const records=operational.stations.find(row=>row?.code===code)?.hours;
-   const now=Date.now(), within=Array.isArray(records)?records.filter(p=>Date.parse(p?.t)>now-12*3600000):[];
+   const hour=3600000, now=Date.now(), end=Math.floor(now/hour)*hour;
+   const windowHours=operational.window_hours,start=end-(windowHours-1)*hour;
+   const within=Array.isArray(records)?records.filter(p=>Date.parse(p?.t)>=start&&Date.parse(p?.t)<=end):[];
    const recent=globalThis.RiverTrend?.build(within,now);
+   el(card,'p','river-history-label',label('Keskkonnaagentuuri operatiivtabel','Environment Agency operational table')+' · '+windowHours+' h');
    if(recent?.latest){
-    const isRecent=now-recent.latest.t<=3*3600000;
-    el(card,'p','river-history-label',label('Keskkonnaagentuuri operatiivtabel','Environment Agency operational table'));
+    const isRecent=now-recent.latest.t<=3*hour;
     el(card,'strong','river-xml-value',fmt(recent.latest.cm,0)+' cm');
     el(card,'p','fineprint',label(isRecent?'Tabeli viimane näit: ':'Tabeli varasem näit: ',isRecent?'Latest table reading: ':'Earlier table reading: ')+riverDate(new Date(recent.latest.t).toISOString()));
-    if(recent.points.length>=2){
-     const first=recent.points[0].t,last=recent.latest.t;
-     globalThis.RiverTrend.render(document,card,{...recent,start:first,end:last},language,true);
-    }
-    const meta=el(card,'p','fineprint',label('Eraldi aegrida. Näite ei liideta ajaloo ega XML-näitudega. ','Separate series. Not merged with historical or XML readings. '));
-    const a=el(meta,'a','',label('Ametlik tabel ↗','Official table ↗'));
-    a.href=operational.source;a.target='_blank';a.rel='noopener noreferrer';
+    globalThis.RiverTrend.render(document,card,{...recent,start,end},language,true);
+   }else{
+    el(card,'p','fineprint',label('Selles ajavahemikus näite pole.','No readings in this time window.'));
    }
+   const count=recent?.points.length??0,gaps=windowHours-count;
+   el(card,'p','fineprint',count+'/'+windowHours+' '+label('tunninäitu','hourly readings')+
+    (gaps?label(' · puuduvaid tunde: ',' · missing hours: ')+gaps:''));
+   const meta=el(card,'p','fineprint',label('Tabeli näidud on eraldi tunnikeskmistest ja XML-näitudest. ','Table readings are separate from hourly means and XML readings. '));
+   const a=el(meta,'a','',label('Ametlik tabel ↗','Official table ↗'));
+   a.href=operational.source;a.target='_blank';a.rel='noopener noreferrer';
   }
   el(card,'p','river-history-label',label('72 h ajalugu · jaama graafiku null','72 h history · station chart datum'));
   const historical=el(card,'div','river-history-value');
