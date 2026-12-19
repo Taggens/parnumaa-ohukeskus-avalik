@@ -20,7 +20,9 @@ from pathlib import Path
 import time
 from urllib.request import Request, urlopen
 
-BASE = 'https://taggens.github.io/parnumaa-ohukeskus-avalik/data/'
+from public_site import public_data_url
+
+BASE = public_data_url()
 FILES = ('state', 'radar', 'marine', 'rivers', 'power', 'warnings')
 PLACES = ('parnu', 'haademeeste', 'tostamaa', 'sindi')
 MODELS = ('icon_eu', 'gfs_global', 'ecmwf_ifs025', 'metno_nordic',

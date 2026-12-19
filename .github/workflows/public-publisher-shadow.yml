@@ -2,13 +2,16 @@ name: Ilmakeskuse 24 tunni avaldamiskatse
 on:
   push:
     branches: [main]
-    paths: ['.github/workflows/public-publisher-shadow.yml', 'scripts/shadow_publish.py']
+    paths: ['scripts/public_site.py', '.github/workflows/public-publisher-shadow.yml', 'scripts/shadow_publish.py']
   workflow_dispatch:
 permissions:
   contents: read
 concurrency:
   group: public-publisher-shadow
   cancel-in-progress: false
+env:
+  PUBLIC_SITE_URL: ${{ vars.PUBLIC_SITE_URL }}
+
 jobs:
   compare:
     runs-on: ubuntu-latest

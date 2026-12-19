@@ -1533,7 +1533,7 @@ html body,#app,.main-wrap,#app .main-wrap .topbar{background-color:var(--lv-page
 <label for="stationMap">Mõõtejaam</label><select id="stationMap"></select>
 <div aria-live="polite"><output id="reading"></output><p id="origin"></p><p id="when"></p><p class="note" id="quality"></p></div></div></div>
 <details class="info"><summary>Kaardi allikad ja piirangud</summary><p>Asukohtade vahe on linnulennult asula keskpunktist. Rannajoon on üldistatud (Natural Earth), jaamade punktid põhinevad koordinaatidel. Tee ääres mõõdetud õhutemperatuur võib asula omast erineda. Teekatte temperatuuri siin ei kasutata.</p>
-<p><a href="https://taggens.github.io/parnumaa-ohukeskus-avalik/data/state.json">Ilmakeskuse andmed</a> · <a href="https://on-line.msi.ttu.ee/parnu/">TalTech</a> · <a href="https://www.ilmateenistus.ee/siseveed/vaatlusandmed/tabel/">Siseveed</a> · <a href="https://www.ilmateenistus.ee/ilma_andmed/xml/observations.php">Vaatlusvoog</a>. Uuendust proovitakse iga 5 minuti järel. Koondaeg tähistab kogu voo aega. Jaama täpne mõõtmishetk on siis kinnitamata. </p></details></article>
+<p><a href="./data/state.json">Ilmakeskuse andmed</a> · <a href="https://on-line.msi.ttu.ee/parnu/">TalTech</a> · <a href="https://www.ilmateenistus.ee/siseveed/vaatlusandmed/tabel/">Siseveed</a> · <a href="https://www.ilmateenistus.ee/ilma_andmed/xml/observations.php">Vaatlusvoog</a>. Uuendust proovitakse iga 5 minuti järel. Koondaeg tähistab kogu voo aega. Jaama täpne mõõtmishetk on siis kinnitamata. </p></details></article>
 
 <div class="v4 panel" id="vcompare"></div>
 </section>
@@ -7484,7 +7484,6 @@ $('report').textContent=(available.length?[available.length+mapLocale(' jaama n�
 async function refresh(){
 let btn=$('reloadMap');if(btn.disabled)return
 btn.disabled=true;btn.textContent='Kontrollin…';online.clear()
-const base='https://taggens.github.io/parnumaa-ohukeskus-avalik/data/'
 await Promise.allSettled(['state','roads-fallback','marine'].map(async key=>{
 const d=await PublicData.read(key,{signal:AbortSignal.timeout(9000)});
 if(key==='marine'){marineSeen=true;return;}

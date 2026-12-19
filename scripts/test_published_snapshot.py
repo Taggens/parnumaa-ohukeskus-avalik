@@ -1,12 +1,24 @@
 import json
 import tempfile
 import unittest
+from unittest.mock import patch
+from public_site import DEFAULT_SITE, NEW_SITE, public_data_url
 from pathlib import Path
 
 from check_published_snapshot import FILES, MANIFEST, already_published, compare, describe
 
 
 class SnapshotTest(unittest.TestCase):
+    def test_public_site_default_and_cutover(self):
+        for value, expected in (("", DEFAULT_SITE), (DEFAULT_SITE, DEFAULT_SITE), (NEW_SITE + "/", NEW_SITE)):
+            with self.subTest(value=value), patch.dict("os.environ", {"PUBLIC_SITE_URL": value}):
+                self.assertEqual(public_data_url(), expected + "/data/")
+
+    def test_untrusted_public_site_rejected(self):
+        with patch.dict("os.environ", {"PUBLIC_SITE_URL": "https://parnuilmakeskus.ee.evil.invalid"}):
+            with self.assertRaises(ValueError):
+                public_data_url()
+
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)

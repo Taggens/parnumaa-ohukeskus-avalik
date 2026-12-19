@@ -10,7 +10,9 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from urllib.request import Request, urlopen
 
-PUBLIC = "https://taggens.github.io/parnumaa-ohukeskus-avalik/data/"
+from public_site import public_data_url
+
+PUBLIC = public_data_url()
 FILES = tuple(name + ".json" for name in (
     "state", "radar", "marine", "power", "rivers", "roads-fallback", "warnings", "observation-history"
 ))
