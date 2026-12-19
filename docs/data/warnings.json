@@ -1,7 +1,7 @@
 {
   "schema": "official-warnings-v1",
   "status": "ok",
-  "checked_at_utc": "2026-12-19T18:01:42+00:00",
+  "checked_at_utc": "2026-12-19T18:16:23+00:00",
   "items": [
     {
       "area": "Peipsi järv",
@@ -10,14 +10,6 @@
       "message_en": "Southeast 10, in gusts 13 m/s. Wave height 0.8-1.6 m. 2026-12-19 06:00 - 2026-12-19 23:00",
       "starts_at_utc": "2026-12-19T04:00:00+00:00",
       "ends_at_utc": "2026-12-19T21:00:00+00:00"
-    },
-    {
-      "area": "Soome lahe idaosa",
-      "message": "Kagutuul puhanguti 15 m/s. Laine kõrgus 1-2 m. 2026-12-19 08:00 - 2026-12-19 20:00",
-      "area_en": "Eastern Gulf of Finland",
-      "message_en": "Southeast in gusts 15 m/s. Wave height 1-2 m. 2026-12-19 08:00 - 2026-12-19 20:00",
-      "starts_at_utc": "2026-12-19T06:00:00+00:00",
-      "ends_at_utc": "2026-12-19T18:00:00+00:00"
     }
   ]
 }
