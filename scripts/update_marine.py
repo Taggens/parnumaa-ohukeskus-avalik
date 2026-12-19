@@ -52,6 +52,10 @@ TABLE_COLUMNS = {
     "Tuule suund 10 minuti keskmine (°)": FIELDS["winddirection"],
 }
 TALLINN = ZoneInfo("Europe/Tallinn")
+# Each of the two stations can contribute 295 ten-minute rows over 49 h
+# (inclusive). Budget for the full compact archive plus the other observations,
+# while keeping a hard limit on the published file.
+MAX_MARINE_JSON_BYTES = 150_000
 
 
 class CoastTable(HTMLParser):
@@ -349,8 +353,8 @@ def build(now,reader=request):
 def save(path,data):
     path=Path(path)
     if path.is_symlink():raise ValueError("Keeldutud sümbollingist")
-    raw=json.dumps(data,ensure_ascii=False,allow_nan=False,indent=2)+"\n"
-    if len(raw.encode("utf-8"))>50000:raise ValueError("Ebatavaliselt suur JSON")
+    raw=json.dumps(data,ensure_ascii=False,allow_nan=False,separators=(",",":"))+"\n"
+    if len(raw.encode("utf-8"))>MAX_MARINE_JSON_BYTES:raise ValueError("Ebatavaliselt suur JSON")
     path.parent.mkdir(parents=True,exist_ok=True)
     tmp=path.with_name(path.name+".tmp")
     if tmp.is_symlink():raise ValueError("Ajutine fail on sümbollink")
@@ -467,6 +471,44 @@ def selftest():
     assert coastal_measurement({"observed_at_utc":"2026-12-10T22:10:00Z","gust_ms":True},tm) is None
     assert not coastal_day_history({"coastal_day_history":archive},{},tm+timedelta(days=3),
                                    bootstrap=lambda _: [])["stations"]["86031"]["samples"]
+    # Exercise the actual disk write and next update at maximum retention.
+    # Use long float representations to exceed the former 50 kB limit even
+    # without indentation and leave room for the rest of the real payload.
+    from tempfile import TemporaryDirectory
+    end = tm.replace(minute=10)
+    samples = [{
+        "observed_at_utc": stamp(end - timedelta(minutes=10*i)),
+        "sea_level_eh2000_cm": -499.12345678901234,
+        "wind_ms": 69.12345678901234,
+        "gust_ms": 89.12345678901234,
+    } for i in range(295)]
+    full = {code: {"source": coastal_table_url(code), "samples": samples}
+            for code in COAST_HISTORY_CODES}
+    payload = build(end, reader=lambda: b"<invalid/>")
+    payload["coastal_day_history"] = coastal_day_history({}, full, end, bootstrap=lambda _: ())
+    with TemporaryDirectory() as work:
+        output = Path(work) / "marine.json"
+        save(output, payload)
+        assert 50_000 < output.stat().st_size < MAX_MARINE_JSON_BYTES
+        previous = json.loads(output.read_text(encoding="utf-8"))
+        assert previous == payload
+        later = end + timedelta(minutes=10)
+        newer = {code: {"source": coastal_table_url(code), "level": {
+            "observed_at_utc": stamp(later), "sea_level_eh2000_cm": 0,
+        }} for code in COAST_HISTORY_CODES}
+        rolled = coastal_day_history(previous, newer, later, bootstrap=lambda _: ())
+        for station in rolled["stations"].values():
+            kept = station["samples"]
+            assert len(kept) == 295 and kept[0]["observed_at_utc"] == samples[-2]["observed_at_utc"]
+            assert kept[-1]["sea_level_eh2000_cm"] == 0
+        try:
+            save(output, {**payload, "unexpected": "x"*MAX_MARINE_JSON_BYTES})
+        except ValueError as exc:
+            assert str(exc) == "Ebatavaliselt suur JSON"
+        else:
+            raise AssertionError("Oversized marine data accepted")
+        assert json.loads(output.read_text(encoding="utf-8")) == previous
+    print("OK: täismahus 49 tunni rannikuarhiivi kirjutamine, uuendamine ja failimahu kaitse")
     print("OK: Häädemeeste ja Virtsu ajatempliga rannikuarhiiv, allika eristus ja säilitus")
     print("OK: METAR-i udukoodid, lennujaam ja värskus")
     print("OK: 15 rannikujaama XML-kontrolli (aeg, jaama identiteet, duplikaat, ühik, null, väärnäit, Kihnu, veaolek, teavitused)")
