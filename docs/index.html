@@ -635,7 +635,10 @@ details.info p{font-size:11px;color:var(--muted)}
 .vgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 :is(#live,#stations) .vgrid>.panel{margin:0;min-width:0;grid-column:auto}
 .vitem{padding:12px 0;border-bottom:1px solid #284353;font-size:14px}.vitem b{text-align:right}
-#live .vgrid>.mini-radar-panel{align-self:start}
+#live .vgrid>:is(.mini-radar-panel,.radar-stack5,#vday){align-self:start}
+#live .radar-stack5{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;min-width:0}
+#live .radar-stack5>:is(.mini-radar-panel,.forecast5){margin:0;min-width:0}
+@media(max-width:1100px){#live .radar-stack5 #vhours{grid-template-columns:repeat(3,minmax(0,1fr))}#live .radar-stack5 #vhours div:nth-child(3n){border-right:0}}
 .vrmap{position:relative;background:#092339;border-radius:12px;overflow:hidden}.vrmap svg{width:100%;display:block}.vrmap #mini-radar-map{touch-action:pan-y}.vrmap #mini-radar-map[data-zoomed]{touch-action:none;cursor:grab}.vrmap #mini-radar-map:focus-visible{outline:2px solid #a5edd5;outline-offset:-3px}#app .vrmap .mini-radar-reset:not([hidden]){position:absolute;top:7px;right:7px;z-index:1;min-height:44px;background:#10292b;color:#e3f2e9;border:1px solid #50746b;border-radius:8px;padding:5px 8px;font-size:12px}
 #vrange{min-width:40px;width:40%;flex:1;accent-color:#74dfd1}
 #vcompare .comparison-source{display:block;color:#a8c9c6;font-weight:400;font-size:.85em;line-height:1.2;overflow-wrap:normal;word-break:normal;hyphens:manual}
@@ -1034,7 +1037,7 @@ html body,#app,.main-wrap{background:#071719!important;color:var(--ink);font-fam
 .facts5 b,.wind5 b{display:block;font:normal 30px Georgia;margin:7px 0;color:var(--ink)}
 .facts5 .fact-trend5{display:inline-block;margin-inline-start:.35em;color:var(--mint,#9ce0d0);font:600 .58em/1 system-ui;vertical-align:.12em}
 .facts5 em,.wind5 em{font:14px "Segoe UI"}.facts5 small,.weathertext small{font-family:monospace}
-#live .forecast5{margin:22px 0 0}.wind-fact5>small{display:block;line-height:1.45}.wind-fact5>small em{font:inherit}@media(max-width:720px){#live .forecast5{margin-top:16px}}
+.wind-fact5>small{display:block;line-height:1.45}.wind-fact5>small em{font:inherit}
 .title5{margin:31px 0 14px;grid-column:1/-1}.title5 h2{font-size:29px;letter-spacing:-.8px;margin:7px 0 0}
 .pair5{grid-template-columns:1.6fr 1fr;gap:16px}.card5{padding:23px;min-width:0}
 :is(#live,#stations) .card5 h3{margin:8px 0;font-size:19px;color:var(--ink)}
@@ -7517,14 +7520,15 @@ start.before(misc)
 while(misc.nextElementSibling&&!misc.nextElementSibling.classList.contains('vgrid'))misc.append(misc.nextElementSibling)
 misc.append(add('div','v4','<div id="v5-day-rain"></div>'));
 document.dispatchEvent(new Event('v5-day-stations'));
-const grid=q('.vgrid')
+const grid=q('#live .vgrid'),miniRadar=grid.querySelector('.mini-radar-panel'),radarStack=add('div','radar-stack5','')
+miniRadar.before(radarStack);radarStack.append(miniRadar,forecast);
 grid.before(add('div','title5','<small>01 / SEIRE</small><h2>Radar ja päevavaade</h2>'))
 const stationView=$('stations');
 stationView.append($('region'),$('vcompare'),details);
 const moreCards=[["radar","Sajuradar","Rain radar","Sajupilved ja nende liikumine","Precipitation and its movement","M20 12a8 8 0 1 1-8-8m0 12a4 4 0 0 1 0-8m0 4 8-8"],["snow","Lumekaart","Snow map","Kogukonna lumemõõtmised","Community snow measurements","M12 3v18M4 7l16 10M4 17 20 7M9 5l3 3 3-3m-6 14 3-3 3 3"],["roads","Teeolud","Road conditions","Teekate ja kaamerad","Road surfaces and cameras","M8 3 4 21M16 3l4 18M12 3v3m0 3v3m0 3v3m0 2v1"],["rivers","Jõeseire","River monitoring","Jõgede veetase","River water levels","M3 5c4 0 4 4 8 4s4-4 8-4m-14 7c4 0 4 4 8 4s4-4 8-4M3 19c4 0 6 2 9 2"],["marine","Mereseire","Coastal monitoring","Meretase ja rannikujaamad","Sea level and coastal stations","M2 7q2.5 0 5-2t5 2 5-2 5 2M2 13q2.5 0 5-2t5 2 5-2 5 2M2 19q2.5 0 5-2t5 2 5-2 5 2"],["situation","Olukord ja hoiatused","Situation and warnings","Ametlikud hoiatused ja kohalik olukord","Official warnings and local conditions","M10 5 3 17q-1 3 2 3h14q3 0 2-3L14 5q-2-3-4 0ZM12 9v4m0 3h.01"]];
 const moreLinks=()=>moreCards.map(([id,label,,desc,,path])=>'<button type="button" data-jump="'+id+'"><span class="more5-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="'+path+'"/></svg></span><span class="more5-copy"><strong>'+label+'</strong><small>'+desc+'</small></span><span class="more5-arrow" aria-hidden="true">↗</span></button>').join('');
 WeatherI18n.add([["Saada Ilmakeskusele teade või ettepanek.","Saada Ilmakeskusele teade või ettepanek.","Send a message or suggestion to the weather centre."],["Mudeli tähelepanekud · järgmised 24 tundi","Mudeli tähelepanekud · järgmised 24 tundi","Model highlights · next 24 hours"],["Prognoos, mitte ametlik hoiatus.","Prognoos, mitte ametlik hoiatus.","Forecast, not an official warning."],["Mõõtejaamad","Mõõtejaamad","Weather stations"],["Pärnumaa temperatuurikaart ja Pärnu mõõtejaamade võrdlus.","Pärnumaa temperatuurikaart ja Pärnu mõõtejaamade võrdlus.","Pärnu County temperature map and Pärnu station comparison."],["← Tagasi hetkeilma","← Tagasi hetkeilma","← Back to current weather"],["02 / EDASI","02 / EDASI","02 / EXPLORE"],...moreCards.flatMap(([,label,labelEn,desc,descEn])=>[[label,label,labelEn],[desc,desc,descEn]])]);
-grid.after(forecast,add('div','title5','<small>02 / EDASI</small><h2>Veel vaatlusi</h2>'),add('div','more5',moreLinks()));
+grid.after(add('div','title5','<small>02 / EDASI</small><h2>Veel vaatlusi</h2>'),add('div','more5',moreLinks()));
 function focus5(node){if(details.contains(node))details.open=true;node.scrollIntoView({block:'start'})}
 
 $('age5').onclick=()=>focus5($('vfresh'))
