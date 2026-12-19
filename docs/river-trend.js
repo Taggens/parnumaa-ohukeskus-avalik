@@ -30,7 +30,7 @@
   const delta=Number.isFinite(previous)&&recentCoverage>=18&&!old?Math.round((latest.cm-previous)*10)/10:null;
   return {start,end,latest,points,runs,change:delta===0?0:delta,old};
  }
- function render(doc,host,data,language='et'){
+ function render(doc,host,data,language='et',operational=false){
   if(!data.latest)return;
   const en=language==='en',locale=en?'en-GB':'et-EE';
   const low=Math.min(...data.points.map(p=>p.cm)),high=Math.max(...data.points.map(p=>p.cm));
@@ -45,14 +45,16 @@
   };
   const x=t=>42+(t-data.start)/(data.end-data.start)*268;
   const y=v=>9+(ceil-v)/(ceil-floor)*76;
-  const label=(en?'Historical hourly means · ':'Ajaloolised tunnikeskmised · ')+date(data.start)+' – '+date(data.end)+
-   ' · '+data.points.length+'/72 · '+number(low)+'…'+number(high)+' cm';
+  const label=(operational?(en?'Operational table · ':'Operatiivtabel · '):(en?'Historical hourly means · ':'Ajaloolised tunnikeskmised · '))+date(data.start)+' – '+date(data.end)+
+   ' · '+data.points.length+'/'+(operational?Math.round((data.end-data.start)/HOUR)+1:WINDOW)+' · '+number(low)+'…'+number(high)+' cm';
   const fig=svg('svg',{viewBox:'0 0 322 113',role:'img','aria-label':label,class:'rivers-chart river-trend-chart'});
   for(const value of [floor,ceil]){
    const yy=y(value);
    fig.append(svg('line',{x1:42,y1:yy,x2:310,y2:yy,class:'river-trend-axis-line'}),svg('text',{x:38,y:yy+3,'text-anchor':'end',class:'river-trend-axis'},number(value)+' cm'));
   }
-  for(const [t,pos,align] of [[data.start,42,'start'],[data.start+36*HOUR,42+36/71*268,'middle'],[data.end,310,'end']]){
+  const midpoint=data.start+Math.round((data.end-data.start)/2/HOUR)*HOUR;
+  for(const [t,pos,align] of [[data.start,42,'start'],[midpoint,x(midpoint),'middle'],[data.end,310,'end']]){
+   if(align==='middle'&&(t<=data.start||t>=data.end))continue;
    const stamp=svg('text',{x:pos,y:103,'text-anchor':align,class:'river-trend-axis'},date(t));
    fig.append(stamp);
   }

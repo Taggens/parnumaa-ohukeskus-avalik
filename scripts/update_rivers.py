@@ -25,7 +25,8 @@ XML_URL = "https://ilmateenistus.ee/ilma_andmed/xml/observations.php"
 HIST_URL = "https://keskkonnaandmed.envir.ee/f_hydroseire"
 TABLE_URL = "https://www.ilmateenistus.ee/siseveed/vaatlusandmed/tabel/"
 TALLINN = ZoneInfo("Europe/Tallinn")
-TABLE_HOURS = 12
+TABLE_HOURS = 72
+TABLE_RETRY_LIMIT = 12
 STATIONS = {
     "41137": ("Aesoo", "Navesti"),
     "41183": ("Audru", "Audru jõgi"),  # Historical API station code
@@ -50,8 +51,8 @@ def parse_time(t):
         return x.replace(tzinfo=UTC) if x.tzinfo is None else x.astimezone(UTC)
     except ValueError:
         return None
-def request(url, max_bytes=500000):
-    with urlopen(Request(url, headers=HEADERS), timeout=25) as r:
+def request(url, max_bytes=500000, timeout=25):
+    with urlopen(Request(url, headers=HEADERS), timeout=timeout) as r:
         raw = r.read(max_bytes + 1)
     if len(raw) > max_bytes:
         raise ValueError("allikas ületas mahupiiri")
@@ -267,7 +268,7 @@ def parse_operational_table(raw, expected):
 def fetch_operational_hour(at):
     local = at.astimezone(TALLINN)
     query = urlencode({"filter[date]": local.strftime("%d.%m.%Y"), "filter[hour]": local.strftime("%H:%M"), "lang": "et"})
-    return parse_operational_table(request(TABLE_URL + "?" + query, 600000), at)
+    return parse_operational_table(request(TABLE_URL + "?" + query, 600000, timeout=10), at)
 
 def operational_result(now, previous, fetch=fetch_operational_hour):
     previous = previous if isinstance(previous, dict) and previous.get("source") == TABLE_URL else {}
@@ -283,9 +284,17 @@ def operational_result(now, previous, fetch=fetch_operational_hour):
                 v = river_number(p["cm"])
                 if v is not None:
                     rows[st["code"]][p["t"]] = v
-    known = set().union(*(set(d) for d in rows.values()))
-    # Retry the two newest hours, preserve good values if a request is empty.
-    pending = [t for t in slots if stamp(t) not in known or t>=slots[-2]]
+    # A missing row for one station does not make the hour complete.
+    complete = set.intersection(*(set(d) for d in rows.values()))
+    recent = [t for t in slots[-6:] if t >= slots[-2] or stamp(t) not in complete]
+    older = [t for t in slots[:-6] if stamp(t) not in complete]
+    if previous.get("window_hours") == TABLE_HOURS and older:
+        # Keep retries bounded and rotate the starting point so persistent gaps
+        # at a single gauge cannot block a different hour indefinitely.
+        offset = int(end.timestamp() // 3600) % len(older)
+        older = (older[offset:] + older[:offset])[:TABLE_RETRY_LIMIT - len(recent)]
+    # On a cold start or migration, fetch the bounded three-day window once.
+    pending = list(reversed(recent)) + list(reversed(older))
     with ThreadPoolExecutor(max_workers=3) as pool:
         jobs = {pool.submit(fetch, t): stamp(t) for t in pending}
         for fut in as_completed(jobs):
@@ -294,8 +303,10 @@ def operational_result(now, previous, fetch=fetch_operational_hour):
             except Exception:
                 continue
             for code, value in points.items():
-                if code in rows and value is not None:
-                    rows[code][jobs[fut]] = value
+                if code in rows and type(value) in (float, int):
+                    validated = river_number(value)
+                    if validated is not None:
+                        rows[code][jobs[fut]] = validated
     return {"source": TABLE_URL, "unit": "cm", "window_hours": TABLE_HOURS,
             "stations": [{"code": k, "hours": [{"t": t, "cm": d[t]} for t in sorted(d)]}
                          for k, d in rows.items()]}
@@ -357,8 +368,30 @@ def selftest():
     tests = operational_result(now, None, lambda t: parse_operational_table(table, t))
     assert next(st for st in tests["stations"] if st["code"] == "41127")["hours"] == [{"t": stamp(now), "cm": 0}]
     assert operational_result(now, tests, lambda _: {}) == tests
-    expired = operational_result(now + timedelta(hours=12), tests, lambda _: {})
+    expired = operational_result(now + timedelta(hours=72), tests, lambda _: {})
     assert all(not st["hours"] for st in expired["stations"])
+    observed = set()
+    def all_stations(at):
+        observed.add(at)
+        return {k: 0 if k == "41127" else 10 for k in STATIONS}
+    migrated = operational_result(now, {**tests, "window_hours": 12}, all_stations)
+    assert migrated["window_hours"] == 72
+    assert len(observed) == 72
+    assert all(len(st["hours"]) == 72 for st in migrated["stations"])
+    assert migrated["stations"][0]["hours"][0]["t"] == stamp(now - timedelta(hours=71))
+    partial = json.loads(json.dumps(migrated))
+    partial["stations"][0]["hours"].pop(4)
+    observed.clear()
+    repaired = operational_result(now, partial, all_stations)
+    assert observed == {now - timedelta(hours=h) for h in (0, 1, 67)}
+    assert repaired == migrated
+    observed.clear()
+    operational_result(now, tests, lambda t: observed.add(t) or {})
+    assert len(observed) == TABLE_RETRY_LIMIT
+    next_hour = now + timedelta(hours=1)
+    rolled = operational_result(next_hour, migrated, all_stations)
+    assert rolled["stations"][0]["hours"][0]["t"] == stamp(next_hour - timedelta(hours=71))
+    assert rolled["stations"][0]["hours"][-1]["t"] == stamp(next_hour)
     a=parse_xml(sample,now)
     assert a["source_status"]=="ok"
     assert next(x["cm"] for x in a["stations"] if x["code"]=="41140")==152
