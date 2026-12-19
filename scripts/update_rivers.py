@@ -8,6 +8,10 @@ from __future__ import annotations
 from datetime import datetime, timezone, timedelta
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
+from html.parser import HTMLParser
+from zoneinfo import ZoneInfo
+from collections import Counter
+import re
 from urllib.request import Request, urlopen
 from urllib.parse import urlencode
 import argparse
@@ -19,6 +23,9 @@ import xml.etree.ElementTree as ET
 UTC = timezone.utc
 XML_URL = "https://ilmateenistus.ee/ilma_andmed/xml/observations.php"
 HIST_URL = "https://keskkonnaandmed.envir.ee/f_hydroseire"
+TABLE_URL = "https://www.ilmateenistus.ee/siseveed/vaatlusandmed/tabel/"
+TALLINN = ZoneInfo("Europe/Tallinn")
+TABLE_HOURS = 12
 STATIONS = {
     "41137": ("Aesoo", "Navesti"),
     "41183": ("Audru", "Audru jõgi"),  # Historical API station code
@@ -198,7 +205,102 @@ def history_result(now, old_history):
                 result[code]={"code":code,"name":STATIONS[code][0],
                               "waterbody":STATIONS[code][1],"hours":[],"status":"error"}
     return assemble_history(now,result,recent)
-def collect(now, previous=None, xml_fetch=None, history_fetch=None):
+# The operational table is an independent, rounded series. It must not be
+# inserted into the historical WL avg series or combined with XML waterlevel.
+TABLE_WATER = dict(zip(STATIONS, ("Navesti jõgi", "Audru jõgi", "Saarjõgi", "Reiu jõgi",
+                                  "Sauga jõgi", "Pärnu jõgi", "Halliste jõgi", "Pärnu jõgi")))
+
+class RiverTable(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.tables = []
+        self.table = self.row = self.cell = None
+        self.times = []
+        self.in_time = False
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "aside" and "utc-info" in dict(attrs).get("class", "").split():
+            self.in_time = True
+            self.times.append("")
+        if tag == "table":
+            self.table = []
+        elif tag == "tr" and self.table is not None:
+            self.row = []
+        elif tag in ("td", "th") and self.row is not None:
+            self.cell = ""
+
+    def handle_data(self, data):
+        if self.in_time:
+            self.times[-1] += data
+        if self.cell is not None:
+            self.cell += data
+
+    def handle_endtag(self, tag):
+        if tag == "aside":
+            self.in_time = False
+        elif tag in ("th", "td") and self.cell is not None:
+            self.row.append(" ".join(self.cell.split()))
+            self.cell = None
+        elif tag == "tr" and self.row is not None:
+            self.table.append(self.row)
+            self.row = None
+        elif tag == "table" and self.table is not None:
+            self.tables.append(self.table)
+            self.table = None
+
+def parse_operational_table(raw, expected):
+    parser = RiverTable()
+    parser.feed(raw.decode("utf-8"))
+    times = re.findall(r"UTC\s+(\d{2}\.\d{2}\.\d{4}\s+\d{2}:\d{2})", " ".join(parser.times))
+    if len(times) != 1 or datetime.strptime(times[0], "%d.%m.%Y %H:%M").replace(tzinfo=UTC) != expected:
+        raise ValueError("operatiivtabeli ajatempel ei vasta päringule")
+    tables = [t for t in parser.tables if t and t[0][:3] == ["Veekogu", "Jaam", "Veetase (cm)"]]
+    if len(tables) != 1:
+        raise ValueError("operatiivtabeli veerud puuduvad")
+    codes = {(TABLE_WATER[k], name): k for k, (name, _) in STATIONS.items()}
+    keys = [codes.get(tuple(row[:2])) for row in tables[0][1:] if len(row) == len(tables[0][0])]
+    counted = Counter(keys)
+    return {codes[tuple(row[:2])]: v for row in tables[0][1:]
+            if len(row) == len(tables[0][0]) and tuple(row[:2]) in codes
+            and counted[codes[tuple(row[:2])]] == 1 and (v := river_number(row[2])) is not None}
+
+def fetch_operational_hour(at):
+    local = at.astimezone(TALLINN)
+    query = urlencode({"filter[date]": local.strftime("%d.%m.%Y"), "filter[hour]": local.strftime("%H:%M"), "lang": "et"})
+    return parse_operational_table(request(TABLE_URL + "?" + query, 600000), at)
+
+def operational_result(now, previous, fetch=fetch_operational_hour):
+    previous = previous if isinstance(previous, dict) and previous.get("source") == TABLE_URL else {}
+    end = now.replace(minute=0, second=0, microsecond=0)
+    slots = [end - timedelta(hours=i) for i in reversed(range(TABLE_HOURS))]
+    times = {stamp(t) for t in slots}
+    rows = {k: {} for k in STATIONS}
+    for st in previous.get("stations", []):
+        if not isinstance(st, dict) or st.get("code") not in rows:
+            continue
+        for p in st.get("hours", []):
+            if isinstance(p, dict) and p.get("t") in times and type(p.get("cm")) in (float, int):
+                v = river_number(p["cm"])
+                if v is not None:
+                    rows[st["code"]][p["t"]] = v
+    known = set().union(*(set(d) for d in rows.values()))
+    # Retry the two newest hours, preserve good values if a request is empty.
+    pending = [t for t in slots if stamp(t) not in known or t>=slots[-2]]
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        jobs = {pool.submit(fetch, t): stamp(t) for t in pending}
+        for fut in as_completed(jobs):
+            try:
+                points = fut.result()
+            except Exception:
+                continue
+            for code, value in points.items():
+                if code in rows and value is not None:
+                    rows[code][jobs[fut]] = value
+    return {"source": TABLE_URL, "unit": "cm", "window_hours": TABLE_HOURS,
+            "stations": [{"code": k, "hours": [{"t": t, "cm": d[t]} for t in sorted(d)]}
+                         for k, d in rows.items()]}
+
+def collect(now, previous=None, xml_fetch=None, history_fetch=None, operational_fetch=None):
     previous=previous if isinstance(previous,dict) and previous.get("schema")=="river-monitor-v1" else {}
     try:
         observations=parse_xml((xml_fetch or (lambda:request(XML_URL,2500000)))(),now)
@@ -209,8 +311,14 @@ def collect(now, previous=None, xml_fetch=None, history_fetch=None):
     except Exception:
         # The optional history source must not discard a successfully read XML.
         history=assemble_history(now,{},previous.get("history"))
+    # Check the rolling operational table independently; even a temporary
+    # table failure must not block successful XML or historical updates.
+    try:
+        operational = operational_result(now, previous.get("operational"), operational_fetch or fetch_operational_hour)
+    except Exception:
+        operational = previous.get("operational")
     return {"schema":"river-monitor-v1", "generated_at_utc":stamp(now),
-            "observations":observations,"history":history}
+            "observations":observations,"history":history,"operational":operational}
 def save(path, data):
     path=Path(path)
     if path.is_symlink():
@@ -232,6 +340,25 @@ def selftest():
             '<station><wmocode>41140</wmocode><name>Riisa</name><waterlevel>152</waterlevel></station>'
             '<station><wmocode>41137</wmocode><name>Aesoo</name><waterlevel></waterlevel></station>'
             '</observations>').encode()
+    table = ("<aside class='utc-info'> UTC 24.11.2026 17:00 </aside>"
+             "<table><tr><th>Veekogu</th><th>Jaam</th><th>Veetase (cm)</th></tr>"
+             "<tr><td>Pärnu jõgi</td><td>Oore</td><td>0</td></tr>"
+             "<tr><td>Navesti jõgi</td><td>Aesoo</td><td></td></tr>"
+             "<tr><td>Vale jõgi</td><td>Kaansoo</td><td>234</td></tr>"
+             "<tr><td>Audru jõgi</td><td>Audru</td><td>180</td></tr>"
+             "<tr><td>Audru jõgi</td><td>Audru</td><td>181</td></tr></table>").encode()
+    assert parse_operational_table(table, now) == {"41127": 0}
+    try:
+        parse_operational_table(table, now - timedelta(hours=1))
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("Mismatched UTC table hour accepted")
+    tests = operational_result(now, None, lambda t: parse_operational_table(table, t))
+    assert next(st for st in tests["stations"] if st["code"] == "41127")["hours"] == [{"t": stamp(now), "cm": 0}]
+    assert operational_result(now, tests, lambda _: {}) == tests
+    expired = operational_result(now + timedelta(hours=12), tests, lambda _: {})
+    assert all(not st["hours"] for st in expired["stations"])
     a=parse_xml(sample,now)
     assert a["source_status"]=="ok"
     assert next(x["cm"] for x in a["stations"] if x["code"]=="41140")==152
@@ -256,7 +383,7 @@ def selftest():
     rows=[{"jaam_kood":41140,"jaam_nimi":"Riisa","aegrida_nimi":"WL avg",
            "timeline_ts_utc":stamp(now-timedelta(hours=i)),"vaartus":150+i} for i in range(72)]
     assert len(parse_history("41140",json.dumps(rows).encode(),now)["hours"])==72
-    assert collect(now,xml_fetch=lambda:sample,history_fetch=lambda a,b:{"stations":[]})["schema"]=="river-monitor-v1"
+    assert collect(now,xml_fetch=lambda:sample,history_fetch=lambda a,b:{"stations":[]},operational_fetch=lambda _: {})["schema"]=="river-monitor-v1"
     print("OK: ajakontroll, XML Audru 41196 vastendus ajaloo 41183-le, Tahkuse, Kaansoo tühi näit, jaama nime kontroll, 72h ajalugu")
 def main():
     p=argparse.ArgumentParser();p.add_argument("--output",default="docs/data/rivers.json")

@@ -2121,7 +2121,7 @@ html body,#app,.main-wrap,#app .main-wrap .topbar{background-color:var(--lv-page
   const delta=Number.isFinite(previous)&&recentCoverage>=18&&!old?Math.round((latest.cm-previous)*10)/10:null;
   return {start,end,latest,points,runs,change:delta===0?0:delta,old};
  }
- function render(doc,host,data,language='et'){
+ function render(doc,host,data,language='et',operational=false){
   if(!data.latest)return;
   const en=language==='en',locale=en?'en-GB':'et-EE';
   const low=Math.min(...data.points.map(p=>p.cm)),high=Math.max(...data.points.map(p=>p.cm));
@@ -2136,14 +2136,15 @@ html body,#app,.main-wrap,#app .main-wrap .topbar{background-color:var(--lv-page
   };
   const x=t=>42+(t-data.start)/(data.end-data.start)*268;
   const y=v=>9+(ceil-v)/(ceil-floor)*76;
-  const label=(en?'Historical hourly means · ':'Ajaloolised tunnikeskmised · ')+date(data.start)+' – '+date(data.end)+
-   ' · '+data.points.length+'/72 · '+number(low)+'…'+number(high)+' cm';
+  const label=(operational?(en?'Operational table · ':'Operatiivtabel · '):(en?'Historical hourly means · ':'Ajaloolised tunnikeskmised · '))+date(data.start)+' – '+date(data.end)+
+   ' · '+data.points.length+(operational?'':'/72')+' · '+number(low)+'…'+number(high)+' cm';
   const fig=svg('svg',{viewBox:'0 0 322 113',role:'img','aria-label':label,class:'rivers-chart river-trend-chart'});
   for(const value of [floor,ceil]){
    const yy=y(value);
    fig.append(svg('line',{x1:42,y1:yy,x2:310,y2:yy,class:'river-trend-axis-line'}),svg('text',{x:38,y:yy+3,'text-anchor':'end',class:'river-trend-axis'},number(value)+' cm'));
   }
-  for(const [t,pos,align] of [[data.start,42,'start'],[data.start+36*HOUR,42+36/71*268,'middle'],[data.end,310,'end']]){
+  const midpoint=data.start+Math.round((data.end-data.start)/2/HOUR)*HOUR;
+  for(const [t,pos,align] of [[data.start,42,'start'],[midpoint,x(midpoint),'middle'],[data.end,310,'end']]){
    const stamp=svg('text',{x:pos,y:103,'text-anchor':align,class:'river-trend-axis'},date(t));
    fig.append(stamp);
   }
@@ -5468,7 +5469,7 @@ let riverState=null;
 const riverInfo=[['41137','Aesoo','Navesti'],['41183','Audru','Audru jõgi'],['41174','Kaansoo','Saarjõgi'],['41197','Laadi','Reiu'],['41198','Nurme','Sauga'],['41127','Oore','Pärnu jõgi'],['41140','Riisa','Halliste'],['41126','Tahkuse','Pärnu jõgi']];
 function riverAge(t){const x=Date.parse(t||'');return Number.isFinite(x)?(Date.now()-x)/3600000:Infinity}
 function riverDate(t){return riverAge(t)!==Infinity?new Intl.DateTimeFormat((globalThis.WeatherI18n?.locale||'et-EE'),{timeZone:'Europe/Tallinn',hour12:false,day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}).format(new Date(t))+' (Eesti aeg)':'teadmata'}
-function renderRiverCards(host,source,observations,feedGood){
+function renderRiverCards(host,source,observations,feedGood,operational){
  const language=globalThis.WeatherI18n?.language,en=language==='en';
  const order=['41183','41126','41174'];
  const priority=code=>order.includes(code)?order.indexOf(code):order.length;
@@ -5490,6 +5491,25 @@ function renderRiverCards(host,source,observations,feedGood){
    feedGood?label('Jaama näitu pole avaldatud.','No station reading has been published.'):
    label('Värske XML-näit puudub.','No recent XML reading.');
   el(xml,'p','',xmlNote);
+  if((historyDelayed||!graph?.latest)&&operational?.source==='https://www.ilmateenistus.ee/siseveed/vaatlusandmed/tabel/'&&
+      operational?.unit==='cm'&&operational?.window_hours===12&&Array.isArray(operational.stations)){
+   const records=operational.stations.find(row=>row?.code===code)?.hours;
+   const now=Date.now(), within=Array.isArray(records)?records.filter(p=>Date.parse(p?.t)>now-12*3600000):[];
+   const recent=globalThis.RiverTrend?.build(within,now);
+   if(recent?.latest){
+    const isRecent=now-recent.latest.t<=3*3600000;
+    el(card,'p','river-history-label',label('Keskkonnaagentuuri operatiivtabel','Environment Agency operational table'));
+    el(card,'strong','river-xml-value',fmt(recent.latest.cm,0)+' cm');
+    el(card,'p','fineprint',label(isRecent?'Tabeli viimane näit: ':'Tabeli varasem näit: ',isRecent?'Latest table reading: ':'Earlier table reading: ')+riverDate(new Date(recent.latest.t).toISOString()));
+    if(recent.points.length>=2){
+     const first=recent.points[0].t,last=recent.latest.t;
+     globalThis.RiverTrend.render(document,card,{...recent,start:first,end:last},language,true);
+    }
+    const meta=el(card,'p','fineprint',label('Eraldi aegrida. Näite ei liideta ajaloo ega XML-näitudega. ','Separate series. Not merged with historical or XML readings. '));
+    const a=el(meta,'a','',label('Ametlik tabel ↗','Official table ↗'));
+    a.href=operational.source;a.target='_blank';a.rel='noopener noreferrer';
+   }
+  }
   el(card,'p','river-history-label',label('72 h ajalugu · jaama graafiku null','72 h history · station chart datum'));
   const historical=el(card,'div','river-history-value');
   el(historical,'span',graph?.latest&&!historyDelayed?'river-status':'river-status river-old',!graph?.latest?label('Ajalugu puudub','No history'):historyDelayed?label('Ajalooandmed hilinevad','Historical observations delayed'):label('Ajalooline','Historical'));
@@ -5534,7 +5554,7 @@ function renderRivers(){
   $('rivers-status').textContent+=' · Ajaloo viimane päring '+riverDate(x.history.last_attempt_at_utc)+(x.history.last_attempt_status==='partial'?' oli osaline.':' ebaõnnestus.')+(x.history.retained_previous?' Kuvame säilinud ajalooandmeid nende algsete aegadega.':' Ajalooandmed võivad puududa.');
  }
  put('rivers-feed','Keskkonnaagentuuri XML-voog avaldatud: '+riverDate(feed.feed_timestamp_utc)+'. '+(feedGood?'See on voo avaldamise aeg, mitte jaama mõõtmisaeg.':'Voog puudub või on vananenud; näite ei esitata värskena.'));
- renderRiverCards(history,x.history,feed,feedGood);
+ renderRiverCards(history,x.history,feed,feedGood,x.operational);
 }
 let loadRiversPending=false;
 async function loadRivers(){
