@@ -6,6 +6,9 @@ on:
       - 'docs/index.html'
       - 'docs/radar.js'
       - 'docs/public-data.js'
+      - 'docs/air-quality.*'
+      - 'scripts/*air_quality.py'
+      - '.github/workflows/air-quality.yml'
       - 'docs/snow*.js'
       - 'docs/snow-*.json'
       - 'snow/**'
@@ -84,6 +87,7 @@ jobs:
       - run: node scripts/test_official_warnings_ui.mjs
       - run: python -B -m unittest discover -s scripts -p test_official_warnings.py
       - run: node scripts/test_navigation.mjs
+      - run: python -B -m unittest discover -s scripts -p test_air_quality.py
       - run: node scripts/test_statistics.mjs
       - run: node scripts/test_radar_ui.mjs
       - run: node snow/test.cjs

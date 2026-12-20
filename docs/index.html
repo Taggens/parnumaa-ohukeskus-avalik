@@ -1290,6 +1290,7 @@ html body,#app,.main-wrap,#app .main-wrap .topbar{background-color:var(--lv-page
 #vcompare .comparison-source{overflow-wrap:normal;word-break:normal}
 @media(max-width:600px){#vcompare{overflow-x:auto}#vcompare table{min-width:31rem}#vcompare .comparison-source{font-size:.8rem}.ride5 details>div{grid-template-columns:1fr!important}}
 </style><style>.direct5 a{color:#9ae3cb;text-decoration:underline;text-underline-offset:4px}html[lang^="en"] .direct5 [lang="et"],html:not([lang^="en"]) .direct5 [lang="en"]{display:none}</style><style>#feedback-receipt{display:block;color:#b5dbd4;margin:.6rem 0}</style><link rel="stylesheet" href="./coast.css?v=51">
+<link rel="stylesheet" href="./air-quality.css?v=1">
 </head>
 <body>
 <div id="app" class="app-shell">
@@ -7610,7 +7611,10 @@ stationView.append($('region'),$('vcompare'),details);
 const moreCards=[["radar","Sajuradar","Rain radar","Sajupilved ja nende liikumine","Precipitation and its movement","M20 12a8 8 0 1 1-8-8m0 12a4 4 0 0 1 0-8m0 4 8-8"],["snow","Lumekaart","Snow map","Kogukonna lumemõõtmised","Community snow measurements","M12 3v18M4 7l16 10M4 17 20 7M9 5l3 3 3-3m-6 14 3-3 3 3"],["roads","Teeolud","Road conditions","Teekate ja kaamerad","Road surfaces and cameras","M8 3 4 21M16 3l4 18M12 3v3m0 3v3m0 3v3m0 2v1"],["rivers","Jõeseire","River monitoring","Jõgede veetase","River water levels","M3 5c4 0 4 4 8 4s4-4 8-4m-14 7c4 0 4 4 8 4s4-4 8-4M3 19c4 0 6 2 9 2"],["marine","Mereseire","Coastal monitoring","Meretase ja rannikujaamad","Sea level and coastal stations","M2 7q2.5 0 5-2t5 2 5-2 5 2M2 13q2.5 0 5-2t5 2 5-2 5 2M2 19q2.5 0 5-2t5 2 5-2 5 2"],["situation","Olukord ja hoiatused","Situation and warnings","Ametlikud hoiatused ja kohalik olukord","Official warnings and local conditions","M10 5 3 17q-1 3 2 3h14q3 0 2-3L14 5q-2-3-4 0ZM12 9v4m0 3h.01"]];
 const moreLinks=()=>moreCards.map(([id,label,,desc,,path])=>'<button type="button" data-jump="'+id+'"><span class="more5-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="'+path+'"/></svg></span><span class="more5-copy"><strong>'+label+'</strong><small>'+desc+'</small></span><span class="more5-arrow" aria-hidden="true">↗</span></button>').join('');
 WeatherI18n.add([["Saada Ilmakeskusele teade või ettepanek.","Saada Ilmakeskusele teade või ettepanek.","Send a message or suggestion to the weather centre."],["Mudeli tähelepanekud · järgmised 24 tundi","Mudeli tähelepanekud · järgmised 24 tundi","Model highlights · next 24 hours"],["Prognoos, mitte ametlik hoiatus.","Prognoos, mitte ametlik hoiatus.","Forecast, not an official warning."],["Mõõtejaamad","Mõõtejaamad","Weather stations"],["Pärnumaa temperatuurikaart ja Pärnu mõõtejaamade võrdlus.","Pärnumaa temperatuurikaart ja Pärnu mõõtejaamade võrdlus.","Pärnu County temperature map and Pärnu station comparison."],["← Tagasi hetkeilma","← Tagasi hetkeilma","← Back to current weather"],["02 / Radar ja prognoos","02 / Radar ja prognoos","02 / Radar and forecast"],["03 / Tänane ülevaade","03 / Tänane ülevaade","03 / Today at a glance"],["04 / Veel vaatlusi","04 / Veel vaatlusi","04 / More observations"],...moreCards.flatMap(([,label,labelEn,desc,descEn])=>[[label,label,labelEn],[desc,desc,descEn]])]);
-grid.after(sectionLabel5('04','Veel vaatlusi'),add('div','more5',moreLinks()),misc);
+const airQualityCard=add('article','card5 air-quality-card','<div class="air-quality-head"><div><h3 id="live-air-quality-title">Õhukvaliteet · Pärnu kesklinn</h3><p class="air-quality-location">EKUK · Endla teatri juures</p></div><a href="https://ohuseire.ee/37">Õhuseire.ee ↗</a></div><dl class="air-quality-values"></dl><p class="air-quality-status"></p>');
+airQualityCard.id='live-air-quality';
+airQualityCard.setAttribute('aria-labelledby','live-air-quality-title');
+grid.after(sectionLabel5('04','Veel vaatlusi'),add('div','more5',moreLinks()),airQualityCard,misc);
 function focus5(node){if(details.contains(node))details.open=true;node.scrollIntoView({block:'start'})}
 
 $('age5').onclick=()=>focus5($('vfresh'))
@@ -7768,5 +7772,6 @@ draw()
 })()
 </script><script src="./visit-statistics.js?v=20261201-consent-v2"></script>
 <script defer src="./situation-v51.js?v=3"></script>
+<script defer src="./air-quality.js?v=1"></script>
 </body>
 </html>

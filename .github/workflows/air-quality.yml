@@ -1,0 +1,40 @@
+name: Pärnu kesklinna õhuseire
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/air-quality.yml'
+      - 'scripts/update_air_quality.py'
+  schedule:
+    - cron: '13,33,53 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: parnu-air-quality
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          fetch-depth: 0
+      - run: python3 -B scripts/update_air_quality.py
+      - name: Salvesta ainult Pärnu õhuseire andmed
+        run: |
+          set -euo pipefail
+          test -f docs/data/air-quality.json || exit 0
+          git add -- docs/data/air-quality.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Uuenda Pärnu kesklinna õhuseire näite"
+          for attempt in 1 2 3 4; do
+            git pull --rebase origin main
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 3
+          done
+          exit 1
