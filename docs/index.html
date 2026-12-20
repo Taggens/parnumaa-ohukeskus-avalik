@@ -7857,6 +7857,14 @@ draw()
 #app .lv-view:not(#situation) .lv-header::before{background-size:auto 100%;background-position:76% center}
 #app :is(.menu5,#nav,#phone-tabs) [aria-current],#app #menu-toggle.current52{color:var(--good52)!important;box-shadow:inset 0 -3px var(--good52);text-decoration:none}
 #app .menu5 [aria-current]{padding-block:10px!important}
+#app .topbar .menu5 button[data-jump]:is(:hover,:focus-visible),
+#app .topbar #menu-toggle:is(:hover,:focus-visible){
+ background:transparent!important;color:#edfff8!important;
+ box-shadow:inset 0 -2px var(--good52);
+}
+#app .topbar .menu5 button[data-jump][aria-current]:is(:hover,:focus-visible),
+#app .topbar #menu-toggle.current52:is(:hover,:focus-visible){box-shadow:inset 0 -3px var(--good52)}
+
 #app #phone-tabs [aria-current],#phone-tabs [aria-current]{box-shadow:inset 0 3px var(--good52,#8de6ca)}
 #app :is(.source-badge,.marine-tag,[data-age52])::before{content:"";display:inline-block;width:.55em;height:.55em;border-radius:50%;background:var(--late52);margin-right:.45em;vertical-align:.09em}
 #app :is(.source-badge:not(.missing),[data-age52=ok])::before{background:var(--good52)}
