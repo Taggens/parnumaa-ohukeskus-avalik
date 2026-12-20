@@ -27,7 +27,7 @@ def main():
     p.feed(html)
     duplicates=[key for key,n in Counter(p.ids).items() if n!=1]
     assert not duplicates, "duplicate IDs: "+str(duplicates)
-    expected={"live","stations","forecast","roads","rivers","marine","sources","radar","snow","feedback","situation"}
+    expected={"live","forecast","roads","rivers","marine","sources","radar","snow","feedback","situation"}
     assert set(p.buttons)==expected and set(p.screens)==expected
     assert len(p.buttons)==len(expected) and len(p.screens)==len(expected)
     assert p.buttons[p.buttons.index("radar")+1]=="snow", "Lumekaart must follow Sajuradar"
