@@ -1214,6 +1214,7 @@ html[lang=en] .lv-header .lv-cap [lang=en]{display:inline}
 #situation[data-v51-situation] .alert-metrics5 dd{font-size:1.15rem}
 #situation[data-v51-situation] .alert-raw5{margin-top:4px}
 #situation[data-v51-situation] .situation-warning-meta{margin:7px 0 0}
+#situation[data-v51-situation] #situation-empty[data-visibility-only]{display:none}
 #situation #situation-caution{margin:7px 0 18px}
 @media(max-width:520px){#situation .alert-time5{gap:6px 9px}#situation .situation-warning-links{grid-template-columns:minmax(0,1fr)}#situation .official-alert5{padding-top:16px;padding-bottom:16px}}
 </style>
@@ -6648,6 +6649,7 @@ function situationView(warning,{signals,localChecked}){
   const availableRoads=input.roadTotal-input.missingRoads.length;
   const roadCount=availableRoads+'/'+input.roadTotal;
   const onlyRoads=input.missing.length===1&&input.missing[0]==='roads'&&input.roadTotal>0;
+  status.toggleAttribute('data-visibility-only',onlyRoads);
   status.dataset.dataState=view.quiet?'quiet':'partial';
   set('situation-caution',tr('Puuduv näit ega hoiatuse puudumine ei tähenda ohutut olukorda.',
     'Missing data or the absence of a warning does not mean conditions are safe.'));
