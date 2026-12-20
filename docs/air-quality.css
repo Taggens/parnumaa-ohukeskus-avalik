@@ -9,3 +9,12 @@
 #live .air-quality-values dd{font-weight:700;margin:3px 0;font-variant-numeric:tabular-nums}
 #live .air-quality-values small{display:block}
 @media(max-width:385px){#live .air-quality-values{gap:7px}#live .air-quality-values dd{font-size:.88rem}}
+#live .air-quality-values>div{--air-level-color:var(--muted5,#b9d1d2)}
+#live .air-quality-values>div[data-level="1"]{--air-level-color:#8de8a1}
+#live .air-quality-values>div[data-level="2"]{--air-level-color:#b3df82}
+#live .air-quality-values>div[data-level="3"]{--air-level-color:#ffdf77}
+#live .air-quality-values>div[data-level="4"]{--air-level-color:#ffb36e}
+#live .air-quality-values>div[data-level="5"]{--air-level-color:#ff9698}
+#live .air-quality-values>div[data-level] dd{color:var(--air-level-color)}
+#live .air-quality-rating{display:block;color:var(--air-level-color);font-size:.8rem;font-weight:650;margin-bottom:3px}
+#live .air-quality-values small:empty{display:none}

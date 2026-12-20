@@ -6,6 +6,13 @@
   ['no2','NO₂','Lämmastikdioksiid','Nitrogen dioxide'],
   ['o3','O₃','Osoon','Ozone']
  ];
+ // Source: https://ohuseire.ee/api/indicator/et?type=INDICATOR
+ // EKUK uses a strict comparison: the exact boundary stays in the lower class.
+ const limits={pm10:[25,50,75,100],no2:[50,75,150,200],o3:[50,75,120,180]};
+ const ratings=[
+  ['Väga hea','Very good'],['Hea','Good'],['Keskmine','Moderate'],
+  ['Halb','Poor'],['Väga halb','Very poor']
+ ];
  const doc=globalThis.document, card=doc.getElementById('live-air-quality');
  if(!card)return;
  const title=card.querySelector('h3'), list=card.querySelector('dl'), note=card.querySelector('.air-quality-status'),
@@ -19,7 +26,7 @@
  function render(){
   const now=Date.now();
   title.textContent=choose('Õhukvaliteet · Pärnu kesklinn','Air quality · Central Pärnu');
-  source.textContent=choose('Õhuseire.ee ↗','Air monitoring · Õhuseire.ee ↗');
+  source.textContent=choose('Skaala: Õhuseire.ee ↗','Scale: Õhuseire.ee ↗');
   card.querySelector('.air-quality-location').textContent=choose('EKUK · Endla teatri juures','EKUK · Near Endla Theatre');
   let fresh=0, stale=0;
   const rows=pollutants.map(([key,label,et,en])=>{
@@ -33,8 +40,17 @@
    labelEl.textContent=label;labelEl.title=choose(et,en);
    labelEl.setAttribute('aria-label',choose(et,en));
    value.textContent=current?new Intl.NumberFormat(lang(),{minimumFractionDigits:1,maximumFractionDigits:1}).format(reading.ug_m3)+' µg/m³':'—';
-   measured.textContent=valid?(current?'':choose('Aegunud · ','Stale · '))+time(when):choose('Näit puudub','No reading');
-   row.append(labelEl,value,measured);
+   const rating=doc.createElement('span');
+   rating.className='air-quality-rating';
+   if(current){
+    const level=limits[key].filter(limit=>reading.ug_m3>limit).length;
+    row.dataset.level=String(level+1);
+    rating.textContent=choose(...ratings[level]);
+   }else{
+    rating.textContent=valid?choose('Aegunud','Stale'):choose('Näit puudub','No reading');
+   }
+   measured.textContent=valid?time(when):'';
+   row.append(labelEl,value,rating,measured);
    return row;
   });
   list.replaceChildren(...rows);
