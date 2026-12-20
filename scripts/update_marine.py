@@ -519,7 +519,13 @@ def selftest():
         return airport_observation(json.dumps([metar | {"wxString":wx} | changes]),n)
     assert report("FZFG")["reported_fog"] == "FZFG"
     assert report("RA BCFG")["reported_fog"] == "BCFG"
-    assert report("BR")["reported_fog"] is None
+    sample = report("-DZ BR", rawOb="METAR EEPU 202050Z AUTO 15004KT 110V190 2400 -DZ BR VV002 03/03 Q1008")
+    assert sample["reported_fog"] is None and sample["reported_mist"] is True
+    assert sample["reported_drizzle"] == "-DZ" and sample["visibility_m"] == 2400
+    assert report("DZ")["reported_drizzle"] == "DZ" and not report("DZ")["reported_mist"]
+    assert report("FZFG")["reported_drizzle"] is None
+    assert report("BR", rawOb="EEPU 202050Z AUTO 15004KT 9999NDV BR")["visibility_m"] == 9999
+    assert report("BR", rawOb="EEPU 202050Z AUTO 15004KT R21/2400 BR")["visibility_m"] is None
     assert report("FG", icaoId="EETN") is None
     assert report("FG", obsTime=int(n.timestamp())-3601) is None
     def table(date, clock, rows, header="Veetase (EH2000, cm)"):
@@ -627,11 +633,21 @@ def airport_observation(raw, now):
     weather = r.get("wxString")
     groups = set(weather.split()) if isinstance(weather, str) else set()
     fog = next((group for group in ("FZFG", "FG", "BCFG", "PRFG", "MIFG", "VCFG") if group in groups), None)
+    drizzle = next((group for group in ("FZDZ", "-FZDZ", "+FZDZ", "DZ", "-DZ", "+DZ") if group in groups), None)
+    # EEPU reports prevailing visibility in a dedicated four-digit metre group after wind.
+    raw_ob = r.get("rawOb")
+    vis_group = re.match(
+        r"^(?:(?:METAR|SPECI)\s+)?EEPU\s+\d{6}Z\s+(?:(?:AUTO|COR)\s+)*"
+        r"(?:\d{3}|VRB)\d{2,3}(?:G\d{2,3})?(?:KT|MPS)\s+(?:\d{3}V\d{3}\s+)?(\d{4})(?:NDV)?(?=\s|$)",
+        raw_ob,
+    ) if isinstance(raw_ob, str) else None
+    vis = int(vis_group[1]) if vis_group else None
     return {"code":"EEPU", "observed_at_utc":stamp(datetime.fromtimestamp(r["obsTime"], UTC)),
             "air_temperature_c":field("temp", -70, 60), "dewpoint_c":field("dewp", -80, 50),
             "wind_ms":speed, "gust_ms":wind("wgst"),
             "wind_direction_deg":field("wdir", 0, 360) if speed else None,
-            "pressure_hpa":field("altim", 850, 1100), "reported_fog":fog}
+            "pressure_hpa":field("altim", 850, 1100), "reported_fog":fog,
+            "reported_mist":"BR" in groups, "reported_drizzle":drizzle, "visibility_m":vis}
 
 def main():
     p=argparse.ArgumentParser()

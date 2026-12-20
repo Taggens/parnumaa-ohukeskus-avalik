@@ -5392,6 +5392,26 @@ function airportFogLabel(code){
   VCFG:['Udu lennujaama ümbruses','Fog in the vicinity of the airport']};
  return Object.hasOwn(labels,code)?labels[code][globalThis.WeatherI18n?.language==='en'?1:0]:null;
 }
+function airportObservedWeather(report,now=Date.now()){
+ const age=now-Date.parse(report?.observed_at_utc);
+ if(report?.code!=='EEPU'||!Number.isFinite(age)||age<0||age>60*60000)return '';
+ const lt=(et,en)=>globalThis.WeatherI18n?.language==='en'?en:et;
+ const words=[],fog=airportFogLabel(report.reported_fog);
+ if(fog)words.push(fog);
+ else if(report.reported_mist===true)words.push(lt('Uduvine','Mist'));
+ const drizzle=report.reported_drizzle;
+ if(['FZDZ','-FZDZ','+FZDZ'].includes(drizzle))words.push(lt('Jäätuv uduvihm','Freezing drizzle'));
+ else if(drizzle==='-DZ')words.push(lt('Nõrk uduvihm','Light drizzle'));
+ else if(drizzle==='+DZ')words.push(lt('Tugev uduvihm','Heavy drizzle'));
+ else if(drizzle==='DZ')words.push(lt('Uduvihm','Drizzle'));
+ if(!words.length)return '';
+ const vis=report.visibility_m;
+ if(Number.isInteger(vis)&&vis>=0&&vis<=9999){
+  const distance=vis===9999?'≥10 km':vis>=1000?fmt(vis/1000,1)+' km':vis===0?'<50 m':vis+' m';
+  words.push(lt('nähtavus ','visibility ')+distance);
+ }
+ return words.join(' · ');
+}
 function renderLocalStations(){
  const airport=$('ka-station').value==='airport';
  const report=marineState?.airport;
@@ -5411,7 +5431,7 @@ function renderLocalStations(){
  put('ka-time',site?stamp+' · '+sourceAgeLabel(siteTime):fresh(siteTime,1440)?(airport?'Viimase METAR-vaatluse aeg ':'Viimase XML-voo aeg ')+local(siteTime)+' · '+sourceAgeLabel(siteTime):stamp);
  put('ka-banner',airport?(site?'Lennujaama METAR-vaatlus · NOAA Aviation Weather Center':'Viimase tunni EEPU vaatlus puudub.'):site?'Pärnu rannikujaam · üksikjaama mõõtmisaeg kinnitamata.':'Jaama värsked andmed puuduvad.');
  $('ka-banner').classList.toggle('stale',!site);
- const fog=airport&&airportFogLabel(site?.reported_fog);
+ const fog=airport&&airportObservedWeather(site);
  $('ka-fog-report').hidden=!fog;put('ka-fog-report',fog?fog+' · METAR':'');
  const t=site?.air_temperature_c, chill=publicWindChill(t,site?.wind_ms);
  put('ka-temperature',temp(t));
@@ -7717,7 +7737,7 @@ function sky5State(air,model,now=Date.now()){
 }
 function paintSky5(air){
  const elev=SunCalc.getPosition(new Date(),58.385,24.5).altitude*57.296,day=elev>0;
- const {kind,from,t,code}=sky5State(air,forecastModel('parnu','icon_eu')),clear=kind==='clear',partial=kind==='partial',cloudy=['partial','clouds','rain','snow','fog'].includes(kind),bright=clear||partial;
+ const {kind,from,t}=sky5State(air,forecastModel('parnu','icon_eu')),clear=kind==='clear',partial=kind==='partial',cloudy=['partial','clouds','rain','snow','fog'].includes(kind),bright=clear||partial;
  $('sun5').style.display=day&&bright?'':'none';
  $('night5').style.display=!day&&bright?'':'none';
  $('night5').style.opacity=partial?'.36':'.75';
@@ -7728,8 +7748,8 @@ function paintSky5(air){
  hero.style.setProperty('--horizon',day?(bright?'#a2c6b8':'#657e80'):elev>-6?(bright?'#c69278':'#637376'):'#356665');
  $('weather5').setAttribute('fill',kind==='snow'?'url(#snow5)':kind==='rain'?'url(#rain5)':kind==='fog'?'#c5dedc40':'transparent');
  const names={clear:l('Selge','Clear'),partial:l('Vahelduv pilvisus','Partly cloudy'),clouds:l('Pilves','Overcast'),fog:l('Udu','Fog'),snow:l('Lumesadu','Snow'),rain:l('Sadu','Precipitation')};
- const fogLabel={FG:l('Udu','Fog'),FZFG:l('Jäätuv udu','Freezing fog'),BCFG:l('Udu laiguti','Fog patches'),PRFG:l('Kohatine udu','Partial fog'),MIFG:l('Madal udu','Shallow fog'),VCFG:l('Udu ümbruses','Fog nearby')};
- const note=from==='airport'?l('Lennujaama vaatlus','Airport observation')+' · '+fogLabel[code]+' · '+clock(t):from==='model'?l('ICON-EU hinnang','ICON-EU estimate')+' · '+names[kind]+' · '+clock(t):l('Taevaolud teadmata','Sky conditions unknown');
+ const observation=airportObservedWeather(air);
+ const note=observation?l('Lennujaama vaatlus','Airport observation')+' · '+observation+' · '+clock(air.observed_at_utc):from==='model'?l('ICON-EU hinnang','ICON-EU estimate')+' · '+names[kind]+' · '+clock(t):l('Taevaolud teadmata','Sky conditions unknown');
  $('sky-note5').textContent=note;
 }
 function heroReading5(which,w,m,packageTime,now=Date.now()){
