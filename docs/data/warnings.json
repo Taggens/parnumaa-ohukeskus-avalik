@@ -1,20 +1,9 @@
 {
   "schema": "official-warnings-v1",
   "status": "ok",
-  "checked_at_utc": "2026-12-20T09:31:23+00:00",
+  "checked_at_utc": "2026-12-20T09:45:20+00:00",
   "items": [],
   "history_v1": [
-    [
-      1797665487,
-      [
-        [
-          "Liivi lahe põhjaosa",
-          "Kagutuul puhanguti 15 m/s. Laine kõrgus 1-2 m.",
-          "2026-12-19T03:00:00+00:00",
-          "2026-12-19T19:00:00+00:00"
-        ]
-      ]
-    ],
     [
       1797666382,
       [
@@ -705,6 +694,10 @@
     ],
     [
       1797759083,
+      []
+    ],
+    [
+      1797759920,
       []
     ]
   ]
