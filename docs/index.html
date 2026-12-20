@@ -1046,7 +1046,9 @@ html body,#app,.main-wrap{background:#071719!important;color:var(--ink);font-fam
 .facts5 .fact-trend5{display:inline-block;margin-inline-start:.35em;color:var(--mint,#9ce0d0);font:600 .58em/1 system-ui;vertical-align:.12em}
 .facts5 em,.wind5 em{font:14px "Segoe UI"}.facts5 small,.weathertext small{font-family:monospace}
 .wind-fact5>small{display:block;line-height:1.45}.wind-fact5>small em{font:inherit}
-.title5{margin:31px 0 14px;grid-column:1/-1}.title5 h2{font-size:29px;letter-spacing:-.8px;margin:7px 0 0}
+#live .section-label5{margin:26px 0 12px;grid-column:1/-1;display:flex;align-items:center;gap:10px;font:700 12px/1.5 monospace;letter-spacing:1px;text-transform:uppercase;color:var(--mint)}
+#live .section-label5::before{content:'';flex:0 0 21px;border-top:2px solid #74bfae}
+#live .vgrid>.section-label5{margin:10px 0 0}
 .pair5{grid-template-columns:1.6fr 1fr;gap:16px}.card5{padding:23px;min-width:0}
 :is(#live,#stations) .card5 h3{margin:8px 0;font-size:19px;color:var(--ink)}
 :is(#live,#stations) .card5 .vbar{margin:0 0 16px}
@@ -7586,13 +7588,15 @@ misc.append(add('div','v4','<div id="v5-day-rain"></div>'));
 document.dispatchEvent(new Event('v5-day-stations'));
 const grid=q('#live .vgrid'),miniRadar=grid.querySelector('.mini-radar-panel')
 miniRadar.after(forecast);
-grid.before(add('div','title5','<small>01 / SEIRE</small><h2>Radar ja päevavaade</h2>'))
+const sectionLabel5=(number,label)=>add('h2','section-label5',number+' / '+label);
+grid.before(sectionLabel5('02','Radar ja prognoos'));
+$('vday').before(sectionLabel5('03','Tänane ülevaade'));
 const stationView=$('stations');
 stationView.append($('region'),$('vcompare'),details);
 const moreCards=[["radar","Sajuradar","Rain radar","Sajupilved ja nende liikumine","Precipitation and its movement","M20 12a8 8 0 1 1-8-8m0 12a4 4 0 0 1 0-8m0 4 8-8"],["snow","Lumekaart","Snow map","Kogukonna lumemõõtmised","Community snow measurements","M12 3v18M4 7l16 10M4 17 20 7M9 5l3 3 3-3m-6 14 3-3 3 3"],["roads","Teeolud","Road conditions","Teekate ja kaamerad","Road surfaces and cameras","M8 3 4 21M16 3l4 18M12 3v3m0 3v3m0 3v3m0 2v1"],["rivers","Jõeseire","River monitoring","Jõgede veetase","River water levels","M3 5c4 0 4 4 8 4s4-4 8-4m-14 7c4 0 4 4 8 4s4-4 8-4M3 19c4 0 6 2 9 2"],["marine","Mereseire","Coastal monitoring","Meretase ja rannikujaamad","Sea level and coastal stations","M2 7q2.5 0 5-2t5 2 5-2 5 2M2 13q2.5 0 5-2t5 2 5-2 5 2M2 19q2.5 0 5-2t5 2 5-2 5 2"],["situation","Olukord ja hoiatused","Situation and warnings","Ametlikud hoiatused ja kohalik olukord","Official warnings and local conditions","M10 5 3 17q-1 3 2 3h14q3 0 2-3L14 5q-2-3-4 0ZM12 9v4m0 3h.01"]];
 const moreLinks=()=>moreCards.map(([id,label,,desc,,path])=>'<button type="button" data-jump="'+id+'"><span class="more5-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="'+path+'"/></svg></span><span class="more5-copy"><strong>'+label+'</strong><small>'+desc+'</small></span><span class="more5-arrow" aria-hidden="true">↗</span></button>').join('');
-WeatherI18n.add([["Saada Ilmakeskusele teade või ettepanek.","Saada Ilmakeskusele teade või ettepanek.","Send a message or suggestion to the weather centre."],["Mudeli tähelepanekud · järgmised 24 tundi","Mudeli tähelepanekud · järgmised 24 tundi","Model highlights · next 24 hours"],["Prognoos, mitte ametlik hoiatus.","Prognoos, mitte ametlik hoiatus.","Forecast, not an official warning."],["Mõõtejaamad","Mõõtejaamad","Weather stations"],["Pärnumaa temperatuurikaart ja Pärnu mõõtejaamade võrdlus.","Pärnumaa temperatuurikaart ja Pärnu mõõtejaamade võrdlus.","Pärnu County temperature map and Pärnu station comparison."],["← Tagasi hetkeilma","← Tagasi hetkeilma","← Back to current weather"],["02 / EDASI","02 / EDASI","02 / EXPLORE"],...moreCards.flatMap(([,label,labelEn,desc,descEn])=>[[label,label,labelEn],[desc,desc,descEn]])]);
-grid.after(add('div','title5','<small>02 / EDASI</small><h2>Veel vaatlusi</h2>'),add('div','more5',moreLinks()),misc);
+WeatherI18n.add([["Saada Ilmakeskusele teade või ettepanek.","Saada Ilmakeskusele teade või ettepanek.","Send a message or suggestion to the weather centre."],["Mudeli tähelepanekud · järgmised 24 tundi","Mudeli tähelepanekud · järgmised 24 tundi","Model highlights · next 24 hours"],["Prognoos, mitte ametlik hoiatus.","Prognoos, mitte ametlik hoiatus.","Forecast, not an official warning."],["Mõõtejaamad","Mõõtejaamad","Weather stations"],["Pärnumaa temperatuurikaart ja Pärnu mõõtejaamade võrdlus.","Pärnumaa temperatuurikaart ja Pärnu mõõtejaamade võrdlus.","Pärnu County temperature map and Pärnu station comparison."],["← Tagasi hetkeilma","← Tagasi hetkeilma","← Back to current weather"],["02 / Radar ja prognoos","02 / Radar ja prognoos","02 / Radar and forecast"],["03 / Tänane ülevaade","03 / Tänane ülevaade","03 / Today at a glance"],["04 / Veel vaatlusi","04 / Veel vaatlusi","04 / More observations"],...moreCards.flatMap(([,label,labelEn,desc,descEn])=>[[label,label,labelEn],[desc,desc,descEn]])]);
+grid.after(sectionLabel5('04','Veel vaatlusi'),add('div','more5',moreLinks()),misc);
 function focus5(node){if(details.contains(node))details.open=true;node.scrollIntoView({block:'start'})}
 
 $('age5').onclick=()=>focus5($('vfresh'))
