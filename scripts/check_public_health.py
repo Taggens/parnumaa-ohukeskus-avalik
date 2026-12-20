@@ -9,6 +9,8 @@ River history is delayed historical data (96 h tolerance), never a live reading.
 """
 from __future__ import annotations
 
+import socket
+import ssl
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
@@ -343,6 +345,37 @@ def escaped(text, *, property=False):
     return text.replace(',', '%2C') if property else text
 
 
+TLS_HOSTS = ('parnuilmakeskus.ee', 'www.parnuilmakeskus.ee')
+TLS_WARNING_SECONDS = 14 * 86400
+
+
+def certificate_expiry(host):
+    # Check each hostname before any HTTP redirect, including trust and SNI.
+    context = ssl.create_default_context()
+    with socket.create_connection((host, 443), timeout=10) as raw:
+        with context.wrap_socket(raw, server_hostname=host) as connection:
+            return ssl.cert_time_to_seconds(connection.getpeercert()['notAfter'])
+
+
+def certificate_check(host):
+    row = {'key': 'tls.' + host, 'label': 'TLS · ' + host}
+    try:
+        expiry = certificate_expiry(host)
+        remaining = expiry - time.time()
+        date = datetime.fromtimestamp(expiry, timezone.utc).strftime('%d.%m.%Y %H:%M UTC')
+    except ssl.SSLCertVerificationError as exc:
+        return dict(row, level='error', message=f'Sertifikaadi kontroll ebaõnnestus ({exc.verify_message}).')
+    except (OSError, KeyError, ValueError, OverflowError) as exc:
+        return dict(row, level='error', message=f'Sertifikaati ei saanud kontrollida ({type(exc).__name__}).')
+    if remaining <= 0:
+        return dict(row, level='error', message=f'Sertifikaat aegus {date}.')
+    days, hours = divmod(int(remaining // 3600), 24)
+    message = f'Kehtivuse lõpp {date}. Jäänud {days} p {hours} h.'
+    if remaining < TLS_WARNING_SECONDS:
+        return dict(row, level='warning', message='Aegumiseni on alla 14 päeva. ' + message)
+    return dict(row, level='ok', message=message)
+
+
 def report(checks, summary=None):
     lines = ['## Avalike andmeallikate tervis', '',
              'Edastamise JSON-võrdsust kontrollib eraldi edastuskontroll. Värskuspiiri ületus annab hoiatuse; püsiv tõrge annab vea. Tulevikus/vigane ajatempel annab kohe vea.', '',
@@ -350,7 +383,9 @@ def report(checks, summary=None):
     for row in checks:
         level, label, message = row['level'], row['label'], row['message']
         if level != 'ok':
-            if row['key'] == 'radar':
+            if row['key'].startswith('tls.'):
+                print(f'::{level} title={escaped(label, property=True)}::{escaped(message)}')
+            elif row['key'] == 'radar':
                 if 'same_frame_seconds' in row:
                     duration = f'Sama kaadri viidet seires jälgitud {row["same_frame_seconds"] / 60:.0f} min'
                 elif 'progress_idle_seconds' in row:
@@ -394,6 +429,7 @@ def main(argv=None):
     temporary = args.state_file.with_suffix('.tmp')
     temporary.write_text(json.dumps(state, ensure_ascii=False), encoding='utf-8')
     temporary.replace(args.state_file)
+    checks.extend(certificate_check(host) for host in TLS_HOSTS)
     return report(checks, os.environ.get('GITHUB_STEP_SUMMARY'))
 
 

@@ -328,7 +328,8 @@ class HealthTests(unittest.TestCase):
         previous = {'schema': 1, 'failures': {'marine.xml': {'first_seen': NOW-40*86400}}}
         self.assertEqual(self.by_key(self.check(data, previous)[0])['marine.xml']['level'], 'error')
 
-    def test_main_persists_first_seen_even_on_error_and_clears_on_recovery(self):
+    @patch.object(health, 'certificate_expiry', return_value=NOW + 90*86400)
+    def test_main_persists_first_seen_even_on_error_and_clears_on_recovery(self, expiry):
         with tempfile.TemporaryDirectory() as directory:
             state_file = Path(directory)/'health.json'
             state_file.write_text(json.dumps({'schema': 1, 'failures': {'marine.xml': {'first_seen': NOW-7200}}}), encoding='utf-8')
@@ -342,6 +343,36 @@ class HealthTests(unittest.TestCase):
             with patch.object(health, 'download', side_effect=lambda name: fixtures()[name]), patch.object(health.time, 'time', return_value=NOW), patch.dict('os.environ', {'GITHUB_STEP_SUMMARY': ''}), redirect_stdout(io.StringIO()):
                 self.assertEqual(health.main(['--state-file', str(state_file)]), 0)
             self.assertEqual(json.loads(state_file.read_text(encoding='utf-8'))['failures'], {})
+
+
+class CertificateTests(unittest.TestCase):
+    @patch.object(health.time, 'time', return_value=NOW)
+    def test_strict_fourteen_day_boundary(self, clock):
+        for seconds, expected in [(14*86400+1, 'ok'), (14*86400, 'ok'),
+                                  (14*86400-1, 'warning'), (1, 'warning'), (0, 'error')]:
+            with self.subTest(seconds=seconds), patch.object(health, 'certificate_expiry', return_value=NOW+seconds):
+                self.assertEqual(health.certificate_check(health.TLS_HOSTS[0])['level'], expected)
+
+    @patch.object(health.time, 'time', return_value=NOW)
+    def test_separate_hostname_warnings(self, clock):
+        with patch.object(health, 'certificate_expiry', side_effect=[NOW+20*86400, NOW+3600]) as expiry:
+            rows = [health.certificate_check(host) for host in health.TLS_HOSTS]
+        self.assertEqual([x.args[0] for x in expiry.call_args_list], ['parnuilmakeskus.ee', 'www.parnuilmakeskus.ee'])
+        output = io.StringIO()
+        with redirect_stdout(output):
+            self.assertEqual(health.report(rows), 0)
+        self.assertIn('::warning title=TLS · www.parnuilmakeskus.ee::', output.getvalue())
+        self.assertEqual(output.getvalue().count('::warning'), 1)
+
+    def test_verification_and_network_errors(self):
+        exc = health.ssl.SSLCertVerificationError()
+        exc.verify_message = 'hostname mismatch'
+        for error in (exc, TimeoutError()):
+            with patch.object(health, 'certificate_expiry', side_effect=error):
+                row = health.certificate_check(health.TLS_HOSTS[0])
+            self.assertEqual(row['level'], 'error')
+            with redirect_stdout(io.StringIO()):
+                self.assertEqual(health.report([row]), 1)
 
 
 if __name__ == '__main__':
