@@ -74,6 +74,8 @@ def update(output):
                         result[key] = old[key]
         except (OSError, ValueError, TypeError):
             pass
+    from situation_history import record
+    record(output, result)
     output.parent.mkdir(parents=True, exist_ok=True)
     temporary = output.with_suffix(".tmp")
     temporary.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

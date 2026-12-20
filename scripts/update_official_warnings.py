@@ -200,6 +200,8 @@ def main():
         state = "unavailable"
     payload = {"schema": "official-warnings-v1", "status": state,
                "checked_at_utc": stamp(dt.datetime.now(UTC)), "items": items}
+    from situation_history import record
+    record(args.output, payload)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     tmp = args.output.with_suffix(".tmp")
     tmp.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
