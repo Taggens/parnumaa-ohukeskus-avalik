@@ -101,12 +101,6 @@
     ],
     "coast": [
       {
-        "time": "2026-12-20T17:37:01Z",
-        "temperature": 3.3,
-        "pressure": 1008.1,
-        "humidity": 95.7
-      },
-      {
         "time": "2026-12-20T17:46:25Z",
         "temperature": 3.3,
         "pressure": 1008.1,
@@ -258,6 +252,12 @@
       },
       {
         "time": "2026-12-20T21:27:54Z",
+        "temperature": 2.8,
+        "pressure": 1008.3,
+        "humidity": 98.3
+      },
+      {
+        "time": "2026-12-20T21:31:27Z",
         "temperature": 2.8,
         "pressure": 1008.3,
         "humidity": 98.3
