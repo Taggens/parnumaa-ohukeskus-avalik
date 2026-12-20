@@ -531,7 +531,7 @@ details.info p{font-size:11px;color:var(--muted)}
 .official-warning-message{margin:10px 0 0;font-size:15px;line-height:1.7;white-space:pre-line;overflow-wrap:anywhere}
 .official-warning-item.is-other{background:#142b3c;border-color:#456174;color:#deebf5}
 .official-warning-item.is-other .official-warning-area{color:#e6f2f8}
-.content:has(#situation.active) > .live-official-warnings{display:none}
+.content:has(:is(#situation,#live).active) > .live-official-warnings{display:none}
 .live-official-warnings{margin:0 0 14px;padding:12px 14px;border:1px solid #a78047;border-inline-start:4px solid #ffd075;border-radius:10px;background:#342c20;color:#fff1d8;overflow-wrap:anywhere}
 .live-official-warnings[data-warning-state="stale"],.live-official-warnings[data-warning-state="unknown"]{padding:8px 12px;border-color:#587181;background:#102b3b;color:#e3edf3}
 .live-official-warnings a{display:inline-block;margin-top:3px;color:inherit;text-decoration:underline;font-weight:650}
@@ -635,10 +635,9 @@ details.info p{font-size:11px;color:var(--muted)}
 .vgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 :is(#live,#stations) .vgrid>.panel{margin:0;min-width:0;grid-column:auto}
 .vitem{padding:12px 0;border-bottom:1px solid #284353;font-size:14px}.vitem b{text-align:right}
-#live .vgrid>:is(.mini-radar-panel,.radar-stack5,#vday){align-self:start}
-#live .radar-stack5{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;min-width:0}
-#live .radar-stack5>:is(.mini-radar-panel,.forecast5){margin:0;min-width:0}
-@media(max-width:1100px){#live .radar-stack5 #vhours{grid-template-columns:repeat(3,minmax(0,1fr))}#live .radar-stack5 #vhours div:nth-child(3n){border-right:0}}
+#live .vgrid>*{align-self:start}
+#live .vgrid>.forecast5{margin:0;min-width:0}
+@media(max-width:1100px){#live .forecast5 #vhours{grid-template-columns:repeat(3,minmax(0,1fr))}#live .forecast5 #vhours div:nth-child(3n){border-right:0}}
 .vrmap{position:relative;background:#092339;border-radius:12px;overflow:hidden}.vrmap svg{width:100%;display:block}.vrmap #mini-radar-map{touch-action:pan-y}.vrmap #mini-radar-map[data-zoomed]{touch-action:none;cursor:grab}.vrmap #mini-radar-map:focus-visible{outline:2px solid #a5edd5;outline-offset:-3px}#app .vrmap .mini-radar-reset:not([hidden]){position:absolute;top:7px;right:7px;z-index:1;min-height:44px;background:#10292b;color:#e3f2e9;border:1px solid #50746b;border-radius:8px;padding:5px 8px;font-size:12px}
 #vrange{min-width:40px;width:40%;flex:1;accent-color:#74dfd1}
 #vcompare .comparison-source{display:block;color:#a8c9c6;font-weight:400;font-size:.85em;line-height:1.2;overflow-wrap:normal;word-break:normal;hyphens:manual}
@@ -1033,6 +1032,12 @@ html body,#app,.main-wrap{background:#071719!important;color:var(--ink);font-fam
 #sentence5{font-size:17px;margin:4px 0 10px}
 :is(#live,#stations) .v4 small,:is(#live,#stations) #region small{color:#abc8c0}
 :is(#live,#stations) .vhead{font:12px monospace;margin:0 0 17px;justify-content:flex-end;text-align:right}
+#live #vstamp{margin-inline-start:auto}
+.live-warning-summary:not([hidden]){display:flex;align-items:center;gap:4px 12px;flex-wrap:wrap;max-width:100%;margin-inline-end:auto;padding:5px 9px;border:1px solid #735b3c;border-radius:8px;background:#302a22;color:#ffd48d;font:600 .85rem/1.35 system-ui;text-align:start}
+.live-warning-summary[data-warning-state="active"]{border-color:#b08b4d}
+.live-warning-summary[data-warning-state="stale"]{border-color:#587181;background:#102b3b;color:#e3edf3}
+.live-warning-summary a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+@media(max-width:520px){.live-warning-summary:not([hidden]){flex:0 0 100%;min-height:44px}}
 .switch5{margin:13px 0}#age5{margin-left:auto}
 .facts5,.pair5,.more5{display:grid;grid-template-columns:repeat(4,1fr)}
 .facts5,.card5,:is(#live,#stations) .panel,:is(#live,#stations) .detail5,:is(#live,#stations) #region{background:var(--lv)!important;border:1px solid var(--line5);border-radius:16px;box-shadow:none}
@@ -1313,7 +1318,7 @@ html body,#app,.main-wrap,#app .main-wrap .topbar{background-color:var(--lv-page
    <section id="live" class="screen active" aria-label="Pärnu ilmajaamade mõõtmised">
      
     <div class="v4 vtop">
-<div class="vhead"><span id="vstamp"></span></div>
+<div class="vhead"><aside id="live-warning-summary" class="live-warning-summary" role="status" aria-live="polite" translate="no" hidden></aside><span id="vstamp"></span></div>
 <div class="vhero">
 <svg id="coast5" viewBox="0 0 1140 320" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
 <defs>
@@ -6845,6 +6850,7 @@ WeatherI18n.start();
  function mount(win){
   const doc=win.document,$=id=>doc.getElementById(id);
   const section=$('official-warnings'),box=$('official-warning-list'),strip=$('live-official-warnings'),badge=$('situation-warning-count');
+  const summary=$('live-warning-summary');
   if(!section||!box||!strip||!badge)return;
   let feed=null,pending=false,started=false,previous='',lastWarningCheck=null;
   function node(parent,tag,cls,value){
@@ -6868,6 +6874,27 @@ WeatherI18n.start();
    const map=$('official-warning-link');
    map.href=source;map.textContent=l.source;
    const activeCount=next.local.filter(item=>item.status==='active').length;
+   if(summary){
+    const futureCount=next.local.filter(item=>item.status==='future').length;
+    const unknownCount=next.local.length-activeCount-futureCount;
+    summary.hidden=next.status!=='stale'&&next.local.length===0;
+    summary.dataset.warningState=next.status;
+    summary.replaceChildren();
+    if(!summary.hidden){
+     if(next.status==='stale'){
+      node(summary,'strong','',l.stale);
+      const link=node(summary,'a','',l.unknownLink);
+      link.href=source;link.target='_blank';link.rel='noopener noreferrer';
+     }else{
+      const counts=[];
+      if(activeCount)counts.push(activeCount+(english?' active':' kehtiv'));
+      if(futureCount)counts.push(futureCount+(english?' upcoming':' tulekul'));
+      if(unknownCount)counts.push(unknownCount+(english?' with unconfirmed timing':' kinnitamata ajaga'));
+      node(summary,'strong','',(english?'Official warnings: ':'Ametlikud hoiatused: ')+counts.join(' · '));
+      node(summary,'a','',l.more).href='#situation';
+     }
+    }
+   }
    badge.hidden=next.local.length===0;
    badge.textContent=String(next.local.length);
    badge.classList.toggle('is-upcoming',activeCount===0);
@@ -7557,8 +7584,8 @@ start.before(misc)
 while(misc.nextElementSibling&&!misc.nextElementSibling.classList.contains('vgrid'))misc.append(misc.nextElementSibling)
 misc.append(add('div','v4','<div id="v5-day-rain"></div>'));
 document.dispatchEvent(new Event('v5-day-stations'));
-const grid=q('#live .vgrid'),miniRadar=grid.querySelector('.mini-radar-panel'),radarStack=add('div','radar-stack5','')
-miniRadar.before(radarStack);radarStack.append(miniRadar,forecast);
+const grid=q('#live .vgrid'),miniRadar=grid.querySelector('.mini-radar-panel')
+miniRadar.after(forecast);
 grid.before(add('div','title5','<small>01 / SEIRE</small><h2>Radar ja päevavaade</h2>'))
 const stationView=$('stations');
 stationView.append($('region'),$('vcompare'),details);
