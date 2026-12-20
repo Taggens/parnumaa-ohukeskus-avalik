@@ -5836,7 +5836,7 @@ function openStationDisclosures(target){
 function openTemperatureLink(changeHash=true){
  const hash='#situation/temperature';
  if(changeHash&&location.hash!==hash)history.pushState(null,'',hash);
- openMeasurement(location.hash===hash?hash:'#stations');
+ openMeasurement(hash);
 }
 function openSeaGraph(landing=false){
  if(!landing)selectSection('situation',false);
@@ -5859,13 +5859,17 @@ $('sea-history-link').addEventListener('click',event=>{
  event.preventDefault();openSeaGraph();
 });
 function openMeasurement(hash){
+ if(hash==='#stations'){
+  hash='#vcompare';
+  history.replaceState(history.state,'',hash);
+ }
  const liveTargets={
   '#live/sea':['sea-risk-card'], '#live/harbour-wind':['harbour-wind-measurement'],
   '#live/coast':['agency-station-measurement','coast'], '#live/airport':['agency-station-measurement','airport'],
   '#vcompare':['vcompare'], '#vstation-details':['vstation-details']
  };
  let getTarget;
- if(['#stations','#region','#situation/temperature'].includes(hash)){
+ if(['#region','#situation/temperature'].includes(hash)){
   selectSection('situation',false);
   requestAnimationFrame(()=>{
    if(location.hash!==hash)return;
@@ -7843,7 +7847,7 @@ WeatherI18n.add(Object.entries({'Pärnu hetkeilm':'Pärnu weather','Lennujaama v
 draw()
 })()
 </script><script src="./visit-statistics.js?v=20261201-consent-v2"></script>
-<script defer src="./situation-v51.js?v=5"></script>
+<script defer src="./situation-v51.js?v=6"></script>
 <script defer src="./air-quality.js?v=2"></script>
 </body>
 </html>

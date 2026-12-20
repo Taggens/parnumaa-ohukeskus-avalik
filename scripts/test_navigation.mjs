@@ -38,7 +38,7 @@ function setup(mobile=false,queuedFrames=null){
  document.querySelector=selector=>selector.startsWith('#nav ')?buttons.find(b=>b.getAttribute('aria-current')==='page'):
   buttons.find(b=>selector.includes('"'+b.dataset.section+'"'));
  const media={matches:mobile,addEventListener(_name,cb){this.change=cb;}};
- const location={hash:'#live'},history={calls:[],pushState(_s,_t,url){this.calls.push(url);location.hash=url;}};
+ const location={hash:'#live'},history={calls:[],replaceState(_s,_t,url){location.hash=url;},pushState(_s,_t,url){this.calls.push(url);location.hash=url;}};
  const window={scrollY:600,listeners:{},matchMedia:q=>q==='all'?{matches:true,addEventListener(){}}:media,scrollTo(options){this.scrollY=options.top;},addEventListener(name,cb){this.listeners[name]=cb;}};
  const context=vm.createContext({CustomEvent,document,window,location,history,titles,sections,$,stationNames:['Papiniidu','Ünnaste'],renderLocalStations:()=>{},requestAnimationFrame:cb=>queuedFrames?queuedFrames.push(cb):cb(),put:(id,text)=>{$(id).textContent=text;},localStorage:{setItem(){}}});
  vm.runInContext(source,context);
@@ -78,7 +78,11 @@ function setup(mobile=false,queuedFrames=null){
  a.$('road-row-Ünnaste').hidden=true;
  a.location.hash='#roads/%C3%9Cnnaste';a.window.listeners.hashchange();
  equal(a.document.activeElement.id,'road-card-Ünnaste','mobile target when desktop row is hidden');
- for(const hash of ['#stations','#region','#situation/temperature']){
+ a.location.hash='#stations';a.window.listeners.hashchange();
+ equal(a.location.hash,'#vcompare');
+ equal(a.$('situation').classList.contains('active'),true);
+ equal(a.document.activeElement.id,'vcompare','old stations URL opens station comparison');
+ for(const hash of ['#region','#situation/temperature']){
   a.location.hash=hash;a.window.listeners.hashchange();
   equal(a.$('situation').classList.contains('active'),true);
   equal(a.document.activeElement.id,'region','temperature route retains fallback if map enhancement is unavailable');

@@ -244,7 +244,7 @@ const $=id=>root.getElementById(id),base='',esc=s=>String(s??'').replaceAll('&',
 let layer=2,pick=0,mode='Salvestatud andmed',fallback=[]
 const places={'Pärnu sadam':[24.465,58.378],Oore:[24.768,58.463],Kaansoo:[25.222,58.577],Riisa:[24.99,58.49],Aesoo:[24.91,58.57],Tahkuse:[24.86,58.52],Laadi:[24.61,58.28],Audru:[24.34,58.41],Nurme:[24.5,58.45],'Pärnu linn':[24.46,58.38],'Häädemeeste vald':[24.51,58.08],'Kihnu vald':[23.98,58.13],'Lääneranna vald':[23.82,58.65],'Põhja-Pärnumaa vald':[24.83,58.66],'Saarde vald':[24.96,58.15],'Tori vald':[24.8,58.48]}
 const labels=['Hoiatused','Puhangud','Nähtavus','Libedus','Meretase','Jõed','Katkestused','Vanad ja puuduvad','Õhutemperatuur']
-const tempLayer=labels.length-1, tempHashes=['#stations','#region','#situation/temperature'];
+const tempLayer=labels.length-1, tempHashes=['#region','#situation/temperature'];
 let temperatureFocusPending=false;
 globalThis.openSituationTemperature=()=>{
  if(!active())return false;
