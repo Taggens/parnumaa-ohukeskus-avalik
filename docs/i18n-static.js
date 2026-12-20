@@ -1117,9 +1117,9 @@ globalThis.WeatherI18n.add([
   "and"
  ],
  [
-  "hüdroloogia ajaloo API",
-  "hüdroloogia ajaloo API",
-  "hydrological history API"
+  "Hüdroloogia tunniandmete kirjeldus",
+  "Hüdroloogia tunniandmete kirjeldus",
+  "Hydrological hourly data documentation"
  ],
  [
   ". Ametlikud hoiatused:",

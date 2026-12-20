@@ -78,6 +78,9 @@ function setup(mobile=false,queuedFrames=null){
  a.$('road-row-Ünnaste').hidden=true;
  a.location.hash='#roads/%C3%9Cnnaste';a.window.listeners.hashchange();
  equal(a.document.activeElement.id,'road-card-Ünnaste','mobile target when desktop row is hidden');
+ a.location.hash='#situation/warnings';a.window.listeners.hashchange();
+ equal(a.$('situation').classList.contains('active'),true);
+ equal(a.document.activeElement.id,'official-warnings');
  a.location.hash='#stations';a.window.listeners.hashchange();
  equal(a.location.hash,'#vcompare');
  equal(a.$('situation').classList.contains('active'),true);

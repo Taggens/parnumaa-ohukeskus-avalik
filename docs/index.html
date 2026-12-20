@@ -1755,7 +1755,7 @@ html body,#app,.main-wrap,#app .main-wrap .topbar{background-color:var(--lv-page
     <div id="rivers-history" class="rivers-grid" aria-labelledby="rivers-trend-title" translate="no"></div>
     <details class="panel reading-details water-guide"><summary>Kuidas näitu lugeda?</summary>
     <p class="fineprint"><strong>Operatiivne XML ei kinnita üksikjaama mõõtmise aega.</strong> Kuva allika väljastatud viimane teadaolev näit, mitte sõltumatult tõendatud hetkeseis. Ajalugu (WL avg) uueneb üldjuhul kord ööpäevas. Operatiivse XML-i veetaseme võrdlusnivoo on allika dokumentatsiooni järgi Amsterdami null, ajaloolistel kirjetel jaama graafiku null. Neid ei võrrelda omavahel. Meretaseme EH2000 tähelepanupiirid ei kehti jõgedele; jõeseire ei saada üleujutuse tõuketeavitusi.</p></details>
-    <p class="fineprint"><span id="rivers-source-label" translate="no">Allikad:</span> <a id="rivers-table-link" translate="no" target="_blank" rel="noopener noreferrer" href="https://www.ilmateenistus.ee/siseveed/vaatlusandmed/tabel/">Keskkonnaagentuuri operatiivtabel</a> · <a target="_blank" rel="noopener noreferrer" href="https://www.ilmateenistus.ee/teenused/ilmainfo/eesti-vaatlusandmed-xml/">Keskkonnaagentuuri XML</a> · <a target="_blank" rel="noopener noreferrer" href="https://keskkonnaandmed.envir.ee/f_hydroseire">hüdroloogia ajaloo API</a>. Ametlikud hoiatused: <a href="https://www.ilmateenistus.ee/ilm/prognoosid/hoiatused/" target="_blank" rel="noopener noreferrer">Ilmateenistus</a>.</p>
+    <p class="fineprint"><span id="rivers-source-label" translate="no">Allikad:</span> <a id="rivers-table-link" translate="no" target="_blank" rel="noopener noreferrer" href="https://www.ilmateenistus.ee/siseveed/vaatlusandmed/tabel/">Keskkonnaagentuuri operatiivtabel</a> · <a target="_blank" rel="noopener noreferrer" href="https://www.ilmateenistus.ee/teenused/ilmainfo/eesti-vaatlusandmed-xml/">Keskkonnaagentuuri XML</a> · <a target="_blank" rel="noopener noreferrer" href="https://keskkonnaportaal.ee/avaandmed/keskkonna-ja-ilma-valdkonna-andmeteenused">Hüdroloogia tunniandmete kirjeldus</a>. Ametlikud hoiatused: <a href="https://www.ilmateenistus.ee/ilm/prognoosid/hoiatused/" target="_blank" rel="noopener noreferrer">Ilmateenistus</a>.</p>
    </section>
 
    <section id="marine" class="screen lv-view" aria-labelledby="marine-heading">
@@ -3440,9 +3440,9 @@ globalThis.WeatherI18n.add([
   "and"
  ],
  [
-  "hüdroloogia ajaloo API",
-  "hüdroloogia ajaloo API",
-  "hydrological history API"
+  "Hüdroloogia tunniandmete kirjeldus",
+  "Hüdroloogia tunniandmete kirjeldus",
+  "Hydrological hourly data documentation"
  ],
  [
   ". Ametlikud hoiatused:",
@@ -5866,7 +5866,7 @@ function openMeasurement(hash){
  const liveTargets={
   '#live/sea':['sea-risk-card'], '#live/harbour-wind':['harbour-wind-measurement'],
   '#live/coast':['agency-station-measurement','coast'], '#live/airport':['agency-station-measurement','airport'],
-  '#vcompare':['vcompare'], '#vstation-details':['vstation-details']
+  '#situation/warnings':['official-warnings'], '#vcompare':['vcompare'], '#vstation-details':['vstation-details']
  };
  let getTarget;
  if(['#region','#situation/temperature'].includes(hash)){
@@ -5906,7 +5906,7 @@ function openMeasurement(hash){
 document.addEventListener('weather-station-panel-ready',()=>{
  const hash=location.hash;
  if(hash==='#sea-history-details'){openSeaGraph();return;}
- if(['#vcompare','#vstation-details','#live/sea','#live/harbour-wind','#live/coast','#live/airport'].includes(hash))
+ if(['#situation/warnings','#vcompare','#vstation-details','#live/sea','#live/harbour-wind','#live/coast','#live/airport'].includes(hash))
   openMeasurement(hash);
 });
 function restoreSection(){
@@ -6966,7 +6966,7 @@ WeatherI18n.start();
       if(futureCount)counts.push(futureCount+(english?' upcoming':' tulekul'));
       if(unknownCount)counts.push(unknownCount+(english?' with unconfirmed timing':' kinnitamata ajaga'));
       node(summary,'strong','',(english?'Official warnings: ':'Ametlikud hoiatused: ')+counts.join(' · '));
-      node(summary,'a','',l.more).href='#situation';
+      node(summary,'a','',l.more).href='#situation/warnings';
      }
     }
    }
@@ -7034,7 +7034,7 @@ WeatherI18n.start();
     node(strip,'strong','',l.localTitle+' · '+value.area+' · '+l[first.status]+(first.status==='active'?' · '+l.until+' '+fmt(first.end):first.status==='future'?' · '+fmt(first.start):''));
     const excerpt=value.message.length>155?value.message.slice(0,152).trimEnd()+'…':value.message;
     node(strip,'p','official-warning-preview',excerpt).lang=value.lang;
-    node(strip,'a','',l.more).href='#situation';
+    node(strip,'a','',l.more).href='#situation/warnings';
    }else if(next.status==='stale'){
     strip.hidden=false;strip.dataset.warningState='stale';
     node(strip,'strong','',l.stale);

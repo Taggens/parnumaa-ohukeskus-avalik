@@ -118,7 +118,7 @@
     node(strip,'strong','',l.localTitle+' · '+value.area+' · '+l[first.status]+(first.status==='active'?' · '+l.until+' '+fmt(first.end):first.status==='future'?' · '+fmt(first.start):''));
     const excerpt=value.message.length>155?value.message.slice(0,152).trimEnd()+'…':value.message;
     node(strip,'p','official-warning-preview',excerpt).lang=value.lang;
-    node(strip,'a','',l.more).href='#situation';
+    node(strip,'a','',l.more).href='#situation/warnings';
    }else if(next.status==='stale'){
     strip.hidden=false;strip.dataset.warningState='stale';
     node(strip,'strong','',l.stale);
