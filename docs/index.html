@@ -1265,7 +1265,17 @@ html body,#app,.main-wrap,#app .main-wrap .topbar{background-color:var(--lv-page
 #app #situation .official-alert5:not(.warning-active){background:var(--lv-info);border-color:var(--lv-info-border);border-inline-start-color:#83cbbf}
 #app #situation .official-alert5.warning-unknown{border-inline-start-color:#90aab9}
 #app #situation .official-alert5:not(.warning-active) .alert-source5{color:var(--lv-info-ink)}
-#app #situation .situation-local-item{background:var(--lv-info);border-color:var(--lv-info-border);border-inline-start-color:#f0af55}
+#app #situation #situation-local{padding:10px 0 0;margin:0 0 14px;border:0;border-radius:0;background:transparent;box-shadow:none}
+#app #situation #situation-local-title{margin:0 0 8px;font-size:.95rem;line-height:1.3}
+#app #situation #situation-local-reasons{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+#app #situation .situation-local-item{display:grid;grid-template-columns:18px minmax(0,1fr) 12px;gap:8px;align-items:start;padding:9px 10px;background:var(--lv-info);border-color:var(--lv-info-border);border-inline-start-color:#f0af55;border-radius:7px;line-height:1.35}
+#app #situation .situation-local-item:is(:hover,:focus-visible){background:var(--lv-interact);border-color:var(--lv-focus)}
+#app #situation .situation-local-item>svg{width:18px;height:18px}
+#app #situation .situation-local-item h4{font-size:.9rem;line-height:inherit}
+#app #situation .situation-local-item p{margin:3px 0 0;line-height:1.35}
+#app #situation .situation-local-detail{display:inline}
+#app #situation .situation-local-arrow{color:#9be2dd;font-size:1.2rem;line-height:1;text-align:right}
+#app #situation #situation-local-note{margin:6px 0 0}
 @media(max-width:720px){
  html.phone-tabs-ready #app #phone-tabs{background:var(--lv-panel);border-color:var(--lv-rule)}
  #phone-tabs button{color:var(--lv-secondary)}
@@ -6695,7 +6705,7 @@ function situationView(warning,{signals,localChecked}){
     wind:()=>tr('Kohalik tähelepanupiir 15 m/s · TalTech','Local threshold 15 m/s · TalTech'),
     coast:()=>tr('Kohalik tähelepanupiir 15 m/s · Keskkonnaagentuur','Local threshold 15 m/s · Environment Agency'),
     fog:()=>tr('Lennujaama vaatlus · METAR','Airport observation · METAR'),
-    visibility:()=>tr('Kohalik tähelepanupiir: alla 1 km · Transpordiamet','Local indicator: below 1 km · Transport Administration')+(source?' · '+source:'')
+    visibility:()=>tr('Piir: alla 1 km · Transpordiamet','Threshold: below 1 km · Transport Administration')+(source?' · '+source:'')
    }[kind]();
    const card=node('a');card.className='situation-local-item';card.href=situationDestination(signal);
    const icon=document.createElementNS('http://www.w3.org/2000/svg','svg');
@@ -6705,10 +6715,13 @@ function situationView(warning,{signals,localChecked}){
    const stamp=(kind==='coast'?tr('XML-andmevoog ','XML feed '):tr('Mõõdetud ','Observed '))+local(time);
    const body=node('div');body.className='situation-local-body';
    const linkText=node('span',kind==='visibility'?tr('Vaata Teeoludest','View road conditions'):tr('Vaata Hetkeilmast','View current weather'));
-   linkText.className='situation-local-link';linkText.append(node('span',' ›'));
-   linkText.lastChild.setAttribute('aria-hidden','true');
-   body.append(node('h4',title),node('p',stamp),node('p',detail),linkText);
-   card.append(icon,body);reasons.append(card);
+   linkText.className='situation-sr-only';
+   const meta=node('p',stamp);
+   const detailText=node('span',' · '+detail);detailText.className='situation-local-detail';
+   meta.append(detailText);
+   const arrow=node('span','›');arrow.className='situation-local-arrow';arrow.setAttribute('aria-hidden','true');
+   body.append(node('h4',title),meta,linkText);
+   card.append(icon,body,arrow);reasons.append(card);
   }
  }
  function render(){
