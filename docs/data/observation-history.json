@@ -213,6 +213,12 @@
         "temperature": 3.3,
         "pressure": 1007.1,
         "humidity": 96.3
+      },
+      {
+        "time": "2026-12-20T10:10:51Z",
+        "temperature": 3.4,
+        "pressure": 1007.1,
+        "humidity": 97.1
       }
     ],
     "airport": [
@@ -344,16 +350,16 @@
     "expected_hours": 12,
     "stations": {
       "26128": {
-        "observed_hours": 11,
-        "complete": false,
-        "min_c": null,
-        "max_c": null
+        "observed_hours": 12,
+        "complete": true,
+        "min_c": 3.6,
+        "max_c": 4.5
       },
       "26226": {
-        "observed_hours": 11,
-        "complete": false,
-        "min_c": null,
-        "max_c": null
+        "observed_hours": 12,
+        "complete": true,
+        "min_c": 3.9,
+        "max_c": 4.3
       },
       "41127": {
         "observed_hours": 12,
@@ -362,28 +368,28 @@
         "max_c": 3.3
       },
       "41174": {
-        "observed_hours": 11,
-        "complete": false,
-        "min_c": null,
-        "max_c": null
+        "observed_hours": 12,
+        "complete": true,
+        "min_c": 2.8,
+        "max_c": 3.0
       },
       "41196": {
-        "observed_hours": 11,
-        "complete": false,
-        "min_c": null,
-        "max_c": null
+        "observed_hours": 12,
+        "complete": true,
+        "min_c": 3.0,
+        "max_c": 3.5
       },
       "41197": {
-        "observed_hours": 11,
-        "complete": false,
-        "min_c": null,
-        "max_c": null
+        "observed_hours": 12,
+        "complete": true,
+        "min_c": 3.1,
+        "max_c": 3.4
       },
       "41803": {
-        "observed_hours": 11,
-        "complete": false,
-        "min_c": null,
-        "max_c": null
+        "observed_hours": 12,
+        "complete": true,
+        "min_c": 3.1,
+        "max_c": 3.4
       },
       "86031": {
         "observed_hours": 12,
@@ -775,6 +781,30 @@
         "41127": [
           3.2,
           3.3
+        ],
+        "26226": [
+          4.0,
+          4.1
+        ],
+        "41803": [
+          3.3,
+          3.4
+        ],
+        "26128": [
+          3.6,
+          4.3
+        ],
+        "41196": [
+          3.3,
+          3.4
+        ],
+        "41174": [
+          2.9,
+          3.0
+        ],
+        "41197": [
+          3.3,
+          3.4
         ]
       }
     }
