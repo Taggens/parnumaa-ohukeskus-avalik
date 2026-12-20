@@ -27,7 +27,7 @@ function setup(mobile=false,queuedFrames=null){
   click(){this.listeners.click?.();}
  }
  document.documentElement=new Node('html');document.body=new Node('body');
- const titles={live:'Live',situation:'Situation',forecast:'Forecast',radar:'Radar',roads:'Roads',rivers:'Rivers',marine:'Marine',sources:'Sources',feedback:'Feedback',stations:'Stations'};
+ const titles={live:'Live',situation:'Situation',forecast:'Forecast',radar:'Radar',roads:'Roads',rivers:'Rivers',marine:'Marine',sources:'Sources',feedback:'Feedback'};
  const sections=Object.keys(titles),nodes=new Map();
  const $=id=>{if(!nodes.has(id))nodes.set(id,new Node(id));return nodes.get(id);};
  const buttons=sections.map(section=>{const n=new Node(section+'-button');n.dataset.section=section;return n;});
@@ -78,6 +78,15 @@ function setup(mobile=false,queuedFrames=null){
  a.$('road-row-Ünnaste').hidden=true;
  a.location.hash='#roads/%C3%9Cnnaste';a.window.listeners.hashchange();
  equal(a.document.activeElement.id,'road-card-Ünnaste','mobile target when desktop row is hidden');
+ for(const hash of ['#stations','#region','#situation/temperature']){
+  a.location.hash=hash;a.window.listeners.hashchange();
+  equal(a.$('situation').classList.contains('active'),true);
+  equal(a.document.activeElement.id,'region','temperature route retains fallback if map enhancement is unavailable');
+ }
+ a.context.openSituationTemperature=()=>{a.$('temperature-layer-button').focus();return true;};
+ a.call("selectSection('stations')");
+ equal(a.location.hash,'#situation/temperature');
+ equal(a.document.activeElement.id,'temperature-layer-button');
  a.location.hash='#live/airport';a.window.listeners.hashchange();
  equal(a.$('ka-station').value,'airport');equal(a.document.activeElement.id,'agency-station-measurement');
  a.location.hash='#live/coast';a.window.listeners.hashchange();
@@ -92,11 +101,12 @@ function setup(mobile=false,queuedFrames=null){
 }
 {
  const a=setup(),graph=a.$('sea-history-details'),summary=a.$('sea-history-title'),wrapper=a.$('vstation-details');
- wrapper.children.push(graph);
+ const outer=a.$('situation-station-compare');outer.tagName='DETAILS';wrapper.tagName='DETAILS';
+ wrapper.children.push(graph);graph.parentElement=wrapper;wrapper.parentElement=outer;outer.parentElement=a.$('situation');
  a.location.hash='#sea-history-details';a.window.listeners.hashchange();
- equal(a.$('stations').classList.contains('active'),true);
+ equal(a.$('situation').classList.contains('active'),true);
  equal(a.location.hash,'#sea-history-details','published deep link is unchanged');
- equal(wrapper.open,true);equal(graph.open,true);
+ equal(outer.open,true);equal(wrapper.open,true);equal(graph.open,true);
  equal(a.document.activeElement,summary);
  equal(summary.focusOptions.preventScroll,true);
  equal(graph.scrollOptions.block,'start');
