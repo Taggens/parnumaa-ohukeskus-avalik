@@ -6746,7 +6746,7 @@ WeatherI18n.start();
 (function(root,factory){
  const api=factory();
  if(typeof module==='object'&&module.exports)module.exports=api;
- else api.mount(root);
+ else {root.SituationWarningView=api.view;api.mount(root);}
 })(globalThis,function(){
  'use strict';
  const SOURCE='https://www.ilmateenistus.ee/ilm/prognoosid/hoiatused/';
@@ -7700,5 +7700,6 @@ WeatherI18n.add(Object.entries({'Pärnu hetkeilm':'Pärnu weather','Lennujaama v
 draw()
 })()
 </script><script src="./visit-statistics.js?v=20261201-consent-v2"></script>
+<script defer src="./situation-v51.js?v=1"></script>
 </body>
 </html>
