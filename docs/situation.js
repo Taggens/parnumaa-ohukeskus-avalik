@@ -137,7 +137,7 @@ function situationView(warning,{signals,localChecked}){
     wind:()=>tr('Kohalik tähelepanupiir 15 m/s · TalTech','Local threshold 15 m/s · TalTech'),
     coast:()=>tr('Kohalik tähelepanupiir 15 m/s · Keskkonnaagentuur','Local threshold 15 m/s · Environment Agency'),
     fog:()=>tr('Lennujaama vaatlus · METAR','Airport observation · METAR'),
-    visibility:()=>tr('Kohalik tähelepanupiir: alla 1 km · Transpordiamet','Local indicator: below 1 km · Transport Administration')+(source?' · '+source:'')
+    visibility:()=>tr('Piir: alla 1 km · Transpordiamet','Threshold: below 1 km · Transport Administration')+(source?' · '+source:'')
    }[kind]();
    const card=node('a');card.className='situation-local-item';card.href=situationDestination(signal);
    const icon=document.createElementNS('http://www.w3.org/2000/svg','svg');
@@ -147,10 +147,13 @@ function situationView(warning,{signals,localChecked}){
    const stamp=(kind==='coast'?tr('XML-andmevoog ','XML feed '):tr('Mõõdetud ','Observed '))+local(time);
    const body=node('div');body.className='situation-local-body';
    const linkText=node('span',kind==='visibility'?tr('Vaata Teeoludest','View road conditions'):tr('Vaata Hetkeilmast','View current weather'));
-   linkText.className='situation-local-link';linkText.append(node('span',' ›'));
-   linkText.lastChild.setAttribute('aria-hidden','true');
-   body.append(node('h4',title),node('p',stamp),node('p',detail),linkText);
-   card.append(icon,body);reasons.append(card);
+   linkText.className='situation-sr-only';
+   const meta=node('p',stamp);
+   const detailText=node('span',' · '+detail);detailText.className='situation-local-detail';
+   meta.append(detailText);
+   const arrow=node('span','›');arrow.className='situation-local-arrow';arrow.setAttribute('aria-hidden','true');
+   body.append(node('h4',title),meta,linkText);
+   card.append(icon,body,arrow);reasons.append(card);
   }
  }
  function render(){
