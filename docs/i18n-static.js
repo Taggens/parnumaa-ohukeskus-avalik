@@ -1137,9 +1137,9 @@ globalThis.WeatherI18n.add([
   "⚓ Coastal monitoring in Pärnu County"
  ],
  [
-  "Pärnu, Häädemeeste ja Virtsu meretasemed ning Kihnu rannikujaama ilm.",
-  "Pärnu, Häädemeeste ja Virtsu meretasemed ning Kihnu rannikujaama ilm.",
-  "Sea levels at Pärnu, Häädemeeste and Virtsu, and weather at Kihnu coastal station."
+  "Pärnu, Häädemeeste, Virtsu ja Kihnu meretasemed ning Kihnu laineandmed.",
+  "Pärnu, Häädemeeste, Virtsu ja Kihnu meretasemed ning Kihnu laineandmed.",
+  "Sea levels at Pärnu, Häädemeeste, Virtsu and Kihnu, and waves at Kihnu."
  ],
  [
   "KESKKONNAAGENTUUR · TALTECH",
@@ -1187,9 +1187,9 @@ globalThis.WeatherI18n.add([
   "the feed timestamp does not verify each station’s observation time"
  ],
  [
-  ". Pärnu XML-näit on ainult varuvariant, mitte automaatse hoiatuse alus. Kihnu puhul kasutame ilmajaama tuulenäite, mitte kinnitamata sadama meretaset. Kõik mereveetasemed on märgitud EH2000 sentimeetrites.",
-  ". Pärnu XML-näit on ainult varuvariant, mitte automaatse hoiatuse alus. Kihnu puhul kasutame ilmajaama tuulenäite, mitte kinnitamata sadama meretaset. Kõik mereveetasemed on sentimeetrites EH2000 kõrgussüsteemis.",
-  ". The Pärnu XML reading is a fallback only and is not used for automatic alerts. For Kihnu, we use weather station wind observations rather than an unverified harbour sea level reading. All sea levels are given in centimetres in the EH2000 system."
+  ". Pärnu XML-näit on ainult varuvariant, mitte automaatse hoiatuse alus. Kihnu tuul pärineb ilmajaamast, meretase ja laineandmed TalTechi sadamajaamast. Kõik mereveetasemed on märgitud EH2000 sentimeetrites.",
+  ". Pärnu XML-näit on ainult varuvariant, mitte automaatse hoiatuse alus. Kihnu tuul pärineb ilmajaamast, meretase ja laineandmed TalTechi sadamajaamast. Kõik mereveetasemed on sentimeetrites EH2000 kõrgussüsteemis.",
+  ". The Pärnu XML reading is a fallback only and is not used for automatic alerts. Kihnu wind comes from the weather station and waves and sea level from TalTech harbour observations. All sea levels are given in centimetres in the EH2000 system."
  ],
  [
   "Kohalikud meretaseme tähelepanupiirid (+100 / +150 / +180 cm) kehtivad meie süsteemis",
@@ -1257,9 +1257,9 @@ globalThis.WeatherI18n.add([
   "TalTech · Kihnu harbour ↗"
  ],
  [
-  "(nende lehtede näite me veel automaatselt ei avalda).",
-  "(nende lehtede näite me veel automaatselt ei avalda).",
-  "(we do not yet publish readings from these pages automatically)."
+  "(Munalaiu andmeid veel automaatselt ei avaldata).",
+  "(Munalaiu andmeid veel automaatselt ei avaldata).",
+  "(Munalaiu readings are not yet published automatically)."
  ],
  [
   "Keskkonnaagentuuri rannikuvaatlused ↗",

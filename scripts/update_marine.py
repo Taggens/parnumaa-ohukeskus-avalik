@@ -382,7 +382,101 @@ def coastal_history(previous, current, now):
         result[code] = [{"time": t, "level": points[t]} for t in sorted(points)]
     return result
 
+KIHNU = "https://on-line.msi.ttu.ee/kihnu/"
+
+
+def kihnu_sample(raw, now):
+    html = raw.decode("utf-8")
+    if "<title>Kihnu sadam</title>" not in html or "Meretase (EH2000)" not in html:
+        raise ValueError("Kihnu station or datum missing")
+    times = re.findall(r'id="h_last_measurement">\s*(?:<div id="h_clock">[^\n]{0,300}?</div>\s*)?([\d.]+ \d\d:\d\d)\s*<div id="h_last_text"', html)
+    if len(times) != 1:
+        raise ValueError("Missing or duplicate time")
+    local = datetime.strptime(times[0], "%d.%m.%Y %H:%M")
+    t = local.replace(tzinfo=TALLINN)
+    if t.utcoffset() != t.replace(fold=1).utcoffset() or not timedelta(0) <= now-t <= timedelta(hours=26):
+        raise ValueError("Unusable local time")
+
+    def field(name, unit, low, high, prefix=""):
+        values = re.findall(r'<font class="'+name+r'">\s*'+prefix+r'([+-]?\d+(?:[.,]\d+)?)\s*'+unit+r',?\s*</font>', html)
+        if len(values) == 1:
+            v = float(values[0].replace(",", "."))
+            if low <= v <= high:
+                return v
+        return None
+
+    wave = field("laine", "m", 0, 20)
+    maximum = field("lainemax", "m", 0, 30, r"maks\.\s*")
+    if maximum is not None and wave is not None and maximum < wave:
+        maximum = wave = None
+    return dict(observed_at_utc=stamp(t), level_cm=field("veetase", "cm", -500, 600),
+                wave_m=wave, maximum_m=maximum, period_s=field("laineperiood", "s", 0, 60),
+                water_c=field("veetemp", "°C", -5, 40))
+
+
+def harbour_data(previous, directory, now, reader=request):
+    result = {"source": KIHNU, "datum": "EH2000", "status": "unavailable"}
+    old = previous.get("harbours") or {}
+    result["kihnu"] = old.get("kihnu")
+    try:
+        sample = kihnu_sample(reader(KIHNU), now)
+        if not result["kihnu"] or sample["observed_at_utc"] >= result["kihnu"]["observed_at_utc"]:
+            result.update(kihnu=sample, status="ok")
+    except (HTTPException, OSError, ValueError, KeyError, TypeError):
+        pass
+    for name in ("parnu", "kihnu"):
+        key = name+"_history"
+        rows = {}
+        def add(t, v):
+            if (isinstance(t, str) and t.endswith(("Z", "+00:00"))
+                    and type(v) in (float, int) and -500 <= v <= 600):
+                try:
+                    when = datetime.fromisoformat(t)
+                    if now-timedelta(hours=26) <= when <= now:
+                        rows[stamp(when)] = v
+                except (TypeError, ValueError):
+                    pass
+        for row in old.get(key, []):
+            add(row[0], row[1])
+        if name == "parnu":
+            try:
+                history = json.loads((directory/"observation-history.json").read_text(encoding="utf-8"))
+                for item in history["stations"]["sea"]:
+                    add(item["time"], item["level"])
+            except (OSError, KeyError, ValueError, TypeError):
+                pass
+            try:
+                item = json.loads((directory/"state.json").read_text(encoding="utf-8"))["weather"]["sea"]
+                if item["vertical_datum"] == "EH2000":
+                    add(item["observed_at_utc"], item["level_cm"])
+            except (OSError, KeyError, ValueError, TypeError):
+                pass
+        elif result["kihnu"]:
+            add(result["kihnu"]["observed_at_utc"], result["kihnu"]["level_cm"])
+        result[key] = sorted(rows.items())[-320:]
+    return result
+
+
+def test_harbour():
+    raw = ('<title>Kihnu sadam</title>Meretase (EH2000)<div id="h_last_measurement">20.12.2026 11:45 <div id="h_last_text">'
+           '<font class="veetase">+20 cm</font><font class="laine">0.1 m,</font>'
+           '<font class="lainemax">maks. 0.2 m</font><font class="laineperiood">5.0 s</font>').encode()
+    now = datetime(2026,12,20,10,tzinfo=UTC)
+    row = kihnu_sample(raw, now)
+    assert row["observed_at_utc"] == "2026-12-20T09:45:00Z"
+    assert (row["level_cm"],row["wave_m"],row["maximum_m"],row["period_s"]) == (20,.1,.2,5)
+    assert kihnu_sample(raw.replace(b"0.2 m",b"0.0 m"), now)["wave_m"] is None
+    for bad in (raw.replace(b"EH2000",b"BK77"),raw.replace(b"11:45",b"12:45"),raw+raw):
+        try:
+            kihnu_sample(bad, now)
+        except ValueError:
+            continue
+        raise AssertionError("Invalid harbour sample")
+
+
+
 def selftest():
+    test_harbour()
     n=datetime(2026,11,24,19,tzinfo=UTC)
     row=lambda code,name,sea,wind:"<station><wmocode>"+code+"</wmocode><name>"+name+"</name><waterlevel_eh2000>"+sea+"</waterlevel_eh2000><windspeed>"+wind+"</windspeed><windspeedmax>8</windspeedmax><airtemperature>2</airtemperature></station>"
     wrap=lambda cells,t=n:'<observations timestamp="'+str(int(t.timestamp()))+'">'+cells+'</observations>'
@@ -561,6 +655,13 @@ def main():
     except (HTTPException, OSError, ValueError):
         # Keep the observation's original time during a transient source outage.
         d["airport"] = previous.get("airport")
+    try:
+        extra = harbour_data(previous, Path(args.output).parent, now_utc())
+        candidate = {**d, "harbours": extra}
+        if len(json.dumps(candidate,ensure_ascii=False,separators=(",",":")).encode()) < MAX_MARINE_JSON_BYTES:
+            d = candidate
+    except (TypeError, ValueError, IndexError, KeyError, AttributeError):
+        print("Sadama lisaandmed puuduvad")
     save(args.output,d)
     print("Mereseire XML:",d["official_observations"]["source_status"],
           "jaamu",len(d["official_observations"]["stations"]),
