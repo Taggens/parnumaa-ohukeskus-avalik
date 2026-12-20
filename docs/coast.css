@@ -7,7 +7,7 @@
  mask-image:linear-gradient(90deg,transparent,#000 44%);
 }
 #app .lv-view:not(#situation) .lv-header .lv-heading-group{flex:none;width:56%;gap:8px}
-#app .lv-view:not(#situation) .lv-header h2{font-size:clamp(29px,4vw,46px);line-height:1.12;letter-spacing:-.043em}
+#app .lv-view:not(#situation) .lv-header h2{font-size:var(--lv-title);line-height:1.15;letter-spacing:-1.6px}
 #app .lv-view:not(#situation) .lv-header p{font-size:14px;line-height:1.48;color:#c6dbd6}
 #app .lv-view:not(#situation) .lv-header>.kicker{font:600 10px/1.4 monospace;letter-spacing:.08em;color:#9bccbe}
 #app #forecast.lv-view .section-header.lv-header{padding-bottom:0;gap:0}
@@ -21,7 +21,7 @@
 @media(max-width:630px){
  #app .lv-view:not(#situation) .section-header.lv-header{padding:18px 16px;min-height:160px;gap:8px}
  #app .lv-view:not(#situation) .lv-header .lv-heading-group{width:100%;gap:6px}
- #app .lv-view:not(#situation) .lv-header h2{font-size:clamp(24px,6.6vw,32px);width:73%}
+ #app .lv-view:not(#situation) .lv-header h2{width:78%}
  #app .lv-view:not(#situation) .lv-header p{font-size:13px;width:78%;text-shadow:0 1px 3px #081d1f}
  #app .lv-view:not(#situation) .lv-header::before{width:53%;background-size:auto 100%;background-position:74% center;opacity:.73;mask-image:linear-gradient(90deg,transparent 10%,#0004 46%,#000 75%)}
  #app #forecast.lv-view .okf-choosers{margin:0 -16px;padding:12px 16px;grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -41,3 +41,16 @@
 #rivers{--coast-art:url("./coast-rivers.svg")}
 #sources{--coast-art:url("./coast-sources.svg")}
 #feedback{--coast-art:url("./coast-feedback.svg")}
+
+/* Homepage typography shared by the public views and situation shadow root. */
+#app{--lv-title:clamp(28px,3.8vw,46px);--lv-heading:700 16px/1.35 "Segoe UI",sans-serif}
+#app #live .weathertext h2,#app #situation .lv-header h2{font-size:var(--lv-title);line-height:1.15;letter-spacing:-1.6px}
+#app .lv-view .lv-header h2{text-wrap:balance;overflow-wrap:anywhere}
+#app .screen:is(.lv-view,#live) h3:not(.situation-sr-only){font:var(--lv-heading);letter-spacing:-.015em;overflow-wrap:anywhere}
+#app .screen:is(.lv-view,#live) summary{font:600 14px/1.45 "Segoe UI",sans-serif}
+#app .lv-view :is(.subtle-button,.lv-back,.feedback-form button[type=submit],#snow-form button[type=submit]){font:600 13px/1.4 "Segoe UI",sans-serif;border-radius:8px;min-height:36px}
+@media(max-width:720px){
+ #app{--lv-title:26px}
+ #app .lv-view:not(#situation) .lv-header .lv-heading-group{width:100%}
+ #app .lv-view:not(#situation) .lv-header :is(h2,p){width:82%}
+}
