@@ -1016,8 +1016,10 @@ html body,#app,.main-wrap{background:#071719!important;color:var(--ink);font-fam
 #app .topbar .logo5,.menu5 button{border:0!important;padding:0!important;color:var(--ink);font-size:19px;text-align:left;letter-spacing:-.6px}
 .logo5 svg{width:39px;color:var(--mint)}.logo5 small{display:block;font:10px monospace;letter-spacing:1.6px;color:#99bdb5;margin-top:3px}
 .menu5,.switch5,.top-actions{display:flex;align-items:center;gap:10px}
-.menu5{gap:24px}.menu5 button{letter-spacing:0}
-#app:has(#live.active) [data-jump=live],#app:has(#forecast.active) [data-jump=forecast],#app:has(#radar.active) [data-jump=radar],#app:has(#marine.active) [data-jump=marine]{text-decoration:underline 2px var(--mint);text-underline-offset:7px}
+.menu5{gap:clamp(12px,1.65vw,24px)}.menu5 button{letter-spacing:0}
+@media(min-width:981px) and (max-width:1030px){.menu5 [data-jump=marine]{display:none!important}}
+@media(min-width:981px) and (max-width:1100px){html[lang=en] .menu5 [data-jump=marine]{display:none!important}}
+#app:has(#live.active) [data-jump=live],#app:has(#forecast.active) [data-jump=forecast],#app:has(#radar.active) [data-jump=radar],#app:has(#marine.active) [data-jump=marine],.menu5 [aria-current=page]{text-decoration:underline 2px var(--mint);text-underline-offset:7px}
 #app .language-choice{font-size:0;gap:0}#app .topbar select{background:#102527}#refresh .text{display:none}
 #app :is(.switch5 button[aria-pressed=true],#region button[aria-pressed=true],.topbar button:not(.logo5):hover,.v4 button:hover){color:#092025;background:var(--mint)}
 #app .topbar button.logo5:hover{color:var(--ink);background:var(--lv-interact,#163334)}
@@ -7528,7 +7530,15 @@ const nav=(a)=>a.map(([id,n])=>'<button data-jump="'+id+'">'+n+'</button>').join
 const top=q('.topbar')
 top.prepend(add('button','logo5','<svg viewBox="0 0 42 46" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 2L39 12V34L21 44 3 34V12Z M14 32L18 17H24L28 32M15 17H27M17 16V12L21 9 25 12V16M17 23H25M10 33Q15 29 21 33T32 33"/></svg><span>Pärnu Ilmakeskus<small>LAHEVALVE　 /　58°23′ N</small></span>'))
 q('.logo5').onclick=()=>selectSection('live')
-q('.logo5').after(add('nav','menu5',nav([['live','Hetkeilm'],['forecast','Prognoos'],['radar','Sajuradar'],['marine','Mereseire']])))
+const topMenu=add('nav','menu5',nav([['live','Hetkeilm'],['forecast','Prognoos'],['radar','Sajuradar'],['marine','Mereseire'],['situation','Olukord ja hoiatused']]));
+q('.logo5').after(topMenu);
+function syncTopMenu(id){
+ for(const b of topMenu.querySelectorAll('[data-jump]')){
+  if(b.dataset.jump===id)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
+ }
+}
+syncTopMenu(q('.screen.active')?.id);
+document.addEventListener('weather-section-changed',e=>syncTopMenu(e.detail));
 q('.top-actions').append($('menu-toggle'))
 $('menu-toggle').innerHTML='☰ <span>Kõik vaated</span>'
 document.addEventListener('click',e=>{let b=e.target.closest('[data-jump]');if(b)selectSection(b.dataset.jump)})
