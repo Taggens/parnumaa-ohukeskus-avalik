@@ -18,6 +18,14 @@ class RecoveryTests(unittest.TestCase):
         for name, file in [('warnings', self.warning(24)), ('radar', self.radar(24))]:
             self.assertFalse(needs_refresh(name, file, NOW))
 
+    def test_core_export_uses_strict_twenty_minute_radar_limit(self):
+        for age, expected in ((19, False), (20, False), (21, True), (-2, True)):
+            with self.subTest(age=age):
+                self.assertEqual(needs_refresh('radar', self.radar(age), NOW, max_age_seconds=20 * 60), expected)
+        self.assertTrue(needs_refresh('radar', None, NOW, max_age_seconds=20 * 60))
+        self.assertFalse(needs_refresh('radar', self.radar(21), NOW))
+        self.assertFalse(needs_refresh('warnings', self.warning(24), NOW))
+
     def test_stale_or_future_files_trigger_fallback(self):
         for name, snapshot in [('warnings', self.warning), ('radar', self.radar)]:
             for age in (25, 300, -2):
