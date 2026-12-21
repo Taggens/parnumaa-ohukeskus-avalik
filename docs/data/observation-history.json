@@ -3,12 +3,6 @@
   "stations": {
     "taltech": [
       {
-        "time": "2026-12-21T08:55:00Z",
-        "temperature": 3.3,
-        "pressure": 1000.7,
-        "humidity": 98.9
-      },
-      {
         "time": "2026-12-21T09:10:00Z",
         "temperature": 3.4,
         "pressure": 1000.3,
@@ -97,6 +91,12 @@
         "temperature": 4.1,
         "pressure": 999.0,
         "humidity": 99.0
+      },
+      {
+        "time": "2026-12-21T12:55:00Z",
+        "temperature": 4.3,
+        "pressure": 999.1,
+        "humidity": 98.5
       }
     ],
     "coast": [
@@ -195,14 +195,15 @@
         "temperature": 4.2,
         "pressure": 1002.3,
         "humidity": 94.7
+      },
+      {
+        "time": "2026-12-21T12:46:25Z",
+        "temperature": 4.3,
+        "pressure": 1002.1,
+        "humidity": 94.0
       }
     ],
     "airport": [
-      {
-        "time": "2026-12-21T08:50:00Z",
-        "temperature": 4.0,
-        "pressure": 1003.0
-      },
       {
         "time": "2026-12-21T09:20:00Z",
         "temperature": 4.0,
@@ -240,10 +241,6 @@
       }
     ],
     "sea": [
-      {
-        "time": "2026-12-21T05:50:00Z",
-        "level": 0.0
-      },
       {
         "time": "2026-12-21T06:10:00Z",
         "level": 2.0
@@ -347,6 +344,10 @@
       {
         "time": "2026-12-21T12:30:00Z",
         "level": 15.0
+      },
+      {
+        "time": "2026-12-21T12:40:00Z",
+        "level": 16.0
       }
     ]
   },
@@ -354,56 +355,56 @@
     "source": "https://www.ilmateenistus.ee/ilm/ilmavaatlused/vaatlusandmed/maxmin-ohutemp/",
     "local_date": "2026-12-21",
     "from_utc": "2026-12-20T22:00:00Z",
-    "through_utc": "2026-12-21T12:00:00Z",
-    "expected_hours": 14,
+    "through_utc": "2026-12-21T13:00:00Z",
+    "expected_hours": 15,
     "stations": {
       "26128": {
         "observed_hours": 14,
-        "complete": true,
-        "min_c": 2.9,
-        "max_c": 4.2
+        "complete": false,
+        "min_c": null,
+        "max_c": null
       },
       "26226": {
         "observed_hours": 14,
-        "complete": true,
-        "min_c": 3.3,
-        "max_c": 4.9
+        "complete": false,
+        "min_c": null,
+        "max_c": null
       },
       "41127": {
         "observed_hours": 14,
-        "complete": true,
-        "min_c": 2.7,
-        "max_c": 4.1
+        "complete": false,
+        "min_c": null,
+        "max_c": null
       },
       "41174": {
         "observed_hours": 14,
-        "complete": true,
-        "min_c": 2.1,
-        "max_c": 3.7
+        "complete": false,
+        "min_c": null,
+        "max_c": null
       },
       "41196": {
         "observed_hours": 14,
-        "complete": true,
-        "min_c": 2.6,
-        "max_c": 4.0
+        "complete": false,
+        "min_c": null,
+        "max_c": null
       },
       "41197": {
         "observed_hours": 14,
-        "complete": true,
-        "min_c": 2.8,
-        "max_c": 4.3
+        "complete": false,
+        "min_c": null,
+        "max_c": null
       },
       "41803": {
         "observed_hours": 14,
-        "complete": true,
-        "min_c": 2.7,
-        "max_c": 4.2
+        "complete": false,
+        "min_c": null,
+        "max_c": null
       },
       "86031": {
         "observed_hours": 14,
-        "complete": true,
-        "min_c": 3.1,
-        "max_c": 5.2
+        "complete": false,
+        "min_c": null,
+        "max_c": null
       }
     },
     "hours": {
