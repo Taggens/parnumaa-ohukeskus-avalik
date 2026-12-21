@@ -234,7 +234,7 @@ details.info p{font-size:11px;color:var(--muted)}
 .okf-display-tip{margin:-5px 0 12px;color:var(--okf-muted);font-size:.76rem;line-height:1.55}
 .okf-accuracy{margin:0 0 16px}
 .okf-accuracy-block{margin-top:12px}
-.okf-accuracy-scroll{overflow-x:auto}
+.okf-accuracy-scroll{overflow-x:auto}.okf-accuracy-scroll:focus-visible{outline:2px solid #9ae3cb;outline-offset:2px}
 .okf-accuracy-table{border-collapse:collapse;width:100%;min-width:440px;font-size:.78rem}
 .okf-accuracy-table th,.okf-accuracy-table td{padding:8px 10px;text-align:left;border-bottom:1px solid #285062}
 .okf-accuracy-table th{color:var(--okf-muted);font-weight:600}
@@ -5049,6 +5049,8 @@ function renderForecastAccuracy(place){
    continue;
   }
   const scroll=el(section,'div','okf-accuracy-scroll'),table=el(scroll,'table','okf-accuracy-table');
+  scroll.tabIndex=0;scroll.setAttribute('role','region');
+  const heading=scroll.previousElementSibling;heading.id='accuracy-period-'+days;scroll.setAttribute('aria-labelledby',heading.id);
   const head=el(table,'thead'),hdr=el(head,'tr');
   for(const col of ['Mudel','Võrdlusi','Temp. viga','Tuule viga'])el(hdr,'th','',col);
   const tb=el(table,'tbody');
@@ -7843,6 +7845,7 @@ document.addEventListener('v4change',()=>{if(!trendQueued){trendQueued=true;requ
 document.addEventListener('weather-language-changed',draw);
 document.addEventListener('marine-data-updated',draw);
 setInterval(()=>{if(!document.hidden&&$('live').classList.contains('active'))draw()},30000);
+WeatherI18n.add([['Radari värv näitab saju intensiivsust, mitte sajuliiki.','Radari värv näitab saju intensiivsust, mitte sajuliiki.','Radar colours show precipitation intensity, not precipitation type.']]);
 WeatherI18n.add(Object.entries({'Pärnu hetkeilm':'Pärnu weather','Lennujaama vaatlus':'Airport','Sadama vaatlus':'Harbour','Ranniku vaatlus':'Coast','Kõik vaated':'All views','Lahelt ja linnast':'Bay and city','Veel vaatlusi':'More observations','Radar ja päevavaade':'Radar and daily overview','Temperatuur Pärnumaal':'Temperatures in Pärnu County','Jaamade detailid':'Station details','Sademete lisainfo ja mõõtmiste selgitused':'Precipitation and measurement notes','Prognoos':'Forecast','mudelprognoos':'model forecast','ÜLEVAADE':'OVERVIEW','SEIRE':'MONITORING','PIIRKOND':'REGION','EDASI':'MORE','VAATLUSPOST':'OBSERVATION POINT','PÄRNU LAHT':'PÄRNU BAY'}).map(([a,b])=>[a,a,b]))
 draw()
 })()
