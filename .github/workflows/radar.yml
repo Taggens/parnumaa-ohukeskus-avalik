@@ -2,11 +2,16 @@ name: Pärnumaa sajuradar
 on:
   push:
     branches: [main]
-    # state.json is published by another process. Triggering the radar writer
-    # for that data-only commit races with the same process updating radar.json
-    # and leaves the job in a rebase conflict. The five-minute schedule below
-    # already refreshes radar independently.
-    paths: ['scripts/update_public_radar.py', 'scripts/publish_radar.py', 'scripts/test_audit_backend.py', '.github/workflows/radar.yml']
+    # Main exports also serve as a radar safety net when GitHub cron is late.
+    # Do not subscribe to radar.json: writing a frame must not re-trigger it.
+    paths:
+      - 'docs/data/state.json'
+      - 'scripts/update_public_radar.py'
+      - 'scripts/publish_radar.py'
+      - 'scripts/check_refresh_fallback.py'
+      - 'scripts/test_refresh_fallback.py'
+      - 'scripts/test_audit_backend.py'
+      - '.github/workflows/radar.yml'
   # Catch a missed individual cron when another trusted scheduled monitor runs.
   # Scheduled source runs only: do not chain a Pages deployment back into itself.
   workflow_run:
@@ -43,9 +48,15 @@ jobs:
           EVENT: ${{ github.event_name }}
         run: |
           needed=true
-          if [ "$EVENT" = workflow_run ]; then
-            needed="$(python3 scripts/check_refresh_fallback.py radar docs/data/radar.json)"
-          fi
+          case "$EVENT" in
+            push)
+              needed="$(python3 scripts/check_refresh_fallback.py radar docs/data/radar.json --max-age-minutes 20)"
+              ;;
+            workflow_run)
+              needed="$(python3 scripts/check_refresh_fallback.py radar docs/data/radar.json)"
+              ;;
+          esac
+          printf 'Radar refresh: event=%s needed=%s\n' "$EVENT" "$needed"
           echo "needed=$needed" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-python@v6
         if: steps.recovery.outputs.needed == 'true'
