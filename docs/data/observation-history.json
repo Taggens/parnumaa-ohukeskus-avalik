@@ -3,12 +3,6 @@
   "stations": {
     "taltech": [
       {
-        "time": "2026-12-21T17:10:00Z",
-        "temperature": 4.7,
-        "pressure": 999.8,
-        "humidity": 100.0
-      },
-      {
         "time": "2026-12-21T17:25:00Z",
         "temperature": 5.1,
         "pressure": 999.8,
@@ -97,21 +91,15 @@
         "temperature": 4.2,
         "pressure": 1001.5,
         "humidity": 100.0
+      },
+      {
+        "time": "2026-12-21T21:10:00Z",
+        "temperature": 4.2,
+        "pressure": 1001.8,
+        "humidity": 100.0
       }
     ],
     "coast": [
-      {
-        "time": "2026-12-21T17:01:32Z",
-        "temperature": 4.6,
-        "pressure": 1002.6,
-        "humidity": 97.3
-      },
-      {
-        "time": "2026-12-21T17:16:24Z",
-        "temperature": 4.9,
-        "pressure": 1002.8,
-        "humidity": 96.5
-      },
       {
         "time": "2026-12-21T17:31:26Z",
         "temperature": 4.7,
@@ -195,6 +183,12 @@
         "temperature": 3.9,
         "pressure": 1004.5,
         "humidity": 99.0
+      },
+      {
+        "time": "2026-12-21T21:01:25Z",
+        "temperature": 3.9,
+        "pressure": 1004.5,
+        "humidity": 99.3
       }
     ],
     "airport": [
@@ -235,10 +229,6 @@
       }
     ],
     "sea": [
-      {
-        "time": "2026-12-21T14:10:00Z",
-        "level": 26.0
-      },
       {
         "time": "2026-12-21T14:30:00Z",
         "level": 25.0
@@ -342,6 +332,10 @@
       {
         "time": "2026-12-21T20:50:00Z",
         "level": 38.0
+      },
+      {
+        "time": "2026-12-21T21:00:00Z",
+        "level": 38.0
       }
     ]
   },
@@ -353,52 +347,52 @@
     "expected_hours": 23,
     "stations": {
       "26128": {
-        "observed_hours": 22,
-        "complete": false,
-        "min_c": null,
-        "max_c": null
+        "observed_hours": 23,
+        "complete": true,
+        "min_c": 2.9,
+        "max_c": 5.5
       },
       "26226": {
-        "observed_hours": 22,
-        "complete": false,
-        "min_c": null,
-        "max_c": null
+        "observed_hours": 23,
+        "complete": true,
+        "min_c": 3.3,
+        "max_c": 6.0
       },
       "41127": {
-        "observed_hours": 22,
-        "complete": false,
-        "min_c": null,
-        "max_c": null
+        "observed_hours": 23,
+        "complete": true,
+        "min_c": 2.7,
+        "max_c": 6.8
       },
       "41174": {
-        "observed_hours": 22,
-        "complete": false,
-        "min_c": null,
-        "max_c": null
+        "observed_hours": 23,
+        "complete": true,
+        "min_c": 2.1,
+        "max_c": 6.4
       },
       "41196": {
-        "observed_hours": 22,
-        "complete": false,
-        "min_c": null,
-        "max_c": null
+        "observed_hours": 23,
+        "complete": true,
+        "min_c": 2.6,
+        "max_c": 6.3
       },
       "41197": {
-        "observed_hours": 22,
-        "complete": false,
-        "min_c": null,
-        "max_c": null
+        "observed_hours": 23,
+        "complete": true,
+        "min_c": 2.8,
+        "max_c": 7.1
       },
       "41803": {
-        "observed_hours": 22,
-        "complete": false,
-        "min_c": null,
-        "max_c": null
+        "observed_hours": 23,
+        "complete": true,
+        "min_c": 2.7,
+        "max_c": 5.3
       },
       "86031": {
-        "observed_hours": 22,
-        "complete": false,
-        "min_c": null,
-        "max_c": null
+        "observed_hours": 23,
+        "complete": true,
+        "min_c": 3.1,
+        "max_c": 7.7
       }
     },
     "hours": {
@@ -1148,6 +1142,40 @@
         "41127": [
           6.0,
           6.8
+        ]
+      },
+      "2026-12-21T21:00:00Z": {
+        "26226": [
+          5.5,
+          5.8
+        ],
+        "41803": [
+          3.8,
+          4.0
+        ],
+        "26128": [
+          5.2,
+          5.5
+        ],
+        "41196": [
+          5.9,
+          6.0
+        ],
+        "86031": [
+          6.0,
+          6.5
+        ],
+        "41174": [
+          6.1,
+          6.4
+        ],
+        "41197": [
+          6.2,
+          6.4
+        ],
+        "41127": [
+          5.9,
+          6.0
         ]
       }
     }
@@ -2108,6 +2136,16 @@
         "observed_at_utc": "2026-12-21T20:00:00Z",
         "source_received_at_utc": "2026-12-21T20:59:05Z",
         "value_mm": 0.2
+      },
+      {
+        "station": "Pärnu",
+        "unit": "mm",
+        "period_hours": 1,
+        "timestamp_verified": true,
+        "period_start_utc": "2026-12-21T20:00:00Z",
+        "observed_at_utc": "2026-12-21T21:00:00Z",
+        "source_received_at_utc": "2026-12-21T21:15:04Z",
+        "value_mm": 0.1
       }
     ]
   }
