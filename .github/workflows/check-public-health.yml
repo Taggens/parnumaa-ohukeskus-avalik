@@ -16,6 +16,8 @@ on:
       - 'scripts/update_marine.py'
       - 'scripts/update_rivers.py'
       - 'scripts/update_power.py'
+      - 'scripts/update_air_quality.py'
+      - 'docs/air-quality.js'
       - 'scripts/update_public_radar.py'
       - 'docs/index.html'
       - 'docs/situation.js'

@@ -28,6 +28,14 @@ class SnapshotTest(unittest.TestCase):
             (self.directory / name).write_bytes(body)
         self.manifest = describe(self.directory, "a" * 40)
 
+    def test_air_quality_only_mismatch(self):
+        self.assertIn('air-quality.json', self.manifest['files_sha256'])
+        live = dict(self.files)
+        live[MANIFEST] = json.dumps(self.manifest)
+        live['air-quality.json'] = b'{"wrong": true}'
+        self.assertEqual(compare(self.manifest, live.__getitem__), ['air-quality.json'])
+        self.assertFalse(already_published(self.manifest, live.__getitem__))
+
     def test_exact_snapshot(self):
         self.assertEqual(compare(self.manifest, lambda f: self.files[f] if f != MANIFEST else json.dumps(self.manifest)), [])
 

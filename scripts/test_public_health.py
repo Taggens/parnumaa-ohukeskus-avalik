@@ -36,6 +36,8 @@ def fixtures(now=NOW):
                   'roads': {'checked_at_utc': t, 'available': True,
                             'stations': [{'name': 'Audru', 'status': 'varske', 'measured_at_utc': t,
                                           'values': {'road_temp_c': 0}}]}},
+        'air-quality': {'schema': 'parnu-air-quality-v1', 'station_id': 37,
+                        'readings': {k: {'observed_at_utc': t, 'ug_m3': 0} for k in ('pm10', 'no2', 'o3')}},
         'radar': {'frame': int(now), 'image': 'synthetic-image', 'motion': False},
         'marine': {'schema': 'marine-monitor-v1', 'generated_at_utc': t,
                    'official_observations': {'source_status': 'ok', 'feed_timestamp_utc': t,
@@ -76,6 +78,34 @@ class HealthTests(unittest.TestCase):
         self.assertEqual(state['failures'], {})
         # No EEPU, no five optional models, no active warnings, no motion, zero
         # rain/outages and 72-hour historical lag are all legitimate.
+
+    def test_air_quality_per_reading_age_and_recovery(self):
+        data = fixtures()
+        self.assertIn('air-quality', health.FILES)
+        for seconds, level in [(10800, 'ok'), (10801, 'warning'), (14401, 'error'), (-1, 'error')]:
+            data['air-quality']['readings']['pm10']['observed_at_utc'] = stamp(NOW-seconds)
+            checked, previous = self.check(data)
+            self.assertEqual(self.by_key(checked)['air.pm10']['level'], level)
+            self.assertEqual(self.by_key(checked)['air.no2']['level'], 'ok')
+        _, recovered = self.check(fixtures(), previous)
+        self.assertEqual(recovered['failures'], {})
+
+    def test_air_missing_and_invalid(self):
+        data = fixtures()
+        del data['air-quality']['readings']['o3']
+        first, state = self.check(data)
+        self.assertEqual(self.by_key(first)['air.o3']['level'], 'warning')
+        later, _ = self.check(data, state, NOW+3601)
+        self.assertEqual(self.by_key(later)['air.o3']['level'], 'error')
+        for bad in (-1, True, '2', float('nan'), float('inf')):
+            data['air-quality']['readings']['no2']['ug_m3'] = bad
+            self.assertEqual(self.by_key(self.check(data)[0])['air.no2']['level'], 'error')
+        for change in ({'station_id': 38}, {'schema': 'other'}, {'readings': []}):
+            data = fixtures()
+            data['air-quality'].update(change)
+            self.assertEqual(self.by_key(self.check(data)[0])['air.schema']['level'], 'error')
+        del data['air-quality']
+        self.assertEqual(self.by_key(self.check(data)[0])['file.air-quality']['level'], 'warning')
 
     def test_fresh_files_with_failed_sources_warn_then_fail(self):
         first, state = self.check(failed_sources())

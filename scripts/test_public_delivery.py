@@ -20,6 +20,11 @@ class DeliveryTests(unittest.TestCase):
             return delivery.verify_delivery(self.expected, latest or (lambda:self.expected), download,
                 clock=self.time, sleep=self.time.sleep, **options)
 
+    def test_air_quality_must_match_repository(self):
+        self.assertIn('air-quality', delivery.FILES)
+        with self.assertRaisesRegex(RuntimeError, 'air-quality'):
+            self.verify(lambda name, timeout: {} if name == 'air-quality' else self.expected[name])
+
     def test_existing_deployment_passes_immediately(self):
         self.assertEqual(self.verify(lambda name,timeout:self.expected[name]),self.expected)
         self.assertEqual(self.time.now,0)

@@ -25,7 +25,7 @@ from urllib.request import Request, urlopen
 from public_site import public_data_url
 
 BASE = public_data_url()
-FILES = ('state', 'radar', 'marine', 'rivers', 'power', 'warnings')
+FILES = ('state', 'radar', 'marine', 'rivers', 'power', 'warnings', 'air-quality')
 PLACES = ('parnu', 'haademeeste', 'tostamaa', 'sindi')
 MODELS = ('icon_eu', 'gfs_global', 'ecmwf_ifs025', 'metno_nordic',
           'dmi_harmonie_arome_europe', 'fmi_meps')
@@ -111,6 +111,26 @@ def assess(snapshots, now):
             c.add('file.' + name, name + '.json', [('Avalik JSON puudub või on vigase kujuga', value is not None)], grace=1800)
         else:
             c.add('file.' + name, name + '.json')
+
+    air = mapping(snapshots.get('air-quality'))
+    if air:
+        readings = air.get('readings')
+        valid = (air.get('schema') == 'parnu-air-quality-v1' and air.get('station_id') == 37
+                 and isinstance(readings, dict))
+        c.add('air.schema', 'Pärnu õhuseire vorming', [] if valid else
+              [('Vigane andmevorming või vale jaam (oodatud Pärnu, 37)', True)])
+        if valid:
+            # Each hourly reading has its own timestamp. A new file can still
+            # contain old values. Match the three-hour limit in air-quality.js.
+            for code, label in (('pm10', 'PM₁₀'), ('no2', 'NO₂'), ('o3', 'O₃')):
+                row = mapping(readings.get(code))
+                value = row.get('ug_m3')
+                problems = c.age(row.get('observed_at_utc'), 180, 240, future_allowance=0)
+                if value is None:
+                    problems.append(('Mõõtetulemus puudub', False))
+                elif not finite(value) or value < 0:
+                    problems.append(('Vigane mõõtetulemus', True))
+                c.add('air.' + code, 'Pärnu õhuseire · ' + label, problems, grace=3600)
 
     s = mapping(snapshots.get('state'))
     if s:
