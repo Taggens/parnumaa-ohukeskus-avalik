@@ -1,10 +1,10 @@
 {
  "schema": "river-monitor-v1",
- "generated_at_utc": "2026-12-21T14:16:34Z",
+ "generated_at_utc": "2026-12-21T15:16:24Z",
  "observations": {
   "source": "https://ilmateenistus.ee/ilma_andmed/xml/observations.php",
   "source_status": "ok",
-  "feed_timestamp_utc": "2026-12-21T14:16:36Z",
+  "feed_timestamp_utc": "2026-12-21T15:16:25Z",
   "station_measurement_time_verified": false,
   "datum_note": "Sisevete waterlevel: cm Amsterdami nulli suhtes, üksikjaama mõõtmishetk kinnitamata",
   "stations": [
@@ -17,37 +17,37 @@
    {
     "code": "41183",
     "name": "Audru",
-    "cm": 185.0,
+    "cm": 184.0,
     "station_time_verified": false
    },
    {
     "code": "41174",
     "name": "Kaansoo",
-    "cm": 145.0,
+    "cm": null,
     "station_time_verified": false
    },
    {
     "code": "41197",
     "name": "Laadi",
-    "cm": 155.0,
+    "cm": 154.0,
     "station_time_verified": false
    },
    {
     "code": "41198",
     "name": "Nurme",
-    "cm": 204.0,
+    "cm": 203.0,
     "station_time_verified": false
    },
    {
     "code": "41127",
     "name": "Oore",
-    "cm": 200.0,
+    "cm": 199.0,
     "station_time_verified": false
    },
    {
     "code": "41140",
     "name": "Riisa",
-    "cm": 208.0,
+    "cm": 209.0,
     "station_time_verified": false
    },
    {
@@ -60,8 +60,8 @@
  },
  "history": {
   "source": "https://keskkonnaandmed.envir.ee/f_hydroseire",
-  "generated_at_utc": "2026-12-21T14:16:34Z",
-  "last_attempt_at_utc": "2026-12-21T14:16:34Z",
+  "generated_at_utc": "2026-12-21T15:16:24Z",
+  "last_attempt_at_utc": "2026-12-21T15:16:24Z",
   "last_attempt_status": "ok",
   "retained_previous": false,
   "unit": "cm",
@@ -363,8 +363,8 @@
      }
     ],
     "status": "ok",
-    "generated_at_utc": "2026-12-21T14:16:34Z",
-    "last_attempt_at_utc": "2026-12-21T14:16:34Z",
+    "generated_at_utc": "2026-12-21T15:16:24Z",
+    "last_attempt_at_utc": "2026-12-21T15:16:24Z",
     "last_attempt_status": "ok",
     "retained_previous": false
    },
@@ -663,8 +663,8 @@
      }
     ],
     "status": "ok",
-    "generated_at_utc": "2026-12-21T14:16:34Z",
-    "last_attempt_at_utc": "2026-12-21T14:16:34Z",
+    "generated_at_utc": "2026-12-21T15:16:24Z",
+    "last_attempt_at_utc": "2026-12-21T15:16:24Z",
     "last_attempt_status": "ok",
     "retained_previous": false
    },
@@ -963,8 +963,8 @@
      }
     ],
     "status": "ok",
-    "generated_at_utc": "2026-12-21T14:16:34Z",
-    "last_attempt_at_utc": "2026-12-21T14:16:34Z",
+    "generated_at_utc": "2026-12-21T15:16:24Z",
+    "last_attempt_at_utc": "2026-12-21T15:16:24Z",
     "last_attempt_status": "ok",
     "retained_previous": false
    },
@@ -1263,8 +1263,8 @@
      }
     ],
     "status": "ok",
-    "generated_at_utc": "2026-12-21T14:16:34Z",
-    "last_attempt_at_utc": "2026-12-21T14:16:34Z",
+    "generated_at_utc": "2026-12-21T15:16:24Z",
+    "last_attempt_at_utc": "2026-12-21T15:16:24Z",
     "last_attempt_status": "ok",
     "retained_previous": false
    },
@@ -1563,8 +1563,8 @@
      }
     ],
     "status": "ok",
-    "generated_at_utc": "2026-12-21T14:16:34Z",
-    "last_attempt_at_utc": "2026-12-21T14:16:34Z",
+    "generated_at_utc": "2026-12-21T15:16:24Z",
+    "last_attempt_at_utc": "2026-12-21T15:16:24Z",
     "last_attempt_status": "ok",
     "retained_previous": false
    },
@@ -1863,8 +1863,8 @@
      }
     ],
     "status": "ok",
-    "generated_at_utc": "2026-12-21T14:16:34Z",
-    "last_attempt_at_utc": "2026-12-21T14:16:34Z",
+    "generated_at_utc": "2026-12-21T15:16:24Z",
+    "last_attempt_at_utc": "2026-12-21T15:16:24Z",
     "last_attempt_status": "ok",
     "retained_previous": false
    },
@@ -2163,8 +2163,8 @@
      }
     ],
     "status": "ok",
-    "generated_at_utc": "2026-12-21T14:16:34Z",
-    "last_attempt_at_utc": "2026-12-21T14:16:34Z",
+    "generated_at_utc": "2026-12-21T15:16:24Z",
+    "last_attempt_at_utc": "2026-12-21T15:16:24Z",
     "last_attempt_status": "ok",
     "retained_previous": false
    },
@@ -2463,8 +2463,8 @@
      }
     ],
     "status": "ok",
-    "generated_at_utc": "2026-12-21T14:16:34Z",
-    "last_attempt_at_utc": "2026-12-21T14:16:34Z",
+    "generated_at_utc": "2026-12-21T15:16:24Z",
+    "last_attempt_at_utc": "2026-12-21T15:16:24Z",
     "last_attempt_status": "ok",
     "retained_previous": false
    }
@@ -2478,10 +2478,6 @@
    {
     "code": "41137",
     "hours": [
-     {
-      "t": "2026-12-18T15:00:00Z",
-      "cm": 127.0
-     },
      {
       "t": "2026-12-18T16:00:00Z",
       "cm": 128.0
@@ -2765,16 +2761,16 @@
      {
       "t": "2026-12-21T14:00:00Z",
       "cm": 154.0
+     },
+     {
+      "t": "2026-12-21T15:00:00Z",
+      "cm": 154.0
      }
     ]
    },
    {
     "code": "41183",
     "hours": [
-     {
-      "t": "2026-12-18T15:00:00Z",
-      "cm": 233.0
-     },
      {
       "t": "2026-12-18T16:00:00Z",
       "cm": 232.0
@@ -3058,16 +3054,16 @@
      {
       "t": "2026-12-21T14:00:00Z",
       "cm": 185.0
+     },
+     {
+      "t": "2026-12-21T15:00:00Z",
+      "cm": 184.0
      }
     ]
    },
    {
     "code": "41174",
     "hours": [
-     {
-      "t": "2026-12-18T15:00:00Z",
-      "cm": 166.0
-     },
      {
       "t": "2026-12-18T16:00:00Z",
       "cm": 167.0
@@ -3350,10 +3346,6 @@
     "code": "41197",
     "hours": [
      {
-      "t": "2026-12-18T15:00:00Z",
-      "cm": 174.0
-     },
-     {
       "t": "2026-12-18T16:00:00Z",
       "cm": 174.0
      },
@@ -3636,16 +3628,16 @@
      {
       "t": "2026-12-21T14:00:00Z",
       "cm": 155.0
+     },
+     {
+      "t": "2026-12-21T15:00:00Z",
+      "cm": 155.0
      }
     ]
    },
    {
     "code": "41198",
     "hours": [
-     {
-      "t": "2026-12-18T15:00:00Z",
-      "cm": 270.0
-     },
      {
       "t": "2026-12-18T16:00:00Z",
       "cm": 270.0
@@ -3925,16 +3917,16 @@
      {
       "t": "2026-12-21T14:00:00Z",
       "cm": 204.0
+     },
+     {
+      "t": "2026-12-21T15:00:00Z",
+      "cm": 204.0
      }
     ]
    },
    {
     "code": "41127",
     "hours": [
-     {
-      "t": "2026-12-18T15:00:00Z",
-      "cm": 175.0
-     },
      {
       "t": "2026-12-18T16:00:00Z",
       "cm": 176.0
@@ -4218,16 +4210,16 @@
      {
       "t": "2026-12-21T14:00:00Z",
       "cm": 198.0
+     },
+     {
+      "t": "2026-12-21T15:00:00Z",
+      "cm": 198.0
      }
     ]
    },
    {
     "code": "41140",
     "hours": [
-     {
-      "t": "2026-12-18T15:00:00Z",
-      "cm": 143.0
-     },
      {
       "t": "2026-12-18T16:00:00Z",
       "cm": 144.0
@@ -4511,16 +4503,16 @@
      {
       "t": "2026-12-21T14:00:00Z",
       "cm": 208.0
+     },
+     {
+      "t": "2026-12-21T15:00:00Z",
+      "cm": 208.0
      }
     ]
    },
    {
     "code": "41126",
     "hours": [
-     {
-      "t": "2026-12-18T15:00:00Z",
-      "cm": 114.0
-     },
      {
       "t": "2026-12-18T16:00:00Z",
       "cm": 115.0
