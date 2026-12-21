@@ -3,12 +3,6 @@
   "stations": {
     "taltech": [
       {
-        "time": "2026-12-21T15:40:00Z",
-        "temperature": 5.1,
-        "pressure": 999.1,
-        "humidity": 100.0
-      },
-      {
         "time": "2026-12-21T15:55:00Z",
         "temperature": 5.1,
         "pressure": 999.0,
@@ -97,21 +91,15 @@
         "temperature": 4.4,
         "pressure": 1000.9,
         "humidity": 100.0
+      },
+      {
+        "time": "2026-12-21T19:40:00Z",
+        "temperature": 4.0,
+        "pressure": 1001.1,
+        "humidity": 100.0
       }
     ],
     "coast": [
-      {
-        "time": "2026-12-21T15:42:25Z",
-        "temperature": 5.0,
-        "pressure": 1002.0,
-        "humidity": 97.2
-      },
-      {
-        "time": "2026-12-21T15:46:27Z",
-        "temperature": 5.0,
-        "pressure": 1002.0,
-        "humidity": 97.2
-      },
       {
         "time": "2026-12-21T16:01:24Z",
         "temperature": 5.1,
@@ -195,6 +183,12 @@
         "temperature": 4.3,
         "pressure": 1003.7,
         "humidity": 98.9
+      },
+      {
+        "time": "2026-12-21T19:31:28Z",
+        "temperature": 4.2,
+        "pressure": 1003.8,
+        "humidity": 98.9
       }
     ],
     "airport": [
@@ -232,13 +226,14 @@
         "time": "2026-12-21T18:50:00Z",
         "temperature": 5.0,
         "pressure": 1003.0
+      },
+      {
+        "time": "2026-12-21T19:20:00Z",
+        "temperature": 5.0,
+        "pressure": 1003.0
       }
     ],
     "sea": [
-      {
-        "time": "2026-12-21T12:40:00Z",
-        "level": 16.0
-      },
       {
         "time": "2026-12-21T13:00:00Z",
         "level": 22.0
@@ -342,6 +337,10 @@
       {
         "time": "2026-12-21T19:20:00Z",
         "level": 46.0
+      },
+      {
+        "time": "2026-12-21T19:30:00Z",
+        "level": 44.0
       }
     ]
   },
@@ -2054,7 +2053,7 @@
         "timestamp_verified": true,
         "period_start_utc": "2026-12-21T18:00:00Z",
         "observed_at_utc": "2026-12-21T19:00:00Z",
-        "source_received_at_utc": "2026-12-21T19:28:45Z",
+        "source_received_at_utc": "2026-12-21T19:44:41Z",
         "value_mm": 0.1
       }
     ]
