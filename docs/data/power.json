@@ -1,6 +1,6 @@
 {
   "schema": "power-monitor-v1",
-  "attempted_at_utc": "2026-12-21T11:16:17+00:00",
+  "attempted_at_utc": "2026-12-21T11:31:17+00:00",
   "status": "ok",
   "source": "https://rikkekaart.elektrilevi.ee/geoserver-api/GetApplicationData",
   "map": "https://elektrilevi.ee/et/katkestused/katkestuste-kaart",
@@ -9,7 +9,7 @@
     "faults": 0,
     "fault_customers": 0,
     "planned": 2,
-    "planned_customers": 78
+    "planned_customers": 13
   },
   "municipalities": [
     {
@@ -59,15 +59,11 @@
       "faults": 0,
       "fault_customers": 0,
       "planned": 1,
-      "planned_customers": 66
+      "planned_customers": 1
     }
   ],
-  "checked_at_utc": "2026-12-21T11:16:18+00:00",
+  "checked_at_utc": "2026-12-21T11:31:17+00:00",
   "history_v1": [
-    [
-      1797758180,
-      []
-    ],
     [
       1797759081,
       []
@@ -730,6 +726,25 @@
           0,
           1,
           66
+        ]
+      ]
+    ],
+    [
+      1797852677,
+      [
+        [
+          "Häädemeeste vald",
+          0,
+          0,
+          1,
+          12
+        ],
+        [
+          "Tori vald",
+          0,
+          0,
+          1,
+          1
         ]
       ]
     ]
