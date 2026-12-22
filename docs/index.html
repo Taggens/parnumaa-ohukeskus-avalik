@@ -1846,7 +1846,20 @@ html body,#app,.main-wrap,#app .main-wrap .topbar{background-color:var(--lv-page
      <button type="submit" disabled>Saada tagasiside</button><small id="feedback-receipt" translate="no"></small>
     </form>
    </section>
-   <footer id="page-footer" class="footer"><span>Pärnu Ilmakeskus · Lahevalve · Andmete puudumine ≠ ohutu olukord</span> <span id="footer-updated" translate="no">&nbsp;—</span></footer>
+   <footer id="page-footer" class="footer"><span>Pärnu Ilmakeskus · Lahevalve · Andmete puudumine ≠ ohutu olukord</span> <span id="footer-updated" translate="no">&nbsp;—</span>
+    <details id="support-ik" translate="no">
+     <summary><span aria-hidden="true">♡</span> <span lang="et">Toeta Ilmakeskust</span><span lang="en">Support Ilmakeskus</span></summary>
+     <div class="support-ik-panel">
+      <p><span lang="et">Kui Pärnu Ilmakeskus on sulle kasulik, saad vabatahtlikult toetada selle ülalpidamist ja arendamist. Ilmainfo jääb kõigile tasuta.</span><span lang="en">If Pärnu Ilmakeskus is useful to you, you can voluntarily support its maintenance and development. Weather information remains free for everyone.</span></p>
+      <dl>
+       <dt><span lang="et">Saaja</span><span lang="en">Recipient</span></dt><dd>Targo Taggo</dd>
+       <dt>IBAN</dt><dd><span id="support-ik-iban">EE417700771013812420</span> <button type="button" id="support-ik-copy"><span lang="et">Kopeeri IBAN</span><span lang="en">Copy IBAN</span></button></dd>
+       <dt><span lang="et">Selgitus</span><span lang="en">Payment reference</span></dt><dd>Ilmakeskuse toetus</dd>
+      </dl>
+      <p><span lang="et">Toetuse summa valid ise. Aitäh!</span><span lang="en">Choose your own amount. Thank you!</span></p>
+      <p role="status" id="support-ik-status"></p>
+     </div>
+    </details></footer>
   </main>
  </div>
  <nav id="phone-tabs" aria-label="Kiirmenüü" translate="no"><button type="button" data-phone-view="live" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 10 9-7 9 7M5 9v11h14V9M10 20v-6h4v6"/></svg><span>Hetkeilm</span></button><button type="button" data-phone-view="forecast"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20V4m0 16h16M8 16l4-5 3 2 5-6"/></svg><span>Prognoos</span></button><button type="button" data-phone-view="radar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 12 18 6m-6 2a4 4 0 1 0 4 4"/><circle cx="11" cy="15" r=".6"/></svg><span>Sajuradar</span></button><button type="button" data-phone-view="more" id="phone-more" aria-haspopup="true" aria-controls="nav" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Veel</span></button></nav>
@@ -7930,5 +7943,41 @@ document.addEventListener('DOMContentLoaded',()=>{
 });
 </script>
 
+<style id="support-ik-style">
+#app #page-footer #support-ik{order:99;flex:0 0 100%;min-width:0;max-width:100%;margin:0;padding:0;border:0;background:transparent;color:inherit;font:inherit;box-shadow:none}
+#support-ik>summary{display:list-item;cursor:pointer;width:fit-content;max-width:100%;padding:5px 0;color:var(--lv-focus,#a7e9dd);font-weight:600;list-style-position:inside}
+#support-ik>summary:focus-visible,#support-ik-copy:focus-visible{outline:2px solid #ffda92;outline-offset:3px}
+#support-ik .support-ik-panel{box-sizing:border-box;width:min(100%,36rem);margin-top:7px;padding:14px 16px;border:1px solid var(--lv-rule,#345457);border-radius:12px;background:var(--lv-panel,#11282c);font:13px/1.6 "Segoe UI",sans-serif;color:var(--lv-text,#e3f2ef)}
+#support-ik .support-ik-panel p{margin:0 0 10px}
+#support-ik dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 14px;margin:12px 0}
+#support-ik dt{color:var(--lv-muted,#b1ccca)}
+#support-ik dd{margin:0;color:inherit;min-width:0;overflow-wrap:anywhere;display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap}
+#support-ik-iban{font-variant-numeric:tabular-nums;user-select:all;overflow-wrap:anywhere}
+#support-ik-copy{font:inherit;color:var(--lv-focus,#a7e9dd);background:transparent;border:1px solid var(--lv-rule,#345457);padding:5px 8px;border-radius:6px;cursor:pointer}
+#support-ik-copy:hover{background:#1b3c40;color:#fff}
+#support-ik-status:empty{display:none}
+#support-ik-status{margin:4px 0 0!important;min-height:1em}
+html[lang^="en"] #support-ik [lang="et"],html:not([lang^="en"]) #support-ik [lang="en"]{display:none!important}
+@media(max-width:420px){#support-ik .support-ik-panel{padding:12px}#support-ik dl{grid-template-columns:1fr;gap:3px}#support-ik dd{margin-bottom:5px}}
+</style>
+<script>
+(()=>{
+ const copy=document.getElementById('support-ik-copy'),iban=document.getElementById('support-ik-iban'),status=document.getElementById('support-ik-status');
+ if(!copy||!iban||!status)return;
+ copy.addEventListener('click',async()=>{
+  const en=document.documentElement.lang.startsWith('en');
+  try{
+   if(!navigator.clipboard||!navigator.clipboard.writeText)throw new Error('clipboard unavailable');
+   await navigator.clipboard.writeText(iban.textContent.trim());
+   status.textContent=en?'IBAN copied.':'IBAN kopeeritud.';
+  }catch{
+   const range=document.createRange();range.selectNodeContents(iban);const selection=window.getSelection();
+   if(selection){selection.removeAllRanges();selection.addRange(range);}
+   status.textContent=en?'Select and copy the IBAN manually.':'Kopeeri märgitud IBAN käsitsi.';
+  }
+ });
+ document.addEventListener('weather-language-changed',()=>{status.textContent='';});
+})();
+</script>
 </body>
 </html>
