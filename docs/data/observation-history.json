@@ -3,12 +3,6 @@
   "stations": {
     "taltech": [
       {
-        "time": "2026-12-22T18:10:00Z",
-        "temperature": 5.3,
-        "pressure": 1013.7,
-        "humidity": 100.0
-      },
-      {
         "time": "2026-12-22T18:25:00Z",
         "temperature": 5.3,
         "pressure": 1013.7,
@@ -73,15 +67,15 @@
         "temperature": 5.2,
         "pressure": 1014.1,
         "humidity": 100.0
+      },
+      {
+        "time": "2026-12-22T22:10:00Z",
+        "temperature": 5.3,
+        "pressure": 1014.1,
+        "humidity": 100.0
       }
     ],
     "coast": [
-      {
-        "time": "2026-12-22T18:16:25Z",
-        "temperature": 5.3,
-        "pressure": 1016.7,
-        "humidity": 100.0
-      },
       {
         "time": "2026-12-22T18:31:36Z",
         "temperature": 4.9,
@@ -165,6 +159,12 @@
         "temperature": 5.2,
         "pressure": 1017.2,
         "humidity": 99.7
+      },
+      {
+        "time": "2026-12-22T22:01:26Z",
+        "temperature": 5.3,
+        "pressure": 1017.1,
+        "humidity": 99.9
       }
     ],
     "airport": [
@@ -304,6 +304,10 @@
       {
         "time": "2026-12-22T21:40:00Z",
         "level": 27.0
+      },
+      {
+        "time": "2026-12-22T21:50:00Z",
+        "level": 26.0
       }
     ]
   },
@@ -1570,6 +1574,16 @@
         "period_start_utc": "2026-12-22T20:00:00Z",
         "observed_at_utc": "2026-12-22T21:00:00Z",
         "source_received_at_utc": "2026-12-22T21:57:49Z",
+        "value_mm": 0.0
+      },
+      {
+        "station": "Pärnu",
+        "unit": "mm",
+        "period_hours": 1,
+        "timestamp_verified": true,
+        "period_start_utc": "2026-12-22T21:00:00Z",
+        "observed_at_utc": "2026-12-22T22:00:00Z",
+        "source_received_at_utc": "2026-12-22T22:13:45Z",
         "value_mm": 0.0
       }
     ]
