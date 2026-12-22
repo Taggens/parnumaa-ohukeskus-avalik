@@ -1,6 +1,6 @@
 {
   "schema": "power-monitor-v1",
-  "attempted_at_utc": "2026-12-22T15:45:54+00:00",
+  "attempted_at_utc": "2026-12-22T15:46:35+00:00",
   "status": "ok",
   "source": "https://rikkekaart.elektrilevi.ee/geoserver-api/GetApplicationData",
   "map": "https://elektrilevi.ee/et/katkestused/katkestuste-kaart",
@@ -62,20 +62,8 @@
       "planned_customers": 0
     }
   ],
-  "checked_at_utc": "2026-12-22T15:45:55+00:00",
+  "checked_at_utc": "2026-12-22T15:46:36+00:00",
   "history_v1": [
-    [
-      1797860778,
-      [
-        [
-          "Põhja-Pärnumaa vald",
-          1,
-          1,
-          0,
-          0
-        ]
-      ]
-    ],
     [
       1797861678,
       [
@@ -960,6 +948,18 @@
     ],
     [
       1797954355,
+      [
+        [
+          "Tori vald",
+          1,
+          1,
+          0,
+          0
+        ]
+      ]
+    ],
+    [
+      1797954396,
       [
         [
           "Tori vald",
