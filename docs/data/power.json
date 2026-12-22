@@ -1,6 +1,6 @@
 {
   "schema": "power-monitor-v1",
-  "attempted_at_utc": "2026-12-22T17:16:19+00:00",
+  "attempted_at_utc": "2026-12-22T17:31:19+00:00",
   "status": "ok",
   "source": "https://rikkekaart.elektrilevi.ee/geoserver-api/GetApplicationData",
   "map": "https://elektrilevi.ee/et/katkestused/katkestuste-kaart",
@@ -62,20 +62,8 @@
       "planned_customers": 0
     }
   ],
-  "checked_at_utc": "2026-12-22T17:16:20+00:00",
+  "checked_at_utc": "2026-12-22T17:31:20+00:00",
   "history_v1": [
-    [
-      1797867079,
-      [
-        [
-          "Lääneranna vald",
-          1,
-          2,
-          0,
-          0
-        ]
-      ]
-    ],
     [
       1797867979,
       [
@@ -984,6 +972,18 @@
     ],
     [
       1797959780,
+      [
+        [
+          "Tori vald",
+          1,
+          1,
+          0,
+          0
+        ]
+      ]
+    ],
+    [
+      1797960680,
       [
         [
           "Tori vald",
