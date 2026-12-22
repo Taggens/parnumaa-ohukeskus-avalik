@@ -1,13 +1,13 @@
 {
   "schema": "power-monitor-v1",
-  "attempted_at_utc": "2026-12-22T19:46:19+00:00",
+  "attempted_at_utc": "2026-12-22T20:01:18+00:00",
   "status": "ok",
   "source": "https://rikkekaart.elektrilevi.ee/geoserver-api/GetApplicationData",
   "map": "https://elektrilevi.ee/et/katkestused/katkestuste-kaart",
   "county": {
     "name": "Pärnu maakond",
-    "faults": 1,
-    "fault_customers": 1,
+    "faults": 0,
+    "fault_customers": 0,
     "planned": 0,
     "planned_customers": 0
   },
@@ -56,13 +56,13 @@
     },
     {
       "name": "Tori vald",
-      "faults": 1,
-      "fault_customers": 1,
+      "faults": 0,
+      "fault_customers": 0,
       "planned": 0,
       "planned_customers": 0
     }
   ],
-  "checked_at_utc": "2026-12-22T19:46:20+00:00",
+  "checked_at_utc": "2026-12-22T20:01:19+00:00",
   "history_v1": [
     [
       1797876079,
@@ -1049,6 +1049,10 @@
           0
         ]
       ]
+    ],
+    [
+      1797969679,
+      []
     ]
   ]
 }
