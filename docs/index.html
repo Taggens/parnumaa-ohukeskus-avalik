@@ -7476,7 +7476,7 @@ html('vlinks',[['stations','Õhutemperatuur','Air temperature'],['marine','Meret
 el('vlinks').onclick=e=>{
  const id=e.target.closest('button[data-view]')?.dataset.view;
  if(id==='share-weather'){
-  import('./share-weather.js?v=2').then(m=>m.openWeatherCard(()=>({
+  import('./share-weather.js?v=3').then(m=>m.openWeatherCard(()=>({
    station:el('airport5')?.getAttribute('aria-pressed')==='true'?'airport':el('shore5')?.getAttribute('aria-pressed')==='true'?'shore':'port',
    state:!mainTransportFailed&&publicDataAttempted?window.V4.state:null,
    marine:!marineTransportFailed?window.V4.marine:null
