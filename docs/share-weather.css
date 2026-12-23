@@ -1,0 +1,13 @@
+#share-weather-dialog{box-sizing:border-box;width:min(34rem,calc(100vw - 20px));max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);padding:clamp(12px,3vw,20px);overflow:auto;overscroll-behavior:contain;color:#eef8f3;background:#10282b;border:1px solid #36595c;border-radius:16px;margin:auto;font:14px/1.45 system-ui,sans-serif}
+#share-weather-dialog::backdrop{background:rgba(3,14,16,.8)}
+#share-weather-dialog header{position:static;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0;border:0;background:none}
+#share-weather-dialog h2{color:#eef8f3;font:700 clamp(17px,4.4vw,25px)/1.15 system-ui;margin:0}
+#share-weather-dialog p{color:#c5dcd5;margin:8px 0;font:inherit}
+#share-weather-dialog canvas{display:block;width:100%;height:auto;border-radius:10px;background:#10292c}
+.share-weather-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+#share-weather-dialog button{font:600 14px/1.2 system-ui;min-height:44px;padding:8px 14px;border:1px solid #537878;border-radius:8px;color:#eff8f5;background:#172e31;cursor:pointer}
+#share-weather-dialog button[data-card=share]:not(:disabled){background:#a5ead9;color:#102529}
+#share-weather-dialog button:disabled{opacity:.5;cursor:default}
+#share-weather-dialog :focus-visible{outline:2px solid #ffd78d;outline-offset:2px}
+#share-weather-dialog [data-card=status]{font-size:13px;margin:9px 0 0}
+#share-weather-error:empty{display:none}
