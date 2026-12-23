@@ -6,6 +6,7 @@ on:
     paths:
       - 'docs/**'
       - 'scripts/check_published_snapshot.py'
+      - 'scripts/update_csp.py'
       - 'scripts/public_site.py'
       - 'scripts/deploy_pages.cjs'
       - '.github/workflows/publish-pages-serial.yml'
@@ -64,6 +65,7 @@ jobs:
         run: |
           set -euo pipefail
           test -s docs/index.html
+          python3 -B scripts/update_csp.py --check
           if [[ "$EVENT_NAME" == workflow_run ]]; then
             python3 -B scripts/check_published_snapshot.py prepare-if-needed
           else
@@ -101,7 +103,10 @@ jobs:
       - name: Kontrolli korduskatse andmepaketti
         id: retry_snapshot
         if: steps.deployment.outputs.retryable == 'true'
-        run: python3 -B scripts/check_published_snapshot.py prepare-if-needed
+        run: |
+          set -euo pipefail
+          python3 -B scripts/update_csp.py --check
+          python3 -B scripts/check_published_snapshot.py prepare-if-needed
       - name: Laadi üles korduskatse andmepakett
         id: retry_upload
         if: steps.deployment.outputs.retryable == 'true' && steps.retry_snapshot.outputs.current != 'true'

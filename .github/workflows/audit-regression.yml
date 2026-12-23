@@ -4,6 +4,8 @@ on:
     branches: [main]
     paths:
       - 'docs/index.html'
+      - 'scripts/update_csp.py'
+      - 'feedback/**'
       - 'docs/radar.js'
       - 'docs/public-data.js'
       - 'docs/air-quality.*'

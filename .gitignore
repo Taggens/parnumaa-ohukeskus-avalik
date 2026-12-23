@@ -1,0 +1,16 @@
+# Local-only secrets and databases; public data JSON remains tracked.
+.env
+.env.*
+!.env.example
+**/feedback_private.json
+**/private_auth.json
+**/.private/
+*.pem
+*.key
+*.p12
+*.pfx
+*.sqlite
+*.sqlite3
+*.db
+__pycache__/
+.venv*/
