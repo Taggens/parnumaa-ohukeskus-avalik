@@ -43,3 +43,16 @@ Radari testid vajavad NumPy, h5py, Pillow ja pyproj pakette. Brauseri paigutust 
 
 Kohalikud veebi- ja andmeekspordi testid ei asenda päris Windowsi andmevoo ning GitHub Pagesi HTTPS-testimist.
 
+
+### Avalehe brauseri turvapoliitika (CSP)
+
+GitHub Pagesi HTTP-päiseid ei saa selle staatilise projekti kaudu seadistada.
+Avalehel kehtib HTML-i meta-CSP, mis lubab ainult oma skripte ja täpselt kinnitatud
+siseste skriptide SHA-256 räsisid. Välised andmeallikad on piiratud lubatud
+päritoludega. See ei asenda HSTS-, raamimiskaitse ega muid serveri HTTP-päiseid.
+
+Kui muudad `docs/index.html` sisest JavaScripti, käivita
+`python scripts/update_csp.py` ja testi avalehe vaateid uuesti.
+`python scripts/update_csp.py --check` kontrollib vastavust; regressiooni- ja
+avaldamisvoog ei lase aegunud poliitikat läbi. Ära luba skriptidele
+`unsafe-inline`. Andmefailide tavauuendus ei nõua räside muutmist.
