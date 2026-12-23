@@ -10,12 +10,16 @@ import math
 import base64
 import datetime as dt
 import io
+import hashlib
+import email.utils
 import json
 import os
 import re
 import tempfile
+import sys
 import time
 import urllib.request
+import urllib.error
 from pathlib import Path
 
 API_URL = 'https://avaandmed.keskkonnaportaal.ee/api/lists/active/items/query'
@@ -23,7 +27,10 @@ ROOT_URL = 'https://avaandmed.keskkonnaportaal.ee/api/lists/active/items'
 MAX_META_BYTES = 2_000_000
 MAX_HDF_BYTES = 32_000_000
 MAX_AGE = 35 * 60
-CACHE_KEEP = 16
+CACHE_KEEP = 5
+RATE_LIMIT_MIN_SECONDS = 300
+CACHE_ENV = "KAIA_RADAR_CACHE"
+RATE_LIMIT_FILE = "retry-until"
 # The KEA public radar legend's precipitation intensity thresholds (mm/h).
 LEVELS = [0.05, 0.1, 0.3, 0.5, 1, 2, 4, 8, 16, 50]
 # Ohukeskus color representation; thresholds follow the official intensity legend.
@@ -122,9 +129,16 @@ def list_files(now=None, requester=None):
     return sorted(result,key=lambda x:x['time'])
 
 
+def cache_file(frame, cache:Path):
+    # A corrected source file with the same observation time must not reuse old bytes.
+    identity = json.dumps([frame['url'],frame.get('name',''),frame.get('bytes',0)],separators=(',',':'))
+    digest = hashlib.sha256(identity.encode('utf-8')).hexdigest()[:20]
+    return Path(cache) / f'{int(frame["time"])}-{digest}.h5'
+
+
 def fetch_one(frame,cache:Path,requester=None):
     cache=Path(cache);cache.mkdir(exist_ok=True,parents=True)
-    file=cache / f'{int(frame["time"])}.h5'
+    file=cache_file(frame,cache)
     if file.exists() and 256 < file.stat().st_size <= MAX_HDF_BYTES:
         # HDF5 content is still validated before display.
         return file
@@ -138,6 +152,94 @@ def fetch_one(frame,cache:Path,requester=None):
     try:os.replace(tmp,file)
     finally:tmp.unlink(missing_ok=True)
     return file
+
+
+def read_frame(frame, cache):
+    """Validate restored files just like fresh downloads; discard corrupt cached bytes."""
+    path=cache_file(frame,cache)
+    had_cache=path.is_file() and 256 < path.stat().st_size <= MAX_HDF_BYTES
+    if had_cache:
+        try:
+            info=read_hdf(path,frame['time'])
+            print(f'KAIA kaader {frame["time"]}: vahemälust',flush=True)
+            return info
+        except (OSError,ValueError,TypeError,KeyError):
+            print(f'KAIA kaader {frame["time"]}: vigane vahemälu, laadin uuesti',flush=True)
+            path.unlink(missing_ok=True)
+    try:
+        info=read_hdf(fetch_one(frame,cache),frame['time'])
+    except Exception:
+        path.unlink(missing_ok=True)
+        raise
+    print(f'KAIA kaader {frame["time"]}: allalaaditud',flush=True)
+    return info
+
+
+def prune_cache(cache, now):
+    files=[]
+    for path in Path(cache).glob('*.h5'):
+        match=re.fullmatch(r'(\d+)-[0-9a-f]{20}\.h5',path.name)
+        if not match or not -300 <= now-int(match[1]) <= MAX_AGE or not 256 < path.stat().st_size <= MAX_HDF_BYTES:
+            path.unlink(missing_ok=True)
+        else:
+            files.append((int(match[1]),path))
+    for _,path in sorted(files,reverse=True)[CACHE_KEEP:]:
+        path.unlink(missing_ok=True)
+
+
+def retry_until(error, now):
+    """Honor Retry-After (seconds or HTTP date); otherwise wait at least five minutes."""
+    raw=error.headers.get('Retry-After','') if error.headers else ''
+    deadline=now+RATE_LIMIT_MIN_SECONDS
+    try:
+        if raw.strip().isdigit():
+            deadline=max(deadline,now+int(raw.strip()))
+        elif raw:
+            parsed=email.utils.parsedate_to_datetime(raw)
+            if parsed.tzinfo is not None:
+                deadline=max(deadline,parsed.timestamp())
+    except (ValueError,TypeError,OverflowError):
+        pass
+    return math.ceil(deadline)
+
+
+def cooldown_active(cache, now):
+    path=Path(cache)/RATE_LIMIT_FILE
+    try:
+        deadline=int(path.read_text(encoding='ascii'))
+    except (OSError,ValueError):
+        deadline=0
+    if deadline>now:
+        print(f'::warning::KAIA 429: päring peatatud kuni {dt.datetime.fromtimestamp(deadline,dt.timezone.utc).isoformat()}; avalikku kaadrit ei muudeta.',flush=True)
+        return True
+    path.unlink(missing_ok=True)
+    return False
+
+
+def collect_frames(now,cache):
+    frames=[]
+    for item in list_files(now)[-5:]:
+        try:
+            frames.append(read_frame(item,cache))
+        except urllib.error.HTTPError as exc:
+            if exc.code==429:
+                raise  # Respect the rate limit; do not request the remaining files.
+            print('Kaadri lugemine:',exc,file=sys.stderr,flush=True)
+        except Exception as exc:
+            print('Kaadri lugemine:',exc,file=sys.stderr,flush=True)
+    if not frames:
+        raise ValueError('KAIA värskeid kaadreid ei saadud')
+    return sorted(frames,key=lambda f:f['time'])
+
+
+def cache_state(cache):
+    return sorted((p.name,p.stat().st_size,p.stat().st_mtime_ns) for p in Path(cache).iterdir() if p.is_file())
+
+
+def workflow_output(key,value):
+    if os.environ.get('GITHUB_OUTPUT'):
+        with open(os.environ['GITHUB_OUTPUT'],'a',encoding='utf-8') as out:
+            out.write(f'{key}={value}\n')
 
 
 def _attrs(group):
@@ -600,45 +702,69 @@ def public_history(previous, frames, now):
     return [history[stamp] for stamp in sorted(history)[-18:]]
 
 
+def update_radar(output_path,cache,now):
+    cache=Path(cache)
+    cache.mkdir(parents=True,exist_ok=True)
+    before=cache_state(cache)
+    try:
+        if cooldown_active(cache,now):
+            workflow_output('publish','false')
+            return False
+        try:
+            frames=collect_frames(now,cache)
+        except urllib.error.HTTPError as exc:
+            if exc.code==429:
+                deadline=retry_until(exc,time.time())
+                (cache/RATE_LIMIT_FILE).write_text(str(deadline),encoding='ascii')
+                print(f'KAIA HTTP 429: jätan järgmised päringud ootele kuni {dt.datetime.fromtimestamp(deadline,dt.timezone.utc).isoformat()}.',flush=True)
+            raise
+        write_public_radar(output_path,frames,now)
+        workflow_output('publish','true')
+        return True
+    finally:
+        prune_cache(cache,now)
+        workflow_output('cache_changed',str(before!=cache_state(cache)).lower())
+
+
+def write_public_radar(output_path,frames,now):
+    latest=frames[-1]
+    try:
+        result=analyze_official(frames)
+    except Exception as exc:
+        print('Liikumisarvutus:',exc,file=sys.stderr)
+        result={'motion_verified':False,'reason':'Liikumisarvutuse andmed on puudulikud.'}
+    observations=result.get('echo_observations') or []
+    # Keep a rolling, bounded sequence of real radar observations for
+    # the public time slider. Preserve previous published frames between
+    # scheduled updates; never extrapolate or invent historical images.
+    output_path=Path(output_path)
+    try:
+        previous=json.loads(output_path.read_text(encoding='utf-8'))
+    except (OSError,ValueError,TypeError):
+        previous={}
+    history=public_history(previous,frames,now)
+    # Latest is regenerated if an existing entry with the same timestamp was local.
+    current=next(row for row in history if row['frame']==latest['time'])
+    data={'frame':latest['time'],'image':current['image'],'bounds':PUBLIC_RADAR_BOUNDS,
+          'history':history,
+          'motion':result.get('motion_verified',False),'reason':result.get('reason'),
+          'direction':result.get('moving_toward'),'speed':result.get('speed_kmh_approx'),
+          'targets':result.get('targets',[]),
+          'observations':observations[-1]['targets'] if observations and observations[-1]['frame_utc']==latest['time'] else []}
+    output_path.write_text(json.dumps(data,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
+
+
+
 def main():
-    import sys
     now=time.time()
-    with tempfile.TemporaryDirectory() as tmp:
-        frames=[]
-        for item in list_files(now)[-5:]:
-            try:
-                frames.append(read_hdf(fetch_one(item,Path(tmp)),item['time']))
-            except Exception as exc:
-                print('Kaadri lugemine:',exc,file=sys.stderr)
-        if not frames:
-            raise ValueError('KAIA värskeid kaadreid ei saadud')
-        frames.sort(key=lambda f:f['time'])
-        latest=frames[-1]
-        try:
-            result=analyze_official(frames)
-        except Exception as exc:
-            print('Liikumisarvutus:',exc,file=sys.stderr)
-            result={'motion_verified':False,'reason':'Liikumisarvutuse andmed on puudulikud.'}
-        observations=result.get('echo_observations') or []
-        # Keep a rolling, bounded sequence of real radar observations for
-        # the public time slider. Preserve previous published frames between
-        # scheduled updates; never extrapolate or invent historical images.
-        output_path=Path(sys.argv[1])
-        try:
-            previous=json.loads(output_path.read_text(encoding='utf-8'))
-        except (OSError,ValueError,TypeError):
-            previous={}
-        history=public_history(previous,frames,now)
-        # Latest is regenerated if an existing entry with the same timestamp was local.
-        current=next(row for row in history if row['frame']==latest['time'])
-        data={'frame':latest['time'],'image':current['image'],'bounds':PUBLIC_RADAR_BOUNDS,
-              'history':history,
-              'motion':result.get('motion_verified',False),'reason':result.get('reason'),
-              'direction':result.get('moving_toward'),'speed':result.get('speed_kmh_approx'),
-              'targets':result.get('targets',[]),
-              'observations':observations[-1]['targets'] if observations and observations[-1]['frame_utc']==latest['time'] else []}
-        output_path.write_text(json.dumps(data,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
+    configured=os.environ.get(CACHE_ENV)
+    if configured:
+        update_radar(sys.argv[1],Path(configured),now)
+    else:
+        # Preserve standalone/local use; persistent cache is explicitly configured by CI.
+        with tempfile.TemporaryDirectory() as tmp:
+            update_radar(sys.argv[1],Path(tmp),now)
+
 
 if __name__=='__main__':
     main()
-
