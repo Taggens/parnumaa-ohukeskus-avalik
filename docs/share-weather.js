@@ -94,11 +94,11 @@ function draw(d,which){
  art(d?.kind);c.save();c.translate(62,48);c.scale(1.5,1.5);c.strokeStyle='#b4eadc';c.lineWidth=1.5;c.stroke(new Path2D('M21 2L39 12V34L21 44 3 34V12Z M14 32L18 17H24L28 32M15 17H27M17 16V12L21 9 25 12V16M17 23H25M10 33Q15 29 21 33T32 33'));c.restore();
  label('Pärnu Ilmakeskus',140,92,42,'#eaf6f0',700);label('LAHEVALVE  /  58°23′ N',140,122,22,'#b3d5ce',500,'monospace');
  fit(stationText(which,'title')+'  ·  '+L('HETKEILM','CURRENT WEATHER'),64,219,28,900,'#b1e0d5',600);
- if(d){label(fmt(d.temp)+'°',58,411,172,'#f5f4e8',400,'Georgia');label('C',Math.min(600,c.measureText(fmt(d.temp)+'°').width+70),353,52,'#eaf6ef',600);
+ if(d){label(fmt(d.temp)+'°',58,386,172,'#f5f4e8',400,'Georgia');label('C',Math.min(600,c.measureText(fmt(d.temp)+'°').width+70),328,52,'#eaf6ef',600);
  if(d.conditionSource){
-  fit(d.conditionSource+':',64,471,41,710,'#baf2dc',700);
-  fit(d.condition,64,526,51,710,'#f3f7ef',700);
-  fit(d.detail,64,568,32,710,'#d3ebe2',500);
+  fit(d.conditionSource+':',64,483,41,710,'#baf2dc',700);
+  fit(d.condition,64,538,51,710,'#f3f7ef',700);
+  fit(d.detail,64,580,32,710,'#d3ebe2',500);
  }else fit('Taevaolud teadmata',64,503,46,710,'#f3f7ef',700);
  fit(timeLabel+local(d.observed),64,665,30,780,'#d2e7df',600);fit(stationText(which,'source'),64,704,which==='shore'?30:24,790,'#bdd7d0',600);
  }else{label('—',64,407,150);fit(translate(unavailable),64,500,44,890,'#ffd28d',600);label(L('Oota värsket mõõtmist.','Waiting for fresh observations.'),64,568,32,'#d7e8df')}
