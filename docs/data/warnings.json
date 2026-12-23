@@ -1,7 +1,7 @@
 {
   "schema": "official-warnings-v1",
   "status": "ok",
-  "checked_at_utc": "2026-12-23T04:46:31+00:00",
+  "checked_at_utc": "2026-12-23T05:01:27+00:00",
   "items": [],
   "history_v1": [
     [
@@ -438,6 +438,10 @@
     ],
     [
       1798001191,
+      []
+    ],
+    [
+      1798002087,
       []
     ]
   ]
