@@ -69,10 +69,35 @@ jobs:
       - name: Test radar ambiguity and river source recovery
         if: steps.recovery.outputs.needed == 'true'
         run: python -B -m unittest discover -s scripts -p test_audit_backend.py -v
-      - if: steps.recovery.outputs.needed == 'true'
-        run: python scripts/update_public_radar.py docs/data/radar.json
-      - name: Publish radar frame
+      # Only public, validated radar frames and the source cooldown are cached.
+      # The unique key lets the next run restore the most recent bounded cache.
+      - name: Restore KAIA radar cache
+        id: radar_cache
         if: steps.recovery.outputs.needed == 'true'
+        uses: actions/cache/restore@v5
+        continue-on-error: true
+        env:
+          SEGMENT_DOWNLOAD_TIMEOUT_MINS: 1
+        with:
+          path: ${{ runner.temp }}/kaia-radar-cache
+          key: kaia-radar-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            kaia-radar-v1-
+      - name: Update KAIA radar
+        id: fetch_radar
+        if: steps.recovery.outputs.needed == 'true'
+        env:
+          KAIA_RADAR_CACHE: ${{ runner.temp }}/kaia-radar-cache
+        run: python scripts/update_public_radar.py docs/data/radar.json
+      - name: Save KAIA radar cache (also on source error)
+        if: always() && !cancelled() && steps.fetch_radar.outputs.cache_changed == 'true'
+        uses: actions/cache/save@v5
+        continue-on-error: true
+        with:
+          path: ${{ runner.temp }}/kaia-radar-cache
+          key: kaia-radar-v1-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Publish radar frame
+        if: steps.fetch_radar.outputs.publish == 'true'
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
