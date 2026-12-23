@@ -1299,7 +1299,7 @@ html body,#app,.main-wrap,#app .main-wrap .topbar{background-color:var(--lv-page
 @media(max-width:600px){#vcompare{overflow-x:auto}#vcompare table{min-width:31rem}#vcompare .comparison-source{font-size:.8rem}.ride5 details>div{grid-template-columns:1fr!important}}
 </style><style>.direct5 a{color:#9ae3cb;text-decoration:underline;text-underline-offset:4px}html[lang^="en"] .direct5 [lang="et"],html:not([lang^="en"]) .direct5 [lang="en"]{display:none}</style><style>#feedback-receipt{display:block;color:#b5dbd4;margin:.6rem 0}</style><link rel="stylesheet" href="./coast.css?v=51">
 <link rel="stylesheet" href="./air-quality.css?v=2">
-</head>
+<link rel="stylesheet" href="./share-weather.css?v=1"></head>
 <body>
 <div id="app" class="app-shell">
  <aside id="sidebar" class="sidebar" aria-label="Põhimenüü"><button type="button" id="phone-menu-close" aria-label="Sulge menüü" translate="no">×</button>
@@ -1374,7 +1374,7 @@ html body,#app,.main-wrap,#app .main-wrap .topbar{background-color:var(--lv-page
 </svg>
 <div id="vnow"></div></div>
 <div class="vbar"><h3 id="vnext"></h3><button data-go="forecast" id="vmore"></button></div><div class="v6-picker"><label for="v6-model" id="v6-model-label">Mudel</label><select id="v6-model"></select></div><div id="vhours"></div><small class="v6-note" id="v6-note" role="status"></small>
-<div class="vlinks" id="vlinks"></div></div>
+<div class="vlinks" id="vlinks"></div><span id="share-weather-error" role="status"></span></div>
 <div class="station-comparison">
     <article class="panel live-panel" id="taltech-station-panel">
      <div class="panel-title"><div><h3>TalTechi Pärnu sadamajaam</h3><p id="live-time">Jaama mõõtmisaja kontroll on ootel…</p></div></div>
@@ -5561,13 +5561,13 @@ function renderMarine(){renderLocalStations();
  }
  renderSeaHistory();
 }
-let loadMarinePending=false;
+let loadMarinePending=false,marineTransportFailed=false;
 async function loadMarine(){
  if(loadMarinePending)return;
  loadMarinePending=true;
  const c=new AbortController(),to=setTimeout(()=>c.abort(),12000);
- try{const v=await PublicData.read('marine',{signal:c.signal});marineState=v?.schema==='marine-monitor-v1'?v:null}
- catch(e){/* Keep the last response with its original timestamps. */}finally{loadMarinePending=false;clearTimeout(to);renderMarine();renderLive();document.dispatchEvent(new Event('marine-data-updated'))}
+ try{const v=await PublicData.read('marine',{signal:c.signal});marineState=v?.schema==='marine-monitor-v1'?v:null;marineTransportFailed=!marineState}
+ catch(e){marineTransportFailed=true;/* Keep the last response with its original timestamps. */}finally{loadMarinePending=false;clearTimeout(to);renderMarine();renderLive();document.dispatchEvent(new Event('marine-data-updated'))}
 }
 
 let riverState=null;
@@ -7472,10 +7472,15 @@ html('vnow','<b class="eyebrow">'+L('PÄRNU · TALTECHI SADAMAJAAM','PÄRNU · T
 
 
 
-html('vlinks',[['stations','Õhutemperatuur','Air temperature'],['marine','Meretase','Sea level'],['radar','Sajuradar','Radar']].map(([id,a,b])=>'<button type="button" data-view="'+id+'">'+L(a,b)+'</button>').join(''))
+html('vlinks',[['stations','Õhutemperatuur','Air temperature'],['marine','Meretase','Sea level'],['radar','Sajuradar','Radar'],['share-weather','Jaga sadama ilma','Share harbour weather']].map(([id,a,b])=>'<button type="button" data-view="'+id+'">'+L(a,b)+'</button>').join(''))
 el('vlinks').onclick=e=>{
  const id=e.target.closest('button[data-view]')?.dataset.view;
- if(id==='stations'||id==='marine'||id==='radar')selectSection(id);
+ if(id==='share-weather'){
+  import('./share-weather.js?v=1').then(m=>m.openWeatherCard(()=>({
+   state:!mainTransportFailed&&publicDataAttempted?window.V4.state:null,
+   marine:!marineTransportFailed?window.V4.marine:null
+  }))).catch(()=>{const msg=el('share-weather-error');msg.textContent=L('Ilmapildi vaadet ei õnnestunud avada. Proovi uuesti.','The weather card could not be opened. Please try again.');});
+ }else if(id==='stations'||id==='marine'||id==='radar')selectSection(id);
 }
 const chosen=dayPlaces[Number(daySelect.value)]??dayPlaces[0];
 put('vday-label',L('Piirkond','Area'));put('vday-heading',L('Täna mõõdetud','Measured today'));
