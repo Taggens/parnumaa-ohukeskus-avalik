@@ -37,6 +37,7 @@ on:
       - 'scripts/test_precip_start.mjs'
       - 'scripts/test_public_frontend.mjs'
       - 'scripts/test_audit_backend.py'
+      - 'scripts/test_radar_cache.py'
       - 'scripts/test_marine_public.py'
       - 'scripts/update_public_radar.py'
       - 'scripts/publish_radar.py'
@@ -95,7 +96,9 @@ jobs:
       - run: node scripts/test_weather_ux.mjs
       - run: python -B -m unittest discover -s scripts -p test_roads_fallback.py -v
       - run: python -B -m unittest discover -s scripts -p test_power.py -v
-      - run: python scripts/test_audit_backend.py
+      - name: Shared backend validation without optional radar dependencies
+        run: python -S -B scripts/test_audit_backend.py
+      - run: python scripts/test_radar_cache.py
       - run: python scripts/update_marine.py --selftest
       - run: python scripts/update_rivers.py --selftest
       - run: python scripts/test_marine_public.py
