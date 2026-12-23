@@ -7472,11 +7472,12 @@ html('vnow','<b class="eyebrow">'+L('PÄRNU · TALTECHI SADAMAJAAM','PÄRNU · T
 
 
 
-html('vlinks',[['stations','Õhutemperatuur','Air temperature'],['marine','Meretase','Sea level'],['radar','Sajuradar','Radar'],['share-weather','Jaga sadama ilma','Share harbour weather']].map(([id,a,b])=>'<button type="button" data-view="'+id+'">'+L(a,b)+'</button>').join(''))
+html('vlinks',[['stations','Õhutemperatuur','Air temperature'],['marine','Meretase','Sea level'],['radar','Sajuradar','Radar'],['share-weather','Jaga ilma','Share weather']].map(([id,a,b])=>'<button type="button" data-view="'+id+'">'+L(a,b)+'</button>').join(''))
 el('vlinks').onclick=e=>{
  const id=e.target.closest('button[data-view]')?.dataset.view;
  if(id==='share-weather'){
-  import('./share-weather.js?v=1').then(m=>m.openWeatherCard(()=>({
+  import('./share-weather.js?v=2').then(m=>m.openWeatherCard(()=>({
+   station:el('airport5')?.getAttribute('aria-pressed')==='true'?'airport':el('shore5')?.getAttribute('aria-pressed')==='true'?'shore':'port',
    state:!mainTransportFailed&&publicDataAttempted?window.V4.state:null,
    marine:!marineTransportFailed?window.V4.marine:null
   }))).catch(()=>{const msg=el('share-weather-error');msg.textContent=L('Ilmapildi vaadet ei õnnestunud avada. Proovi uuesti.','The weather card could not be opened. Please try again.');});
