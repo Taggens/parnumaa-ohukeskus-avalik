@@ -1,104 +1,104 @@
 {
   "schema": "tark-tee-roads-v1",
-  "checked_at_utc": "2026-12-23T06:46:25.496636+00:00",
+  "checked_at_utc": "2026-12-23T07:01:24.740423+00:00",
   "stations": [
     {
       "name": "Audru",
-      "measured_at_utc": "2026-12-23T06:20:00+00:00",
+      "measured_at_utc": "2026-12-23T06:40:00+00:00",
       "status": "varske",
       "values": {
-        "road_temp_c": 4.2,
+        "road_temp_c": 4.4,
         "air_temp_c": 4.2,
-        "precipitation_mm_h": 0.36,
+        "precipitation_mm_h": 0.0,
         "road_status": "wet"
       }
     },
     {
       "name": "Häädemeeste",
-      "measured_at_utc": "2026-12-23T06:30:00+00:00",
+      "measured_at_utc": "2026-12-23T06:40:00+00:00",
       "status": "varske",
       "values": {
-        "road_temp_c": 4.3,
+        "road_temp_c": 4.2,
         "air_temp_c": 3.7,
-        "precipitation_mm_h": 0.17,
-        "visibility_m": 8880,
-        "wind_ms": 0.9,
+        "precipitation_mm_h": 0.18,
+        "visibility_m": 9890,
+        "wind_ms": 1.1,
         "road_status": "wet"
       }
     },
     {
       "name": "Ikla",
-      "measured_at_utc": "2026-12-23T06:25:00+00:00",
+      "measured_at_utc": "2026-12-23T06:50:00+00:00",
       "status": "varske",
       "values": {
-        "road_temp_c": 4.1,
+        "road_temp_c": 4.2,
         "air_temp_c": 3.7,
-        "precipitation_mm_h": 0.25,
-        "visibility_m": 13000,
+        "precipitation_mm_h": 0.0,
+        "visibility_m": 20000,
         "wind_ms": 0.7,
         "road_status": "wet"
       }
     },
     {
       "name": "Kanaküla",
-      "measured_at_utc": "2026-12-23T06:30:00+00:00",
+      "measured_at_utc": "2026-12-23T06:40:00+00:00",
       "status": "varske",
       "values": {
         "road_temp_c": 3.6,
         "air_temp_c": 3.5,
         "precipitation_mm_h": 0.0,
-        "visibility_m": 8750,
+        "visibility_m": 6570,
         "wind_ms": 0.3,
         "road_status": "moist"
       }
     },
     {
       "name": "Lihula",
-      "measured_at_utc": "2026-12-23T06:30:00+00:00",
+      "measured_at_utc": "2026-12-23T06:40:00+00:00",
       "status": "varske",
       "values": {
         "road_temp_c": 4.2,
         "air_temp_c": 4.4,
-        "precipitation_mm_h": 0.43,
+        "precipitation_mm_h": 0.25,
         "visibility_m": 2000,
-        "wind_ms": 1.1,
-        "road_status": "wet"
-      }
-    },
-    {
-      "name": "Papiniidu",
-      "measured_at_utc": "2026-12-23T06:30:00+00:00",
-      "status": "varske",
-      "values": {
-        "road_temp_c": 4.8,
-        "air_temp_c": 4.2,
-        "precipitation_mm_h": 0.0,
-        "visibility_m": 13350,
-        "wind_ms": 0.9,
-        "road_status": "wet"
-      }
-    },
-    {
-      "name": "Reiu",
-      "measured_at_utc": "2026-12-23T06:20:00+00:00",
-      "status": "varske",
-      "values": {
-        "road_temp_c": 4.5,
-        "air_temp_c": 4.2,
-        "precipitation_mm_h": 0.0,
-        "visibility_m": 17810,
         "wind_ms": 1.2,
         "road_status": "wet"
       }
     },
     {
+      "name": "Papiniidu",
+      "measured_at_utc": "2026-12-23T06:50:00+00:00",
+      "status": "varske",
+      "values": {
+        "road_temp_c": 4.8,
+        "air_temp_c": 4.2,
+        "precipitation_mm_h": 0.0,
+        "visibility_m": 11880,
+        "wind_ms": 1.2,
+        "road_status": "wet"
+      }
+    },
+    {
+      "name": "Reiu",
+      "measured_at_utc": "2026-12-23T06:40:00+00:00",
+      "status": "varske",
+      "values": {
+        "road_temp_c": 4.5,
+        "air_temp_c": 4.1,
+        "precipitation_mm_h": 0.11,
+        "visibility_m": 20000,
+        "wind_ms": 1.4,
+        "road_status": "wet"
+      }
+    },
+    {
       "name": "Ristiküla",
-      "measured_at_utc": "2026-12-23T06:20:00+00:00",
+      "measured_at_utc": "2026-12-23T06:50:00+00:00",
       "status": "varske",
       "values": {
         "road_temp_c": 3.8,
-        "air_temp_c": 3.8,
-        "precipitation_mm_h": 0.26,
+        "air_temp_c": 3.7,
+        "precipitation_mm_h": 0.0,
         "visibility_m": 2000,
         "wind_ms": 1.4,
         "road_status": "wet"
@@ -106,27 +106,27 @@
     },
     {
       "name": "Ünnaste",
-      "measured_at_utc": "2026-12-23T06:30:00+00:00",
+      "measured_at_utc": "2026-12-23T06:40:00+00:00",
       "status": "varske",
       "values": {
-        "road_temp_c": 3.7,
+        "road_temp_c": 3.8,
         "air_temp_c": 3.4,
-        "precipitation_mm_h": 0.09,
+        "precipitation_mm_h": 0.08,
         "visibility_m": 2000,
-        "wind_ms": 1.2,
-        "road_status": "moist"
+        "wind_ms": 1.4,
+        "road_status": "wet"
       }
     },
     {
       "name": "Võiste",
-      "measured_at_utc": "2026-12-23T06:30:00+00:00",
+      "measured_at_utc": "2026-12-23T06:40:00+00:00",
       "status": "varske",
       "values": {
-        "road_temp_c": 4.3,
-        "air_temp_c": 4.0,
-        "precipitation_mm_h": 0.07,
-        "visibility_m": 11710,
-        "wind_ms": 0.5,
+        "road_temp_c": 4.2,
+        "air_temp_c": 3.9,
+        "precipitation_mm_h": 0.18,
+        "visibility_m": 20000,
+        "wind_ms": 0.6,
         "road_status": "wet"
       }
     }
