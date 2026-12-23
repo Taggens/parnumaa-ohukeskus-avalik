@@ -3,12 +3,6 @@
   "stations": {
     "taltech": [
       {
-        "time": "2026-12-23T18:55:00Z",
-        "temperature": 3.9,
-        "pressure": 1009.2,
-        "humidity": 100.0
-      },
-      {
         "time": "2026-12-23T19:10:00Z",
         "temperature": 3.9,
         "pressure": 1009.4,
@@ -97,21 +91,15 @@
         "temperature": 3.7,
         "pressure": 1010.4,
         "humidity": 86.0
+      },
+      {
+        "time": "2026-12-23T22:55:00Z",
+        "temperature": 3.5,
+        "pressure": 1010.4,
+        "humidity": 87.0
       }
     ],
     "coast": [
-      {
-        "time": "2026-12-23T18:46:40Z",
-        "temperature": 4.2,
-        "pressure": 1012.2,
-        "humidity": 96.5
-      },
-      {
-        "time": "2026-12-23T19:01:27Z",
-        "temperature": 4.2,
-        "pressure": 1012.2,
-        "humidity": 96.6
-      },
       {
         "time": "2026-12-23T19:16:36Z",
         "temperature": 4.1,
@@ -207,14 +195,15 @@
         "temperature": 3.4,
         "pressure": 1013.3,
         "humidity": 92.5
+      },
+      {
+        "time": "2026-12-23T22:46:29Z",
+        "temperature": 3.3,
+        "pressure": 1013.4,
+        "humidity": 92.6
       }
     ],
     "airport": [
-      {
-        "time": "2026-12-23T18:50:00Z",
-        "temperature": 4.0,
-        "pressure": 1012.0
-      },
       {
         "time": "2026-12-23T19:20:00Z",
         "temperature": 4.0,
@@ -252,10 +241,6 @@
       }
     ],
     "sea": [
-      {
-        "time": "2026-12-23T15:50:00Z",
-        "level": 24.0
-      },
       {
         "time": "2026-12-23T16:10:00Z",
         "level": 25.0
@@ -359,6 +344,10 @@
       {
         "time": "2026-12-23T22:30:00Z",
         "level": 28.0
+      },
+      {
+        "time": "2026-12-23T22:40:00Z",
+        "level": 28.0
       }
     ]
   },
@@ -366,8 +355,8 @@
     "source": "https://www.ilmateenistus.ee/ilm/ilmavaatlused/vaatlusandmed/maxmin-ohutemp/",
     "local_date": "2026-12-24",
     "from_utc": "2026-12-23T22:00:00Z",
-    "through_utc": null,
-    "expected_hours": 0,
+    "through_utc": "2026-12-23T23:00:00Z",
+    "expected_hours": 1,
     "stations": {
       "26128": {
         "observed_hours": 0,
