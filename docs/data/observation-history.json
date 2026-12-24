@@ -3,12 +3,6 @@
   "stations": {
     "taltech": [
       {
-        "time": "2026-12-24T10:25:00Z",
-        "temperature": 3.1,
-        "pressure": 1012.3,
-        "humidity": 96.4
-      },
-      {
         "time": "2026-12-24T10:40:00Z",
         "temperature": 3.2,
         "pressure": 1012.4,
@@ -97,15 +91,15 @@
         "temperature": 3.4,
         "pressure": 1013.2,
         "humidity": 96.5
+      },
+      {
+        "time": "2026-12-24T14:25:00Z",
+        "temperature": 3.4,
+        "pressure": 1013.2,
+        "humidity": 95.2
       }
     ],
     "coast": [
-      {
-        "time": "2026-12-24T10:31:27Z",
-        "temperature": 3.1,
-        "pressure": 1015.3,
-        "humidity": 93.3
-      },
       {
         "time": "2026-12-24T10:46:28Z",
         "temperature": 3.1,
@@ -189,14 +183,15 @@
         "temperature": 3.6,
         "pressure": 1016.0,
         "humidity": 92.7
+      },
+      {
+        "time": "2026-12-24T14:16:34Z",
+        "temperature": 3.6,
+        "pressure": 1016.2,
+        "humidity": 92.3
       }
     ],
     "airport": [
-      {
-        "time": "2026-12-24T10:20:00Z",
-        "temperature": 4.0,
-        "pressure": 1015.0
-      },
       {
         "time": "2026-12-24T10:50:00Z",
         "temperature": 4.0,
@@ -234,14 +229,6 @@
       }
     ],
     "sea": [
-      {
-        "time": "2026-12-24T07:20:00Z",
-        "level": 14.0
-      },
-      {
-        "time": "2026-12-24T07:30:00Z",
-        "level": 13.0
-      },
       {
         "time": "2026-12-24T07:50:00Z",
         "level": 12.0
@@ -341,6 +328,10 @@
       {
         "time": "2026-12-24T13:50:00Z",
         "level": -3.0
+      },
+      {
+        "time": "2026-12-24T14:10:00Z",
+        "level": -5.0
       }
     ]
   },
@@ -2557,7 +2548,7 @@
         "timestamp_verified": true,
         "period_start_utc": "2026-12-24T13:00:00Z",
         "observed_at_utc": "2026-12-24T14:00:00Z",
-        "source_received_at_utc": "2026-12-24T14:13:01Z",
+        "source_received_at_utc": "2026-12-24T14:28:56Z",
         "value_mm": 0.0
       }
     ]
