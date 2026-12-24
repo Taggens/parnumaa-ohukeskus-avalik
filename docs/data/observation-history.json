@@ -3,12 +3,6 @@
   "stations": {
     "taltech": [
       {
-        "time": "2026-12-24T18:05:00Z",
-        "temperature": 3.5,
-        "pressure": 1014.1,
-        "humidity": 96.6
-      },
-      {
         "time": "2026-12-24T18:25:00Z",
         "temperature": 3.5,
         "pressure": 1014.2,
@@ -97,15 +91,15 @@
         "temperature": 3.5,
         "pressure": 1015.9,
         "humidity": 97.5
+      },
+      {
+        "time": "2026-12-24T22:10:00Z",
+        "temperature": 3.5,
+        "pressure": 1016.0,
+        "humidity": 96.9
       }
     ],
     "coast": [
-      {
-        "time": "2026-12-24T18:16:31Z",
-        "temperature": 3.5,
-        "pressure": 1017.2,
-        "humidity": 94.1
-      },
       {
         "time": "2026-12-24T18:31:29Z",
         "temperature": 3.5,
@@ -201,6 +195,12 @@
         "temperature": 3.5,
         "pressure": 1019.0,
         "humidity": 93.8
+      },
+      {
+        "time": "2026-12-24T22:01:48Z",
+        "temperature": 3.5,
+        "pressure": 1019.0,
+        "humidity": 93.8
       }
     ],
     "airport": [
@@ -246,10 +246,6 @@
       }
     ],
     "sea": [
-      {
-        "time": "2026-12-24T15:10:00Z",
-        "level": 1.0
-      },
       {
         "time": "2026-12-24T15:20:00Z",
         "level": 2.0
@@ -352,6 +348,10 @@
       },
       {
         "time": "2026-12-24T21:40:00Z",
+        "level": 18.0
+      },
+      {
+        "time": "2026-12-24T22:00:00Z",
         "level": 18.0
       }
     ]
@@ -2079,6 +2079,16 @@
         "period_start_utc": "2026-12-24T20:00:00Z",
         "observed_at_utc": "2026-12-24T21:00:00Z",
         "source_received_at_utc": "2026-12-24T21:59:29Z",
+        "value_mm": 0.0
+      },
+      {
+        "station": "Pärnu",
+        "unit": "mm",
+        "period_hours": 1,
+        "timestamp_verified": true,
+        "period_start_utc": "2026-12-24T21:00:00Z",
+        "observed_at_utc": "2026-12-24T22:00:00Z",
+        "source_received_at_utc": "2026-12-24T22:15:22Z",
         "value_mm": 0.0
       }
     ]
