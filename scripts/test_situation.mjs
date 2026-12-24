@@ -103,6 +103,9 @@ for(const [kind,station,dest] of [
  assert.equal(vm.runInContext('situationDestination(linkSignal)',context),dest);
 }
 console.log('Situation links target their source measurements.');
+const situationV51 = fs.readFileSync(path.join(root,'docs/situation-v51.js'),'utf8');
+assert.match(situationV51, /href="https:\/\/elektrilevi\.ee\/et\/katkestused\/katkestuste-kaart" target="_blank" rel="noopener noreferrer"/);
+console.log('Elektrilevi external link opens safely in a new tab.');
 const iso=t=>new Date(t).toISOString();
 const mixed={...pap,measured_at_utc:iso(now-1000),readings:{visibility_m:{source:'Tark Tee',measured_at_utc:iso(now-10*60_000)}}};
 assert.deepEqual(classify({stations:[mixed]},'none').signals,[{kind:'visibility',station:'Papiniidu',value:300,time:iso(now-10*60_000),source:'Tark Tee'}]);
