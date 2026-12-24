@@ -3,12 +3,6 @@
   "stations": {
     "taltech": [
       {
-        "time": "2026-12-24T08:55:00Z",
-        "temperature": 3.1,
-        "pressure": 1011.8,
-        "humidity": 99.6
-      },
-      {
         "time": "2026-12-24T09:15:00Z",
         "temperature": 3.2,
         "pressure": 1012.0,
@@ -97,15 +91,15 @@
         "temperature": 3.1,
         "pressure": 1012.6,
         "humidity": 97.2
+      },
+      {
+        "time": "2026-12-24T13:00:00Z",
+        "temperature": 3.1,
+        "pressure": 1012.8,
+        "humidity": 98.0
       }
     ],
     "coast": [
-      {
-        "time": "2026-12-24T09:01:32Z",
-        "temperature": 3.4,
-        "pressure": 1014.9,
-        "humidity": 94.0
-      },
       {
         "time": "2026-12-24T09:16:27Z",
         "temperature": 3.4,
@@ -195,14 +189,15 @@
         "temperature": 3.1,
         "pressure": 1015.7,
         "humidity": 93.9
+      },
+      {
+        "time": "2026-12-24T12:46:28Z",
+        "temperature": 3.2,
+        "pressure": 1015.7,
+        "humidity": 93.9
       }
     ],
     "airport": [
-      {
-        "time": "2026-12-24T08:50:00Z",
-        "temperature": 3.0,
-        "pressure": 1014.0
-      },
       {
         "time": "2026-12-24T09:20:00Z",
         "temperature": 4.0,
@@ -240,14 +235,6 @@
       }
     ],
     "sea": [
-      {
-        "time": "2026-12-24T05:50:00Z",
-        "level": 18.0
-      },
-      {
-        "time": "2026-12-24T06:00:00Z",
-        "level": 18.0
-      },
       {
         "time": "2026-12-24T06:20:00Z",
         "level": 17.0
@@ -347,6 +334,10 @@
       {
         "time": "2026-12-24T12:20:00Z",
         "level": 7.0
+      },
+      {
+        "time": "2026-12-24T12:40:00Z",
+        "level": 5.0
       }
     ]
   },
@@ -354,56 +345,56 @@
     "source": "https://www.ilmateenistus.ee/ilm/ilmavaatlused/vaatlusandmed/maxmin-ohutemp/",
     "local_date": "2026-12-24",
     "from_utc": "2026-12-23T22:00:00Z",
-    "through_utc": "2026-12-24T12:00:00Z",
-    "expected_hours": 14,
+    "through_utc": "2026-12-24T13:00:00Z",
+    "expected_hours": 15,
     "stations": {
       "26128": {
         "observed_hours": 14,
-        "complete": true,
-        "min_c": 2.9,
-        "max_c": 4.2
+        "complete": false,
+        "min_c": null,
+        "max_c": null
       },
       "26226": {
         "observed_hours": 14,
-        "complete": true,
-        "min_c": 3.4,
-        "max_c": 4.3
+        "complete": false,
+        "min_c": null,
+        "max_c": null
       },
       "41127": {
         "observed_hours": 14,
-        "complete": true,
-        "min_c": 2.2,
-        "max_c": 3.8
+        "complete": false,
+        "min_c": null,
+        "max_c": null
       },
       "41174": {
         "observed_hours": 14,
-        "complete": true,
-        "min_c": 1.6,
-        "max_c": 3.6
+        "complete": false,
+        "min_c": null,
+        "max_c": null
       },
       "41196": {
         "observed_hours": 14,
-        "complete": true,
-        "min_c": 2.4,
-        "max_c": 3.4
+        "complete": false,
+        "min_c": null,
+        "max_c": null
       },
       "41197": {
         "observed_hours": 14,
-        "complete": true,
-        "min_c": 2.4,
-        "max_c": 3.7
+        "complete": false,
+        "min_c": null,
+        "max_c": null
       },
       "41803": {
         "observed_hours": 14,
-        "complete": true,
-        "min_c": 2.4,
-        "max_c": 3.5
+        "complete": false,
+        "min_c": null,
+        "max_c": null
       },
       "86031": {
         "observed_hours": 14,
-        "complete": true,
-        "min_c": 3.2,
-        "max_c": 4.1
+        "complete": false,
+        "min_c": null,
+        "max_c": null
       }
     },
     "hours": {
@@ -2479,7 +2470,7 @@
         "timestamp_verified": true,
         "period_start_utc": "2026-12-24T11:00:00Z",
         "observed_at_utc": "2026-12-24T12:00:00Z",
-        "source_received_at_utc": "2026-12-24T12:42:51Z",
+        "source_received_at_utc": "2026-12-24T12:58:45Z",
         "value_mm": 0.0
       }
     ]
