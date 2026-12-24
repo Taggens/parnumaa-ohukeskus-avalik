@@ -1,0 +1,18 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {visible,valid,delayed}=require('../docs/opera-radar.js');
+const now=1800000000;
+const frame=now-300;
+const p={schema:1,source:'OPERA CIRRUS',quantity:'DBZH',product:'MAX',unit:'dBZ',frame,window_start:frame-599,last_modified:frame+250,bounds:[20.8,57.3,28.7,60.05],coverage_pct:100,quality_median:0,image:'iVBORw0KGgoABC'};
+const kaia=f=>({frame:f,image:'test'});
+assert(valid(p));assert(visible(p,kaia(now-901),now));
+assert(!visible(p,kaia(now-900),now));assert(!visible(p,kaia(now-150),now));
+assert(visible(p,null,now));assert(!visible(p,null,now+601));
+assert(!visible(p,null,frame-1));assert(!visible({...p,last_modified:now+61},null,now));
+assert(!valid({...p,quantity:'RATE'}));assert(!valid({...p,product:'AVG'}));
+assert(!valid({...p,window_start:frame-300}));assert(!valid({...p,unit:'mm/h'}));
+assert(!valid({...p,image:'javascript:123'}));assert(!valid({...p,coverage_pct:94.99}));
+assert(!valid({...p,bounds:[20,50,27,60]}));assert(!valid({...p,quality_median:2}));
+assert(valid({...p,quality_median:null}));assert(delayed(null,now));
+assert(!delayed(kaia(now-899),now));assert(!visible(p,kaia(now-100),now+1200));
+console.log('20 OPERA UI validation checks passed');

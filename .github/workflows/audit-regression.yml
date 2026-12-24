@@ -7,6 +7,9 @@ on:
       - 'scripts/update_csp.py'
       - 'feedback/**'
       - 'docs/radar.js'
+      - 'docs/opera-radar.js'
+      - 'scripts/*opera_radar*'
+      - '.github/workflows/opera-radar.yml'
       - 'docs/public-data.js'
       - 'docs/air-quality.*'
       - 'scripts/*air_quality.py'
@@ -94,6 +97,8 @@ jobs:
       - run: node scripts/test_air_quality_ui.mjs
       - run: node scripts/test_statistics.mjs
       - run: node scripts/test_radar_ui.mjs
+      - run: node scripts/test_opera_radar_ui.cjs
+      - run: python -B -m unittest discover -s scripts -p test_opera_radar.py -v
       - run: node snow/test.cjs
       - run: node scripts/test_weather_ux.mjs
       - run: python -B -m unittest discover -s scripts -p test_roads_fallback.py -v
