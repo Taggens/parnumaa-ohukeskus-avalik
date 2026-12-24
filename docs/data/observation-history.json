@@ -3,12 +3,6 @@
   "stations": {
     "taltech": [
       {
-        "time": "2026-12-24T17:40:00Z",
-        "temperature": 3.6,
-        "pressure": 1013.9,
-        "humidity": 95.3
-      },
-      {
         "time": "2026-12-24T17:55:00Z",
         "temperature": 3.5,
         "pressure": 1014.0,
@@ -97,15 +91,15 @@
         "temperature": 3.4,
         "pressure": 1015.6,
         "humidity": 97.9
+      },
+      {
+        "time": "2026-12-24T21:40:00Z",
+        "temperature": 3.4,
+        "pressure": 1015.8,
+        "humidity": 97.5
       }
     ],
     "coast": [
-      {
-        "time": "2026-12-24T17:46:31Z",
-        "temperature": 3.7,
-        "pressure": 1017.1,
-        "humidity": 91.7
-      },
       {
         "time": "2026-12-24T18:01:28Z",
         "temperature": 3.6,
@@ -195,6 +189,12 @@
         "temperature": 3.4,
         "pressure": 1018.5,
         "humidity": 94.8
+      },
+      {
+        "time": "2026-12-24T21:31:28Z",
+        "temperature": 3.4,
+        "pressure": 1018.6,
+        "humidity": 94.2
       }
     ],
     "airport": [
@@ -232,13 +232,14 @@
         "time": "2026-12-24T20:50:00Z",
         "temperature": 3.0,
         "pressure": 1018.0
+      },
+      {
+        "time": "2026-12-24T21:20:00Z",
+        "temperature": 3.0,
+        "pressure": 1018.0
       }
     ],
     "sea": [
-      {
-        "time": "2026-12-24T14:40:00Z",
-        "level": -2.0
-      },
       {
         "time": "2026-12-24T14:50:00Z",
         "level": -1.0
@@ -342,6 +343,10 @@
       {
         "time": "2026-12-24T21:10:00Z",
         "level": 17.0
+      },
+      {
+        "time": "2026-12-24T21:30:00Z",
+        "level": 18.0
       }
     ]
   },
@@ -2844,7 +2849,7 @@
         "timestamp_verified": true,
         "period_start_utc": "2026-12-24T20:00:00Z",
         "observed_at_utc": "2026-12-24T21:00:00Z",
-        "source_received_at_utc": "2026-12-24T21:27:39Z",
+        "source_received_at_utc": "2026-12-24T21:43:35Z",
         "value_mm": 0.0
       }
     ]
