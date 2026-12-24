@@ -3,12 +3,6 @@
   "stations": {
     "taltech": [
       {
-        "time": "2026-12-24T08:25:00Z",
-        "temperature": 3.0,
-        "pressure": 1011.7,
-        "humidity": 100.0
-      },
-      {
         "time": "2026-12-24T08:40:00Z",
         "temperature": 3.0,
         "pressure": 1011.8,
@@ -97,6 +91,12 @@
         "temperature": 3.0,
         "pressure": 1012.6,
         "humidity": 97.8
+      },
+      {
+        "time": "2026-12-24T12:25:00Z",
+        "temperature": 3.1,
+        "pressure": 1012.6,
+        "humidity": 96.9
       }
     ],
     "coast": [
@@ -195,14 +195,15 @@
         "temperature": 3.2,
         "pressure": 1015.7,
         "humidity": 92.9
+      },
+      {
+        "time": "2026-12-24T12:16:33Z",
+        "temperature": 3.1,
+        "pressure": 1015.7,
+        "humidity": 93.3
       }
     ],
     "airport": [
-      {
-        "time": "2026-12-24T08:20:00Z",
-        "temperature": 3.0,
-        "pressure": 1014.0
-      },
       {
         "time": "2026-12-24T08:50:00Z",
         "temperature": 3.0,
@@ -240,14 +241,6 @@
       }
     ],
     "sea": [
-      {
-        "time": "2026-12-24T05:20:00Z",
-        "level": 18.0
-      },
-      {
-        "time": "2026-12-24T05:30:00Z",
-        "level": 18.0
-      },
       {
         "time": "2026-12-24T05:50:00Z",
         "level": 18.0
@@ -347,6 +340,10 @@
       {
         "time": "2026-12-24T11:50:00Z",
         "level": 10.0
+      },
+      {
+        "time": "2026-12-24T12:10:00Z",
+        "level": 8.0
       }
     ]
   },
@@ -2470,6 +2467,16 @@
         "period_start_utc": "2026-12-24T10:00:00Z",
         "observed_at_utc": "2026-12-24T11:00:00Z",
         "source_received_at_utc": "2026-12-24T11:44:19Z",
+        "value_mm": 0.0
+      },
+      {
+        "station": "Pärnu",
+        "unit": "mm",
+        "period_hours": 1,
+        "timestamp_verified": true,
+        "period_start_utc": "2026-12-24T11:00:00Z",
+        "observed_at_utc": "2026-12-24T12:00:00Z",
+        "source_received_at_utc": "2026-12-24T12:26:54Z",
         "value_mm": 0.0
       }
     ]
