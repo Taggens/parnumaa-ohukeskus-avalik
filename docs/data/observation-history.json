@@ -3,12 +3,6 @@
   "stations": {
     "taltech": [
       {
-        "time": "2026-12-24T11:55:00Z",
-        "temperature": 3.0,
-        "pressure": 1012.6,
-        "humidity": 97.4
-      },
-      {
         "time": "2026-12-24T12:10:00Z",
         "temperature": 3.0,
         "pressure": 1012.6,
@@ -97,15 +91,15 @@
         "temperature": 3.4,
         "pressure": 1013.5,
         "humidity": 96.2
+      },
+      {
+        "time": "2026-12-24T15:55:00Z",
+        "temperature": 3.4,
+        "pressure": 1013.6,
+        "humidity": 96.4
       }
     ],
     "coast": [
-      {
-        "time": "2026-12-24T12:01:30Z",
-        "temperature": 3.2,
-        "pressure": 1015.7,
-        "humidity": 92.9
-      },
       {
         "time": "2026-12-24T12:16:33Z",
         "temperature": 3.1,
@@ -189,14 +183,15 @@
         "temperature": 3.6,
         "pressure": 1016.6,
         "humidity": 91.8
+      },
+      {
+        "time": "2026-12-24T15:46:28Z",
+        "temperature": 3.6,
+        "pressure": 1016.6,
+        "humidity": 92.5
       }
     ],
     "airport": [
-      {
-        "time": "2026-12-24T11:50:00Z",
-        "temperature": 3.0,
-        "pressure": 1015.0
-      },
       {
         "time": "2026-12-24T12:20:00Z",
         "temperature": 3.0,
@@ -234,14 +229,6 @@
       }
     ],
     "sea": [
-      {
-        "time": "2026-12-24T08:50:00Z",
-        "level": 9.0
-      },
-      {
-        "time": "2026-12-24T09:00:00Z",
-        "level": 9.0
-      },
       {
         "time": "2026-12-24T09:20:00Z",
         "level": 9.0
@@ -341,6 +328,10 @@
       {
         "time": "2026-12-24T15:20:00Z",
         "level": 2.0
+      },
+      {
+        "time": "2026-12-24T15:40:00Z",
+        "level": 4.0
       }
     ]
   },
@@ -348,56 +339,56 @@
     "source": "https://www.ilmateenistus.ee/ilm/ilmavaatlused/vaatlusandmed/maxmin-ohutemp/",
     "local_date": "2026-12-24",
     "from_utc": "2026-12-23T22:00:00Z",
-    "through_utc": "2026-12-24T15:00:00Z",
-    "expected_hours": 17,
+    "through_utc": "2026-12-24T16:00:00Z",
+    "expected_hours": 18,
     "stations": {
       "26128": {
         "observed_hours": 17,
-        "complete": true,
-        "min_c": 2.9,
-        "max_c": 4.2
+        "complete": false,
+        "min_c": null,
+        "max_c": null
       },
       "26226": {
         "observed_hours": 17,
-        "complete": true,
-        "min_c": 3.4,
-        "max_c": 4.3
+        "complete": false,
+        "min_c": null,
+        "max_c": null
       },
       "41127": {
         "observed_hours": 17,
-        "complete": true,
-        "min_c": 2.2,
-        "max_c": 3.8
+        "complete": false,
+        "min_c": null,
+        "max_c": null
       },
       "41174": {
         "observed_hours": 17,
-        "complete": true,
-        "min_c": 1.6,
-        "max_c": 3.6
+        "complete": false,
+        "min_c": null,
+        "max_c": null
       },
       "41196": {
         "observed_hours": 17,
-        "complete": true,
-        "min_c": 2.4,
-        "max_c": 3.4
+        "complete": false,
+        "min_c": null,
+        "max_c": null
       },
       "41197": {
         "observed_hours": 17,
-        "complete": true,
-        "min_c": 2.4,
-        "max_c": 3.7
+        "complete": false,
+        "min_c": null,
+        "max_c": null
       },
       "41803": {
         "observed_hours": 17,
-        "complete": true,
-        "min_c": 2.4,
-        "max_c": 3.6
+        "complete": false,
+        "min_c": null,
+        "max_c": null
       },
       "86031": {
         "observed_hours": 17,
-        "complete": true,
-        "min_c": 3.1,
-        "max_c": 4.1
+        "complete": false,
+        "min_c": null,
+        "max_c": null
       }
     },
     "hours": {
@@ -2605,7 +2596,7 @@
         "timestamp_verified": true,
         "period_start_utc": "2026-12-24T14:00:00Z",
         "observed_at_utc": "2026-12-24T15:00:00Z",
-        "source_received_at_utc": "2026-12-24T15:43:11Z",
+        "source_received_at_utc": "2026-12-24T15:59:05Z",
         "value_mm": 0.0
       }
     ]
