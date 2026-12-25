@@ -287,6 +287,81 @@ def collect_rain(now, rev, prior=None):
             'hours': [rows[t] for t in sorted(rows)]}
 
 
+WIND_SCHEMA = 'parnu-taltech-wind-day-v1'
+WIND_STATION = 'Pärnu sadam'
+WIND_SOURCE = 'TalTech'
+WIND_MAX_SAMPLES = 300
+
+
+def verified_wind_sample(row, now):
+    """Accept only today's measured harbour wind, fresh at its publication."""
+    if not isinstance(row, dict):
+        return None
+    t = aware_utc(row.get('observed_at_utc'))
+    published = aware_utc(row.get('published_at_utc'))
+    if (t is None or published is None or not t <= published <= now or
+            published - t > timedelta(minutes=30) or
+            t.astimezone(TALLINN).date() != now.astimezone(TALLINN).date()):
+        return None
+    result = {'observed_at_utc': iso(t), 'published_at_utc': iso(published)}
+    for key in ('wind_ms', 'gust_ms'):
+        v = row.get(key)
+        if type(v) in (float, int) and 0 <= v <= 100:
+            result[key] = v
+    return result if len(result) > 2 else None
+
+
+def wind_from_snapshot(data, now):
+    if not isinstance(data, dict) or data.get('schema') != 1:
+        return None
+    weather = data.get('weather')
+    live = weather.get('live') if isinstance(weather, dict) else None
+    if not isinstance(live, dict) or live.get('station') != WIND_STATION:
+        return None
+    return verified_wind_sample({**live, 'published_at_utc': data.get('published_at_utc')}, now)
+
+
+def collect_wind(now, rev, prior=None):
+    """Reconstruct the shared Tallinn-day record from existing state commits.
+
+    No requests to the measurement provider. The existing marine history job
+    already checks out the complete Git history. Keep validated data on a
+    transient Git problem and avoid rolling back corrections.
+    """
+    date, midnight, _ = day_slots(now)
+    rows = {}
+
+    def add(row):
+        if not row:
+            return
+        key = row['observed_at_utc']
+        old = rows.get(key)
+        if old is None or aware_utc(row['published_at_utc']) > aware_utc(old['published_at_utc']):
+            rows[key] = row
+
+    if (isinstance(prior, dict) and prior.get('schema') == WIND_SCHEMA and
+            prior.get('station') == WIND_STATION and prior.get('source') == WIND_SOURCE and
+            prior.get('unit') == 'm/s' and prior.get('local_date') == date and
+            isinstance(prior.get('samples'), list) and len(prior['samples']) <= WIND_MAX_SAMPLES):
+        for row in prior['samples']:
+            add(verified_wind_sample(row, now))
+
+    try:
+        refs = git('log', '-n', str(WIND_MAX_SAMPLES), '--since-as-filter=' + iso(midnight),
+                   '--format=%H', rev, '--', AIR).splitlines()
+    except (OSError, subprocess.CalledProcessError):
+        refs = []
+    for ref in dict.fromkeys([rev, *refs]):
+        try:
+            snapshot = json.loads(git('show', f'{ref}:{AIR}'))
+        except (OSError, ValueError, subprocess.CalledProcessError):
+            continue
+        add(wind_from_snapshot(snapshot, now))
+    return {'schema': WIND_SCHEMA, 'station': WIND_STATION, 'source': WIND_SOURCE,
+            'unit': 'm/s', 'local_date': date,
+            'samples': [rows[t] for t in sorted(rows)[-WIND_MAX_SAMPLES:]]}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--ref', default='HEAD')
@@ -301,9 +376,11 @@ def main():
     prior = prior if isinstance(prior, dict) else {}
     data['daily_extrema'] = daily_extrema(now, prior.get('daily_extrema'))
     data['hourly_rain_history'] = collect_rain(now, args.ref, prior.get('hourly_rain_history'))
+    data['wind_daily_history'] = collect_wind(now, args.ref, prior.get('wind_daily_history'))
     args.output.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     print({**{key: len(rows) for key, rows in data['stations'].items()},
-           'hourly_rain_history': len(data['hourly_rain_history']['hours'])})
+           'hourly_rain_history': len(data['hourly_rain_history']['hours']),
+           'wind_daily_history': len(data['wind_daily_history']['samples'])})
 
 
 if __name__ == '__main__':

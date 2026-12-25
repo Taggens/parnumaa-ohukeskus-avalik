@@ -3,7 +3,7 @@ import json
 import unittest
 from unittest.mock import patch
 
-from update_observation_history import AIR, COAST, collect, observations, daily_extrema, day_slots, parse_extrema_table, collect_rain, rain_from_snapshot, iso
+from update_observation_history import AIR, COAST, collect, observations, daily_extrema, day_slots, parse_extrema_table, collect_rain, rain_from_snapshot, collect_wind, wind_from_snapshot, iso
 
 
 class ObservationHistory(unittest.TestCase):
@@ -189,6 +189,61 @@ class HourlyRainHistory(unittest.TestCase):
         self.assertEqual(len(self.from_repo([{}], keep)['hours']), 1)
         keep['source'] = 'model'
         self.assertFalse(self.from_repo([{}], keep)['hours'])
+
+
+class DailyWindHistory(unittest.TestCase):
+    now = datetime(2026, 12, 25, 13, 36, tzinfo=timezone.utc)
+
+    def snapshot(self, t, wind=0, gust=0, delay=6, **override):
+        return {'schema': 1, 'published_at_utc': iso(t + timedelta(minutes=delay)),
+                'weather': {'live': {'station': 'Pärnu sadam', 'observed_at_utc': iso(t),
+                                      'wind_ms': wind, 'gust_ms': gust, **override}}}
+
+    def collect(self, states, prior=None, now=None):
+        ordered = dict(zip(['HEAD', *(str(i) for i in range(len(states)-1))], states))
+        def fake_git(*args):
+            if args[0] == 'log':
+                self.assertIn('--since-as-filter=', ' '.join(args))
+                return '\n'.join(ordered)
+            return json.dumps(ordered[args[1].split(':', 1)[0]])
+        with patch('update_observation_history.git', side_effect=fake_git):
+            return collect_wind(now or self.now, 'HEAD', prior)
+
+    def test_shared_daily_record_from_real_snapshot_shape_and_dedup(self):
+        t = self.now - timedelta(minutes=20)
+        earlier = t - timedelta(hours=5)
+        data = self.collect([self.snapshot(t, 7.4, 8.6), self.snapshot(t, 8, 9, delay=5),
+                             self.snapshot(earlier, 3.2, 4.1)])
+        self.assertEqual(data['local_date'], '2026-12-25')
+        self.assertEqual([x['wind_ms'] for x in data['samples']], [3.2, 7.4])
+        self.assertEqual([x['gust_ms'] for x in data['samples']], [4.1, 8.6])
+        self.assertEqual(self.collect([{}], data), data)
+        corrected = self.collect([self.snapshot(t, 7.6, 8.9, delay=7)], data)
+        self.assertEqual(corrected['samples'][-1]['wind_ms'], 7.6)
+        self.assertEqual(self.collect([self.snapshot(t, 9, 10, delay=4)], corrected), corrected)
+
+    def test_rejects_other_station_stale_future_wrong_local_day_and_invalid_values(self):
+        t = self.now - timedelta(minutes=20)
+        valid = self.snapshot(t, 0, 0)
+        self.assertEqual(wind_from_snapshot(valid, self.now)['wind_ms'], 0)
+        for row in [self.snapshot(t, delay=31), self.snapshot(t, delay=-1),
+                    self.snapshot(t, station='Pärnu lennujaam'),
+                    self.snapshot(t, observed_at_utc='2026-12-25T13:00:00'),
+                    self.snapshot(t, wind=True, gust=float('nan')),
+                    self.snapshot(t, wind=-1, gust=101),
+                    self.snapshot(t, delay=21),
+                    self.snapshot(datetime(2026,12,24,21,59,tzinfo=timezone.utc))]:
+            self.assertIsNone(wind_from_snapshot(row, self.now))
+        self.assertNotIn('gust_ms', wind_from_snapshot(self.snapshot(t, 8, None), self.now))
+
+    def test_midnight_and_dst_repeat_hour_preserve_actual_utc(self):
+        old = self.collect([self.snapshot(self.now-timedelta(minutes=20), 8, 9)])
+        self.assertEqual(self.collect([{}], old, self.now+timedelta(days=1))['samples'], [])
+        now = datetime(2026,10,25,2,tzinfo=timezone.utc)
+        rows = self.collect([self.snapshot(now-timedelta(hours=1,minutes=20),1,2),
+                             self.snapshot(now-timedelta(minutes=20),3,4)], now=now)['samples']
+        self.assertEqual(len(rows),2)
+        self.assertNotEqual(rows[0]['observed_at_utc'],rows[1]['observed_at_utc'])
 
 
 if __name__ == '__main__':
