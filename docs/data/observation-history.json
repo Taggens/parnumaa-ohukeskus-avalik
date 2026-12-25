@@ -3,12 +3,6 @@
   "stations": {
     "taltech": [
       {
-        "time": "2026-12-24T21:10:00Z",
-        "temperature": 3.3,
-        "pressure": 1015.5,
-        "humidity": 98.4
-      },
-      {
         "time": "2026-12-24T21:25:00Z",
         "temperature": 3.4,
         "pressure": 1015.6,
@@ -91,15 +85,15 @@
         "temperature": 3.5,
         "pressure": 1017.2,
         "humidity": 99.1
+      },
+      {
+        "time": "2026-12-25T01:10:00Z",
+        "temperature": 3.4,
+        "pressure": 1017.3,
+        "humidity": 99.6
       }
     ],
     "coast": [
-      {
-        "time": "2026-12-24T21:16:30Z",
-        "temperature": 3.4,
-        "pressure": 1018.5,
-        "humidity": 94.8
-      },
       {
         "time": "2026-12-24T21:31:28Z",
         "temperature": 3.4,
@@ -189,6 +183,12 @@
         "temperature": 3.7,
         "pressure": 1020.0,
         "humidity": 94.8
+      },
+      {
+        "time": "2026-12-25T01:01:28Z",
+        "temperature": 3.7,
+        "pressure": 1020.0,
+        "humidity": 94.8
       }
     ],
     "airport": [
@@ -229,10 +229,6 @@
       }
     ],
     "sea": [
-      {
-        "time": "2026-12-24T18:10:00Z",
-        "level": 4.0
-      },
       {
         "time": "2026-12-24T18:20:00Z",
         "level": 4.0
@@ -339,28 +335,28 @@
     "expected_hours": 3,
     "stations": {
       "26128": {
-        "observed_hours": 2,
-        "complete": false,
-        "min_c": null,
-        "max_c": null
+        "observed_hours": 3,
+        "complete": true,
+        "min_c": 2.9,
+        "max_c": 3.5
       },
       "26226": {
-        "observed_hours": 2,
-        "complete": false,
-        "min_c": null,
-        "max_c": null
+        "observed_hours": 3,
+        "complete": true,
+        "min_c": 3.2,
+        "max_c": 3.6
       },
       "41127": {
-        "observed_hours": 2,
-        "complete": false,
-        "min_c": null,
-        "max_c": null
+        "observed_hours": 3,
+        "complete": true,
+        "min_c": 3.3,
+        "max_c": 3.3
       },
       "41174": {
-        "observed_hours": 2,
-        "complete": false,
-        "min_c": null,
-        "max_c": null
+        "observed_hours": 3,
+        "complete": true,
+        "min_c": 2.6,
+        "max_c": 3.0
       },
       "41196": {
         "observed_hours": 2,
@@ -369,22 +365,22 @@
         "max_c": null
       },
       "41197": {
-        "observed_hours": 2,
-        "complete": false,
-        "min_c": null,
-        "max_c": null
+        "observed_hours": 3,
+        "complete": true,
+        "min_c": 3.2,
+        "max_c": 3.3
       },
       "41803": {
-        "observed_hours": 2,
-        "complete": false,
-        "min_c": null,
-        "max_c": null
+        "observed_hours": 3,
+        "complete": true,
+        "min_c": 3.5,
+        "max_c": 3.8
       },
       "86031": {
-        "observed_hours": 2,
-        "complete": false,
-        "min_c": null,
-        "max_c": null
+        "observed_hours": 3,
+        "complete": true,
+        "min_c": 3.5,
+        "max_c": 3.7
       }
     },
     "hours": {
@@ -454,6 +450,36 @@
         "41174": [
           2.8,
           2.9
+        ]
+      },
+      "2026-12-25T01:00:00Z": {
+        "26226": [
+          3.5,
+          3.6
+        ],
+        "41803": [
+          3.6,
+          3.7
+        ],
+        "26128": [
+          2.9,
+          3.1
+        ],
+        "86031": [
+          3.6,
+          3.7
+        ],
+        "41174": [
+          2.9,
+          3.0
+        ],
+        "41197": [
+          3.2,
+          3.3
+        ],
+        "41127": [
+          3.3,
+          3.3
         ]
       }
     }
