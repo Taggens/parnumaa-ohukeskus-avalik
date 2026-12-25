@@ -1,6 +1,6 @@
 {
   "schema": "power-monitor-v1",
-  "attempted_at_utc": "2026-12-25T13:01:16+00:00",
+  "attempted_at_utc": "2026-12-25T13:16:15+00:00",
   "status": "ok",
   "source": "https://rikkekaart.elektrilevi.ee/geoserver-api/GetApplicationData",
   "map": "https://elektrilevi.ee/et/katkestused/katkestuste-kaart",
@@ -62,20 +62,8 @@
       "planned_customers": 0
     }
   ],
-  "checked_at_utc": "2026-12-25T13:01:17+00:00",
+  "checked_at_utc": "2026-12-25T13:16:15+00:00",
   "history_v1": [
-    [
-      1798110079,
-      [
-        [
-          "Pärnu linn",
-          1,
-          46,
-          0,
-          0
-        ]
-      ]
-    ],
     [
       1798110981,
       [
@@ -586,6 +574,10 @@
     ],
     [
       1798203677,
+      []
+    ],
+    [
+      1798204575,
       []
     ]
   ]
