@@ -3,12 +3,6 @@
   "stations": {
     "taltech": [
       {
-        "time": "2026-12-25T12:55:00Z",
-        "temperature": 3.5,
-        "pressure": 1022.7,
-        "humidity": 97.6
-      },
-      {
         "time": "2026-12-25T13:10:00Z",
         "temperature": 3.5,
         "pressure": 1022.4,
@@ -97,15 +91,15 @@
         "temperature": 3.2,
         "pressure": 1023.0,
         "humidity": 98.0
+      },
+      {
+        "time": "2026-12-25T16:55:00Z",
+        "temperature": 3.3,
+        "pressure": 1023.0,
+        "humidity": 96.9
       }
     ],
     "coast": [
-      {
-        "time": "2026-12-25T13:01:23Z",
-        "temperature": 3.4,
-        "pressure": 1025.8,
-        "humidity": 94.5
-      },
       {
         "time": "2026-12-25T13:16:24Z",
         "temperature": 3.5,
@@ -201,6 +195,12 @@
         "temperature": 3.3,
         "pressure": 1026.0,
         "humidity": 93.5
+      },
+      {
+        "time": "2026-12-25T16:50:07Z",
+        "temperature": 3.3,
+        "pressure": 1026.0,
+        "humidity": 93.5
       }
     ],
     "airport": [
@@ -241,10 +241,6 @@
       }
     ],
     "sea": [
-      {
-        "time": "2026-12-25T10:00:00Z",
-        "level": 16.0
-      },
       {
         "time": "2026-12-25T10:20:00Z",
         "level": 15.0
@@ -320,6 +316,10 @@
       {
         "time": "2026-12-25T16:20:00Z",
         "level": 23.0
+      },
+      {
+        "time": "2026-12-25T16:40:00Z",
+        "level": 23.0
       }
     ]
   },
@@ -327,26 +327,26 @@
     "source": "https://www.ilmateenistus.ee/ilm/ilmavaatlused/vaatlusandmed/maxmin-ohutemp/",
     "local_date": "2026-12-25",
     "from_utc": "2026-12-24T22:00:00Z",
-    "through_utc": "2026-12-25T16:00:00Z",
-    "expected_hours": 18,
+    "through_utc": "2026-12-25T17:00:00Z",
+    "expected_hours": 19,
     "stations": {
       "26128": {
         "observed_hours": 18,
-        "complete": true,
-        "min_c": 2.9,
-        "max_c": 4.3
+        "complete": false,
+        "min_c": null,
+        "max_c": null
       },
       "26226": {
         "observed_hours": 18,
-        "complete": true,
-        "min_c": 3.2,
-        "max_c": 4.7
+        "complete": false,
+        "min_c": null,
+        "max_c": null
       },
       "41127": {
         "observed_hours": 18,
-        "complete": true,
-        "min_c": 2.5,
-        "max_c": 4.0
+        "complete": false,
+        "min_c": null,
+        "max_c": null
       },
       "41174": {
         "observed_hours": 17,
@@ -356,27 +356,27 @@
       },
       "41196": {
         "observed_hours": 18,
-        "complete": true,
-        "min_c": 2.4,
-        "max_c": 3.8
+        "complete": false,
+        "min_c": null,
+        "max_c": null
       },
       "41197": {
         "observed_hours": 18,
-        "complete": true,
-        "min_c": 2.5,
-        "max_c": 3.8
+        "complete": false,
+        "min_c": null,
+        "max_c": null
       },
       "41803": {
         "observed_hours": 18,
-        "complete": true,
-        "min_c": 3.2,
-        "max_c": 3.8
+        "complete": false,
+        "min_c": null,
+        "max_c": null
       },
       "86031": {
         "observed_hours": 18,
-        "complete": true,
-        "min_c": 3.2,
-        "max_c": 4.2
+        "complete": false,
+        "min_c": null,
+        "max_c": null
       }
     },
     "hours": {
@@ -997,16 +997,6 @@
     "source": "Keskkonnaagentuur",
     "retention_days": 7,
     "hours": [
-      {
-        "station": "Pärnu",
-        "unit": "mm",
-        "period_hours": 1,
-        "timestamp_verified": true,
-        "period_start_utc": "2026-12-18T16:00:00Z",
-        "observed_at_utc": "2026-12-18T17:00:00Z",
-        "source_received_at_utc": "2026-12-18T17:44:46Z",
-        "value_mm": 0.0
-      },
       {
         "station": "Pärnu",
         "unit": "mm",
@@ -2664,7 +2654,7 @@
         "timestamp_verified": true,
         "period_start_utc": "2026-12-25T15:00:00Z",
         "observed_at_utc": "2026-12-25T16:00:00Z",
-        "source_received_at_utc": "2026-12-25T16:43:20Z",
+        "source_received_at_utc": "2026-12-25T16:59:12Z",
         "value_mm": 0.0
       }
     ]
@@ -3119,6 +3109,12 @@
         "published_at_utc": "2026-12-25T16:46:03Z",
         "wind_ms": 6.7,
         "gust_ms": 7.9
+      },
+      {
+        "observed_at_utc": "2026-12-25T16:55:00Z",
+        "published_at_utc": "2026-12-25T17:01:02Z",
+        "wind_ms": 7.2,
+        "gust_ms": 8.6
       }
     ]
   }
