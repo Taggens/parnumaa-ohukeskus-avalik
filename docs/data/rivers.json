@@ -1,10 +1,10 @@
 {
  "schema": "river-monitor-v1",
- "generated_at_utc": "2026-12-26T21:09:47Z",
+ "generated_at_utc": "2026-12-26T21:16:31Z",
  "observations": {
   "source": "https://ilmateenistus.ee/ilma_andmed/xml/observations.php",
   "source_status": "ok",
-  "feed_timestamp_utc": "2026-12-26T21:09:49Z",
+  "feed_timestamp_utc": "2026-12-26T21:16:33Z",
   "station_measurement_time_verified": false,
   "datum_note": "Sisevete waterlevel: cm Amsterdami nulli suhtes, üksikjaama mõõtmishetk kinnitamata",
   "stations": [
@@ -3054,6 +3054,10 @@
      {
       "t": "2026-12-26T20:00:00Z",
       "cm": 146.0
+     },
+     {
+      "t": "2026-12-26T21:00:00Z",
+      "cm": 146.0
      }
     ]
    },
@@ -3334,6 +3338,14 @@
      },
      {
       "t": "2026-12-26T18:00:00Z",
+      "cm": 115.0
+     },
+     {
+      "t": "2026-12-26T19:00:00Z",
+      "cm": 115.0
+     },
+     {
+      "t": "2026-12-26T20:00:00Z",
       "cm": 115.0
      },
      {
@@ -4202,6 +4214,10 @@
      {
       "t": "2026-12-26T20:00:00Z",
       "cm": 163.0
+     },
+     {
+      "t": "2026-12-26T21:00:00Z",
+      "cm": 163.0
      }
     ]
    },
@@ -4760,6 +4776,14 @@
      {
       "t": "2026-12-26T14:00:00Z",
       "cm": 87.0
+     },
+     {
+      "t": "2026-12-26T19:00:00Z",
+      "cm": 86.0
+     },
+     {
+      "t": "2026-12-26T20:00:00Z",
+      "cm": 86.0
      },
      {
       "t": "2026-12-26T21:00:00Z",
