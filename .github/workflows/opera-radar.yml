@@ -1,5 +1,12 @@
 name: OPERA varuradar
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/data/radar.json'
+      - 'docs/data/state.json'
+      - 'scripts/update_opera_radar.py'
+      - '.github/workflows/opera-radar.yml'
   schedule:
     - cron: '1-59/10 * * * *'
   workflow_dispatch:
@@ -20,7 +27,7 @@ jobs:
       - name: Kontrolli KAIA vanust ilma lisapäringuta
         id: need
         run: |
-          echo "needed=$(python -c 'import sys,time;sys.path.insert(0,"scripts");import update_opera_radar as o;print(str(o.kaia_delayed(o.read_payload(o.KAIA),time.time())).lower())')" >> "$GITHUB_OUTPUT"
+          echo "needed=$(python -c 'import sys,time;sys.path.insert(0,"scripts");import update_opera_radar as o;print(str(o.due(o.read_payload(o.KAIA),o.read_payload(o.OUTPUT),time.time())).lower())')" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-python@v6
         if: steps.need.outputs.needed == 'true'
         with:

@@ -24,6 +24,23 @@ class OperaTests(unittest.TestCase):
             o.main()
             fetch.assert_not_called()
 
+    def test_prepare_before_display_window(self):
+        primary={"frame":self.now-660,"image":"x"}
+        self.assertFalse(o.kaia_delayed(primary,self.now))
+        self.assertTrue(o.due(primary,{},self.now))
+        self.assertTrue(o.eligible(self.p,primary,self.now))
+        self.assertFalse(o.eligible(primary,primary,self.now))
+        self.assertFalse(o.eligible({"frame":self.now-700,"image":"x"},primary,self.now))
+        self.assertFalse(o.due(primary,{"frame":self.now-100,"image":"x"},self.now))
+        self.assertTrue(o.due(primary,{"frame":self.now-300,"image":"x"},self.now))
+        self.assertFalse(o.due({"frame":self.now-599,"image":"x"},{},self.now))
+
+    def test_stages_while_kaia_is_still_primary(self):
+        primary={"frame":self.now-700,"image":"x"}
+        with patch.object(o,"read_payload",side_effect=[primary,{}]),patch.object(o.time,"time",return_value=self.now),patch.object(o,"list_recent",return_value=[(self.frame,"sample",self.now-10,3)]),patch.object(o,"get",return_value=b"raw"),patch.object(o,"render",return_value=self.p),patch.object(o,"publish") as pub:
+            o.main()
+            pub.assert_called_once_with(self.p)
+
     def test_list(self):
         def entry(key,time="2026-12-24T18:41:26Z",size=3000000):
             return f"<Contents><Key>{key}</Key><Size>{size}</Size><LastModified>{time}</LastModified></Contents>"

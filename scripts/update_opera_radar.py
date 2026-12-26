@@ -1,7 +1,7 @@
 """Optional OPERA CIRRUS maximum-reflectivity fallback.
 
-No KAIA requests. Never writes radar.json. Only fresh, strictly newer frames
-can be published while KAIA is beyond its 15-minute estimate cutoff.
+No KAIA requests. Never writes radar.json. Stage fresh, strictly newer frames
+before the 15-minute KAIA cutoff. The UI alone decides when to show OPERA.
 """
 from __future__ import annotations
 
@@ -24,6 +24,7 @@ BUCKET = "https://s3.r1.cloud.eumetsat.int/openradar-24h"
 KAIA = "docs/data/radar.json"
 OUTPUT = "docs/data/radar-opera.json"
 AGE = 900
+PREFETCH = 600  # allow one radar interval for collection and delivery
 BOUNDS = [20.8, 57.3, 28.7, 60.05]
 WIDTH, HEIGHT = 960, 643
 KEY = re.compile(r"(\d{4})/(\d{2})/(\d{2})/OPERA/COMP/OPERA@(\d{8}T\d{4})@0@DBZH\.h5")
@@ -43,11 +44,21 @@ def kaia_delayed(data, now):
     return stamp is None or stamp > now or now - stamp > AGE
 
 
+def due(kaia, old, now):
+    primary = frame_time(kaia)
+    backup = frame_time(old)
+    if primary is not None and 0 <= now-primary < PREFETCH:
+        return False
+    # Ignore duplicate triggers for the same fresh, newer backup.
+    return not (backup is not None and 0 <= now-backup < 300
+                and (primary is None or primary > now or backup > primary))
+
+
 def eligible(candidate, kaia, now):
     stamp = frame_time(candidate)
     primary = frame_time(kaia)
     return (stamp is not None and 0 <= now-stamp <= AGE and
-            kaia_delayed(kaia, now) and
+            due(kaia, {}, now) and
             (primary is None or primary > now or stamp > primary))
 
 
@@ -234,8 +245,8 @@ def publish(candidate,path=OUTPUT):
 
 def main():
     now=time.time();kaia=read_payload(KAIA);old=read_payload(OUTPUT)
-    if not kaia_delayed(kaia,now):
-        print("OPERA: KAIA värske, allikapäringut ei tehta"); return
+    if not due(kaia,old,now):
+        print("OPERA: värske kaader olemas, allikapäringut ei tehta"); return
     try:
         primary=frame_time(kaia)
         rows=[x for x in list_recent(now) if primary is None or primary>now or x[0]>primary]

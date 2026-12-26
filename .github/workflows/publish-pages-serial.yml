@@ -19,6 +19,7 @@ on:
       - Pärnumaa teeilma varuallikas
       - Keskkonnaagentuuri ametlikud hoiatused
       - Pärnumaa sajuradar
+      - OPERA varuradar
       - Pärnu kesklinna õhuseire
     types: [completed]
     branches: [main]
