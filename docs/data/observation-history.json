@@ -3,12 +3,6 @@
   "stations": {
     "taltech": [
       {
-        "time": "2026-12-26T11:10:00Z",
-        "temperature": 3.6,
-        "pressure": 1019.9,
-        "humidity": 100.0
-      },
-      {
         "time": "2026-12-26T11:25:00Z",
         "temperature": 3.6,
         "pressure": 1020.1,
@@ -97,15 +91,15 @@
         "temperature": 3.7,
         "pressure": 1018.4,
         "humidity": 100.0
+      },
+      {
+        "time": "2026-12-26T15:10:00Z",
+        "temperature": 3.8,
+        "pressure": 1018.4,
+        "humidity": 100.0
       }
     ],
     "coast": [
-      {
-        "time": "2026-12-26T11:16:27Z",
-        "temperature": 3.7,
-        "pressure": 1023.1,
-        "humidity": 98.8
-      },
       {
         "time": "2026-12-26T11:31:31Z",
         "temperature": 3.7,
@@ -186,6 +180,12 @@
       },
       {
         "time": "2026-12-26T14:46:29Z",
+        "temperature": 3.8,
+        "pressure": 1021.6,
+        "humidity": 99.3
+      },
+      {
+        "time": "2026-12-26T15:01:26Z",
         "temperature": 3.8,
         "pressure": 1021.6,
         "humidity": 99.3
@@ -332,6 +332,10 @@
       {
         "time": "2026-12-26T14:40:00Z",
         "level": 40.0
+      },
+      {
+        "time": "2026-12-26T14:50:00Z",
+        "level": 40.0
       }
     ]
   },
@@ -343,52 +347,52 @@
     "expected_hours": 17,
     "stations": {
       "26128": {
-        "observed_hours": 16,
-        "complete": false,
-        "min_c": null,
-        "max_c": null
+        "observed_hours": 17,
+        "complete": true,
+        "min_c": 4.3,
+        "max_c": 4.9
       },
       "26226": {
-        "observed_hours": 16,
-        "complete": false,
-        "min_c": null,
-        "max_c": null
+        "observed_hours": 17,
+        "complete": true,
+        "min_c": 4.4,
+        "max_c": 5.0
       },
       "41127": {
-        "observed_hours": 16,
-        "complete": false,
-        "min_c": null,
-        "max_c": null
+        "observed_hours": 17,
+        "complete": true,
+        "min_c": 3.8,
+        "max_c": 4.8
       },
       "41174": {
-        "observed_hours": 15,
-        "complete": false,
-        "min_c": null,
-        "max_c": null
+        "observed_hours": 17,
+        "complete": true,
+        "min_c": 3.1,
+        "max_c": 4.7
       },
       "41196": {
-        "observed_hours": 16,
-        "complete": false,
-        "min_c": null,
-        "max_c": null
+        "observed_hours": 17,
+        "complete": true,
+        "min_c": 4.2,
+        "max_c": 4.9
       },
       "41197": {
-        "observed_hours": 16,
-        "complete": false,
-        "min_c": null,
-        "max_c": null
+        "observed_hours": 17,
+        "complete": true,
+        "min_c": 3.6,
+        "max_c": 4.8
       },
       "41803": {
-        "observed_hours": 16,
-        "complete": false,
-        "min_c": null,
-        "max_c": null
+        "observed_hours": 17,
+        "complete": true,
+        "min_c": 3.3,
+        "max_c": 3.9
       },
       "86031": {
-        "observed_hours": 16,
-        "complete": false,
-        "min_c": null,
-        "max_c": null
+        "observed_hours": 17,
+        "complete": true,
+        "min_c": 4.1,
+        "max_c": 5.0
       }
     },
     "hours": {
@@ -930,6 +934,44 @@
         "41127": [
           4.6,
           4.7
+        ],
+        "41174": [
+          4.6,
+          4.6
+        ]
+      },
+      "2026-12-26T15:00:00Z": {
+        "26226": [
+          4.7,
+          4.9
+        ],
+        "41803": [
+          3.7,
+          3.8
+        ],
+        "26128": [
+          4.7,
+          4.8
+        ],
+        "41196": [
+          4.6,
+          4.7
+        ],
+        "86031": [
+          4.6,
+          4.8
+        ],
+        "41174": [
+          4.6,
+          4.7
+        ],
+        "41197": [
+          4.6,
+          4.7
+        ],
+        "41127": [
+          4.7,
+          4.8
         ]
       }
     }
@@ -3011,6 +3053,12 @@
         "published_at_utc": "2026-12-26T15:01:02Z",
         "wind_ms": 10.9,
         "gust_ms": 13.5
+      },
+      {
+        "observed_at_utc": "2026-12-26T15:10:00Z",
+        "published_at_utc": "2026-12-26T15:16:02Z",
+        "wind_ms": 10.8,
+        "gust_ms": 12.7
       }
     ]
   }
