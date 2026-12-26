@@ -14,6 +14,9 @@ ZONE = ZoneInfo("Europe/Tallinn")
 CODES = {21: "pm10", 3: "no2", 6: "o3"}
 URL = "https://ohuseire.ee/api/monitoring/et"
 SCHEMA = "parnu-air-quality-v1"
+# EKUK revises the current hourly row in place, including just after
+# the hour rolls over. Keep its actual timestamp and allow a 15 min buffer.
+MIN_AGE = 75 * 60
 LIMIT = 48 * 3600
 
 
@@ -47,7 +50,7 @@ def select(rows, now):
             value = float(raw)
         except (ValueError, TypeError, OverflowError):
             continue
-        if not 0 <= (now - utc).total_seconds() <= LIMIT or not 0 <= value < float("inf"):
+        if not MIN_AGE <= (now - utc).total_seconds() <= LIMIT or not 0 <= value < float("inf"):
             continue
         valid.setdefault((indicator, utc), set()).add(value)
     latest = {}
@@ -88,7 +91,8 @@ def update(path, now, rows):
         try:
             old = saved[key]
             stamp = datetime.fromisoformat(old["observed_at_utc"])
-            valid = 0 <= (now - stamp).total_seconds() <= LIMIT and 0 <= old["ug_m3"] < float("inf")
+            valid = (MIN_AGE <= (now - stamp).total_seconds() <= LIMIT
+                     and type(old["ug_m3"]) in (int, float) and 0 <= old["ug_m3"] < float("inf"))
         except (KeyError, ValueError, TypeError, OverflowError):
             valid = False
         if valid and (reading is None or stamp > datetime.fromisoformat(reading["observed_at_utc"])):

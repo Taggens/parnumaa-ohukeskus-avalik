@@ -1,30 +1,38 @@
 import unittest
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from datetime import datetime, timezone
 from io import BytesIO
 from unittest.mock import patch
 from urllib.error import HTTPError
-from update_roads_fallback import parse, download
+from update_roads_fallback import parse, download, update, STATIONS, usable_cache
 
 class DownloadTests(unittest.TestCase):
     @patch('update_roads_fallback.urlopen')
     def test_midnight_timeout_then_success(self, open_url):
-        open_url.side_effect = [TimeoutError(), HTTPError('url', 503, '', {}, None), BytesIO(b'ok')]
+        test = TestRoadsFallback()
+        raw = json.dumps({'features':[test.packet(5)]}).encode()
+        open_url.side_effect = [TimeoutError(), HTTPError('url', 503, '', {}, None),
+                                BytesIO(b'{"features":'), BytesIO(raw)]
         waits = []
-        self.assertEqual(download('url', waits.append), b'ok')
-        self.assertEqual(waits, [10, 30])
+        self.assertEqual(len(download(waits.append, lambda: test.now)['stations']), 1)
+        self.assertEqual(waits, [8, 20, 35])
+        self.assertEqual([x.args[0].host for x in open_url.call_args_list],
+                         ['tarktee.transpordiamet.ee', 'tarktee.ee'] * 2)
 
     @patch('update_roads_fallback.urlopen')
     def test_bounded_failure(self, open_url):
         open_url.side_effect = TimeoutError()
         with self.assertRaises(TimeoutError):
-            download('url', lambda _: None)
-        self.assertEqual(open_url.call_count, 3)
+            download(lambda _: None)
+        self.assertEqual(open_url.call_count, 4)
 
     @patch('update_roads_fallback.urlopen')
     def test_permanent_error_is_not_retried(self, open_url):
         open_url.side_effect = HTTPError('url', 400, '', {}, None)
         with self.assertRaises(HTTPError):
-            download('url', self.fail)
+            download(self.fail)
         self.assertEqual(open_url.call_count, 1)
 
 class TestRoadsFallback(unittest.TestCase):
@@ -54,3 +62,55 @@ class TestRoadsFallback(unittest.TestCase):
         with self.assertRaises(ValueError): self.parse(self.packet(10,name='Different'))
         with self.assertRaises(ValueError): self.parse(self.packet(10),self.packet(11))
         with self.assertRaises(ValueError): parse({'error':{}},self.now)
+
+    def save(self, path, age=15, checked_age=10, count=10):
+        from datetime import timedelta
+        packet = [self.packet(age,i,n) for i,n in list(STATIONS.items())[:count]]
+        data = parse({'features':packet}, self.now-timedelta(minutes=checked_age))
+        path.write_text(json.dumps(data),encoding='utf-8')
+        return path.read_bytes()
+
+    @patch('update_roads_fallback.urlopen')
+    def test_outage_no_redating_or_masking_stale_or_partial_cache(self, open_url):
+        open_url.side_effect = TimeoutError()
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp)/'roads.json'
+            old = self.save(path)
+            self.assertFalse(update(path,lambda _:None,lambda:self.now))
+            self.assertEqual(old,path.read_bytes())
+            for age,check,count in [(51,10,10),(45,41,10),(15,10,7),(15,-1,10)]:
+                old = self.save(path,age,check,count)
+                with self.assertRaises(TimeoutError):
+                    update(path,lambda _:None,lambda:self.now)
+                self.assertEqual(old,path.read_bytes())
+
+    @patch('update_roads_fallback.urlopen')
+    def test_reject_invalid_cache_and_permanent_errors(self, open_url):
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp)/'roads.json'
+            old = self.save(path)
+            open_url.side_effect = HTTPError('url',403,'',{},None)
+            with self.assertRaises(HTTPError):
+                update(path,self.fail,lambda:self.now)
+            data = json.loads(old)
+            data['stations'][0]['values']['road_temp_c'] = 9999
+            path.write_text(json.dumps(data))
+            self.assertFalse(usable_cache(path,self.now))
+
+    @patch('update_roads_fallback.urlopen')
+    def test_retry_after_and_partial_data(self, open_url):
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp)/'roads.json'
+            self.save(path)
+            def response(*rows):
+                return BytesIO(json.dumps({'features':rows}).encode())
+            open_url.side_effect = [HTTPError('url',429,'',{'Retry-After':'22'},None),
+                                    response(),response(self.packet(60)),
+                                    response(self.packet(25),self.packet(4,20,'Võiste'))]
+            waits=[]
+            self.assertTrue(update(path,waits.append,lambda:self.now))
+            self.assertEqual(waits,[22,20,35])
+            rows=usable_cache(path,self.now)
+            self.assertEqual(len(rows),11)
+            self.assertEqual(rows['Ünnaste'],self.parse(self.packet(15))[0])
+            self.assertEqual(rows['Võiste'],self.parse(self.packet(4,20,'Võiste'))[0])

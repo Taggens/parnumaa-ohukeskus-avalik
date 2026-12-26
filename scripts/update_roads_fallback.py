@@ -55,41 +55,127 @@ def parse(payload, now):
     return {'schema':'tark-tee-roads-v1','checked_at_utc':now.isoformat(),
             'stations':[rows[n] for n in STATIONS.values() if n in rows]}
 
-def download(request, wait=time.sleep):
-    # Leave room for validation and git retries within the four-minute job.
-    for attempt, delay in enumerate((10, 30, None), 1):
+# Both addresses use the same Tark Tee service. The old path without /tram/
+# can return HTTP 200 with historical observations.
+ENDPOINTS = (BASE, BASE.replace('tarktee.transpordiamet.ee', 'tarktee.ee'))
+# Normally 10 stations report. Do not mask an outage with a sparse cache.
+MIN_USABLE = 8
+RETRYABLE = {408, 429, 500, 502, 503, 504}
+
+
+class TemporaryResponse(ValueError):
+    pass
+
+
+def utc_now():
+    return datetime.now(timezone.utc)
+
+
+def download(wait=time.sleep, clock=utc_now):
+    # Budget for network and backoff, leaving time for git in the 4-minute job.
+    deadline = time.monotonic() + 150
+    for attempt, delay in enumerate((8, 20, 35, None)):
+        base = ENDPOINTS[attempt % len(ENDPOINTS)]
+        request = Request(base+'?'+urlencode(PARAMS), headers={
+            'Accept':'application/json','Cache-Control':'no-cache','User-Agent':'Parnu-Ilmakeskus/1.0'})
         try:
-            with urlopen(request, timeout=25) as response:
-                return response.read(250001)
-        except (HTTPError, URLError, TimeoutError, ConnectionError, IncompleteRead) as exc:
-            if delay is None:
-                raise
+            remaining = deadline - time.monotonic()
+            if remaining < 1:
+                raise TimeoutError('Tark Tee retry budget exhausted')
+            with urlopen(request, timeout=min(20, remaining)) as response:
+                raw = response.read(250001)
+            if len(raw) > 250000:
+                raise ValueError('Unexpected response size')
+            payload = json.loads(raw)
+            if isinstance(payload, dict) and (payload.get('features') == [] or
+                    payload.get('exceededTransferLimit') or
+                    isinstance(payload.get('error'), dict) and payload['error'].get('code') in RETRYABLE):
+                raise TemporaryResponse('Empty, truncated or unavailable Tark Tee response')
+            result = parse(payload, clock())
+            if not result['stations']:
+                raise TemporaryResponse('No fresh Tark Tee observations')
+            return result
+        except (URLError, TimeoutError, ConnectionError, IncompleteRead, json.JSONDecodeError,
+                UnicodeDecodeError, TemporaryResponse) as exc:
             if isinstance(exc, HTTPError):
                 exc.close()
-                if exc.code not in (408, 429, 500, 502, 503, 504):
+                if exc.code not in RETRYABLE:
                     raise
                 retry = (exc.headers or {}).get('Retry-After')
-                if retry:
+                if retry and delay is not None:
                     if not retry.isdigit() or int(retry) > 40:
                         raise
                     delay = max(delay, int(retry))
-            print(f'Tark Tee attempt {attempt}: {exc}; retrying in {delay}s', flush=True)
+            if delay is None or time.monotonic() + delay + 1 >= deadline:
+                raise
+            print(f'Tark Tee {request.host} attempt {attempt+1}: {type(exc).__name__} '
+                  f'{getattr(exc, "code", "")} retrying in {delay}s', flush=True)
             wait(delay)
+
+
+def usable_cache(path, now):
+    # Match the browser's two independent age limits. Never re-date observations.
+    try:
+        data = json.loads(path.read_text(encoding='utf-8'))
+        checked = datetime.fromisoformat(data['checked_at_utc'])
+        if data['schema'] != 'tark-tee-roads-v1' or not timedelta() <= now-checked <= timedelta(minutes=40):
+            return {}
+        rows = {}
+        for row in data['stations']:
+            name = row['name']
+            stamp = datetime.fromisoformat(row['measured_at_utc'])
+            values = row['values']
+            if name in rows or name not in STATIONS.values() or row['status'] != 'varske' or stamp > checked:
+                return {}
+            clean = {key:values[key] for key,lo,hi in FIELDS.values()
+                     if type(values.get(key)) in (int,float) and lo <= values[key] <= hi}
+            if not clean:
+                return {}
+            if values.get('road_status') in SURFACE.values():
+                clean['road_status'] = values['road_status']
+            if clean != values:
+                return {}
+            if now-stamp <= timedelta(minutes=50):
+                rows[name] = dict(name=name, measured_at_utc=stamp.isoformat(), status='varske', values=clean)
+        return rows
+    except (OSError, ValueError, TypeError, KeyError, AttributeError, OverflowError):
+        return {}
+
+
+def update(path, wait=time.sleep, clock=utc_now):
+    try:
+        result = download(wait, clock)
+    except (URLError, TimeoutError, ConnectionError, IncompleteRead, json.JSONDecodeError,
+            UnicodeDecodeError, TemporaryResponse) as exc:
+        if isinstance(exc, HTTPError) and exc.code not in RETRYABLE:
+            raise
+        cache = usable_cache(path, clock())
+        if len(cache) < MIN_USABLE:
+            raise
+        print(f'::warning::Tark Tee unavailable ({type(exc).__name__} {getattr(exc, "code", "")}). Keeping {len(cache)} usable stations '
+              'with original timestamps. No new data published.')
+        return False
+
+    current = usable_cache(path, datetime.fromisoformat(result['checked_at_utc']))
+    for row in result['stations']:
+        old = current.get(row['name'])
+        if not old or datetime.fromisoformat(row['measured_at_utc']) >= datetime.fromisoformat(old['measured_at_utc']):
+            current[row['name']] = row
+    if len(result['stations']) < MIN_USABLE:
+        print(f"::warning::Tark Tee partial response: {len(result['stations'])} fresh stations")
+    print(f"Tark Tee: {len(result['stations'])}/{len(STATIONS)} fresh stations, {len(current)} usable")
+    result['stations'] = [current[n] for n in STATIONS.values() if n in current]
+    temp = path.with_suffix('.tmp')
+    temp.write_text(json.dumps(result,ensure_ascii=False,indent=2,allow_nan=False)+'\n',encoding='utf-8')
+    temp.replace(path)
+    return True
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, default=Path('docs/data/roads-fallback.json'))
-    args = parser.parse_args()
-    request = Request(BASE+'?'+urlencode(PARAMS),headers={'Accept':'application/json','Cache-Control':'no-cache','User-Agent':'Parnu-Ilmakeskus/1.0'})
-    raw = download(request)
-    if len(raw)>250000:
-        raise ValueError('Unexpected response size')
-    result = parse(json.loads(raw),datetime.now(timezone.utc))
-    temp = args.output.with_suffix('.tmp')
-    temp.write_text(json.dumps(result,ensure_ascii=False,indent=2,allow_nan=False)+'\n',encoding='utf-8')
-    temp.replace(args.output)
-    print(f"Tark Tee: {len(result['stations'])}/{len(STATIONS)} fresh stations")
+    update(parser.parse_args().output)
+
 
 if __name__ == '__main__':
     main()
