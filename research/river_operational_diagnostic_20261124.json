@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-11-24T18:48:33.875503+00:00",
+  "checked_at_utc": "2026-12-26T21:09:48.220789+00:00",
   "source": "https://ilmateenistus.ee/ilma_andmed/xml/observations.php",
   "mode": "read_only",
   "stations": {
@@ -11,10 +11,10 @@
           "name": "Kaansoo",
           "wmocode": "41174",
           "fields": {
-            "waterlevel": "",
+            "waterlevel": "114",
             "waterlevel_eh2000": "",
-            "watertemperature": "",
-            "airtemperature": "",
+            "watertemperature": "4.1",
+            "airtemperature": "4.6",
             "precipitations": ""
           },
           "xml_child_count": 19
@@ -30,10 +30,10 @@
           "name": "Audru",
           "wmocode": "41196",
           "fields": {
-            "waterlevel": "176",
+            "waterlevel": "146",
             "waterlevel_eh2000": "",
-            "watertemperature": "3.8",
-            "airtemperature": "2.2",
+            "watertemperature": "4.2",
+            "airtemperature": "4.7",
             "precipitations": ""
           },
           "xml_child_count": 19
@@ -49,10 +49,10 @@
           "name": "Tahkuse",
           "wmocode": "41126",
           "fields": {
-            "waterlevel": "87",
+            "waterlevel": "85",
             "waterlevel_eh2000": "",
-            "watertemperature": "3.5",
-            "airtemperature": "1.8",
+            "watertemperature": "4.3",
+            "airtemperature": "4.8",
             "precipitations": ""
           },
           "xml_child_count": 19
@@ -62,7 +62,7 @@
     }
   },
   "xml_root": "observations",
-  "feed_timestamp_unix": "1795546116",
-  "feed_timestamp_utc": "2026-11-24T18:48:36+00:00",
+  "feed_timestamp_unix": "1798319389",
+  "feed_timestamp_utc": "2026-12-26T21:09:49+00:00",
   "total_xml_stations": 154
 }
