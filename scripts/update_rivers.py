@@ -270,7 +270,31 @@ def fetch_operational_hour(at):
     query = urlencode({"filter[date]": local.strftime("%d.%m.%Y"), "filter[hour]": local.strftime("%H:%M"), "lang": "et"})
     return parse_operational_table(request(TABLE_URL + "?" + query, 600000, timeout=10), at)
 
-def operational_result(now, previous, fetch=fetch_operational_hour):
+def delayed_gauges(now, packet):
+    table = packet.get("operational") or {}
+    if table.get("source") != TABLE_URL or table.get("unit") != "cm" or table.get("window_hours") != TABLE_HOURS:
+        return []
+    newest = {}
+    for st in table.get("stations", []):
+        code = st.get("code")
+        if code not in STATIONS:
+            continue
+        times = [at for h in st.get("hours", []) if (at := parse_time(h.get("t"))) is not None
+                 and not (at.minute or at.second or at.microsecond) and at <= now
+                 and type(h.get("cm")) in (float, int) and river_number(h["cm"]) is not None]
+        if times:
+            newest[code] = max(times)
+    return [k for k in STATIONS if k not in newest or now-newest[k] > timedelta(hours=3)]
+
+
+def retry_due(now, packet):
+    # Reuse the regular state push near :46. Do not query on each push.
+    checked = parse_time(packet.get("generated_at_utc"))
+    return bool(now.minute >= 40 and checked and now-checked >= timedelta(minutes=25)
+                and delayed_gauges(now, packet))
+
+
+def operational_result(now, previous, fetch=fetch_operational_hour, *, retry_only=False):
     previous = previous if isinstance(previous, dict) and previous.get("source") == TABLE_URL else {}
     end = now.replace(minute=0, second=0, microsecond=0)
     slots = [end - timedelta(hours=i) for i in reversed(range(TABLE_HOURS))]
@@ -295,18 +319,28 @@ def operational_result(now, previous, fetch=fetch_operational_hour):
         older = (older[offset:] + older[:offset])[:TABLE_RETRY_LIMIT - len(recent)]
     # On a cold start or migration, fetch the bounded three-day window once.
     pending = list(reversed(recent)) + list(reversed(older))
+    if retry_only:
+        # Only missing hours in the last 12 hours. The normal run still
+        # rotates older gaps across the entire 72-hour window.
+        pending = [t for t in reversed(slots[-TABLE_RETRY_LIMIT:]) if stamp(t) not in complete]
+    failed = 0
     with ThreadPoolExecutor(max_workers=3) as pool:
         jobs = {pool.submit(fetch, t): stamp(t) for t in pending}
         for fut in as_completed(jobs):
             try:
                 points = fut.result()
             except Exception:
+                failed += 1
                 continue
             for code, value in points.items():
+                if retry_only and jobs[fut] in rows.get(code, {}):
+                    continue
                 if code in rows and type(value) in (float, int):
                     validated = river_number(value)
                     if validated is not None:
                         rows[code][jobs[fut]] = validated
+    if failed and fetch is fetch_operational_hour:
+        print(f"Operatiivtabeli päringuid ebaõnnestus {failed}/{len(pending)}")
     return {"source": TABLE_URL, "unit": "cm", "window_hours": TABLE_HOURS,
             "stations": [{"code": k, "hours": [{"t": t, "cm": d[t]} for t in sorted(d)]}
                          for k, d in rows.items()]}
@@ -418,8 +452,26 @@ def selftest():
     assert len(parse_history("41140",json.dumps(rows).encode(),now)["hours"])==72
     assert collect(now,xml_fetch=lambda:sample,history_fetch=lambda a,b:{"stations":[]},operational_fetch=lambda _: {})["schema"]=="river-monitor-v1"
     print("OK: ajakontroll, XML Audru 41196 vastendus ajaloo 41183-le, Tahkuse, Kaansoo tühi näit, jaama nime kontroll, 72h ajalugu")
+def recover_missing(now, previous, fetch=fetch_operational_hour):
+    if not previous or previous.get("schema") != "river-monitor-v1" or not retry_due(now, previous):
+        return None
+    old = previous["operational"]
+    end = now.replace(minute=0, second=0, microsecond=0)
+    # A queued retry crossing the next hour must not displace a normal run.
+    if parse_time(previous["generated_at_utc"]) < end:
+        return None
+    result = operational_result(now, old, fetch, retry_only=True)
+    before = {(st["code"], h["t"]) for st in old["stations"] for h in st["hours"]}
+    added = sum((st["code"], h["t"]) not in before for st in result["stations"] for h in st["hours"])
+    print(f"Operatiivtabelist lisandus {added} puudunud tunninäitu")
+    if not added:
+        return None
+    return dict(previous, operational=result, generated_at_utc=stamp(now))
+
+
 def main():
     p=argparse.ArgumentParser();p.add_argument("--output",default="docs/data/rivers.json")
+    p.add_argument("--retry-missing", action="store_true")
     p.add_argument("--selftest",action="store_true");args=p.parse_args()
     if args.selftest:
         selftest();return
@@ -428,8 +480,17 @@ def main():
         previous=json.loads(path.read_text(encoding="utf-8")) if path.is_file() else None
     except (OSError,ValueError):
         previous=None
-    data=collect(now_utc(),previous)
+    now=now_utc()
+    data=recover_missing(now,previous) if args.retry_missing else collect(now,previous)
+    if data is None:
+        return
+    late=delayed_gauges(now,data)
+    if late:
+        print("Üle kolme tunni värske tabelinäiduta jaamad: "+", ".join(STATIONS[c][0] for c in late))
     save(path,data)
+    if args.retry_missing:
+        print("Operatiivtabel täiendatud. XML ja tunnikeskmised jäid muutmata.")
+        return
     print("Jõeseire uuendatud: XML "+data["observations"]["source_status"]+
           "; ajaloojaamu "+str(len(data["history"]["stations"])))
 if __name__=="__main__":

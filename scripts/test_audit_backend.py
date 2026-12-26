@@ -77,6 +77,53 @@ class RadarDisplayTests(unittest.TestCase):
                 {'bounds':list(radar.PUBLIC_RADAR_BOUNDS),'history':result},[{'time':now}],now))
         render.assert_not_called()
 
+class RiverRetryTests(unittest.TestCase):
+    def setUp(self):
+        self.now=datetime(2026,12,26,20,46,tzinfo=timezone.utc)
+        self.end=self.now.replace(minute=0)
+        self.table=rivers.operational_result(self.now,{},lambda at: {
+            code:87 for code in rivers.STATIONS if code!='41126' or at<=self.end-timedelta(hours=6)})
+        self.packet={'schema':'river-monitor-v1','generated_at_utc':rivers.stamp(self.now-timedelta(minutes=30)),
+                     'operational':self.table,'history':{'unchanged':True},'observations':{'source_status':'ok'}}
+
+    def test_only_delayed_and_rate_limited(self):
+        self.assertEqual(rivers.delayed_gauges(self.now,self.packet),['41126'])
+        self.assertTrue(rivers.retry_due(self.now,self.packet))
+        self.assertFalse(rivers.retry_due(self.now-timedelta(minutes=15),self.packet))
+        self.assertFalse(rivers.retry_due(self.now,dict(self.packet,generated_at_utc=rivers.stamp(self.now-timedelta(minutes=20)))))
+        self.table['stations'][-1]['hours'].append({'t':rivers.stamp(self.end),'cm':0})
+        self.assertFalse(rivers.retry_due(self.now,self.packet))
+
+    def test_no_new_values_no_write(self):
+        old=deepcopy(self.packet)
+        self.assertIsNone(rivers.recover_missing(self.now,self.packet,lambda at:{}))
+        self.assertIsNone(rivers.recover_missing(self.now+timedelta(hours=1),self.packet,self.fail))
+        self.assertEqual(old,self.packet)
+
+    def test_partial_recovery_and_non_overwrite(self):
+        called=[]
+        def fetch(at):
+            called.append(at)
+            if at==self.end:raise TimeoutError()
+            return {'41126':0,'41127':999}
+        result=rivers.recover_missing(self.now,self.packet,fetch)
+        self.assertEqual(sorted(called),[self.end-timedelta(hours=i) for i in range(5,-1,-1)])
+        self.assertEqual(result['history'],self.packet['history'])
+        self.assertEqual(result['observations'],self.packet['observations'])
+        stations={s['code']:s['hours'] for s in result['operational']['stations']}
+        self.assertEqual(len(stations['41126']),71)
+        self.assertEqual(stations['41126'][-1],{'t':rivers.stamp(self.end-timedelta(hours=1)),'cm':0})
+        self.assertTrue(all(h['cm']==87 for h in stations['41127']))
+        self.assertFalse(rivers.retry_due(self.now,result))
+
+    def test_bounded_long_outage(self):
+        self.table['stations'][-1]['hours']=[]
+        calls=[]
+        result=rivers.recover_missing(self.now,self.packet,lambda at:calls.append(at) or {})
+        self.assertIsNone(result)
+        self.assertEqual(len(calls),rivers.TABLE_RETRY_LIMIT)
+
+
 class RiverFallbackTests(unittest.TestCase):
     def setUp(self):
         self.now=datetime(2026,11,28,21,tzinfo=timezone.utc)

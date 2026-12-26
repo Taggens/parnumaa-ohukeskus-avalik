@@ -35,17 +35,26 @@ jobs:
           import json
           import os
 
+          retry = False
           due = True
           if os.environ["EVENT"] == "push" and os.environ["HEAD_MESSAGE"] == "Ohukeskuse avalike andmete uuendus":
               try:
                   with open("docs/data/rivers.json", encoding="utf-8") as file:
-                      observations = json.load(file)["observations"]
+                      packet = json.load(file)
+                      observations = packet["observations"]
                   stamp = dt.datetime.fromisoformat(observations["feed_timestamp_utc"])
                   now = dt.datetime.now(dt.timezone.utc)
                   observation_slot = (now - dt.timedelta(minutes=10)).replace(minute=10, second=0, microsecond=0)
                   due = observations["source_status"] != "ok" or not observation_slot <= stamp <= now
-              except (OSError, ValueError, KeyError, TypeError):
+                  if not due:
+                      import sys
+                      sys.path.insert(0,"scripts")
+                      from update_rivers import retry_due
+                      retry = retry_due(now,packet)
+                      due = retry
+              except (OSError, ValueError, KeyError, TypeError, AttributeError):
                   due = True
+          print("retry=" + str(retry).lower())
           print("due=" + str(due).lower())
           PY
       - uses: actions/setup-python@v5
@@ -59,7 +68,14 @@ jobs:
           python -B -m unittest discover -s scripts -p test_audit_backend.py -v
       - name: Refresh latest XML and historical water levels
         if: steps.river.outputs.due == 'true'
-        run: python scripts/update_rivers.py --output docs/data/rivers.json
+        env:
+          RETRY: ${{ steps.river.outputs.retry }}
+        run: |
+          if [ "$RETRY" = true ]; then
+            python scripts/update_rivers.py --retry-missing --output docs/data/rivers.json
+          else
+            python scripts/update_rivers.py --output docs/data/rivers.json
+          fi
       - name: Commit safe public data only
         if: steps.river.outputs.due == 'true'
         shell: bash
