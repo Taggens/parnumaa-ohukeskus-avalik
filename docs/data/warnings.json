@@ -1,7 +1,7 @@
 {
   "schema": "official-warnings-v1",
   "status": "ok",
-  "checked_at_utc": "2026-12-26T04:46:29+00:00",
+  "checked_at_utc": "2026-12-26T05:01:28+00:00",
   "items": [
     {
       "area": "Soome lahe lääneosa",
@@ -443,6 +443,10 @@
     ],
     [
       1798260389,
+      []
+    ],
+    [
+      1798261288,
       []
     ]
   ]
