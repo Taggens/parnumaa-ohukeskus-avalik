@@ -9,6 +9,8 @@ River history is delayed historical data (96 h tolerance), never a live reading.
 """
 from __future__ import annotations
 
+import base64
+import struct
 import socket
 import ssl
 import argparse
@@ -25,7 +27,7 @@ from urllib.request import Request, urlopen
 from public_site import public_data_url
 
 BASE = public_data_url()
-FILES = ('state', 'radar', 'marine', 'rivers', 'power', 'warnings', 'air-quality')
+FILES = ('state', 'radar', 'marine', 'rivers', 'power', 'warnings', 'air-quality', 'radar-opera', 'roads-fallback')
 PLACES = ('parnu', 'haademeeste', 'tostamaa', 'sindi')
 MODELS = ('icon_eu', 'gfs_global', 'ecmwf_ifs025', 'metno_nordic',
           'dmi_harmonie_arome_europe', 'fmi_meps')
@@ -102,15 +104,157 @@ class Checks:
         return []
 
 
+RIVER_STATIONS = {'41137': 'Aesoo', '41183': 'Audru', '41174': 'Kaansoo', '41197': 'Laadi',
+                  '41198': 'Nurme', '41127': 'Oore', '41140': 'Riisa', '41126': 'Tahkuse'}
+ROAD_STATIONS = ('Audru', 'Häädemeeste', 'Ikla', 'Kanaküla', 'Lihula', 'Nurme',
+                 'Papiniidu', 'Reiu', 'Ristiküla', 'Ünnaste', 'Võiste')
+ROAD_FIELDS = {'road_temp_c': (-100, 100), 'air_temp_c': (-100, 70),
+               'precipitation_mm_h': (0, 300), 'visibility_m': (0, 100000), 'wind_ms': (0, 100)}
+COASTAL_STATIONS = {'41803': 'Pärnu', '86031': 'Häädemeeste', '26128': 'Virtsu'}
+
+
+def advisory(c, key, label, problems, detail='Ajakohane'):
+    # An individual gap or unusable backup must not escalate into a site outage.
+    c.add(key, label, [(message, False) for message, _ in problems], optional=True, detail=detail)
+
+
+def station(rows_in, field, expected):
+    matches = [row for row in rows(rows_in) if mapping(row).get(field) == expected]
+    return matches[0] if len(matches) == 1 else {}
+
+
+def check_river_stations(c, river):
+    # XML time belongs to the feed. History is delayed and cannot prove freshness.
+    operational = mapping(river.get('operational'))
+    for code, name in RIVER_STATIONS.items():
+        gauge = station(operational.get('stations'), 'code', code)
+        hourly = {}
+        problems = []
+        for raw in rows(gauge.get('hours')):
+            point = mapping(raw)
+            t, cm = timestamp(point.get('t')), point.get('cm')
+            if (t is None or t % 3600 or t > c.now or not finite(cm)
+                    or not -5000 <= cm <= 30000 or t in hourly):
+                if not problems:
+                    problems.append(('Vigane, tulevane või korduv tunninäit', False))
+                continue
+            hourly[t] = cm
+        if not hourly or operational.get('unit') != 'cm':
+            problems.append(('Jaama kinnitatud tunninäit puudub', False))
+            detail = ''
+        else:
+            latest = max(hourly)
+            when = datetime.fromtimestamp(latest, timezone.utc).strftime('%d.%m %H:%M UTC')
+            detail = f'{when} · {hourly[latest]:g} cm'
+            problems.extend((detail + ' · ' + msg, False) for msg, _ in c.age(latest, 180, math.inf, epoch=True))
+        advisory(c, 'river.' + code, 'Jõe tunninäit · ' + name, problems, detail)
+
+
+def check_coast(c, marine):
+    timed = mapping(marine.get('timed_coastal'))
+    for code, name in COASTAL_STATIONS.items():
+        level = mapping(mapping(timed.get(code)).get('level'))
+        problems = c.age(level.get('observed_at_utc'), 90, math.inf)
+        if not finite(level.get('sea_level_eh2000_cm')):
+            problems.append(('Meretase puudub', False))
+        advisory(c, 'coast.' + code, 'Rannikujaam · ' + name, problems)
+    kihnu = mapping(mapping(marine.get('harbours')).get('kihnu'))
+    problems = c.age(kihnu.get('observed_at_utc'), 90, math.inf)
+    if not finite(kihnu.get('level_cm')):
+        problems.append(('Meretase puudub', False))
+    if not finite(kihnu.get('wave_m')) or kihnu['wave_m'] < 0:
+        problems.append(('Lainekõrgus puudub või on vigane', False))
+    advisory(c, 'coast.kihnu', 'Kihnu · meretase ja laine', problems)
+
+
+def check_road_stations(c, road, *, backup):
+    source, prefix = ('Tark Tee', 'tarktee.') if backup else ('DATEX II', 'road.')
+    good = 0
+    for name in ROAD_STATIONS:
+        row = station(road.get('stations'), 'name', name)
+        values = mapping(row.get('values'))
+        problems = c.age(row.get('measured_at_utc'), 50, math.inf, future_allowance=0 if backup else FUTURE_ALLOWANCE)
+        usable = any(finite(values.get(k)) and low <= values[k] <= high
+                     for k, (low, high) in ROAD_FIELDS.items())
+        if row.get('status') != 'varske' or not usable:
+            problems.append(('Värske mõõteväärtus puudub', False))
+        if not problems:
+            good += 1
+        label = source + ' · ' + name
+        if backup:
+            advisory(c, prefix + name, label, problems)
+        else:
+            # Preserve the existing hard error for invalid DATEX timestamps.
+            c.add(prefix + name, label, problems, optional=True)
+    return good
+
+
+def check_tark_tee(c, road):
+    problems = c.age(road.get('checked_at_utc'), 40, math.inf, future_allowance=0)
+    if road.get('schema') != 'tark-tee-roads-v1':
+        problems.append(('Tundmatu skeem', False))
+    good = check_road_stations(c, road, backup=True)
+    detail = f'{good}/{len(ROAD_STATIONS)} värsket jaama'
+    if good < 8:
+        problems.append((detail, False))
+    advisory(c, 'tarktee', 'Tark Tee varuallikas', problems, detail)
+
+
+def check_opera(c, opera, radar):
+    # Mirror docs/opera-radar.js. The backup is intentionally idle with fresh KAIA.
+    primary = radar.get('frame')
+    needed = not (type(primary) is int and isinstance(radar.get('image'), str)
+                  and radar['image'] and 0 <= c.now - primary <= 900)
+    frame, start, modified = (opera.get(k) for k in ('frame', 'window_start', 'last_modified'))
+    coverage, quality, image = (opera.get(k) for k in ('coverage_pct', 'quality_median', 'image'))
+    valid = (type(opera.get('schema')) is int and opera['schema'] == 1 and opera.get('source') == 'OPERA CIRRUS'
+             and opera.get('quantity') == 'DBZH' and opera.get('product') == 'MAX' and opera.get('unit') == 'dBZ'
+             and type(frame) is int and 0 < frame <= c.now and frame % 300 == 0
+             and type(start) is int and 540 <= frame - start <= 600
+             and type(modified) is int and frame <= modified <= c.now + 60
+             and opera.get('bounds') == [20.8, 57.3, 28.7, 60.05]
+             and finite(coverage) and 95 <= coverage <= 100
+             and 'quality_median' in opera and (quality is None or finite(quality) and 0 <= quality <= 1)
+             and isinstance(image, str) and len(image) <= 2_000_000)
+    if valid:
+        try:
+            png = base64.b64decode(image, validate=True)
+            valid = (png.startswith(b'\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR')
+                     and png[16:24] == struct.pack('>II', 960, 643)
+                     and b'IDAT' in png[33:-12]
+                     and png.endswith(b'IEND\xaeB\x60\x82'))
+        except ValueError:
+            valid = False
+    problems = []
+    detail = ''
+    if not valid:
+        problems.append(('Vigane OPERA kaader, ajavahemik, katvus või PNG', False))
+    else:
+        age = c.now - frame
+        detail = f'{age / 60:.1f} min · katvus {coverage:g}% · kvaliteedimediaan {quality if quality is not None else "—"}'
+        if needed and age > 900:
+            problems.append(('KAIA vajab varukaadrit, OPERA on üle 15 min vana · ' + detail, False))
+        elif not needed:
+            detail = 'Ootel, KAIA on värske · ' + detail
+    advisory(c, 'opera', 'OPERA varuradar', problems, detail)
+
+
 def assess(snapshots, now):
     """Return source-specific observations; no persistence, network or output."""
     c = Checks(now)
     for name in FILES:
         value = snapshots.get(name)
         if not isinstance(value, dict) or not value:
-            c.add('file.' + name, name + '.json', [('Avalik JSON puudub või on vigase kujuga', value is not None)], grace=1800)
+            backup = name in ('radar-opera', 'roads-fallback')
+            c.add('file.' + name, name + '.json', [('Avalik JSON puudub või on vigase kujuga', value is not None and not backup)],
+                  grace=1800, optional=backup)
         else:
             c.add('file.' + name, name + '.json')
+
+    if mapping(snapshots.get('roads-fallback')):
+        check_tark_tee(c, snapshots['roads-fallback'])
+    if mapping(snapshots.get('radar-opera')):
+        check_opera(c, snapshots['radar-opera'], mapping(snapshots.get('radar')))
 
     air = mapping(snapshots.get('air-quality'))
     if air:
@@ -190,15 +334,7 @@ def assess(snapshots, now):
 
         road = mapping(s.get('roads'))
         problems = c.age(road.get('checked_at_utc'), 40, 120)
-        good = 0
-        for raw in rows(road.get('stations')):
-            row = mapping(raw)
-            age = c.age(row.get('measured_at_utc'), 50, 120)
-            if row.get('measured_at_utc') is not None:
-                c.add('road.' + str(row.get('id', row.get('name', 'unknown'))), 'Teejaam: ' + str(row.get('name', 'teadmata')),
-                      c.age(row.get('measured_at_utc'), 50, math.inf), optional=True)
-            if row.get('status') == 'varske' and not age and mapping(row.get('values')):
-                good += 1
+        good = check_road_stations(c, road, backup=False)
         if road.get('available') is not True or not good:
             problems.append(('Ühtegi värsket teeilmajaama pole saadaval', False))
         c.add('roads', 'DATEX II teeilm', problems, detail=f'{good} värsket jaama')
@@ -224,6 +360,7 @@ def assess(snapshots, now):
 
     marine = mapping(snapshots.get('marine'))
     if marine:
+        check_coast(c, marine)
         c.add('marine.schema', 'Rannikuseire vorming', [] if marine.get('schema') == 'marine-monitor-v1' else [('Tundmatu skeem', True)])
         obs = mapping(marine.get('official_observations'))
         problems = c.age(marine.get('generated_at_utc'), 90, 180) + c.age(obs.get('feed_timestamp_utc'), 110, 180)
@@ -249,6 +386,7 @@ def assess(snapshots, now):
 
     river = mapping(snapshots.get('rivers'))
     if river:
+        check_river_stations(c, river)
         c.add('rivers.schema', 'Jõeseire vorming', [] if river.get('schema') == 'river-monitor-v1' else [('Tundmatu skeem', True)])
         obs = mapping(river.get('observations'))
         problems = c.age(river.get('generated_at_utc'), 180, 360) + c.age(obs.get('feed_timestamp_utc'), 120, 240)
@@ -398,7 +536,7 @@ def certificate_check(host):
 
 def report(checks, summary=None):
     lines = ['## Avalike andmeallikate tervis', '',
-             'Edastamise JSON-võrdsust kontrollib eraldi edastuskontroll. Värskuspiiri ületus annab hoiatuse; püsiv tõrge annab vea. Tulevikus/vigane ajatempel annab kohe vea.', '',
+             'Edastamise JSON-võrdsust kontrollib eraldi edastuskontroll. Üksiku jaama viivitus või varuallika tõrge annab hoiatuse. Põhiallika püsiv tõrge või vigane ajatempel annab vea.', '',
              '| Allikas | Olek | Selgitus |', '| --- | --- | --- |']
     for row in checks:
         level, label, message = row['level'], row['label'], row['message']

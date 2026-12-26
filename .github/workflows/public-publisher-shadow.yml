@@ -39,7 +39,7 @@ jobs:
         run: python -m pip install numpy h5py Pillow pyproj
       - if: steps.window.outputs.active == 'true'
         run: python -B scripts/shadow_publish.py . "$RUNNER_TEMP/shadow-report.json"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         if: steps.window.outputs.active == 'true'
         with:
           name: shadow-report

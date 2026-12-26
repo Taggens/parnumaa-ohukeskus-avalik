@@ -72,7 +72,7 @@ jobs:
           else
             python3 -B scripts/check_published_snapshot.py prepare
           fi
-      - uses: actions/upload-pages-artifact@v4
+      - uses: actions/upload-pages-artifact@v5.0.1
         id: upload_pages
         if: steps.snapshot.outputs.current != 'true'
         with:
@@ -111,7 +111,7 @@ jobs:
       - name: Laadi üles korduskatse andmepakett
         id: retry_upload
         if: steps.deployment.outputs.retryable == 'true' && steps.retry_snapshot.outputs.current != 'true'
-        uses: actions/upload-pages-artifact@v4
+        uses: actions/upload-pages-artifact@v5.0.1
         with:
           path: docs
           name: github-pages-retry

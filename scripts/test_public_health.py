@@ -25,7 +25,17 @@ def fixtures(now=NOW):
     model = {'id': 'icon_eu', 'source_received_at_utc': t,
              'hours': [{'t': first + i * 3600, 'temp': -2, 'wind': 3, 'gust': 5, 'precip': 0} for i in range(48)]}
     counts = {'faults': 0, 'fault_customers': 0, 'planned': 0, 'planned_customers': 0}
+    frame = int(now // 300) * 300
+    roads = [{'name': name, 'status': 'varske', 'measured_at_utc': t, 'values': {'road_temp_c': 0}}
+             for name in health.ROAD_STATIONS]
     return {
+        'radar-opera': {'schema': 1, 'source': 'OPERA CIRRUS', 'quantity': 'DBZH', 'product': 'MAX',
+                        'unit': 'dBZ', 'frame': frame, 'window_start': frame - 599, 'last_modified': frame,
+                        'bounds': [20.8, 57.3, 28.7, 60.05], 'coverage_pct': 100, 'quality_median': 0,
+                        'image': ('iVBORw0KGgoAAAANSUhEUgAAA8AAAAKDAQAAAAD9Fl5AAAAAY0lEQVR4nO3BMQEAAADCoPVPbQ0P'
+                                  'oAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'
+                                  'AAAAAAAAAAAAAAAAAAAAAAAAAOjLAC/6AAHLWz6BAAAAAElFTkSuQmCC')},
+        'roads-fallback': {'schema': 'tark-tee-roads-v1', 'checked_at_utc': t, 'stations': copy.deepcopy(roads)},
         'state': {'schema': 1, 'published_at_utc': t,
                   'weather': {'live': {'observed_at_utc': t, 'temperature_c': -2, 'wind_ms': 3},
                               'sea': {'observed_at_utc': t, 'level_cm': 10, 'vertical_datum': 'EH2000'},
@@ -34,19 +44,23 @@ def fixtures(now=NOW):
                                               'timestamp_verified': True, 'value_mm': 0},
                               'places': {place: {'models': [copy.deepcopy(model)]} for place in health.PLACES}},
                   'roads': {'checked_at_utc': t, 'available': True,
-                            'stations': [{'name': 'Audru', 'status': 'varske', 'measured_at_utc': t,
-                                          'values': {'road_temp_c': 0}}]}},
+                            'stations': roads}},
         'air-quality': {'schema': 'parnu-air-quality-v1', 'station_id': 37,
                         'readings': {k: {'observed_at_utc': t, 'ug_m3': 0} for k in ('pm10', 'no2', 'o3')}},
         'radar': {'frame': int(now), 'image': 'synthetic-image', 'motion': False},
         'marine': {'schema': 'marine-monitor-v1', 'generated_at_utc': t,
                    'official_observations': {'source_status': 'ok', 'feed_timestamp_utc': t,
                                              'stations': [{'code': '41803', 'sea_level_eh2000_cm': 10}]},
+                   'timed_coastal': {code: {'level': {'observed_at_utc': t, 'sea_level_eh2000_cm': 0}}
+                                     for code in health.COASTAL_STATIONS},
+                   'harbours': {'kihnu': {'observed_at_utc': t, 'level_cm': -1, 'wave_m': 0}},
                    'airport': None},
         'warnings': {'schema': 'official-warnings-v1', 'status': 'ok', 'checked_at_utc': t, 'items': []},
         'rivers': {'schema': 'river-monitor-v1', 'generated_at_utc': t,
                    'observations': {'source_status': 'ok', 'feed_timestamp_utc': t,
                                     'stations': [{'code': '41140', 'cm': 100}]},
+                   'operational': {'unit': 'cm', 'stations': [
+                       {'code': code, 'hours': [{'t': stamp(first-3600), 'cm': 0}]} for code in health.RIVER_STATIONS]},
                    'history': {'generated_at_utc': t, 'last_attempt_status': 'ok',
                                'stations': [{'code': '41140', 'name': 'Riisa', 'generated_at_utc': t,
                                              'last_attempt_status': 'ok', 'hours': [
@@ -71,6 +85,87 @@ class HealthTests(unittest.TestCase):
 
     def by_key(self, checked):
         return {row['key']: row for row in checked}
+
+    def test_hourly_gauge_time_is_independent_of_feed_and_history(self):
+        data = fixtures()
+        gauges = data['rivers']['operational']['stations']
+        tahkuse = next(r for r in gauges if r['code'] == '41126')
+        tahkuse['hours'] = [{'t': stamp(NOW-900-10800), 'cm': -4}]
+        checked, state = self.check(data)
+        result = self.by_key(checked)
+        self.assertEqual(result['rivers.xml']['level'], 'ok')
+        self.assertEqual(result['river.41126']['level'], 'warning')
+        self.assertIn('17:00 UTC', result['river.41126']['message'])
+        self.assertEqual(result['river.41127']['level'], 'ok')
+        tahkuse['hours'].insert(0, {'t': stamp(NOW-900), 'cm': 0})
+        self.assertNotIn('river.41126', self.check(data, state)[1]['failures'])
+        for bad in [{'t': stamp(NOW+2700), 'cm': 5}, {'t': stamp(NOW), 'cm': 3},
+                    {'t': stamp(NOW-900), 'cm': True}, tahkuse['hours'][0]]:
+            tahkuse['hours'].append(bad)
+            self.assertEqual(self.by_key(self.check(data)[0])['river.41126']['level'], 'warning')
+            tahkuse['hours'].pop()
+        gauges.remove(tahkuse)
+        self.assertEqual(self.by_key(self.check(data)[0])['river.41126']['level'], 'warning')
+
+    def test_coastal_time_and_wave_are_independent(self):
+        data = fixtures()
+        data['marine']['timed_coastal']['86031']['level']['observed_at_utc'] = stamp(NOW-5401)
+        del data['marine']['harbours']['kihnu']['wave_m']
+        checked = self.by_key(self.check(data)[0])
+        self.assertEqual(checked['coast.86031']['level'], 'warning')
+        self.assertEqual(checked['coast.kihnu']['level'], 'warning')
+        self.assertEqual(checked['marine.xml']['level'], 'ok')
+
+    def test_missing_road_station_and_unavailable_backup_remain_advisory(self):
+        data = fixtures()
+        for source in (data['state']['roads'], data['roads-fallback']):
+            source['stations'] = [r for r in source['stations'] if r['name'] != 'Nurme']
+        data['state']['roads']['stations'][0]['measured_at_utc'] = None
+        checked, _ = self.check(data)
+        result = self.by_key(checked)
+        for key in ('road.Nurme', 'tarktee.Nurme', 'road.Audru'):
+            self.assertEqual(result[key]['level'], 'warning')
+        for key in ('roads', 'tarktee', 'tarktee.Audru'):
+            self.assertEqual(result[key]['level'], 'ok')
+        for name in ('roads-fallback', 'radar-opera'):
+            self.assertIn(name, health.FILES)
+            data[name] = None
+            previous = {'schema': 1, 'failures': {'file.' + name: {'first_seen': NOW-86400}}}
+            self.assertEqual(self.by_key(self.check(data, previous)[0])['file.' + name]['level'], 'warning')
+
+    def test_tarktee_age_schema_and_sparse_coverage(self):
+        data = fixtures()
+        road = data['roads-fallback']
+        road['checked_at_utc'] = stamp(NOW-2401)
+        self.assertEqual(self.by_key(self.check(data)[0])['tarktee']['level'], 'warning')
+        road['checked_at_utc'] = stamp(NOW-2400)
+        road['stations'] = road['stations'][:8]
+        road['stations'][0]['measured_at_utc'] = stamp(NOW-3000)
+        self.assertEqual(self.by_key(self.check(data)[0])['tarktee']['level'], 'ok')
+        road['stations'][0]['measured_at_utc'] = stamp(NOW-3001)
+        self.assertEqual(self.by_key(self.check(data)[0])['tarktee']['level'], 'warning')
+        road['stations'][0].update(measured_at_utc=stamp(), values={'wind_ms': True})
+        self.assertEqual(self.by_key(self.check(data)[0])['tarktee.Audru']['level'], 'warning')
+        road.update(schema='unknown', stations=[{}, None])
+        self.assertEqual(self.by_key(self.check(data)[0])['tarktee']['level'], 'warning')
+
+    def test_opera_idle_needed_and_invalid(self):
+        data = fixtures()
+        data['radar-opera'] = fixtures(NOW-1200)['radar-opera']
+        idle = self.by_key(self.check(data)[0])['opera']
+        self.assertEqual(idle['level'], 'ok')
+        self.assertIn('Ootel', idle['message'])
+        data['radar']['frame'] = int(NOW-901)
+        result = self.by_key(self.check(data)[0])
+        self.assertEqual(result['opera']['level'], 'warning')
+        self.assertEqual(result['radar']['level'], 'ok')
+        data['radar-opera'] = fixtures(NOW-900)['radar-opera']
+        self.assertEqual(self.by_key(self.check(data)[0])['opera']['level'], 'ok')
+        for bad in ({'image': 'broken'}, {'frame': int(NOW+300)}, {'last_modified': int(NOW+61)},
+                    {'coverage_pct': 94}, {'product': 'OTHER'}, {'quality_median': False}, {'window_start': 0}):
+            with self.subTest(bad=bad):
+                data['radar-opera'] = dict(fixtures()['radar-opera'], **bad)
+                self.assertEqual(self.by_key(self.check(data)[0])['opera']['level'], 'warning')
 
     def test_actual_schemas_optional_models_airport_and_delayed_history(self):
         checked, state = self.check()

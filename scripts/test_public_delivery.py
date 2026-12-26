@@ -20,6 +20,14 @@ class DeliveryTests(unittest.TestCase):
             return delivery.verify_delivery(self.expected, latest or (lambda:self.expected), download,
                 clock=self.time, sleep=self.time.sleep, **options)
 
+    def test_backups_must_match_repository(self):
+        for backup in ('radar-opera', 'roads-fallback'):
+            with self.subTest(backup=backup):
+                self.time = Clock()
+                self.assertIn(backup, delivery.FILES)
+                with self.assertRaisesRegex(RuntimeError, backup):
+                    self.verify(lambda name, timeout: {} if name == backup else self.expected[name])
+
     def test_air_quality_must_match_repository(self):
         self.assertIn('air-quality', delivery.FILES)
         with self.assertRaisesRegex(RuntimeError, 'air-quality'):
