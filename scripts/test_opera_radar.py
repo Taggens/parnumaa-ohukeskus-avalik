@@ -104,7 +104,11 @@ class OperaTests(unittest.TestCase):
         hist={"source":"OPERA CIRRUS","schema":1,"frames":[packet(f-600),old,packet(f-9000),packet(f+300),{"frame":f-900}]}
         result=json.loads(o.history_bytes(hist,old,new))
         self.assertEqual([x["frame"] for x in result["frames"]],[f-600,f-300,f])
+        self.assertEqual(result["latest_frame"],f)
         self.assertEqual(result["frames"][-1],new)
+        dirty={**old,"unexpected":float("nan")}
+        clean=json.loads(o.history_bytes({"source":"OPERA CIRRUS","schema":1,"frames":[dirty]}, {},new))
+        self.assertNotIn("unexpected",clean["frames"][0])
         more={"source":"OPERA CIRRUS","schema":1,"frames":[packet(f-300*i) for i in range(13,0,-1)]}
         frames=json.loads(o.history_bytes(more,old,new))["frames"]
         self.assertEqual(len(frames),o.HISTORY_LIMIT)
