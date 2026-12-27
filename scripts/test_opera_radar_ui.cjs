@@ -1,6 +1,6 @@
 'use strict';
 const assert=require('node:assert/strict');
-const {visible,valid,delayed}=require('../docs/opera-radar.js');
+const {visible,valid,delayed,archiveFrames}=require('../docs/opera-radar.js');
 const now=1800000000;
 const frame=now-300;
 const p={schema:1,source:'OPERA CIRRUS',quantity:'DBZH',product:'MAX',unit:'dBZ',frame,window_start:frame-599,last_modified:frame+250,bounds:[20.8,57.3,28.7,60.05],coverage_pct:100,quality_median:0,image:'iVBORw0KGgoABC'};
@@ -19,7 +19,15 @@ assert(!visible(p,kaia(now-299),now));assert(visible(p,kaia(now+10),now));
 assert(visible({...p,quality_median:null},kaia(now-600),now));
 assert(!visible({...p,coverage_pct:94},kaia(now-1000),now));
 assert(!visible({...p,last_modified:now+121},null,now));
-console.log('OPERA freshness-first UI validation checks passed');
+const earlier={...p,frame:frame-300,window_start:frame-900,last_modified:frame-50};
+const invalid={...earlier,image:'javascript:123'};
+const future={...p,frame:frame+300,window_start:frame-300,last_modified:now+30};
+const archive={schema:1,source:'OPERA CIRRUS',frames:[p,invalid,earlier,earlier,future]};
+assert.deepEqual(archiveFrames(archive,p,now).map(x=>x.frame),[earlier.frame,p.frame]);
+assert.deepEqual(archiveFrames({schema:2,source:'OPERA CIRRUS',frames:[earlier]},p,now),[p]);
+assert.deepEqual(archiveFrames(archive,null,now),[]);
+assert.deepEqual(archiveFrames({schema:1,source:'OPERA CIRRUS',frames:[{...earlier,frame:frame-9000,window_start:frame-9600}]},p,now),[p]);
+console.log('OPERA freshness-first UI and historical frame validation checks passed');
 
 // CSP hashes cover HTML parser-normalized inline script text, not raw CRLF.
 // A successful unit test cannot excuse a script that the browser will block.
