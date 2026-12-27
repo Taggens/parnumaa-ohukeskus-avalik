@@ -228,7 +228,7 @@ def history_packet(p):
             and type(start) is int and 540 <= f-start <= 600
             and type(modified) is int and modified>=f and p.get("bounds")==BOUNDS
             and type(coverage) in (int,float) and 95<=coverage<=100
-            and (q is None or type(q) in (int,float) and 0<=q<=1)
+            and "quality_median" in p and (q is None or type(q) in (int,float) and 0<=q<=1)
             and isinstance(image,str) and image.startswith("iVBORw0KGgo") and len(image)<=2_000_000)
 
 
@@ -240,10 +240,12 @@ def history_bytes(history,old,candidate):
     selected={}
     for p in [*existing[-HISTORY_LIMIT:],old,candidate]:
         if history_packet(p) and end-HISTORY_SECONDS <= p["frame"] <= end:
-            selected[p["frame"]]=p
+            fields=("schema","source","quantity","product","unit","frame","window_start","last_modified","bounds","coverage_pct","quality_median","image")
+            selected[p["frame"]]={k:p[k] for k in fields}
+            if isinstance(p.get("key"),str) and len(p["key"])<=256: selected[p["frame"]]["key"]=p["key"]
     frames=[selected[t] for t in sorted(selected)][-HISTORY_LIMIT:]
     def encode():
-        return json.dumps({"schema":1,"source":"OPERA CIRRUS","frames":frames},ensure_ascii=False,separators=(",",":"),allow_nan=False).encode()
+        return json.dumps({"schema":1,"source":"OPERA CIRRUS","latest_frame":end,"frames":frames},ensure_ascii=False,separators=(",",":"),allow_nan=False).encode()
     payload=encode()
     while len(payload)>HISTORY_BYTES and frames:
         frames.pop(0)
