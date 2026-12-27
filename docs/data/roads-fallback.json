@@ -1,16 +1,16 @@
 {
   "schema": "tark-tee-roads-v1",
-  "checked_at_utc": "2026-12-27T13:17:08.340365+00:00",
+  "checked_at_utc": "2026-12-27T13:31:35.862832+00:00",
   "stations": [
     {
       "name": "Audru",
-      "measured_at_utc": "2026-12-27T12:40:00+00:00",
+      "measured_at_utc": "2026-12-27T13:10:00+00:00",
       "status": "varske",
       "values": {
         "road_temp_c": 2.6,
-        "air_temp_c": 2.8,
+        "air_temp_c": 2.9,
         "precipitation_mm_h": 0.0,
-        "road_status": "wet"
+        "road_status": "moist"
       }
     },
     {
