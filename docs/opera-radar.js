@@ -1,4 +1,4 @@
-/* OPERA CIRRUS is a labelled, optional maximum-reflectivity view.
+/* OPERA CIRRUS is a labelled, freshness-first maximum-reflectivity view.
    It must never enter V4.radar, KAIA history, arrival estimates or warnings. */
 (function(root){
   'use strict';
@@ -21,7 +21,7 @@
       typeof p.image==='string'&&p.image.length<=2_000_000&&/^iVBORw0KGgo[A-Za-z0-9+/]*={0,2}$/.test(p.image);
   }
   function visible(p,kaia,now){
-    if(!valid(p)||!delayed(kaia,now)||p.frame>now||now-p.frame>AGE||p.last_modified>now+60)return false;
+    if(!valid(p)||p.frame>now||now-p.frame>AGE||p.last_modified>now+60)return false;
     const f=primaryFrame(kaia);
     return f===null||f>now||p.frame>f;
   }
@@ -43,7 +43,7 @@
   svg.removeAttribute('id');svg.removeAttribute('tabindex');
   svg.setAttribute('viewBox','0 0 960 643');
   svg.setAttribute('role','img');svg.removeAttribute('aria-hidden');
-  svg.style.width='100%';svg.style.height='auto';svg.style.maxHeight='520px';
+  svg.style.width='100%';svg.style.height='auto';svg.style.maxHeight='370px';
   const image=svg.querySelector('#radar-overview-frame');
   const outline=svg.querySelector('#radar-overview-bounds');
   if(!image)return;
@@ -69,16 +69,71 @@
   content.append(svg,legend,detail,note,credits);
   panel.append(heading,status,content);
   layout.before(panel);
+  // Mini overview: keep the original interactive KAIA history intact, and
+  // show the independent OPERA snapshot only while newer and validated.
+  const mini=document.querySelector('.mini-radar-panel'),live=document.getElementById('live');
+  const miniMap=mini?.querySelector('.vrmap'),miniRange=document.getElementById('vrange');
+  const miniControls=miniRange?.parentElement,miniNote=document.getElementById('vrnote');
+  const miniToggle=document.createElement('button');miniToggle.type='button';miniToggle.hidden=true;
+  const miniSnapshot=document.createElement('div');miniSnapshot.id='opera-mini-snapshot';miniSnapshot.hidden=true;
+  const miniSvg=svg.cloneNode(true),miniImage=miniSvg.querySelector('image');
+  miniSvg.style.maxHeight='';miniSvg.style.display='block';
+  const miniStatus=document.createElement('p');miniStatus.className='fineprint';miniStatus.setAttribute('role','status');
+  const miniLegend=legend.cloneNode(true),miniLegendTitle=miniLegend.querySelector('strong');
+  scale.style.gridTemplateColumns='repeat(7,minmax(0,1fr))';miniLegend.querySelector('div').style.gridTemplateColumns=scale.style.gridTemplateColumns;
+  const miniDetail=document.createElement('p');miniDetail.className='fineprint';
+  const miniCredits=credits.cloneNode(true);
+  miniSnapshot.append(miniSvg,miniLegend,miniStatus,miniDetail,miniCredits);
+  let miniKaiaOnly=false,miniLastImage=null,miniShowing=false;
+  const originals=[miniMap,miniControls,miniNote].filter(Boolean);
+  const oldDisplays=originals.map(n=>n.style.display);
+  if(mini&&miniImage&&originals.length===3){
+    mini.querySelector('.vbar')?.append(miniToggle);
+    mini.append(miniSnapshot);
+    miniToggle.addEventListener('click',()=>{
+      if(miniShowing){miniKaiaOnly=true;show();return;}
+      miniKaiaOnly=false;
+      const play=document.getElementById('vplay');
+      if(play?.textContent==='Ⅱ')play.click();
+      miniRange.value=miniRange.max;miniRange.dispatchEvent(new Event('input'));
+      show();
+    });
+  }
+  function showMini(ok,en,age,statusText){
+    if(!mini||!miniImage||originals.length!==3)return;
+    const history=Number(miniRange.value)<Number(miniRange.max);
+    const playing=document.getElementById('vplay')?.textContent==='Ⅱ';
+    const chosen=ok&&!miniKaiaOnly&&!history&&!playing;
+    miniShowing=chosen;
+    miniToggle.hidden=!ok;
+    miniToggle.textContent=chosen?(en?'KAIA history':'KAIA ajalugu'):(en?'OPERA map':'OPERA kaart');
+    miniToggle.setAttribute('aria-pressed',String(!chosen));
+    miniSnapshot.hidden=!chosen;
+    originals.forEach((n,i)=>n.style.display=chosen?'none':oldDisplays[i]);
+    if(!chosen){miniImage.removeAttribute('href');miniLastImage=null;return;}
+    if(miniLastImage!==packet.image){miniImage.setAttribute('href','data:image/png;base64,'+packet.image);miniLastImage=packet.image;}
+    miniSvg.setAttribute('aria-label',en?'OPERA radar reflectivity in dBZ':'OPERA radarikaja dBZ ühikus');
+    miniLegendTitle.textContent=en?'Radar reflectivity (dBZ), not rainfall rate':'Radarikaja (dBZ), mitte sajutugevus';
+    miniStatus.textContent=statusText;
+    miniStatus.style.color=packet.quality_median===0||packet.quality_median===null?'#ffd18e':'#8de6da';
+    miniDetail.textContent=(en?'Observation window: ':'Vaatlusaken: ')+fmt(packet.window_start,en)+' – '+fmt(packet.frame,en)+
+      (packet.quality_median===0||packet.quality_median===null?(en?' · low or unknown quality limits precision':' · madal või teadmata kvaliteet piirab täpsust'):'')+
+      (en?' · no detected echo is not proof of dry weather; hatching means no data.':' · tuvastamata kaja ei tähenda kindlalt kuiva ilma; viirutus tähendab andmete puudumist.');
+  }
   const english=()=>root.WeatherI18n?.language==='en'||document.documentElement.lang==='en';
   const fmt=(s,en)=>new Intl.DateTimeFormat(en?'en-GB':'et-EE',{timeZone:'Europe/Tallinn',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).format(s*1000);
   let packet=null,loading=false,lastRequest=0,lastImage=null,failed=false;
   function show(){
     const now=Date.now()/1000,kaia=root.V4?.radar,en=english();
     const active=section.classList.contains('active');
-    panel.hidden=!active||!delayed(kaia,now);
-    if(panel.hidden){content.hidden=true;image.removeAttribute('href');lastImage=null;return;}
-    heading.textContent=en?'OPERA backup radar · European radar reflectivity (dBZ)':'OPERA varuradar · Euroopa radarikaja (dBZ)';
     const ok=visible(packet,kaia,now);
+    const age=ok?Math.floor((now-packet.frame)/60):null;
+    const statusText=ok?(en?'OPERA · latest available frame ':'OPERA · värskeim kättesaadav kaader ')+fmt(packet.frame,en)+' · '+age+' '+(en?'min ago':'min tagasi')+
+      (packet.quality_median===0?(en?' · low quality index (0/1)':' · madal kvaliteediindeks (0/1)'):packet.quality_median===null?(en?' · quality unknown':' · kvaliteet teadmata'):''):'';
+    showMini(ok,en,age,statusText);
+    panel.hidden=!active||(!ok&&!delayed(kaia,now));
+    if(panel.hidden){content.hidden=true;image.removeAttribute('href');lastImage=null;return;}
+    heading.textContent=en?'OPERA · latest European radar reflectivity (dBZ)':'OPERA · värskeim Euroopa radarikaja (dBZ)';
     content.hidden=!ok;
     if(!ok){
       image.removeAttribute('href');lastImage=null;
@@ -87,8 +142,7 @@
         (en?'KAIA delayed · no verified newer backup frame available.':'KAIA viibib · värskemat kinnitatud varukaadrit pole.');
       return;
     }
-    const age=Math.floor((now-packet.frame)/60);
-    status.textContent=(en?'KAIA delayed · OPERA frame ':'KAIA viibib · OPERA kaader ')+fmt(packet.frame,en)+' · '+age+' '+(en?'min ago':'min tagasi')+(packet.quality_median===0?(en?' · low quality index':' · madal kvaliteediindeks'):packet.quality_median===null?(en?' · quality unknown':' · kvaliteet teadmata'):'');
+    status.textContent=statusText;
     if(lastImage!==packet.image){image.setAttribute('href','data:image/png;base64,'+packet.image);lastImage=packet.image;}
     svg.setAttribute('aria-label',en?'OPERA maximum reflectivity map in dBZ':'OPERA maksimaalse radarikaja kaart dBZ ühikus');
     legendTitle.textContent=en?'Maximum reflectivity (dBZ), not rainfall intensity':'Maksimaalne radarikaja (dBZ), mitte saju intensiivsus';
@@ -99,7 +153,7 @@
   }
   async function check(){
     show();
-    if(document.hidden||panel.hidden||loading||Date.now()-lastRequest<120000)return;
+    if(document.hidden||(!section.classList.contains('active')&&!live?.classList.contains('active'))||loading||Date.now()-lastRequest<60000)return;
     loading=true;lastRequest=Date.now();show();
     const ctl=new AbortController(),timeout=setTimeout(()=>ctl.abort(),12000);
     try{
@@ -111,17 +165,18 @@
         return JSON.parse(raw);
       };
       let p=null;
-      try{p=await fetchPacket('./data/radar-opera.json');}catch{}
-      // Pages delivery can lag behind the producer commit. Only when KAIA
-      // is still delayed and neither cached nor Pages packet is usable, try
-      // the repository mirror (never OPERA directly from each visitor).
-      if(!visible(p,root.V4?.radar,Date.now()/1000)&&
-         !visible(packet,root.V4?.radar,Date.now()/1000)&&
-         delayed(root.V4?.radar,Date.now()/1000)){
-        p=await fetchPacket('https://raw.githubusercontent.com/Taggens/parnumaa-ohukeskus-avalik/main/docs/data/radar-opera.json?v='+Date.now());
+      try{p=await fetchPacket('./data/radar-opera.json?v='+Date.now());}catch{}
+      // Never query OPERA upstream per visitor. Use the existing repository
+      // mirror only if Pages and the verified cache are both older than 9 minutes.
+      const current=t=>valid(t)&&t.frame<=Date.now()/1000&&Date.now()/1000-t.frame<=540&&t.last_modified<=Date.now()/1000+60;
+      if(!current(p)&&!current(packet)){
+        try{
+          const mirror=await fetchPacket('https://raw.githubusercontent.com/Taggens/parnumaa-ohukeskus-avalik/main/docs/data/radar-opera.json?v='+Date.now());
+          if(valid(mirror)&&(!valid(p)||mirror.frame>p.frame))p=mirror;
+        }catch{}
       }
       // A stale or invalid response must not erase a newer verified image.
-      if(visible(p,root.V4?.radar,Date.now()/1000)&&(!packet||p.frame>=packet.frame)){
+      if(valid(p)&&p.frame<=Date.now()/1000&&Date.now()/1000-p.frame<=AGE&&p.last_modified<=Date.now()/1000+60&&(!packet||p.frame>packet.frame)){
         const img=new Image();
         img.src='data:image/png;base64,'+p.image;
         await img.decode();
@@ -135,7 +190,11 @@
   document.addEventListener('radar-data-updated',check);
   document.addEventListener('visibilitychange',check);
   window.addEventListener('hashchange',()=>setTimeout(check,0));
-  new MutationObserver(check).observe(section,{attributes:true,attributeFilter:['class']});
+  const sectionObserver=new MutationObserver(check);
+  sectionObserver.observe(section,{attributes:true,attributeFilter:['class']});
+  if(live)sectionObserver.observe(live,{attributes:true,attributeFilter:['class']});
+  miniRange?.addEventListener('input',show);
+  document.getElementById('site-language')?.addEventListener('change',show);
   setInterval(check,15000);
   check();
 })(globalThis);
