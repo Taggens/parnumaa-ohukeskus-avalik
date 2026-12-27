@@ -182,12 +182,14 @@
       h.play.textContent=historyTimer?'Ⅱ':'▶';h.play.disabled=h.range.disabled;
       h.play.setAttribute('aria-label',en?'Play or pause OPERA history':'Esita või peata OPERA ajalugu');
       h.latest.textContent=en?'Latest frame':'Uusim kaader';h.latest.disabled=!historical;
-      h.detail.textContent=en?'OPERA · '+frames.length+' actual observations; gaps are not interpolated.':'OPERA · '+frames.length+' tegelikku vaatluskaadrit; lünki ei interpoleerita.';
+      const gaps=frames.length>1?Math.max(0,(frames.at(-1).frame-frames[0].frame)/300+1-frames.length):0;
+      h.detail.textContent=(en?'OPERA · '+frames.length+' actual observations':'OPERA · '+frames.length+' tegelikku vaatluskaadrit')+
+        (gaps?(en?' · '+gaps+' missing intervals; no interpolated frames.':' · '+gaps+' puuduvat ajasammu; lünki ei interpoleerita.'):(en?'.':'.'));
     }
     showMini(ok,en,age,statusText,display);
     panel.hidden=!active||(!ok&&!delayed(kaia,now));
     if(panel.hidden){content.hidden=true;image.removeAttribute('href');lastImage=null;return;}
-    heading.textContent=en?'OPERA · latest European radar reflectivity (dBZ)':'OPERA · värskeim Euroopa radarikaja (dBZ)';
+    heading.textContent=en?'OPERA · European radar reflectivity (dBZ)':'OPERA · Euroopa radarikaja (dBZ)';
     content.hidden=!ok;
     if(!ok){
       image.removeAttribute('href');lastImage=null;
