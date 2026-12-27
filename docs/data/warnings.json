@@ -1,7 +1,7 @@
 {
   "schema": "official-warnings-v1",
   "status": "ok",
-  "checked_at_utc": "2026-12-27T07:50:38+00:00",
+  "checked_at_utc": "2026-12-27T08:01:32+00:00",
   "items": [
     {
       "area": "Harju maakond",
@@ -133,35 +133,35 @@
     },
     {
       "area": "Soome lahe idaosa",
-      "message": "Edela- ja lõunatuul 15, puhanguti 21 m/s. Laine kõrgus 2-3,5 m.  2026-12-27 10:00 - 2026-12-28 03:00",
+      "message": "Edela- ja lõunatuul 13, puhanguti kuni 18 m/s. Laine kõrgus 2-3 m.  2026-12-27 09:00 - 2026-12-27 13:00",
       "area_en": "Eastern Gulf of Finland",
-      "message_en": "Southwest, south 15, in gusts 21 m/s. Wave height 2-3.5 m. 2026-12-27 10:00 - 2026-12-28 03:00",
-      "starts_at_utc": "2026-12-27T08:00:00+00:00",
-      "ends_at_utc": "2026-12-28T01:00:00+00:00"
+      "message_en": "Southwest, south 13, in gusts to 18 m/s. Wave height 2-3 m. 2026-12-27 09:00 - 2026-12-27 13:00",
+      "starts_at_utc": "2026-12-27T07:00:00+00:00",
+      "ends_at_utc": "2026-12-27T11:00:00+00:00"
     },
     {
       "area": "Soome lahe lääneosa",
-      "message": "Edela- ja lõunatuul 15, puhanguti 21, õhtul kuni 23 m/s. Laine kõrgus 2-3,5 m.  2026-12-27 13:00 - 2026-12-28 01:00",
+      "message": "Edela- ja lõunatuul 13, puhanguti kuni 18 m/s. Laine kõrgus 2-3 m.  2026-12-27 09:00 - 2026-12-27 13:00",
       "area_en": "Western Gulf of Finland",
-      "message_en": "Southwest, south 15, in gusts 21, in evening to 23 m/s. Wave height 2-3.5 m. 2026-12-27 13:00 - 2026-12-28 01:00",
-      "starts_at_utc": "2026-12-27T11:00:00+00:00",
-      "ends_at_utc": "2026-12-27T23:00:00+00:00"
+      "message_en": "Southwest, south 13, in gusts to 18 m/s. Wave height 2-3 m. 2026-12-27 09:00 - 2026-12-27 13:00",
+      "starts_at_utc": "2026-12-27T07:00:00+00:00",
+      "ends_at_utc": "2026-12-27T11:00:00+00:00"
     },
     {
       "area": "Läänemere põhjaosa",
-      "message": "Edela- ja lõunatuul 16, puhanguti kuni 23 m/s. Laine kõrgus 3-5 m. 2026-12-26 21:00 - 2026-12-27 22:00",
+      "message": "Edela- ja lõunatuul 16, puhanguti kuni 23 m/s. Laine kõrgus 3-5 m. 2026-12-27 08:00 - 2026-12-27 22:00",
       "area_en": "Northern Baltic Sea",
-      "message_en": "Southwest, south 16, in gusts to 23 m/s. Wave height 3-5 m. 2026-12-26 21:00 - 2026-12-27 22:00",
-      "starts_at_utc": "2026-12-26T19:00:00+00:00",
+      "message_en": "Southwest, south 16, in gusts to 23 m/s. Wave height 3-5 m. 2026-12-27 08:00 - 2026-12-27 22:00",
+      "starts_at_utc": "2026-12-27T06:00:00+00:00",
       "ends_at_utc": "2026-12-27T20:00:00+00:00"
     },
     {
       "area": "Väinameri",
-      "message": "Edela- ja lõunatuul 15, puhanguti kuni 22 m/s. Laine kõrgus 1-1,5 m.  2026-12-27 12:00 - 2026-12-27 23:00",
+      "message": "Edela- ja lõunatuul 14, puhanguti 18 m/s. Laine kõrgus 1-1,5 m.  2026-12-27 09:00 - 2026-12-27 12:00",
       "area_en": "Moonsund",
-      "message_en": "Southwest, south 15, in gusts to 22 m/s. Wave height 1-1.5 m. 2026-12-27 12:00 - 2026-12-27 23:00",
-      "starts_at_utc": "2026-12-27T10:00:00+00:00",
-      "ends_at_utc": "2026-12-27T21:00:00+00:00"
+      "message_en": "Southwest, south 14, in gusts 18 m/s. Wave height 1-1.5 m. 2026-12-27 09:00 - 2026-12-27 12:00",
+      "starts_at_utc": "2026-12-27T07:00:00+00:00",
+      "ends_at_utc": "2026-12-27T10:00:00+00:00"
     },
     {
       "area": "Liivi lahe põhjaosa",
@@ -183,10 +183,6 @@
     }
   ],
   "history_v1": [
-    [
-      1798264886,
-      []
-    ],
     [
       1798265788,
       []
@@ -2301,6 +2297,29 @@
     ],
     [
       1798357838,
+      [
+        [
+          "Liivi lahe põhjaosa",
+          "Edela- ja lõunatuul 14, puhanguti 18 m/s. Laine kõrgus 1-2,5 m.",
+          "2026-12-27T07:00:00+00:00",
+          "2026-12-27T10:00:00+00:00"
+        ],
+        [
+          "Liivi lahe põhjaosa",
+          "Edela- ja lõunatuul 15, puhanguti kuni 22 m/s. Laine kõrgus 1-3 m.",
+          "2026-12-27T10:00:00+00:00",
+          "2026-12-27T21:00:00+00:00"
+        ],
+        [
+          "Pärnu maakond",
+          "Lõuna- ja edelatuul puhanguti 15, rannikul kuni 22 m/s. 2026-12-27 11:00 - 2026-12-27 22:00",
+          "2026-12-27T09:00:00+00:00",
+          "2026-12-27T20:00:00+00:00"
+        ]
+      ]
+    ],
+    [
+      1798358492,
       [
         [
           "Liivi lahe põhjaosa",
