@@ -1,14 +1,14 @@
 {
   "schema": "tark-tee-roads-v1",
-  "checked_at_utc": "2026-12-27T17:31:39.984344+00:00",
+  "checked_at_utc": "2026-12-27T17:46:28.138092+00:00",
   "stations": [
     {
       "name": "Audru",
-      "measured_at_utc": "2026-12-27T16:50:00+00:00",
+      "measured_at_utc": "2026-12-27T17:30:00+00:00",
       "status": "varske",
       "values": {
-        "road_temp_c": 3.0,
-        "air_temp_c": 3.6,
+        "road_temp_c": 3.1,
+        "air_temp_c": 3.9,
         "precipitation_mm_h": 0.0,
         "road_status": "wet"
       }
@@ -67,28 +67,15 @@
     },
     {
       "name": "Papiniidu",
-      "measured_at_utc": "2026-12-27T16:50:00+00:00",
+      "measured_at_utc": "2026-12-27T17:20:00+00:00",
       "status": "varske",
       "values": {
-        "road_temp_c": 2.9,
+        "road_temp_c": 3.0,
         "air_temp_c": 3.6,
         "precipitation_mm_h": 0.0,
-        "visibility_m": 11790,
-        "wind_ms": 8.0,
+        "visibility_m": 10440,
+        "wind_ms": 8.1,
         "road_status": "moist"
-      }
-    },
-    {
-      "name": "Reiu",
-      "measured_at_utc": "2026-12-27T16:50:00+00:00",
-      "status": "varske",
-      "values": {
-        "road_temp_c": 2.9,
-        "air_temp_c": 3.4,
-        "precipitation_mm_h": 0.0,
-        "visibility_m": 12530,
-        "wind_ms": 8.2,
-        "road_status": "wet"
       }
     },
     {
