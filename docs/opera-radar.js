@@ -79,10 +79,10 @@
   let decodedArchive=[],selectedFrame=null,historyTimer=null,archiveLoading=false,archiveCheckedFrame=null,archiveLastRequest=0;
   function historyControls(){
     const box=document.createElement('div');box.className='radar-history-box';
-    const bar=document.createElement('div');bar.style.display='flex';bar.style.gap='8px';bar.style.alignItems='center';
-    const play=document.createElement('button');play.type='button';play.textContent='▶';
-    const range=document.createElement('input');range.type='range';range.min='0';range.max='0';range.step='1';range.value='0';range.disabled=true;range.style.flex='1';range.style.minWidth='0';
-    const latest=document.createElement('button');latest.type='button';
+    const bar=document.createElement('div');bar.style.display='flex';bar.style.gap='8px';bar.style.alignItems='center';bar.style.flexWrap='wrap';
+    const play=document.createElement('button');play.type='button';play.className='subtle-button';play.style.minWidth='44px';play.style.justifyContent='center';play.textContent='▶';
+    const range=document.createElement('input');range.type='range';range.min='0';range.max='0';range.step='1';range.value='0';range.disabled=true;range.style.flex='1 1 40px';range.style.minWidth='40px';range.style.accentColor='var(--lv-accent)';
+    const latest=document.createElement('button');latest.type='button';latest.className='subtle-button';
     const detail=document.createElement('p');detail.className='fineprint';
     bar.append(play,range,latest);box.append(bar,detail);
     range.addEventListener('input',()=>{
@@ -113,7 +113,7 @@
   const mini=document.querySelector('.mini-radar-panel'),live=document.getElementById('live');
   const miniMap=mini?.querySelector('.vrmap'),miniRange=document.getElementById('vrange');
   const miniControls=miniRange?.parentElement,miniNote=document.getElementById('vrnote');
-  const miniToggle=document.createElement('button');miniToggle.type='button';miniToggle.hidden=true;
+  const miniToggle=document.createElement('button');miniToggle.type='button';miniToggle.className='subtle-button';miniToggle.hidden=true;
   const miniSnapshot=document.createElement('div');miniSnapshot.id='opera-mini-snapshot';miniSnapshot.hidden=true;
   const miniSvg=svg.cloneNode(true),miniImage=miniSvg.querySelector('image');
   miniSvg.style.maxHeight='';miniSvg.style.display='block';
