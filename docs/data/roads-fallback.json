@@ -1,6 +1,6 @@
 {
   "schema": "tark-tee-roads-v1",
-  "checked_at_utc": "2026-12-27T08:41:51.814067+00:00",
+  "checked_at_utc": "2026-12-27T08:46:33.690292+00:00",
   "stations": [
     {
       "name": "Audru",
@@ -23,19 +23,6 @@
         "precipitation_mm_h": 0.0,
         "visibility_m": 5890,
         "wind_ms": 5.1,
-        "road_status": "moist"
-      }
-    },
-    {
-      "name": "Ikla",
-      "measured_at_utc": "2026-12-27T07:55:00+00:00",
-      "status": "varske",
-      "values": {
-        "road_temp_c": 2.5,
-        "air_temp_c": 2.2,
-        "precipitation_mm_h": 0.0,
-        "visibility_m": 3710,
-        "wind_ms": 5.7,
         "road_status": "moist"
       }
     },
