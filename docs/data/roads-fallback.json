@@ -1,6 +1,6 @@
 {
   "schema": "tark-tee-roads-v1",
-  "checked_at_utc": "2026-12-27T15:31:27.882477+00:00",
+  "checked_at_utc": "2026-12-27T15:44:28.764514+00:00",
   "stations": [
     {
       "name": "Audru",
@@ -92,28 +92,15 @@
       }
     },
     {
-      "name": "Ristiküla",
-      "measured_at_utc": "2026-12-27T14:50:00+00:00",
+      "name": "Võiste",
+      "measured_at_utc": "2026-12-27T15:20:00+00:00",
       "status": "varske",
       "values": {
-        "road_temp_c": 2.2,
-        "air_temp_c": 2.4,
+        "road_temp_c": 2.9,
+        "air_temp_c": 3.0,
         "precipitation_mm_h": 0.0,
-        "visibility_m": 2000,
-        "wind_ms": 5.4,
-        "road_status": "wet"
-      }
-    },
-    {
-      "name": "Ünnaste",
-      "measured_at_utc": "2026-12-27T14:50:00+00:00",
-      "status": "varske",
-      "values": {
-        "road_temp_c": 2.3,
-        "air_temp_c": 2.2,
-        "precipitation_mm_h": 0.75,
-        "visibility_m": 2000,
-        "wind_ms": 3.9,
+        "visibility_m": 13290,
+        "wind_ms": 1.7,
         "road_status": "wet"
       }
     }
