@@ -20,3 +20,21 @@ assert(visible({...p,quality_median:null},kaia(now-600),now));
 assert(!visible({...p,coverage_pct:94},kaia(now-1000),now));
 assert(!visible({...p,last_modified:now+121},null,now));
 console.log('OPERA freshness-first UI validation checks passed');
+
+// CSP hashes cover HTML parser-normalized inline script text, not raw CRLF.
+// A successful unit test cannot excuse a script that the browser will block.
+const fs=require('node:fs');
+const crypto=require('node:crypto');
+const path=require('node:path');
+const html=fs.readFileSync(path.join(__dirname,'../docs/index.html'),'utf8').replace(/\r\n?/g,'\n');
+const csp=html.match(/<meta\s+http-equiv="Content-Security-Policy"\s+content="([^"]+)"/i)?.[1];
+assert(csp,'missing CSP');
+const policy=csp.split(';').find(x=>x.trim().startsWith('script-src '));
+assert(policy,'missing script-src');
+const inline=[...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)].filter(m=>!(/\bsrc\s*=/i.test(m[1]))&&m[2].trim());
+assert(inline.length>=20,'unexpected inline script count');
+for(const [i,m] of inline.entries()){
+  const hash=crypto.createHash('sha256').update(m[2],'utf8').digest('base64');
+  assert(policy.includes("'sha256-"+hash+"'"),'inline script '+(i+1)+' not allowed by CSP: '+hash);
+}
+console.log(inline.length+' inline CSP hashes verified');
