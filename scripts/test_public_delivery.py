@@ -21,7 +21,7 @@ class DeliveryTests(unittest.TestCase):
                 clock=self.time, sleep=self.time.sleep, **options)
 
     def test_backups_must_match_repository(self):
-        for backup in ('radar-opera', 'roads-fallback'):
+        for backup in ('radar-opera', 'radar-opera-history', 'roads-fallback'):
             with self.subTest(backup=backup):
                 self.time = Clock()
                 self.assertIn(backup, delivery.FILES)

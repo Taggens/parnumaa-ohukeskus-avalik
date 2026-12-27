@@ -29,7 +29,7 @@ class SnapshotTest(unittest.TestCase):
         self.manifest = describe(self.directory, "a" * 40)
 
     def test_backup_mismatch(self):
-        for backup in ('radar-opera.json', 'roads-fallback.json'):
+        for backup in ('radar-opera.json', 'radar-opera-history.json', 'roads-fallback.json'):
             with self.subTest(backup=backup):
                 self.assertIn(backup, self.manifest['files_sha256'])
                 live = dict(self.files)

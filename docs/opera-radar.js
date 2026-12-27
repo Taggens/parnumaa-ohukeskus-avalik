@@ -34,7 +34,15 @@
     }
     return [...byTime.values()].sort((a,b)=>a.frame-b.frame).slice(-12);
   }
-  if(typeof module==='object'&&module.exports){module.exports={valid,visible,delayed,primaryFrame,archiveFrames};return;}
+  function completeArchive(archive,latest,decoded){
+    // Merging the live packet for display must not hide an incomplete archive.
+    const rows=archive?.frames;
+    return archive?.schema===1&&archive.source==='OPERA CIRRUS'&&valid(latest)&&
+      archive.latest_frame===latest.frame&&Array.isArray(rows)&&rows.length>=2&&rows.length<=12&&
+      rows.length===decoded.length&&rows.every((f,i)=>valid(f)&&f.frame===decoded[i]?.frame&&f.image===decoded[i].image)&&
+      rows.at(-1).frame===latest.frame&&rows.at(-1).image===latest.image;
+  }
+  if(typeof module==='object'&&module.exports){module.exports={valid,visible,delayed,primaryFrame,archiveFrames,completeArchive};return;}
   if(typeof document==='undefined')return;
   const section=document.getElementById('radar');
   const layout=section?.querySelector('.radar-layout');
@@ -209,7 +217,7 @@
   }
   async function refreshHistory(){
     if(!packet||!visible(packet,root.V4?.radar,Date.now()/1000)||archiveLoading||packet.frame===archiveCheckedFrame||Date.now()-archiveLastRequest<60000)return;
-    const requestedFrame=packet.frame;
+    const requested=packet,requestedFrame=requested.frame;
     archiveLoading=true;archiveLastRequest=Date.now();
     const ctl=new AbortController(),timeout=setTimeout(()=>ctl.abort(),12000);
     try{
@@ -218,14 +226,15 @@
       const raw=await response.text();if(raw.length>1_800_000)throw Error('history size');
       const archive=JSON.parse(raw);
       if(archive?.schema!==1||archive.source!=='OPERA CIRRUS'||!Array.isArray(archive.frames)||!Number.isInteger(archive.latest_frame)||archive.latest_frame%300!==0||archive.latest_frame>Math.floor(Date.now()/1000)+60||archive.frames.length>12)throw Error('history schema');
-      const candidates=archiveFrames(archive,packet,Date.now()/1000);
+      const candidates=archiveFrames(archive,requested,Date.now()/1000);
       const decoded=await Promise.all(candidates.map(async p=>{
-        if(p.frame===packet.frame)return p;
+        if(p.frame===requestedFrame)return p;
         try{const img=new Image();img.src='data:image/png;base64,'+p.image;await img.decode();
           return img.naturalWidth===960&&img.naturalHeight===643?p:null;}catch{return null;}
       }));
+      if(packet!==requested)return;
       decodedArchive=archiveFrames({schema:1,source:'OPERA CIRRUS',frames:[...decodedArchive,...decoded.filter(Boolean)].sort((a,b)=>a.frame-b.frame)},packet,Date.now()/1000);
-      if(archive.latest_frame>=requestedFrame&&candidates.length===decoded.filter(Boolean).length)archiveCheckedFrame=requestedFrame;
+      if(completeArchive(archive,requested,decoded))archiveCheckedFrame=requestedFrame;
     }catch{/* current verified frame remains available; retry after normal interval */}
     finally{clearTimeout(timeout);archiveLoading=false;show();}
   }
@@ -234,14 +243,17 @@
     if(!document.hidden&&(section.classList.contains('active')||live?.classList.contains('active')))refreshHistory();
     if(document.hidden||(!section.classList.contains('active')&&!live?.classList.contains('active'))||loading||Date.now()-lastRequest<60000)return;
     loading=true;lastRequest=Date.now();show();
-    const ctl=new AbortController(),timeout=setTimeout(()=>ctl.abort(),12000);
     try{
       const fetchPacket=async url=>{
-        const response=await fetch(url,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',signal:ctl.signal});
-        if(!response.ok)throw Error('HTTP '+response.status);
-        const raw=await response.text();
-        if(raw.length>2_100_000)throw Error('size');
-        return JSON.parse(raw);
+        // A slow Pages request must leave time for the repository mirror.
+        const ctl=new AbortController(),timeout=setTimeout(()=>ctl.abort(),6000);
+        try{
+          const response=await fetch(url,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',signal:ctl.signal});
+          if(!response.ok)throw Error('HTTP '+response.status);
+          const raw=await response.text();
+          if(raw.length>2_100_000)throw Error('size');
+          return JSON.parse(raw);
+        }finally{clearTimeout(timeout);}
       };
       // Decode and time-check both responses before choosing a packet. An
       // invalid or future mirror must never displace a usable Pages frame.
@@ -272,7 +284,7 @@
       }
       failed=!checked;
     }catch{failed=true;}
-    finally{clearTimeout(timeout);loading=false;show();if(!document.hidden)refreshHistory();}
+    finally{loading=false;show();if(!document.hidden)refreshHistory();}
   }
   document.addEventListener('radar-data-updated',check);
   document.addEventListener('visibilitychange',check);

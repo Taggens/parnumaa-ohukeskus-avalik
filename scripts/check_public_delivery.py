@@ -9,7 +9,7 @@ from urllib.request import Request, urlopen
 from public_site import public_data_url
 
 BASE = public_data_url()
-FILES = ('state', 'radar', 'radar-opera', 'marine', 'rivers', 'power', 'warnings', 'roads-fallback', 'air-quality')
+FILES = ('state', 'radar', 'radar-opera', 'radar-opera-history', 'marine', 'rivers', 'power', 'warnings', 'roads-fallback', 'air-quality')
 MAX_WAIT_SECONDS = 8 * 60
 POLL_SECONDS = 30
 

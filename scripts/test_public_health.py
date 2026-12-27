@@ -28,7 +28,7 @@ def fixtures(now=NOW):
     frame = int(now // 300) * 300
     roads = [{'name': name, 'status': 'varske', 'measured_at_utc': t, 'values': {'road_temp_c': 0}}
              for name in health.ROAD_STATIONS]
-    return {
+    data = {
         'radar-opera': {'schema': 1, 'source': 'OPERA CIRRUS', 'quantity': 'DBZH', 'product': 'MAX',
                         'unit': 'dBZ', 'frame': frame, 'window_start': frame - 599, 'last_modified': frame,
                         'bounds': [20.8, 57.3, 28.7, 60.05], 'coverage_pct': 100, 'quality_median': 0,
@@ -69,6 +69,12 @@ def fixtures(now=NOW):
                   'county': {'name': 'Pärnu maakond', **counts},
                   'municipalities': [{'name': name, **counts} for name in health.MUNICIPALITIES]},
     }
+
+    packet = data['radar-opera']
+    prior = dict(packet, frame=frame-300, window_start=frame-899, last_modified=frame-100)
+    data['radar-opera-history'] = {'schema': 1, 'source': 'OPERA CIRRUS', 'latest_frame': frame,
+                                   'frames': [prior, copy.deepcopy(packet)]}
+    return data
 
 
 def failed_sources(now=NOW):
@@ -166,6 +172,29 @@ class HealthTests(unittest.TestCase):
             with self.subTest(bad=bad):
                 data['radar-opera'] = dict(fixtures()['radar-opera'], **bad)
                 self.assertEqual(self.by_key(self.check(data)[0])['opera']['level'], 'warning')
+
+    def test_opera_freshness_and_archive(self):
+        data = fixtures()
+        data['radar']['frame'] = int(NOW-660)
+        result = self.by_key(self.check(data)[0])
+        self.assertIn('Värskeim', result['opera']['message'])
+        self.assertEqual(result['opera.history']['level'], 'ok')
+        archive = data['radar-opera-history']
+        prior, last = archive['frames']
+        for bad in ([], [last], [last, prior], [prior, prior, last], [None, last],
+                    [dict(prior, image='broken'), last], [prior, dict(last, last_modified=NOW+300)]):
+            archive['frames'] = bad
+            checked = self.by_key(self.check(data)[0])
+            self.assertEqual(checked['opera.history']['level'], 'warning')
+            self.assertEqual(checked['opera']['level'], 'ok')
+        archive['frames'] = [dict(prior, frame=prior['frame']-300, window_start=prior['window_start']-300), last]
+        self.assertIn('puudu 1', self.by_key(self.check(data)[0])['opera.history']['message'])
+        data['radar-opera'] = fixtures(NOW-1200)['radar-opera']
+        checked = self.by_key(self.check(data)[0])
+        self.assertEqual(checked['opera']['level'], 'warning')
+        self.assertEqual(checked['opera.history']['level'], 'warning')
+        del data['radar-opera-history']
+        self.assertEqual(self.by_key(self.check(data)[0])['file.radar-opera-history']['level'], 'warning')
 
     def test_actual_schemas_optional_models_airport_and_delayed_history(self):
         checked, state = self.check()

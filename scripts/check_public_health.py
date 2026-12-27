@@ -27,7 +27,7 @@ from urllib.request import Request, urlopen
 from public_site import public_data_url
 
 BASE = public_data_url()
-FILES = ('state', 'radar', 'marine', 'rivers', 'power', 'warnings', 'air-quality', 'radar-opera', 'roads-fallback')
+FILES = ('state', 'radar', 'marine', 'rivers', 'power', 'warnings', 'air-quality', 'radar-opera', 'radar-opera-history', 'roads-fallback')
 PLACES = ('parnu', 'haademeeste', 'tostamaa', 'sindi')
 MODELS = ('icon_eu', 'gfs_global', 'ecmwf_ifs025', 'metno_nordic',
           'dmi_harmonie_arome_europe', 'fmi_meps')
@@ -200,18 +200,14 @@ def check_tark_tee(c, road):
     advisory(c, 'tarktee', 'Tark Tee varuallikas', problems, detail)
 
 
-def check_opera(c, opera, radar):
-    # Mirror docs/opera-radar.js. The backup is intentionally idle with fresh KAIA.
-    primary = radar.get('frame')
-    needed = not (type(primary) is int and isinstance(radar.get('image'), str)
-                  and radar['image'] and 0 <= c.now - primary <= 900)
+def opera_packet_valid(opera, now):
     frame, start, modified = (opera.get(k) for k in ('frame', 'window_start', 'last_modified'))
     coverage, quality, image = (opera.get(k) for k in ('coverage_pct', 'quality_median', 'image'))
     valid = (type(opera.get('schema')) is int and opera['schema'] == 1 and opera.get('source') == 'OPERA CIRRUS'
              and opera.get('quantity') == 'DBZH' and opera.get('product') == 'MAX' and opera.get('unit') == 'dBZ'
-             and type(frame) is int and 0 < frame <= c.now and frame % 300 == 0
+             and type(frame) is int and 0 < frame <= now and frame % 300 == 0
              and type(start) is int and 540 <= frame - start <= 600
-             and type(modified) is int and frame <= modified <= c.now + 60
+             and type(modified) is int and frame <= modified <= now + 60
              and opera.get('bounds') == [20.8, 57.3, 28.7, 60.05]
              and finite(coverage) and 95 <= coverage <= 100
              and 'quality_median' in opera and (quality is None or finite(quality) and 0 <= quality <= 1)
@@ -225,18 +221,54 @@ def check_opera(c, opera, radar):
                      and png.endswith(b'IEND\xaeB\x60\x82'))
         except ValueError:
             valid = False
+    return valid
+
+
+def check_opera(c, opera, radar):
+    # The UI prefers the newer usable frame. Collection can idle for 10 min.
+    primary = radar.get('frame')
+    has_primary = (type(primary) is int and isinstance(radar.get('image'), str)
+                   and bool(radar['image']) and 0 < primary <= c.now)
     problems = []
     detail = ''
-    if not valid:
+    if not opera_packet_valid(opera, c.now):
         problems.append(('Vigane OPERA kaader, ajavahemik, katvus või PNG', False))
     else:
-        age = c.now - frame
-        detail = f'{age / 60:.1f} min · katvus {coverage:g}% · kvaliteedimediaan {quality if quality is not None else "—"}'
-        if needed and age > 900:
-            problems.append(('KAIA vajab varukaadrit, OPERA on üle 15 min vana · ' + detail, False))
-        elif not needed:
+        age = c.now - opera['frame']
+        quality = opera['quality_median']
+        detail = f"{age / 60:.1f} min · katvus {opera['coverage_pct']:g}% · kvaliteedimediaan {quality if quality is not None else '—'}"
+        if age <= 900 and (not has_primary or opera['frame'] > primary):
+            detail = 'Värskeim kaader · ' + detail
+        elif has_primary and c.now - primary < 600:
             detail = 'Ootel, KAIA on värske · ' + detail
-    advisory(c, 'opera', 'OPERA varuradar', problems, detail)
+        elif age > 900:
+            problems.append(('OPERA on üle 15 min vana · ' + detail, False))
+        else:
+            detail = 'KAIA on vähemalt sama värske · ' + detail
+    advisory(c, 'opera', 'OPERA radarikaja', problems, detail)
+
+
+def check_opera_history(c, archive, latest):
+    frames = rows(archive.get('frames'))
+    end = archive.get('latest_frame')
+    problems = []
+    detail = ''
+    if (archive.get('schema') != 1 or archive.get('source') != 'OPERA CIRRUS'
+            or type(end) is not int or not 1 <= len(frames) <= 12
+            or not all(opera_packet_valid(mapping(f), c.now) for f in frames)):
+        problems.append(('Vigane OPERA ajalugu või radarikaader', False))
+    else:
+        times = [f['frame'] for f in frames]
+        if times != sorted(set(times)) or times[-1] != end or end - times[0] > 4500:
+            problems.append(('Kaadrite järjestus, kordumine või ajaaken on vigane', False))
+        elif latest and (end != latest.get('frame') or frames[-1].get('image') != latest.get('image')):
+            problems.append(('Ajaloo lõpp ja avalik OPERA kaader erinevad', False))
+        else:
+            gaps = (end - times[0]) // 300 + 1 - len(times)
+            detail = f'{len(times)} kaadrit · puudu {gaps} ajasammu'
+            if len(times) < 2:
+                problems.append(('Ajaloo esitamiseks on vaja vähemalt kahte kaadrit', False))
+    advisory(c, 'opera.history', 'OPERA kaadriajalugu', problems, detail)
 
 
 def assess(snapshots, now):
@@ -245,7 +277,7 @@ def assess(snapshots, now):
     for name in FILES:
         value = snapshots.get(name)
         if not isinstance(value, dict) or not value:
-            backup = name in ('radar-opera', 'roads-fallback')
+            backup = name in ('radar-opera', 'radar-opera-history', 'roads-fallback')
             c.add('file.' + name, name + '.json', [('Avalik JSON puudub või on vigase kujuga', value is not None and not backup)],
                   grace=1800, optional=backup)
         else:
@@ -255,6 +287,9 @@ def assess(snapshots, now):
         check_tark_tee(c, snapshots['roads-fallback'])
     if mapping(snapshots.get('radar-opera')):
         check_opera(c, snapshots['radar-opera'], mapping(snapshots.get('radar')))
+
+    if mapping(snapshots.get('radar-opera-history')):
+        check_opera_history(c, snapshots['radar-opera-history'], mapping(snapshots.get('radar-opera')))
 
     air = mapping(snapshots.get('air-quality'))
     if air:

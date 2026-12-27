@@ -1,6 +1,6 @@
 'use strict';
 const assert=require('node:assert/strict');
-const {visible,valid,delayed,archiveFrames}=require('../docs/opera-radar.js');
+const {visible,valid,delayed,archiveFrames,completeArchive}=require('../docs/opera-radar.js');
 const now=1800000000;
 const frame=now-300;
 const p={schema:1,source:'OPERA CIRRUS',quantity:'DBZH',product:'MAX',unit:'dBZ',frame,window_start:frame-599,last_modified:frame+250,bounds:[20.8,57.3,28.7,60.05],coverage_pct:100,quality_median:0,image:'iVBORw0KGgoABC'};
@@ -27,6 +27,15 @@ assert.deepEqual(archiveFrames(archive,p,now).map(x=>x.frame),[earlier.frame,p.f
 assert.deepEqual(archiveFrames({schema:2,source:'OPERA CIRRUS',frames:[earlier]},p,now),[p]);
 assert.deepEqual(archiveFrames(archive,null,now),[]);
 assert.deepEqual(archiveFrames({schema:1,source:'OPERA CIRRUS',frames:[{...earlier,frame:frame-9000,window_start:frame-9600}]},p,now),[p]);
+const full={schema:1,source:'OPERA CIRRUS',latest_frame:p.frame,frames:[earlier,p]};
+assert(completeArchive(full,p,[earlier,p]));
+assert(!completeArchive(full,p,[null,p]));
+for(const frames of [[earlier],[earlier,invalid,p],[earlier,earlier,p],[p,earlier],[earlier,{...p,image:p.image+'a'}]]){
+  const broken={...full,frames};
+  const usable=archiveFrames(broken,p,now);
+  assert.equal(usable.at(-1).frame,p.frame);
+  assert(!completeArchive(broken,p,usable));
+}
 console.log('OPERA freshness-first UI and historical frame validation checks passed');
 
 // CSP hashes cover HTML parser-normalized inline script text, not raw CRLF.

@@ -14,7 +14,7 @@ from public_site import public_data_url
 
 PUBLIC = public_data_url()
 FILES = tuple(name + ".json" for name in (
-    "state", "radar", "radar-opera", "marine", "power", "rivers", "roads-fallback", "warnings", "observation-history", "air-quality"
+    "state", "radar", "radar-opera", "radar-opera-history", "marine", "power", "rivers", "roads-fallback", "warnings", "observation-history", "air-quality"
 ))
 MANIFEST = "publication.json"
 DATA = Path("docs/data")
