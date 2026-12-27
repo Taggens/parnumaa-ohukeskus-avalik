@@ -115,9 +115,9 @@
     miniSvg.setAttribute('aria-label',en?'OPERA radar reflectivity in dBZ':'OPERA radarikaja dBZ ühikus');
     miniLegendTitle.textContent=en?'Radar reflectivity (dBZ), not rainfall rate':'Radarikaja (dBZ), mitte sajutugevus';
     miniStatus.textContent=statusText;
-    miniStatus.style.color=packet.quality_median===0||packet.quality_median===null?'#ffd18e':'#8de6da';
+    miniStatus.style.color='#ffd18e';
     miniDetail.textContent=(en?'Observation window: ':'Vaatlusaken: ')+fmt(packet.window_start,en)+' – '+fmt(packet.frame,en)+
-      (packet.quality_median===0||packet.quality_median===null?(en?' · low or unknown quality limits precision':' · madal või teadmata kvaliteet piirab täpsust'):'')+
+      (en?' · quality index is not evidence of local accuracy':' · kvaliteediindeks ei tõenda kohalikku täpsust')+
       (en?' · no detected echo is not proof of dry weather; hatching means no data.':' · tuvastamata kaja ei tähenda kindlalt kuiva ilma; viirutus tähendab andmete puudumist.');
   }
   const english=()=>root.WeatherI18n?.language==='en'||document.documentElement.lang==='en';
@@ -129,7 +129,7 @@
     const ok=visible(packet,kaia,now);
     const age=ok?Math.floor((now-packet.frame)/60):null;
     const statusText=ok?(en?'OPERA · latest available frame ':'OPERA · värskeim kättesaadav kaader ')+fmt(packet.frame,en)+' · '+age+' '+(en?'min ago':'min tagasi')+
-      (packet.quality_median===0?(en?' · low quality index (0/1)':' · madal kvaliteediindeks (0/1)'):packet.quality_median===null?(en?' · quality unknown':' · kvaliteet teadmata'):''):'';
+      (packet.quality_median===null?(en?' · quality unknown':' · kvaliteet teadmata'):(packet.quality_median===0?(en?' · low quality index (0/1)':' · madal kvaliteediindeks (0/1)'):(en?' · quality index ':' · kvaliteediindeks ')+packet.quality_median.toLocaleString(en?'en-GB':'et-EE',{maximumFractionDigits:2})+'/1')):'';
     showMini(ok,en,age,statusText);
     panel.hidden=!active||(!ok&&!delayed(kaia,now));
     if(panel.hidden){content.hidden=true;image.removeAttribute('href');lastImage=null;return;}
@@ -164,26 +164,31 @@
         if(raw.length>2_100_000)throw Error('size');
         return JSON.parse(raw);
       };
-      let p=null;
-      try{p=await fetchPacket('./data/radar-opera.json?v='+Date.now());}catch{}
-      // Never query OPERA upstream per visitor. Use the existing repository
-      // mirror only if Pages and the verified cache are both older than 9 minutes.
-      const current=t=>valid(t)&&t.frame<=Date.now()/1000&&Date.now()/1000-t.frame<=540&&t.last_modified<=Date.now()/1000+60;
-      if(!current(p)&&!current(packet)){
+      // Decode and time-check both responses before choosing a packet. An
+      // invalid or future mirror must never displace a usable Pages frame.
+      let checked=false;
+      async function verified(url){
         try{
-          const mirror=await fetchPacket('https://raw.githubusercontent.com/Taggens/parnumaa-ohukeskus-avalik/main/docs/data/radar-opera.json?v='+Date.now());
-          if(valid(mirror)&&(!valid(p)||mirror.frame>p.frame))p=mirror;
-        }catch{}
+          const p=await fetchPacket(url),now=Date.now()/1000;
+          if(p?.status==='unavailable'&&p?.source==='OPERA CIRRUS'){checked=true;return null;}
+          if(!valid(p)||p.frame>now||p.last_modified>now+60)throw Error('invalid OPERA data');
+          if(now-p.frame>AGE||(packet&&p.frame<=packet.frame)){checked=true;return null;}
+          const img=new Image();
+          img.src='data:image/png;base64,'+p.image;
+          await img.decode();
+          if(img.naturalWidth!==960||img.naturalHeight!==643)throw Error('dimensions');
+          checked=true;return p;
+        }catch{return null;}
       }
-      // A stale or invalid response must not erase a newer verified image.
-      if(valid(p)&&p.frame<=Date.now()/1000&&Date.now()/1000-p.frame<=AGE&&p.last_modified<=Date.now()/1000+60&&(!packet||p.frame>packet.frame)){
-        const img=new Image();
-        img.src='data:image/png;base64,'+p.image;
-        await img.decode();
-        if(img.naturalWidth!==960||img.naturalHeight!==643)throw Error('dimensions');
-        packet=p;
+      let p=await verified('./data/radar-opera.json?v='+Date.now());
+      const current=t=>valid(t)&&t.frame<=Date.now()/1000&&Date.now()/1000-t.frame<=540&&t.last_modified<=Date.now()/1000+60;
+      // Use only our public Pages/repository; never OPERA upstream per visitor.
+      if(!current(p)&&!current(packet)){
+        const mirror=await verified('https://raw.githubusercontent.com/Taggens/parnumaa-ohukeskus-avalik/main/docs/data/radar-opera.json?v='+Date.now());
+        if(mirror&&(!p||mirror.frame>p.frame))p=mirror;
       }
-      failed=false;
+      if(p&&(!packet||p.frame>packet.frame))packet=p;
+      failed=!checked;
     }catch{failed=true;}
     finally{clearTimeout(timeout);loading=false;show();}
   }
