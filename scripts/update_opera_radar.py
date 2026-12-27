@@ -23,6 +23,10 @@ UTC = dt.timezone.utc
 BUCKET = "https://s3.r1.cloud.eumetsat.int/openradar-24h"
 KAIA = "docs/data/radar.json"
 OUTPUT = "docs/data/radar-opera.json"
+HISTORY = "docs/data/radar-opera-history.json"
+HISTORY_LIMIT = 12
+HISTORY_SECONDS = 75 * 60
+HISTORY_BYTES = 1_700_000
 AGE = 900
 PREFETCH = 600  # allow one radar interval for collection and delivery
 BOUNDS = [20.8, 57.3, 28.7, 60.05]
@@ -210,6 +214,45 @@ def git(*args,data=None,env=None):
     return subprocess.check_output(["git",*args],input=data,env=env,timeout=45)
 
 
+def history_packet(p):
+    """Only keep producer-shaped, georeferenced OPERA observations."""
+    if not isinstance(p, dict):
+        return False
+    f=frame_time(p)
+    start=p.get("window_start"); modified=p.get("last_modified")
+    coverage=p.get("coverage_pct"); q=p.get("quality_median")
+    image=p.get("image")
+    return (p.get("schema")==1 and p.get("source")=="OPERA CIRRUS"
+            and p.get("quantity")=="DBZH" and p.get("unit")=="dBZ" and p.get("product")=="MAX"
+            and f is not None and f % 300 == 0
+            and type(start) is int and 540 <= f-start <= 600
+            and type(modified) is int and modified>=f and p.get("bounds")==BOUNDS
+            and type(coverage) in (int,float) and 95<=coverage<=100
+            and "quality_median" in p and (q is None or type(q) in (int,float) and 0<=q<=1)
+            and isinstance(image,str) and image.startswith("iVBORw0KGgo") and len(image)<=2_000_000)
+
+
+def history_bytes(history,old,candidate):
+    """Archive only existing real radar packets; never fetch past frames."""
+    end=candidate["frame"]
+    existing=history.get("frames",[]) if isinstance(history,dict) and history.get("source")=="OPERA CIRRUS" and history.get("schema")==1 else []
+    if not isinstance(existing,list): existing=[]
+    selected={}
+    for p in [*existing[-HISTORY_LIMIT:],old,candidate]:
+        if history_packet(p) and end-HISTORY_SECONDS <= p["frame"] <= end:
+            fields=("schema","source","quantity","product","unit","frame","window_start","last_modified","bounds","coverage_pct","quality_median","image")
+            selected[p["frame"]]={k:p[k] for k in fields}
+            if isinstance(p.get("key"),str) and len(p["key"])<=256: selected[p["frame"]]["key"]=p["key"]
+    frames=[selected[t] for t in sorted(selected)][-HISTORY_LIMIT:]
+    def encode():
+        return json.dumps({"schema":1,"source":"OPERA CIRRUS","latest_frame":end,"frames":frames},ensure_ascii=False,separators=(",",":"),allow_nan=False).encode()
+    payload=encode()
+    while len(payload)>HISTORY_BYTES and frames:
+        frames.pop(0)
+        payload=encode()
+    return payload
+
+
 def publish(candidate,path=OUTPUT):
     for attempt in range(3):
         git("fetch","--quiet","origin","main")
@@ -228,10 +271,13 @@ def publish(candidate,path=OUTPUT):
             return False
         payload=json.dumps(candidate,ensure_ascii=False,separators=(",",":")).encode()
         blob=git("hash-object","-w","--stdin",data=payload).decode().strip()
+        archived=history_bytes(current(HISTORY),old,candidate)
+        history_blob=git("hash-object","-w","--stdin",data=archived).decode().strip()
         with tempfile.TemporaryDirectory() as tmp:
             env=dict(os.environ,GIT_INDEX_FILE=str(Path(tmp)/"index"))
             git("read-tree",parent,env=env)
             git("update-index","--add","--cacheinfo","100644",blob,path,env=env)
+            git("update-index","--add","--cacheinfo","100644",history_blob,HISTORY,env=env)
             tree=git("write-tree",env=env).decode().strip()
         commit=git("commit-tree",tree,"-p",parent,"-m","Uuenda eraldi OPERA varuradarikaadrit").decode().strip()
         try:

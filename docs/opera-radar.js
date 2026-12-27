@@ -25,7 +25,16 @@
     const f=primaryFrame(kaia);
     return f===null||f>now||p.frame>f;
   }
-  if(typeof module==='object'&&module.exports){module.exports={valid,visible,delayed,primaryFrame};return;}
+  function archiveFrames(archive,latest,now){
+    if(!valid(latest))return [];
+    const source=archive?.schema===1&&archive.source==='OPERA CIRRUS'&&Array.isArray(archive.frames)?archive.frames.slice(-24):[];
+    const byTime=new Map();
+    for(const f of [...source,latest]){
+      if(valid(f)&&f.frame<=latest.frame&&f.frame>=latest.frame-4500&&f.frame<=now&&f.last_modified<=now+60)byTime.set(f.frame,f);
+    }
+    return [...byTime.values()].sort((a,b)=>a.frame-b.frame).slice(-12);
+  }
+  if(typeof module==='object'&&module.exports){module.exports={valid,visible,delayed,primaryFrame,archiveFrames};return;}
   if(typeof document==='undefined')return;
   const section=document.getElementById('radar');
   const layout=section?.querySelector('.radar-layout');
@@ -66,7 +75,37 @@
   const license=document.createElement('a');license.href='https://creativecommons.org/licenses/by/4.0/';license.target='_blank';license.rel='noopener noreferrer';license.textContent='CC BY 4.0';
   credits.append(credit,' · ',license);
   legend.append(legendTitle,scale);
-  content.append(svg,legend,detail,note,credits);
+  const histories=[];
+  let decodedArchive=[],selectedFrame=null,historyTimer=null,archiveLoading=false,archiveCheckedFrame=null,archiveLastRequest=0;
+  function historyControls(){
+    const box=document.createElement('div');box.className='radar-history-box';
+    const bar=document.createElement('div');bar.style.display='flex';bar.style.gap='8px';bar.style.alignItems='center';
+    const play=document.createElement('button');play.type='button';play.textContent='▶';
+    const range=document.createElement('input');range.type='range';range.min='0';range.max='0';range.step='1';range.value='0';range.disabled=true;range.style.flex='1';range.style.minWidth='0';
+    const latest=document.createElement('button');latest.type='button';
+    const detail=document.createElement('p');detail.className='fineprint';
+    bar.append(play,range,latest);box.append(bar,detail);
+    range.addEventListener('input',()=>{
+      stopHistory();const f=archiveFrames({schema:1,source:'OPERA CIRRUS',frames:decodedArchive},packet,Date.now()/1000);
+      selectedFrame=Number(range.value)===f.length-1?null:f[Number(range.value)]?.frame??null;show();
+    });
+    latest.addEventListener('click',()=>{stopHistory();selectedFrame=null;show();});
+    play.addEventListener('click',()=>{
+      if(historyTimer){stopHistory();show();return;}
+      historyTimer=setInterval(()=>{
+        const f=archiveFrames({schema:1,source:'OPERA CIRRUS',frames:decodedArchive},packet,Date.now()/1000);
+        if(document.hidden||(!section.classList.contains('active')&&!live?.classList.contains('active'))||f.length<2||!visible(packet,root.V4?.radar,Date.now()/1000)){stopHistory();selectedFrame=null;show();return;}
+        const i=selectedFrame===null?f.length-1:f.findIndex(p=>p.frame===selectedFrame);
+        const j=(i+1)%f.length;
+        selectedFrame=j===f.length-1?null:f[j].frame;show();
+      },650);show();
+    });
+    histories.push({range,play,latest,detail});
+    return box;
+  }
+  function stopHistory(){if(historyTimer){clearInterval(historyTimer);historyTimer=null;}}
+  const fullHistory=historyControls();
+  content.append(svg,fullHistory,legend,detail,note,credits);
   panel.append(heading,status,content);
   layout.before(panel);
   // Mini overview: keep the original interactive KAIA history intact, and
@@ -83,7 +122,8 @@
   scale.style.gridTemplateColumns='repeat(7,minmax(0,1fr))';miniLegend.querySelector('div').style.gridTemplateColumns=scale.style.gridTemplateColumns;
   const miniDetail=document.createElement('p');miniDetail.className='fineprint';
   const miniCredits=credits.cloneNode(true);
-  miniSnapshot.append(miniSvg,miniLegend,miniStatus,miniDetail,miniCredits);
+  const miniHistory=historyControls();
+  miniSnapshot.append(miniSvg,miniHistory,miniLegend,miniStatus,miniDetail,miniCredits);
   let miniKaiaOnly=false,miniLastImage=null,miniShowing=false;
   const originals=[miniMap,miniControls,miniNote].filter(Boolean);
   const oldDisplays=originals.map(n=>n.style.display);
@@ -91,7 +131,7 @@
     mini.querySelector('.vbar')?.append(miniToggle);
     mini.append(miniSnapshot);
     miniToggle.addEventListener('click',()=>{
-      if(miniShowing){miniKaiaOnly=true;show();return;}
+      if(miniShowing){miniKaiaOnly=true;stopHistory();selectedFrame=null;show();return;}
       miniKaiaOnly=false;
       const play=document.getElementById('vplay');
       if(play?.textContent==='Ⅱ')play.click();
@@ -99,7 +139,7 @@
       show();
     });
   }
-  function showMini(ok,en,age,statusText){
+  function showMini(ok,en,age,statusText,display){
     if(!mini||!miniImage||originals.length!==3)return;
     const history=Number(miniRange.value)<Number(miniRange.max);
     const playing=document.getElementById('vplay')?.textContent==='Ⅱ';
@@ -111,12 +151,12 @@
     miniSnapshot.hidden=!chosen;
     originals.forEach((n,i)=>n.style.display=chosen?'none':oldDisplays[i]);
     if(!chosen){miniImage.removeAttribute('href');miniLastImage=null;return;}
-    if(miniLastImage!==packet.image){miniImage.setAttribute('href','data:image/png;base64,'+packet.image);miniLastImage=packet.image;}
+    if(miniLastImage!==display.image){miniImage.setAttribute('href','data:image/png;base64,'+display.image);miniLastImage=display.image;}
     miniSvg.setAttribute('aria-label',en?'OPERA radar reflectivity in dBZ':'OPERA radarikaja dBZ ühikus');
     miniLegendTitle.textContent=en?'Radar reflectivity (dBZ), not rainfall rate':'Radarikaja (dBZ), mitte sajutugevus';
     miniStatus.textContent=statusText;
     miniStatus.style.color='#ffd18e';
-    miniDetail.textContent=(en?'Observation window: ':'Vaatlusaken: ')+fmt(packet.window_start,en)+' – '+fmt(packet.frame,en)+
+    miniDetail.textContent=(en?'Observation window: ':'Vaatlusaken: ')+fmt(display.window_start,en)+' – '+fmt(display.frame,en)+
       (en?' · quality index is not evidence of local accuracy':' · kvaliteediindeks ei tõenda kohalikku täpsust')+
       (en?' · no detected echo is not proof of dry weather; hatching means no data.':' · tuvastamata kaja ei tähenda kindlalt kuiva ilma; viirutus tähendab andmete puudumist.');
   }
@@ -127,13 +167,29 @@
     const now=Date.now()/1000,kaia=root.V4?.radar,en=english();
     const active=section.classList.contains('active');
     const ok=visible(packet,kaia,now);
-    const age=ok?Math.floor((now-packet.frame)/60):null;
-    const statusText=ok?(en?'OPERA · latest available frame ':'OPERA · värskeim kättesaadav kaader ')+fmt(packet.frame,en)+' · '+age+' '+(en?'min ago':'min tagasi')+
-      (packet.quality_median===null?(en?' · quality unknown':' · kvaliteet teadmata'):(packet.quality_median===0?(en?' · low quality index (0/1)':' · madal kvaliteediindeks (0/1)'):(en?' · quality index ':' · kvaliteediindeks ')+packet.quality_median.toLocaleString(en?'en-GB':'et-EE',{maximumFractionDigits:2})+'/1')):'';
-    showMini(ok,en,age,statusText);
+    if(!ok){stopHistory();selectedFrame=null;}
+    const frames=archiveFrames({schema:1,source:'OPERA CIRRUS',frames:decodedArchive},packet,now);
+    if(selectedFrame!==null&&!frames.some(f=>f.frame===selectedFrame)){selectedFrame=null;stopHistory();}
+    const display=selectedFrame===null?packet:frames.find(f=>f.frame===selectedFrame)||packet;
+    const historical=ok&&selectedFrame!==null;
+    const age=ok?Math.floor((now-display.frame)/60):null;
+    const statusText=ok?(historical?(en?'OPERA · historical observation ':'OPERA · ajalooline vaatlus '):(en?'OPERA · latest available frame ':'OPERA · värskeim kättesaadav kaader '))+fmt(display.frame,en)+' · '+age+' '+(en?'min ago':'min tagasi')+
+      (display.quality_median===null?(en?' · quality unknown':' · kvaliteet teadmata'):(display.quality_median===0?(en?' · low quality index (0/1)':' · madal kvaliteediindeks (0/1)'):(en?' · quality index ':' · kvaliteediindeks ')+display.quality_median.toLocaleString(en?'en-GB':'et-EE',{maximumFractionDigits:2})+'/1')):'';
+    for(const h of histories){
+      h.range.max=Math.max(0,frames.length-1);h.range.disabled=!ok||frames.length<2;
+      h.range.value=selectedFrame===null?Math.max(0,frames.length-1):Math.max(0,frames.findIndex(f=>f.frame===selectedFrame));
+      h.range.setAttribute('aria-label',en?'OPERA radar history':'OPERA radarikaadrite ajalugu');
+      h.play.textContent=historyTimer?'Ⅱ':'▶';h.play.disabled=h.range.disabled;
+      h.play.setAttribute('aria-label',en?'Play or pause OPERA history':'Esita või peata OPERA ajalugu');
+      h.latest.textContent=en?'Latest frame':'Uusim kaader';h.latest.disabled=!historical;
+      const gaps=frames.length>1?Math.max(0,(frames.at(-1).frame-frames[0].frame)/300+1-frames.length):0;
+      h.detail.textContent=(en?'OPERA · '+frames.length+' actual observations':'OPERA · '+frames.length+' tegelikku vaatluskaadrit')+
+        (gaps?(en?' · '+gaps+' missing intervals; no interpolated frames.':' · '+gaps+' puuduvat ajasammu; lünki ei interpoleerita.'):(en?'.':'.'));
+    }
+    showMini(ok,en,age,statusText,display);
     panel.hidden=!active||(!ok&&!delayed(kaia,now));
     if(panel.hidden){content.hidden=true;image.removeAttribute('href');lastImage=null;return;}
-    heading.textContent=en?'OPERA · latest European radar reflectivity (dBZ)':'OPERA · värskeim Euroopa radarikaja (dBZ)';
+    heading.textContent=en?'OPERA · European radar reflectivity (dBZ)':'OPERA · Euroopa radarikaja (dBZ)';
     content.hidden=!ok;
     if(!ok){
       image.removeAttribute('href');lastImage=null;
@@ -143,16 +199,39 @@
       return;
     }
     status.textContent=statusText;
-    if(lastImage!==packet.image){image.setAttribute('href','data:image/png;base64,'+packet.image);lastImage=packet.image;}
+    if(lastImage!==display.image){image.setAttribute('href','data:image/png;base64,'+display.image);lastImage=display.image;}
     svg.setAttribute('aria-label',en?'OPERA maximum reflectivity map in dBZ':'OPERA maksimaalse radarikaja kaart dBZ ühikus');
     legendTitle.textContent=en?'Maximum reflectivity (dBZ), not rainfall intensity':'Maksimaalne radarikaja (dBZ), mitte saju intensiivsus';
-    detail.textContent=(en?'Observation window: ':'Vaatlusaken: ')+fmt(packet.window_start,en)+' – '+fmt(packet.frame,en)+' · '+(en?'coverage ':'katvus ')+packet.coverage_pct+'%';
-    const quality=packet.quality_median===null?(en?'unknown':'teadmata'):packet.quality_median.toLocaleString(en?'en-GB':'et-EE',{maximumFractionDigits:2});
+    detail.textContent=(en?'Observation window: ':'Vaatlusaken: ')+fmt(display.window_start,en)+' – '+fmt(display.frame,en)+' · '+(en?'coverage ':'katvus ')+display.coverage_pct+'%';
+    const quality=display.quality_median===null?(en?'unknown':'teadmata'):display.quality_median.toLocaleString(en?'en-GB':'et-EE',{maximumFractionDigits:2});
     note.textContent=(en?'Producer quality index median (echo pixels): ':'Tootja kvaliteediindeksi mediaan kajapikslitel: ')+quality+' / 1. '+
       (en?'Low or unknown quality limits precision. Hatching means no data; transparent areas mean no detected radar echo, not a guarantee of dry conditions. No arrival estimate based on OPERA.':'Madal või teadmata kvaliteet piirab täpsust. Viirutus tähendab andmete puudumist; läbipaistev ala tähendab tuvastamata radarikaja, mitte kindlalt kuiva ilma. OPERA põhjal saabumisaja hinnangut ei anta.');
   }
+  async function refreshHistory(){
+    if(!packet||!visible(packet,root.V4?.radar,Date.now()/1000)||archiveLoading||packet.frame===archiveCheckedFrame||Date.now()-archiveLastRequest<60000)return;
+    const requestedFrame=packet.frame;
+    archiveLoading=true;archiveLastRequest=Date.now();
+    const ctl=new AbortController(),timeout=setTimeout(()=>ctl.abort(),12000);
+    try{
+      const response=await fetch('./data/radar-opera-history.json?v='+requestedFrame,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',signal:ctl.signal});
+      if(!response.ok)throw Error('history HTTP '+response.status);
+      const raw=await response.text();if(raw.length>1_800_000)throw Error('history size');
+      const archive=JSON.parse(raw);
+      if(archive?.schema!==1||archive.source!=='OPERA CIRRUS'||!Array.isArray(archive.frames)||!Number.isInteger(archive.latest_frame)||archive.latest_frame%300!==0||archive.latest_frame>Math.floor(Date.now()/1000)+60||archive.frames.length>12)throw Error('history schema');
+      const candidates=archiveFrames(archive,packet,Date.now()/1000);
+      const decoded=await Promise.all(candidates.map(async p=>{
+        if(p.frame===packet.frame)return p;
+        try{const img=new Image();img.src='data:image/png;base64,'+p.image;await img.decode();
+          return img.naturalWidth===960&&img.naturalHeight===643?p:null;}catch{return null;}
+      }));
+      decodedArchive=archiveFrames({schema:1,source:'OPERA CIRRUS',frames:[...decodedArchive,...decoded.filter(Boolean)].sort((a,b)=>a.frame-b.frame)},packet,Date.now()/1000);
+      if(archive.latest_frame>=requestedFrame&&candidates.length===decoded.filter(Boolean).length)archiveCheckedFrame=requestedFrame;
+    }catch{/* current verified frame remains available; retry after normal interval */}
+    finally{clearTimeout(timeout);archiveLoading=false;show();}
+  }
   async function check(){
     show();
+    if(!document.hidden&&(section.classList.contains('active')||live?.classList.contains('active')))refreshHistory();
     if(document.hidden||(!section.classList.contains('active')&&!live?.classList.contains('active'))||loading||Date.now()-lastRequest<60000)return;
     loading=true;lastRequest=Date.now();show();
     const ctl=new AbortController(),timeout=setTimeout(()=>ctl.abort(),12000);
@@ -187,10 +266,13 @@
         const mirror=await verified('https://raw.githubusercontent.com/Taggens/parnumaa-ohukeskus-avalik/main/docs/data/radar-opera.json?v='+Date.now());
         if(mirror&&(!p||mirror.frame>p.frame))p=mirror;
       }
-      if(p&&(!packet||p.frame>packet.frame))packet=p;
+      if(p&&(!packet||p.frame>packet.frame)){
+        const prior=packet;packet=p;
+        decodedArchive=archiveFrames({schema:1,source:'OPERA CIRRUS',frames:[...decodedArchive,prior].filter(Boolean).sort((a,b)=>a.frame-b.frame)},packet,Date.now()/1000);
+      }
       failed=!checked;
     }catch{failed=true;}
-    finally{clearTimeout(timeout);loading=false;show();}
+    finally{clearTimeout(timeout);loading=false;show();if(!document.hidden)refreshHistory();}
   }
   document.addEventListener('radar-data-updated',check);
   document.addEventListener('visibilitychange',check);
