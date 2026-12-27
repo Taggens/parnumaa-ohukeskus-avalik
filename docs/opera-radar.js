@@ -215,6 +215,7 @@
       if(!response.ok)throw Error('history HTTP '+response.status);
       const raw=await response.text();if(raw.length>1_800_000)throw Error('history size');
       const archive=JSON.parse(raw);
+      if(archive?.schema!==1||archive.source!=='OPERA CIRRUS'||!Array.isArray(archive.frames)||!Number.isInteger(archive.latest_frame)||archive.latest_frame%300!==0||archive.latest_frame>Math.floor(Date.now()/1000)+60||archive.frames.length>12)throw Error('history schema');
       const candidates=archiveFrames(archive,packet,Date.now()/1000);
       const decoded=await Promise.all(candidates.map(async p=>{
         if(p.frame===packet.frame)return p;
@@ -222,7 +223,7 @@
           return img.naturalWidth===960&&img.naturalHeight===643?p:null;}catch{return null;}
       }));
       decodedArchive=archiveFrames({schema:1,source:'OPERA CIRRUS',frames:[...decodedArchive,...decoded.filter(Boolean)].sort((a,b)=>a.frame-b.frame)},packet,Date.now()/1000);
-      archiveCheckedFrame=requestedFrame;
+      if(archive.latest_frame>=requestedFrame&&candidates.length===decoded.filter(Boolean).length)archiveCheckedFrame=requestedFrame;
     }catch{/* current verified frame remains available; retry after normal interval */}
     finally{clearTimeout(timeout);archiveLoading=false;show();}
   }
@@ -263,7 +264,10 @@
         const mirror=await verified('https://raw.githubusercontent.com/Taggens/parnumaa-ohukeskus-avalik/main/docs/data/radar-opera.json?v='+Date.now());
         if(mirror&&(!p||mirror.frame>p.frame))p=mirror;
       }
-      if(p&&(!packet||p.frame>packet.frame))packet=p;
+      if(p&&(!packet||p.frame>packet.frame)){
+        const prior=packet;packet=p;
+        decodedArchive=archiveFrames({schema:1,source:'OPERA CIRRUS',frames:[...decodedArchive,prior].filter(Boolean).sort((a,b)=>a.frame-b.frame)},packet,Date.now()/1000);
+      }
       failed=!checked;
     }catch{failed=true;}
     finally{clearTimeout(timeout);loading=false;show();if(!document.hidden)refreshHistory();}
