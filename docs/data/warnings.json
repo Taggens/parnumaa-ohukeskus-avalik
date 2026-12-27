@@ -1,7 +1,7 @@
 {
   "schema": "official-warnings-v1",
   "status": "ok",
-  "checked_at_utc": "2026-12-27T15:01:29+00:00",
+  "checked_at_utc": "2026-12-27T15:16:29+00:00",
   "items": [
     {
       "area": "Harju maakond",
@@ -141,9 +141,9 @@
     },
     {
       "area": "Soome lahe lääneosa",
-      "message": "Edela- ja lõunatuul 15, puhanguti 21, õhtul kuni 23 m/s. Laine kõrgus 2-3,5 m.  2026-12-27 12:00 - 2026-12-28 01:00",
+      "message": "Edela- ja lõunatuul 15, puhanguti kuni 23 m/s. Laine kõrgus 2-3,5 m.  2026-12-27 12:00 - 2026-12-28 01:00",
       "area_en": "Western Gulf of Finland",
-      "message_en": "Southwest, south 15, in gusts 21, in evening to 23 m/s. Wave height 2-3.5 m. 2026-12-27 12:00 - 2026-12-28 01:00",
+      "message_en": "Southwest, south 15, in gusts to 23 m/s. Wave height 2-3.5 m. 2026-12-27 12:00 - 2026-12-28 01:00",
       "starts_at_utc": "2026-12-27T10:00:00+00:00",
       "ends_at_utc": "2026-12-27T23:00:00+00:00"
     },
@@ -192,29 +192,6 @@
     }
   ],
   "history_v1": [
-    [
-      1798290090,
-      [
-        [
-          "Liivi lahe põhjaosa",
-          "Edela- ja lõunatuul 14, puhanguti 18 m/s. Laine kõrgus 1-2,5 m.",
-          "2026-12-27T00:00:00+00:00",
-          "2026-12-27T10:00:00+00:00"
-        ],
-        [
-          "Liivi lahe põhjaosa",
-          "Edela- ja lõunatuul 15, puhanguti kuni 22 m/s. Laine kõrgus 1-3 m.",
-          "2026-12-27T10:00:00+00:00",
-          "2026-12-27T21:00:00+00:00"
-        ],
-        [
-          "Pärnu maakond",
-          "Lõuna- ja edelatuul puhanguti 15, rannikul kuni 21 m/s. 2026-12-27 11:00 - 2026-12-27 22:00",
-          "2026-12-27T09:00:00+00:00",
-          "2026-12-27T20:00:00+00:00"
-        ]
-      ]
-    ],
     [
       1798290997,
       [
@@ -2802,6 +2779,35 @@
     ],
     [
       1798383689,
+      [
+        [
+          "Liivi lahe põhjaosa",
+          "Edela- ja lõunatuul 15, puhanguti kuni 22 m/s. Laine kõrgus 1-3 m.",
+          "2026-12-27T10:00:00+00:00",
+          "2026-12-27T21:00:00+00:00"
+        ],
+        [
+          "Liivi lahe põhjaosa",
+          "Edela-, lõunatuul 12, puhanguti 17 m/s. Laine kõrgus 1-2,5 m.",
+          "2026-12-28T05:00:00+00:00",
+          "2026-12-28T17:00:00+00:00"
+        ],
+        [
+          "Liivi lahe põhjaosa",
+          "Lõuna-, kagutuul 13, puhanguti 18 m/s. Laine kõrgus 1-2,5 m.",
+          "2026-12-28T17:00:00+00:00",
+          "2026-12-28T21:00:00+00:00"
+        ],
+        [
+          "Pärnu maakond",
+          "Lõuna- ja edelatuul puhanguti 15, rannikul kuni 22 m/s. 2026-12-27 11:00 - 2026-12-27 22:00",
+          "2026-12-27T09:00:00+00:00",
+          "2026-12-27T20:00:00+00:00"
+        ]
+      ]
+    ],
+    [
+      1798384589,
       [
         [
           "Liivi lahe põhjaosa",
