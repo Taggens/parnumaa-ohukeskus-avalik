@@ -1,6 +1,6 @@
 {
  "schema": "river-monitor-v1",
- "generated_at_utc": "2026-12-28T00:16:31Z",
+ "generated_at_utc": "2026-12-28T00:46:27Z",
  "observations": {
   "source": "https://ilmateenistus.ee/ilma_andmed/xml/observations.php",
   "source_status": "ok",
@@ -3632,6 +3632,10 @@
      {
       "t": "2026-12-27T23:00:00Z",
       "cm": 123.0
+     },
+     {
+      "t": "2026-12-28T00:00:00Z",
+      "cm": 123.0
      }
     ]
    },
@@ -4772,6 +4776,14 @@
      {
       "t": "2026-12-27T16:00:00Z",
       "cm": 82.0
+     },
+     {
+      "t": "2026-12-27T23:00:00Z",
+      "cm": 81.0
+     },
+     {
+      "t": "2026-12-28T00:00:00Z",
+      "cm": 81.0
      }
     ]
    }
