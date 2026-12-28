@@ -1,7 +1,7 @@
 {
   "schema": "official-warnings-v1",
   "status": "ok",
-  "checked_at_utc": "2026-12-28T11:46:31+00:00",
+  "checked_at_utc": "2026-12-28T12:01:29+00:00",
   "items": [
     {
       "area": "Peipsi järv",
@@ -21,45 +21,35 @@
     },
     {
       "area": "Soome lahe lääneosa",
-      "message": "Edela-, lõunatuul puhanguti 15 m/s. Laine kõrgus 1,5-2,5 m. 2026-12-28 08:00 - 2026-12-28 17:00",
+      "message": "Lõuna-, kagutuul 14, puhanguti kuni 18 m/s. Laine kõrgus 1,5-2,5 m. 2026-12-28 17:00 - 2026-12-29 05:00",
       "area_en": "Western Gulf of Finland",
-      "message_en": "Southwest, south in gusts 15 m/s. Wave height 1.5-2.5 m. 2026-12-28 08:00 - 2026-12-28 17:00",
-      "starts_at_utc": "2026-12-28T06:00:00+00:00",
-      "ends_at_utc": "2026-12-28T15:00:00+00:00"
-    },
-    {
-      "area": "Läänemere põhjaosa",
-      "message": "Edela- ja läänetuul puhanguti 15 m/s. Laine kõrgus 1-2.5 m.   2026-12-29 00:00 - 2026-12-29 05:00",
-      "area_en": "Northern Baltic Sea",
-      "message_en": "Southwest, west in gusts to 15 m/s. Wave height 1-2.5 m.  2026-12-29 00:00 - 2026-12-29 05:00",
-      "starts_at_utc": "2026-12-28T22:00:00+00:00",
+      "message_en": "South, southeast 14, in gusts to 18 m/s. Wave height 1.5-2.5 m. 2026-12-28 17:00 - 2026-12-29 05:00",
+      "starts_at_utc": "2026-12-28T15:00:00+00:00",
       "ends_at_utc": "2026-12-29T03:00:00+00:00"
     },
     {
+      "area": "Läänemere põhjaosa",
+      "message": "Edela- ja läänetuul 12, puhanguti 17 m/s. Laine kõrgus 1,5-3 m.   2026-12-29 12:00 - 2026-12-30 11:00",
+      "area_en": "Northern Baltic Sea",
+      "message_en": "Southwest, west 12, in gusts to 17 m/s. Wave height 1.5-3 m.  2026-12-29 12:00 - 2026-12-30 11:00",
+      "starts_at_utc": "2026-12-29T10:00:00+00:00",
+      "ends_at_utc": "2026-12-30T09:00:00+00:00"
+    },
+    {
       "area": "Väinameri",
-      "message": "Lõunatuul puhanguti kuni 16 m/s. Laine kõrgus 0,8-1,2 m. 2026-12-28 09:00 - 2026-12-28 18:00",
+      "message": "Lõunatuul puhanguti kuni 16 m/s. Laine kõrgus 0,8-1,2 m. 2026-12-28 14:00 - 2026-12-28 18:00",
       "area_en": "Moonsund",
-      "message_en": "South in gusts to 16 m/s. Wave height 0.8-1,2 m. 2026-12-28 09:00 - 2026-12-28 18:00",
-      "starts_at_utc": "2026-12-28T07:00:00+00:00",
+      "message_en": "South in gusts to 16 m/s. Wave height 0.8-1,2 m. 2026-12-28 14:00 - 2026-12-28 18:00",
+      "starts_at_utc": "2026-12-28T12:00:00+00:00",
       "ends_at_utc": "2026-12-28T16:00:00+00:00"
     },
     {
       "area": "Liivi lahe põhjaosa",
+      "message": "Edela-, lõunatuul 12, puhanguti 16 m/s. Laine kõrgus 1-2,5 m. 2026-12-28 13:00 - 2026-12-28 19:00",
       "area_en": "Northern Gulf of Riga",
-      "message": "Edela-, lõunatuul 12, puhanguti 17 m/s. Laine kõrgus 1-2,5 m.",
-      "message_en": "Southwest, south 12, in gusts 17 m/s. Wave height 1-2.5 m.",
-      "starts_at_utc": "2026-12-28T05:00:00+00:00",
-      "ends_at_utc": "2026-12-28T17:00:00+00:00",
-      "source": "official_warning_map"
-    },
-    {
-      "area": "Liivi lahe põhjaosa",
-      "area_en": "Northern Gulf of Riga",
-      "message": "Lõuna-, kagutuul 13, puhanguti 18 m/s. Laine kõrgus 1-2,5 m.",
-      "message_en": "South, southeast 13, in gusts 18 m/s. Wave height 1-2.5 m.",
-      "starts_at_utc": "2026-12-28T17:00:00+00:00",
-      "ends_at_utc": "2026-12-28T21:00:00+00:00",
-      "source": "official_warning_map"
+      "message_en": "Southwest, south 12, in gusts 16 m/s. Wave height 1-2.5 m. 2026-12-28 13:00 - 2026-12-28 19:00",
+      "starts_at_utc": "2026-12-28T11:00:00+00:00",
+      "ends_at_utc": "2026-12-28T17:00:00+00:00"
     }
   ],
   "history_v1": [
@@ -2465,6 +2455,17 @@
           "Lõuna-, kagutuul 13, puhanguti 18 m/s. Laine kõrgus 1-2,5 m.",
           "2026-12-28T17:00:00+00:00",
           "2026-12-28T21:00:00+00:00"
+        ]
+      ]
+    ],
+    [
+      1798459289,
+      [
+        [
+          "Liivi lahe põhjaosa",
+          "Edela-, lõunatuul 12, puhanguti 16 m/s. Laine kõrgus 1-2,5 m. 2026-12-28 13:00 - 2026-12-28 19:00",
+          "2026-12-28T11:00:00+00:00",
+          "2026-12-28T17:00:00+00:00"
         ]
       ]
     ]
