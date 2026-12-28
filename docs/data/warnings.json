@@ -1,7 +1,7 @@
 {
   "schema": "official-warnings-v1",
   "status": "ok",
-  "checked_at_utc": "2026-12-28T03:31:41+00:00",
+  "checked_at_utc": "2026-12-28T03:46:33+00:00",
   "items": [
     {
       "area": "Peipsi järv",
@@ -37,11 +37,11 @@
     },
     {
       "area": "Väinameri",
-      "message": "Lõunatuul puhanguti kuni 16 m/s. Laine kõrgus 0,8-1,2 m. 2026-12-28 09:00 - 2026-12-28 18:00",
+      "message": "Lõuna-, kagutuul puhanguti 16 m/s.  Laine kõrgus 0,8-1,2 m. 2026-12-28 18:00 - 2026-12-29 01:00",
       "area_en": "Moonsund",
-      "message_en": "South in gusts to 16 m/s. Wave height 0.8-1,2 m. 2026-12-28 09:00 - 2026-12-28 18:00",
-      "starts_at_utc": "2026-12-28T07:00:00+00:00",
-      "ends_at_utc": "2026-12-28T16:00:00+00:00"
+      "message_en": "South, southeast in gusts 16 m/s. Wave height 0.8-1,2 m. 2026-12-28 18:00 - 2026-12-29 01:00",
+      "starts_at_utc": "2026-12-28T16:00:00+00:00",
+      "ends_at_utc": "2026-12-28T23:00:00+00:00"
     },
     {
       "area": "Liivi lahe põhjaosa",
@@ -2680,6 +2680,23 @@
     ],
     [
       1798428701,
+      [
+        [
+          "Liivi lahe põhjaosa",
+          "Edela-, lõunatuul 12, puhanguti 17 m/s. Laine kõrgus 1-2,5 m.",
+          "2026-12-28T05:00:00+00:00",
+          "2026-12-28T17:00:00+00:00"
+        ],
+        [
+          "Liivi lahe põhjaosa",
+          "Lõuna-, kagutuul 13, puhanguti 18 m/s. Laine kõrgus 1-2,5 m.",
+          "2026-12-28T17:00:00+00:00",
+          "2026-12-28T21:00:00+00:00"
+        ]
+      ]
+    ],
+    [
+      1798429593,
       [
         [
           "Liivi lahe põhjaosa",
