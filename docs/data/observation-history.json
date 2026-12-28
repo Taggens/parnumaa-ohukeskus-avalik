@@ -3,12 +3,6 @@
   "stations": {
     "taltech": [
       {
-        "time": "2026-12-27T19:55:00Z",
-        "temperature": 4.0,
-        "pressure": 1001.8,
-        "humidity": 96.5
-      },
-      {
         "time": "2026-12-27T20:10:00Z",
         "temperature": 4.2,
         "pressure": 1001.8,
@@ -97,21 +91,15 @@
         "temperature": 4.0,
         "pressure": 1002.0,
         "humidity": 93.5
+      },
+      {
+        "time": "2026-12-27T23:55:00Z",
+        "temperature": 4.0,
+        "pressure": 1001.9,
+        "humidity": 94.5
       }
     ],
     "coast": [
-      {
-        "time": "2026-12-27T19:46:36Z",
-        "temperature": 4.1,
-        "pressure": 1004.7,
-        "humidity": 93.6
-      },
-      {
-        "time": "2026-12-27T20:01:30Z",
-        "temperature": 4.2,
-        "pressure": 1004.6,
-        "humidity": 93.6
-      },
       {
         "time": "2026-12-27T20:16:33Z",
         "temperature": 4.2,
@@ -201,14 +189,15 @@
         "temperature": 4.0,
         "pressure": 1005.1,
         "humidity": 92.8
+      },
+      {
+        "time": "2026-12-27T23:46:30Z",
+        "temperature": 4.0,
+        "pressure": 1005.0,
+        "humidity": 92.8
       }
     ],
     "airport": [
-      {
-        "time": "2026-12-27T19:50:00Z",
-        "temperature": 4.0,
-        "pressure": 1004.0
-      },
       {
         "time": "2026-12-27T20:20:00Z",
         "temperature": 4.0,
@@ -246,10 +235,6 @@
       }
     ],
     "sea": [
-      {
-        "time": "2026-12-27T16:50:00Z",
-        "level": 59.0
-      },
       {
         "time": "2026-12-27T17:10:00Z",
         "level": 61.0
@@ -353,6 +338,10 @@
       {
         "time": "2026-12-27T23:30:00Z",
         "level": 51.0
+      },
+      {
+        "time": "2026-12-27T23:40:00Z",
+        "level": 51.0
       }
     ]
   },
@@ -360,26 +349,26 @@
     "source": "https://www.ilmateenistus.ee/ilm/ilmavaatlused/vaatlusandmed/maxmin-ohutemp/",
     "local_date": "2026-12-28",
     "from_utc": "2026-12-27T22:00:00Z",
-    "through_utc": "2026-12-27T23:00:00Z",
-    "expected_hours": 1,
+    "through_utc": "2026-12-28T00:00:00Z",
+    "expected_hours": 2,
     "stations": {
       "26128": {
         "observed_hours": 1,
-        "complete": true,
-        "min_c": 4.7,
-        "max_c": 5.0
+        "complete": false,
+        "min_c": null,
+        "max_c": null
       },
       "26226": {
         "observed_hours": 1,
-        "complete": true,
-        "min_c": 4.6,
-        "max_c": 5.1
+        "complete": false,
+        "min_c": null,
+        "max_c": null
       },
       "41127": {
         "observed_hours": 1,
-        "complete": true,
-        "min_c": 5.0,
-        "max_c": 5.1
+        "complete": false,
+        "min_c": null,
+        "max_c": null
       },
       "41174": {
         "observed_hours": 0,
@@ -389,27 +378,27 @@
       },
       "41196": {
         "observed_hours": 1,
-        "complete": true,
-        "min_c": 5.4,
-        "max_c": 5.6
+        "complete": false,
+        "min_c": null,
+        "max_c": null
       },
       "41197": {
         "observed_hours": 1,
-        "complete": true,
-        "min_c": 4.9,
-        "max_c": 5.2
+        "complete": false,
+        "min_c": null,
+        "max_c": null
       },
       "41803": {
         "observed_hours": 1,
-        "complete": true,
-        "min_c": 3.8,
-        "max_c": 4.2
+        "complete": false,
+        "min_c": null,
+        "max_c": null
       },
       "86031": {
         "observed_hours": 1,
-        "complete": true,
-        "min_c": 5.0,
-        "max_c": 5.4
+        "complete": false,
+        "min_c": null,
+        "max_c": null
       }
     },
     "hours": {
@@ -452,16 +441,6 @@
     "source": "Keskkonnaagentuur",
     "retention_days": 7,
     "hours": [
-      {
-        "station": "Pärnu",
-        "unit": "mm",
-        "period_hours": 1,
-        "timestamp_verified": true,
-        "period_start_utc": "2026-12-20T23:00:00Z",
-        "observed_at_utc": "2026-12-21T00:00:00Z",
-        "source_received_at_utc": "2026-12-21T00:59:39Z",
-        "value_mm": 0.0
-      },
       {
         "station": "Pärnu",
         "unit": "mm",
@@ -2129,7 +2108,7 @@
         "timestamp_verified": true,
         "period_start_utc": "2026-12-27T22:00:00Z",
         "observed_at_utc": "2026-12-27T23:00:00Z",
-        "source_received_at_utc": "2026-12-27T23:44:06Z",
+        "source_received_at_utc": "2026-12-27T23:59:58Z",
         "value_mm": 0.0
       }
     ]
@@ -2182,6 +2161,12 @@
         "published_at_utc": "2026-12-27T23:46:03Z",
         "wind_ms": 9.2,
         "gust_ms": 10.8
+      },
+      {
+        "observed_at_utc": "2026-12-27T23:55:00Z",
+        "published_at_utc": "2026-12-28T00:01:03Z",
+        "wind_ms": 8.5,
+        "gust_ms": 9.8
       }
     ]
   }
