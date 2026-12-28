@@ -1,6 +1,6 @@
 {
   "schema": "power-monitor-v1",
-  "attempted_at_utc": "2026-12-28T08:16:17+00:00",
+  "attempted_at_utc": "2026-12-28T08:31:19+00:00",
   "status": "ok",
   "source": "https://rikkekaart.elektrilevi.ee/geoserver-api/GetApplicationData",
   "map": "https://elektrilevi.ee/et/katkestused/katkestuste-kaart",
@@ -62,20 +62,8 @@
       "planned_customers": 0
     }
   ],
-  "checked_at_utc": "2026-12-28T08:16:17+00:00",
+  "checked_at_utc": "2026-12-28T08:31:19+00:00",
   "history_v1": [
-    [
-      1798352179,
-      [
-        [
-          "Lääneranna vald",
-          1,
-          5,
-          0,
-          0
-        ]
-      ]
-    ],
     [
       1798353080,
       [
@@ -801,6 +789,25 @@
     ],
     [
       1798445777,
+      [
+        [
+          "Pärnu linn",
+          0,
+          0,
+          1,
+          2
+        ],
+        [
+          "Saarde vald",
+          2,
+          46,
+          0,
+          0
+        ]
+      ]
+    ],
+    [
+      1798446679,
       [
         [
           "Pärnu linn",
