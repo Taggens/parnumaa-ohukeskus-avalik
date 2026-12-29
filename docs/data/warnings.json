@@ -1,7 +1,7 @@
 {
   "schema": "official-warnings-v1",
   "status": "ok",
-  "checked_at_utc": "2026-12-29T03:46:32+00:00",
+  "checked_at_utc": "2026-12-29T04:01:32+00:00",
   "items": [
     {
       "area": "Peipsi järv",
@@ -21,40 +21,22 @@
     },
     {
       "area": "Läänemere põhjaosa",
-      "message": "Lääne- ja edelatuul 13, puhanguti kuni 18 m/s. Laine kõrgus 1,5-3 m.   2026-12-29 05:00 - 2026-12-30 11:00",
+      "message": "Lääne- ja edelatuul 13, puhanguti kuni 18 m/s. Laine kõrgus 1,5-3 m.   2026-12-29 05:00 - 2026-12-30 09:00",
       "area_en": "Northern Baltic Sea",
-      "message_en": "West, southwest 13, in gusts to 18 m/s. Wave height 1.5-3 m.  2026-12-29 05:00 - 2026-12-30 11:00",
+      "message_en": "West, southwest 13, in gusts to 18 m/s. Wave height 1.5-3 m.  2026-12-29 05:00 - 2026-12-30 09:00",
       "starts_at_utc": "2026-12-29T03:00:00+00:00",
-      "ends_at_utc": "2026-12-30T09:00:00+00:00"
+      "ends_at_utc": "2026-12-30T07:00:00+00:00"
     },
     {
       "area": "Liivi lahe põhjaosa",
+      "message": "Lõuna- ja edelatuul 12, puhanguti kuni 17 m/s. Laine kõrgus 1-2 m. 2026-12-29 01:00 - 2026-12-29 06:00",
       "area_en": "Northern Gulf of Riga",
-      "message": "Lõuna- ja edelatuul 12, puhanguti kuni 17 m/s. Laine kõrgus 1-2 m.",
-      "message_en": "South, southwest 12, in gusts to 17 m/s. Wave height 1-2 m.",
+      "message_en": "South, southwest 12, in gusts to 17 m/s. Wave height 1-2 m. 2026-12-29 01:00 - 2026-12-29 06:00",
       "starts_at_utc": "2026-12-28T23:00:00+00:00",
-      "ends_at_utc": "2026-12-29T04:00:00+00:00",
-      "source": "official_warning_map"
+      "ends_at_utc": "2026-12-29T04:00:00+00:00"
     }
   ],
   "history_v1": [
-    [
-      1798422394,
-      [
-        [
-          "Liivi lahe põhjaosa",
-          "Edela-, lõunatuul 12, puhanguti 17 m/s. Laine kõrgus 1-2,5 m.",
-          "2026-12-28T05:00:00+00:00",
-          "2026-12-28T17:00:00+00:00"
-        ],
-        [
-          "Liivi lahe põhjaosa",
-          "Lõuna-, kagutuul 13, puhanguti 18 m/s. Laine kõrgus 1-2,5 m.",
-          "2026-12-28T17:00:00+00:00",
-          "2026-12-28T21:00:00+00:00"
-        ]
-      ]
-    ],
     [
       1798423298,
       [
@@ -1784,6 +1766,17 @@
         [
           "Liivi lahe põhjaosa",
           "Lõuna- ja edelatuul 12, puhanguti kuni 17 m/s. Laine kõrgus 1-2 m.",
+          "2026-12-28T23:00:00+00:00",
+          "2026-12-29T04:00:00+00:00"
+        ]
+      ]
+    ],
+    [
+      1798516892,
+      [
+        [
+          "Liivi lahe põhjaosa",
+          "Lõuna- ja edelatuul 12, puhanguti kuni 17 m/s. Laine kõrgus 1-2 m. 2026-12-29 01:00 - 2026-12-29 06:00",
           "2026-12-28T23:00:00+00:00",
           "2026-12-29T04:00:00+00:00"
         ]
