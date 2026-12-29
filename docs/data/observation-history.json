@@ -3,12 +3,6 @@
   "stations": {
     "taltech": [
       {
-        "time": "2026-12-29T14:10:00Z",
-        "temperature": 3.6,
-        "pressure": 990.1,
-        "humidity": 92.0
-      },
-      {
         "time": "2026-12-29T14:25:00Z",
         "temperature": 3.6,
         "pressure": 990.2,
@@ -97,15 +91,15 @@
         "temperature": 4.2,
         "pressure": 992.0,
         "humidity": 86.2
+      },
+      {
+        "time": "2026-12-29T18:10:00Z",
+        "temperature": 4.1,
+        "pressure": 992.0,
+        "humidity": 88.7
       }
     ],
     "coast": [
-      {
-        "time": "2026-12-29T14:16:27Z",
-        "temperature": 3.6,
-        "pressure": 993.0,
-        "humidity": 91.7
-      },
       {
         "time": "2026-12-29T14:31:32Z",
         "temperature": 3.6,
@@ -195,6 +189,12 @@
         "temperature": 4.1,
         "pressure": 995.0,
         "humidity": 86.2
+      },
+      {
+        "time": "2026-12-29T18:07:02Z",
+        "temperature": 4.1,
+        "pressure": 995.0,
+        "humidity": 86.2
       }
     ],
     "airport": [
@@ -240,10 +240,6 @@
       }
     ],
     "sea": [
-      {
-        "time": "2026-12-29T11:10:00Z",
-        "level": 64.0
-      },
       {
         "time": "2026-12-29T11:20:00Z",
         "level": 64.0
@@ -347,6 +343,10 @@
       {
         "time": "2026-12-29T17:40:00Z",
         "level": 59.0
+      },
+      {
+        "time": "2026-12-29T18:00:00Z",
+        "level": 58.0
       }
     ]
   },
@@ -358,16 +358,16 @@
     "expected_hours": 20,
     "stations": {
       "26128": {
-        "observed_hours": 19,
-        "complete": false,
-        "min_c": null,
-        "max_c": null
+        "observed_hours": 20,
+        "complete": true,
+        "min_c": 3.0,
+        "max_c": 4.6
       },
       "26226": {
-        "observed_hours": 19,
-        "complete": false,
-        "min_c": null,
-        "max_c": null
+        "observed_hours": 20,
+        "complete": true,
+        "min_c": 2.5,
+        "max_c": 5.1
       },
       "41127": {
         "observed_hours": 20,
@@ -382,10 +382,10 @@
         "max_c": null
       },
       "41196": {
-        "observed_hours": 18,
-        "complete": false,
-        "min_c": null,
-        "max_c": null
+        "observed_hours": 20,
+        "complete": true,
+        "min_c": 1.6,
+        "max_c": 4.6
       },
       "41197": {
         "observed_hours": 20,
@@ -394,10 +394,10 @@
         "max_c": 4.7
       },
       "41803": {
-        "observed_hours": 19,
-        "complete": false,
-        "min_c": null,
-        "max_c": null
+        "observed_hours": 20,
+        "complete": true,
+        "min_c": 1.8,
+        "max_c": 4.5
       },
       "86031": {
         "observed_hours": 20,
@@ -1043,6 +1043,10 @@
         "41127": [
           2.6,
           3.6
+        ],
+        "41196": [
+          3.9,
+          4.1
         ]
       },
       "2026-12-29T18:00:00Z": {
@@ -1057,6 +1061,22 @@
         "41127": [
           3.5,
           3.6
+        ],
+        "26226": [
+          4.6,
+          5.0
+        ],
+        "41803": [
+          3.9,
+          4.2
+        ],
+        "26128": [
+          3.4,
+          3.8
+        ],
+        "41196": [
+          3.8,
+          4.1
         ]
       }
     }
@@ -2737,6 +2757,16 @@
         "observed_at_utc": "2026-12-29T17:00:00Z",
         "source_received_at_utc": "2026-12-29T17:59:26Z",
         "value_mm": 0.0
+      },
+      {
+        "station": "Pärnu",
+        "unit": "mm",
+        "period_hours": 1,
+        "timestamp_verified": true,
+        "period_start_utc": "2026-12-29T17:00:00Z",
+        "observed_at_utc": "2026-12-29T18:00:00Z",
+        "source_received_at_utc": "2026-12-29T18:15:28Z",
+        "value_mm": 0.0
       }
     ]
   },
@@ -3064,6 +3094,12 @@
         "published_at_utc": "2026-12-29T18:01:05Z",
         "wind_ms": 6.8,
         "gust_ms": 8.3
+      },
+      {
+        "observed_at_utc": "2026-12-29T18:10:00Z",
+        "published_at_utc": "2026-12-29T18:16:06Z",
+        "wind_ms": 6.0,
+        "gust_ms": 7.5
       }
     ]
   }
