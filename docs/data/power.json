@@ -1,6 +1,6 @@
 {
   "schema": "power-monitor-v1",
-  "attempted_at_utc": "2026-12-29T16:31:29+00:00",
+  "attempted_at_utc": "2026-12-29T16:46:24+00:00",
   "status": "ok",
   "source": "https://rikkekaart.elektrilevi.ee/geoserver-api/GetApplicationData",
   "map": "https://elektrilevi.ee/et/katkestused/katkestuste-kaart",
@@ -62,12 +62,8 @@
       "planned_customers": 0
     }
   ],
-  "checked_at_utc": "2026-12-29T16:31:30+00:00",
+  "checked_at_utc": "2026-12-29T16:46:25+00:00",
   "history_v1": [
-    [
-      1798469178,
-      []
-    ],
     [
       1798470083,
       []
@@ -498,6 +494,10 @@
     ],
     [
       1798561890,
+      []
+    ],
+    [
+      1798562785,
       []
     ]
   ]
