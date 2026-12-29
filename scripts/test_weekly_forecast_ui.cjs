@@ -30,4 +30,6 @@ assert.equal(elements['okf-weekly-rows'].old,false);
 assert.equal(elements['okf-weekly-title'].textContent,'7-day weather outlook');
 assert.match(elements['okf-weekly-info'].textContent,/unavailable|No fresh/);
 assert.match(html,/catch\(_weeklyError\)\{clearWeeklyForecast\(\)/);
-console.log('Weekly UI model/date/freshness and render failure checks passed.');
+const css=fs.readFileSync(require('node:path').join(__dirname,'../docs/weekly-forecast.css'),'utf8');
+assert.match(css,/#app #forecast #okf-weekly table \{min-width:0;max-width:100%;width:100%;table-layout:fixed/);
+console.log('Weekly UI model/date/freshness, render failure and scoped table width checks passed.');

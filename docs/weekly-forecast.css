@@ -1,7 +1,7 @@
 #okf-weekly {margin-block:12px;min-width:0}
 #okf-weekly h3 {margin-top:0}
 #okf-weekly-info {overflow-wrap:anywhere}
-#okf-weekly table {width:100%;table-layout:fixed;border-collapse:collapse;font-size:.88rem}
+#app #forecast #okf-weekly table {min-width:0;max-width:100%;width:100%;table-layout:fixed;border-collapse:collapse;font-size:.88rem}
 #okf-weekly th,#okf-weekly td {padding:.58rem .42rem;border-bottom:1px solid var(--lv-line,#436064);text-align:left;overflow-wrap:anywhere;vertical-align:top}
 #okf-weekly thead th {font-size:.76rem;background:var(--lv-table-head,#173436)}
 #okf-weekly tbody th {font-weight:600}
