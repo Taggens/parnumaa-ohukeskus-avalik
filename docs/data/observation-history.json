@@ -73,15 +73,15 @@
         "temperature": 3.1,
         "pressure": 987.2,
         "humidity": 100.0
+      },
+      {
+        "time": "2026-12-29T03:35:00Z",
+        "temperature": 3.5,
+        "pressure": 987.2,
+        "humidity": 100.0
       }
     ],
     "coast": [
-      {
-        "time": "2026-12-28T23:46:30Z",
-        "temperature": 2.7,
-        "pressure": 992.4,
-        "humidity": 90.5
-      },
       {
         "time": "2026-12-29T00:01:31Z",
         "temperature": 2.6,
@@ -171,6 +171,12 @@
         "temperature": 2.8,
         "pressure": 990.3,
         "humidity": 97.4
+      },
+      {
+        "time": "2026-12-29T03:31:30Z",
+        "temperature": 3.2,
+        "pressure": 990.3,
+        "humidity": 98.0
       }
     ],
     "airport": [
@@ -208,13 +214,14 @@
         "time": "2026-12-29T02:50:00Z",
         "temperature": 3.0,
         "pressure": 990.0
+      },
+      {
+        "time": "2026-12-29T03:20:00Z",
+        "temperature": 3.0,
+        "pressure": 990.0
       }
     ],
     "sea": [
-      {
-        "time": "2026-12-28T20:40:00Z",
-        "level": 37.0
-      },
       {
         "time": "2026-12-28T21:00:00Z",
         "level": 39.0
@@ -306,6 +313,10 @@
       {
         "time": "2026-12-29T03:20:00Z",
         "level": 53.0
+      },
+      {
+        "time": "2026-12-29T03:30:00Z",
+        "level": 54.0
       }
     ]
   },
@@ -2222,7 +2233,7 @@
         "timestamp_verified": true,
         "period_start_utc": "2026-12-29T02:00:00Z",
         "observed_at_utc": "2026-12-29T03:00:00Z",
-        "source_received_at_utc": "2026-12-29T03:28:45Z",
+        "source_received_at_utc": "2026-12-29T03:44:39Z",
         "value_mm": 0.9
       }
     ]
@@ -2305,6 +2316,12 @@
         "published_at_utc": "2026-12-29T03:31:02Z",
         "wind_ms": 9.0,
         "gust_ms": 10.9
+      },
+      {
+        "observed_at_utc": "2026-12-29T03:35:00Z",
+        "published_at_utc": "2026-12-29T03:46:02Z",
+        "wind_ms": 8.4,
+        "gust_ms": 10.7
       }
     ]
   }
