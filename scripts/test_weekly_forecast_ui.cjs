@@ -19,4 +19,15 @@ assert.equal(read(wrap([source('icon_eu',{[dates[0]]:day})]),'parnu',now).source
 assert.equal(read(wrap([source('ecmwf_ifs025',{[dates[0]]:{...day,precip_sum_mm:-1}})]),'parnu',now).rows[0].precip.length,0);
 assert.equal(read(wrap([source('ecmwf_ifs025',{[dates[0]]:day})]),'sindi',now).sources.length,0);
 assert.equal(read(null,'parnu',now).rows.length,7);
-console.log('Weekly UI model/date/freshness checks passed.');
+// The independent render failure must clear old place data, even if the script is unavailable.
+const fs=require('node:fs'),vm=require('node:vm');
+const html=fs.readFileSync(require('node:path').join(__dirname,'../docs/index.html'),'utf8');
+const clear=html.match(/function clearWeeklyForecast\(\)\{[\s\S]*?\n\}/)[0];
+const elements={'okf-weekly-rows':{old:true,replaceChildren(){this.old=false}},'okf-weekly-title':{textContent:'old place'},'okf-weekly-info':{textContent:'old source'}};
+const context=vm.createContext({$:id=>elements[id],roadText:(_et,en)=>en});
+vm.runInContext(clear+';clearWeeklyForecast()',context);
+assert.equal(elements['okf-weekly-rows'].old,false);
+assert.equal(elements['okf-weekly-title'].textContent,'7-day weather outlook');
+assert.match(elements['okf-weekly-info'].textContent,/unavailable|No fresh/);
+assert.match(html,/catch\(_weeklyError\)\{clearWeeklyForecast\(\)/);
+console.log('Weekly UI model/date/freshness and render failure checks passed.');
