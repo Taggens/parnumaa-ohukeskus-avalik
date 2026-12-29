@@ -1,7 +1,7 @@
 {
   "schema": "official-warnings-v1",
   "status": "ok",
-  "checked_at_utc": "2026-12-29T18:01:48+00:00",
+  "checked_at_utc": "2026-12-29T18:16:39+00:00",
   "items": [
     {
       "area": "Läänemere põhjaosa",
@@ -969,6 +969,10 @@
     ],
     [
       1798567308,
+      []
+    ],
+    [
+      1798568199,
       []
     ]
   ]
