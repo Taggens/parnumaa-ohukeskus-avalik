@@ -15,7 +15,7 @@ TZ = ZoneInfo("Europe/Tallinn")
 def fixture(now, model="ecmwf_ifs025"):
     day = now.astimezone(TZ).date()
     start, _ = day_bounds(day, TZ)
-    end, _ = day_bounds(day + dt.timedelta(days=9), TZ)
+    end, _ = day_bounds(day + dt.timedelta(days=10), TZ)
     return [{"t": t, "temp": 3.25, "precip": 0.1, "wind": 4.0, "gust": 7.0}
             for t in range(start, end, 3600)]
 
@@ -43,6 +43,22 @@ class Tests(unittest.TestCase):
         week=aggregate_days(self.rows,"ecmwf_ifs025",self.now)
         self.assertEqual(week["2026-12-30"]["precip_sum_mm"],7.3)
         self.assertEqual(week["2026-12-31"]["precip_sum_mm"],2.4)
+
+    def test_cached_before_midnight_export_after_midnight(self):
+        fetched = dt.datetime(2026,12,29,21,53,tzinfo=UTC)
+        exported = dt.datetime(2026,12,29,22,1,tzinfo=UTC)
+        expected = ["2026-12-31","2027-01-01","2027-01-02","2027-01-03","2027-01-04","2027-01-05","2027-01-06"]
+        source = api_fixture(fetched)
+        for model in MODEL_IDS:
+            raw = extract_weekly_hours(source,model)
+            self.assertEqual(len(raw),240)
+            week = aggregate_days(raw,model,exported)
+            self.assertEqual(list(week),expected)
+            self.assertTrue(all(v["precip_sum_mm"]==2.4 and v["gust_max_ms"]==7.0 and v["temp_min_c"]==3.25 for v in week.values()))
+            previous_nine_days = aggregate_days(raw[:216],model,exported)
+            self.assertIsNone(previous_nine_days["2027-01-06"]["precip_sum_mm"])
+            self.assertIsNone(previous_nine_days["2027-01-06"]["gust_max_ms"])
+        self.assertEqual(len(short_response(source,"ecmwf_ifs025")["hourly"]["time"]),120)
 
     def test_dst_spring_autumn(self):
         for now,date,hours in ((dt.datetime(2027,3,27,12,tzinfo=UTC),"2027-03-28",23),
@@ -80,10 +96,10 @@ class Tests(unittest.TestCase):
 
     def test_api_units_and_short_response(self):
         source=api_fixture(self.now)
-        self.assertEqual(len(extract_weekly_hours(source,"ecmwf_ifs025")),216)
+        self.assertEqual(len(extract_weekly_hours(source,"ecmwf_ifs025")),240)
         self.assertEqual(len(short_response(source,"ecmwf_ifs025")["hourly"]["time"]),120)
         self.assertEqual(short_response(source,"icon_eu"),source)
-        self.assertEqual(len(source["hourly"]["time"]),216)
+        self.assertEqual(len(source["hourly"]["time"]),240)
         source["hourly_units"]["precipitation"]="wrong"
         self.assertEqual(extract_weekly_hours(source,"ecmwf_ifs025"),[])
 
@@ -152,6 +168,8 @@ class Tests(unittest.TestCase):
         compile(candidate_server(source),"fixture-server.py","exec")
         compile(candidate_exporter(exporter),"fixture-export.py","exec")
         self.assertIn("weekly_hours",candidate_server(source))
+        self.assertEqual(candidate_server(source).count("params['forecast_days'] == 10"),4)
+        self.assertIn("(10 if weekly_helper is not None else 5)",candidate_server(source))
         self.assertIn("'weekly':weekly",candidate_exporter(exporter))
         with self.assertRaises(ValueError):candidate_server(source+source)
 

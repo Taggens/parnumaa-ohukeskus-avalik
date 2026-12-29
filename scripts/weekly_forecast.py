@@ -13,7 +13,8 @@ MODEL_IDS = ("ecmwf_ifs025", "gfs_global")
 PLACES = ("parnu", "haademeeste", "tostamaa", "sindi")
 SCHEMA = "parnu-weekly-v1"
 LIMITS = {"temp": (-90, 65), "wind": (0, 100), "gust": (0, 125), "precip": (0, 350)}
-MAX_HOURS = 218  # nine local calendar days, including the autumn DST extra hour.
+HORIZON_DAYS = 10  # Covers a cached response across the next local midnight.
+MAX_HOURS = HORIZON_DAYS * 24 + 2  # Includes the autumn DST extra hour.
 
 # IANA tzdb 2026c Europe/Tallinn (public-domain time zone data),
 # SHA256 e1ae890b4688a4ccea215ecedf9ce81b42cb270910ab90285d9da2be489cebec.

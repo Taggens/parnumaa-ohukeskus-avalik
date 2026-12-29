@@ -29,9 +29,10 @@ def candidate_server(text):
                 "                weekly_helper = candidate_weekly\n"
                 "        except Exception:\n"
                 "            pass  # leave the original 5-day request unchanged")
-    # Nine days cover seven complete days beginning tomorrow plus the closing
-    # precipitation/gust timestamp. The original variables/retry policy is intact.
-    text = once(text, "'forecast_days': 5,", "'forecast_days': (9 if weekly_helper is not None else 5),")
+    # Ten days cover seven complete days beginning tomorrow even if export
+    # crosses midnight before the next collection, including the final closing
+    # precipitation/gust timestamp. Variables and retry policy remain unchanged.
+    text = once(text, "'forecast_days': 5,", "'forecast_days': (10 if weekly_helper is not None else 5),")
     text = once(text, "        for requested_vars in dict.fromkeys(variants):",
                 "        pending_variants = list(dict.fromkeys(variants))\n"
                 "        for variant_index, requested_vars in enumerate(pending_variants):")
@@ -41,7 +42,7 @@ def candidate_server(text):
                 "            except urllib.error.HTTPError as exc:\n"
                 "                if exc.code not in (400, 422):\n"
                 "                    raise\n"
-                "                if params['forecast_days'] == 9 and weekly_helper is not None:\n"
+                "                if params['forecast_days'] == 10 and weekly_helper is not None:\n"
                 "                    try:\n"
                 "                        refused = weekly_helper.horizon_refused(exc.read(2048))\n"
                 "                    except Exception:\n"
@@ -51,21 +52,21 @@ def candidate_server(text):
                 "                        pending_variants.insert(variant_index + 1, requested_vars)\n"
                 "                continue\n"
                 "            if isinstance(candidate, dict) and candidate.get('error'):\n"
-                "                if params['forecast_days'] == 9 and weekly_helper is not None and weekly_helper.horizon_refused(candidate.get('reason')):\n"
+                "                if params['forecast_days'] == 10 and weekly_helper is not None and weekly_helper.horizon_refused(candidate.get('reason')):\n"
                 "                    params['forecast_days'] = 5\n"
                 "                    pending_variants.insert(variant_index + 1, requested_vars)\n"
                 "                continue")
     return once(text, "        parsed = parse_weather(data, model, place_key)\n        record_source(key, 'forecast', parsed)",
                 "        # Keep the existing five-day inputs independent of the weekly data.\n"
                 "        short_data = data\n"
-                "        if params['forecast_days'] == 9 and weekly_helper is not None:\n"
+                "        if params['forecast_days'] == 10 and weekly_helper is not None:\n"
                 "            try:\n"
                 "                short_data = weekly_helper.short_response(data, model)\n"
                 "            except Exception:\n"
                 "                # The original parser remains available if weekly slicing fails.\n"
                 "                short_data = data\n"
                 "        parsed = parse_weather(short_data, model, place_key)\n"
-                "        if params['forecast_days'] == 9 and weekly_helper is not None:\n"
+                "        if params['forecast_days'] == 10 and weekly_helper is not None:\n"
                 "            try:\n"
                 "                weekly = weekly_helper.extract_weekly_hours(data, model)\n"
                 "                if weekly:\n"

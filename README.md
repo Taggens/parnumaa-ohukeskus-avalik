@@ -81,7 +81,7 @@ ei muuda sisendfaile ega ekspordi reaalset andmebaasi. Näiteks:
 python scripts/prepare_weekly_windows_candidate.py --server /safe-copy/server.py --exporter /safe-copy/export_snapshot.py --output /new-weekly-staging
 ```
 
-Kandidaat pikendab juba olemasolevat ECMWF/GFS päringut üheksa kalendripäevani
+Kandidaat pikendab juba olemasolevat ECMWF/GFS päringut kümne kalendripäevani (ka südaööd ületava ekspordi korral)
 (seitse järgmist päeva ja sulgev kesköötund), jättes lühemate mudelite
 päringud samaks. Põhiprognoos saab endiselt esimese viie päeva sisendi ja avalik
 `places[].models[].hours` jääb 72-tunni piiriga. Ainult selgesõnalise
