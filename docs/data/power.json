@@ -1,6 +1,6 @@
 {
   "schema": "power-monitor-v1",
-  "attempted_at_utc": "2026-12-29T13:31:19+00:00",
+  "attempted_at_utc": "2026-12-29T13:46:29+00:00",
   "status": "ok",
   "source": "https://rikkekaart.elektrilevi.ee/geoserver-api/GetApplicationData",
   "map": "https://elektrilevi.ee/et/katkestused/katkestuste-kaart",
@@ -62,46 +62,8 @@
       "planned_customers": 0
     }
   ],
-  "checked_at_utc": "2026-12-29T13:31:19+00:00",
+  "checked_at_utc": "2026-12-29T13:46:30+00:00",
   "history_v1": [
-    [
-      1798457479,
-      [
-        [
-          "Pärnu linn",
-          1,
-          29,
-          0,
-          0
-        ],
-        [
-          "Saarde vald",
-          2,
-          46,
-          0,
-          0
-        ]
-      ]
-    ],
-    [
-      1798458382,
-      [
-        [
-          "Pärnu linn",
-          1,
-          29,
-          0,
-          0
-        ],
-        [
-          "Saarde vald",
-          2,
-          46,
-          0,
-          0
-        ]
-      ]
-    ],
     [
       1798459280,
       [
@@ -564,6 +526,10 @@
     ],
     [
       1798551079,
+      []
+    ],
+    [
+      1798551990,
       []
     ]
   ]
