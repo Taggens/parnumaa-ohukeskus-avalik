@@ -1,20 +1,15 @@
 {
   "schema": "parnu-observation-history-v1",
   "stations": {
-    "taltech": [],
+    "taltech": [
+      {
+        "time": "2026-12-29T00:25:00Z",
+        "temperature": 2.0,
+        "pressure": 989.0,
+        "humidity": 97.5
+      }
+    ],
     "coast": [
-      {
-        "time": "2026-12-28T20:17:00Z",
-        "temperature": 3.3,
-        "pressure": 994.7,
-        "humidity": 85.8
-      },
-      {
-        "time": "2026-12-28T20:31:31Z",
-        "temperature": 3.4,
-        "pressure": 994.6,
-        "humidity": 84.5
-      },
       {
         "time": "2026-12-28T20:46:41Z",
         "temperature": 3.5,
@@ -98,14 +93,15 @@
         "temperature": 2.6,
         "pressure": 992.4,
         "humidity": 91.8
+      },
+      {
+        "time": "2026-12-29T00:16:31Z",
+        "temperature": 2.4,
+        "pressure": 992.3,
+        "humidity": 92.8
       }
     ],
     "airport": [
-      {
-        "time": "2026-12-28T20:20:00Z",
-        "temperature": 3.0,
-        "pressure": 994.0
-      },
       {
         "time": "2026-12-28T20:50:00Z",
         "temperature": 3.0,
@@ -143,10 +139,6 @@
       }
     ],
     "sea": [
-      {
-        "time": "2026-12-28T17:20:00Z",
-        "level": 36.0
-      },
       {
         "time": "2026-12-28T17:40:00Z",
         "level": 35.0
@@ -250,6 +242,10 @@
       {
         "time": "2026-12-29T00:00:00Z",
         "level": 46.0
+      },
+      {
+        "time": "2026-12-29T00:20:00Z",
+        "level": 47.0
       }
     ]
   },
@@ -273,10 +269,10 @@
         "max_c": 3.7
       },
       "41127": {
-        "observed_hours": 1,
-        "complete": false,
-        "min_c": null,
-        "max_c": null
+        "observed_hours": 2,
+        "complete": true,
+        "min_c": 2.5,
+        "max_c": 3.2
       },
       "41174": {
         "observed_hours": 2,
@@ -291,10 +287,10 @@
         "max_c": 2.9
       },
       "41197": {
-        "observed_hours": 1,
-        "complete": false,
-        "min_c": null,
-        "max_c": null
+        "observed_hours": 2,
+        "complete": true,
+        "min_c": 2.2,
+        "max_c": 3.1
       },
       "41803": {
         "observed_hours": 2,
@@ -303,10 +299,10 @@
         "max_c": 3.2
       },
       "86031": {
-        "observed_hours": 1,
-        "complete": false,
-        "min_c": null,
-        "max_c": null
+        "observed_hours": 2,
+        "complete": true,
+        "min_c": 1.6,
+        "max_c": 3.0
       }
     },
     "hours": {
@@ -364,6 +360,18 @@
         "41174": [
           2.6,
           2.9
+        ],
+        "86031": [
+          1.6,
+          2.3
+        ],
+        "41197": [
+          2.2,
+          2.7
+        ],
+        "41127": [
+          2.5,
+          2.8
         ]
       }
     }
@@ -2052,7 +2060,7 @@
         "timestamp_verified": true,
         "period_start_utc": "2026-12-28T23:00:00Z",
         "observed_at_utc": "2026-12-29T00:00:00Z",
-        "source_received_at_utc": "2026-12-29T00:12:38Z",
+        "source_received_at_utc": "2026-12-29T00:28:33Z",
         "value_mm": 0.0
       }
     ]
@@ -2063,6 +2071,13 @@
     "source": "TalTech",
     "unit": "m/s",
     "local_date": "2026-12-29",
-    "samples": []
+    "samples": [
+      {
+        "observed_at_utc": "2026-12-29T00:25:00Z",
+        "published_at_utc": "2026-12-29T00:31:02Z",
+        "wind_ms": 10.0,
+        "gust_ms": 12.0
+      }
+    ]
   }
 }
