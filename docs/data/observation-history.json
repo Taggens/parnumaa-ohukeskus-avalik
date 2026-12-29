@@ -91,15 +91,15 @@
         "temperature": 3.4,
         "pressure": 987.6,
         "humidity": 92.8
+      },
+      {
+        "time": "2026-12-29T06:25:00Z",
+        "temperature": 3.4,
+        "pressure": 987.8,
+        "humidity": 91.1
       }
     ],
     "coast": [
-      {
-        "time": "2026-12-29T02:31:32Z",
-        "temperature": 2.4,
-        "pressure": 990.7,
-        "humidity": 95.2
-      },
       {
         "time": "2026-12-29T02:35:57Z",
         "temperature": 2.5,
@@ -189,14 +189,15 @@
         "temperature": 3.5,
         "pressure": 990.4,
         "humidity": 91.8
+      },
+      {
+        "time": "2026-12-29T06:16:30Z",
+        "temperature": 3.4,
+        "pressure": 990.6,
+        "humidity": 91.7
       }
     ],
     "airport": [
-      {
-        "time": "2026-12-29T02:20:00Z",
-        "temperature": 2.0,
-        "pressure": 990.0
-      },
       {
         "time": "2026-12-29T02:50:00Z",
         "temperature": 3.0,
@@ -234,14 +235,6 @@
       }
     ],
     "sea": [
-      {
-        "time": "2026-12-28T23:20:00Z",
-        "level": 42.0
-      },
-      {
-        "time": "2026-12-28T23:30:00Z",
-        "level": 43.0
-      },
       {
         "time": "2026-12-28T23:50:00Z",
         "level": 44.0
@@ -329,6 +322,10 @@
       {
         "time": "2026-12-29T05:50:00Z",
         "level": 61.0
+      },
+      {
+        "time": "2026-12-29T06:10:00Z",
+        "level": 62.0
       }
     ]
   },
@@ -2347,7 +2344,7 @@
         "timestamp_verified": true,
         "period_start_utc": "2026-12-29T05:00:00Z",
         "observed_at_utc": "2026-12-29T06:00:00Z",
-        "source_received_at_utc": "2026-12-29T06:13:06Z",
+        "source_received_at_utc": "2026-12-29T06:29:01Z",
         "value_mm": 0.2
       }
     ]
@@ -2496,6 +2493,12 @@
         "published_at_utc": "2026-12-29T06:16:02Z",
         "wind_ms": 9.5,
         "gust_ms": 11.7
+      },
+      {
+        "observed_at_utc": "2026-12-29T06:25:00Z",
+        "published_at_utc": "2026-12-29T06:31:02Z",
+        "wind_ms": 8.8,
+        "gust_ms": 11.9
       }
     ]
   }
