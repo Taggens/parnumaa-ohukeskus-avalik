@@ -1,7 +1,7 @@
 {
   "schema": "official-warnings-v1",
   "status": "ok",
-  "checked_at_utc": "2026-12-29T10:16:32+00:00",
+  "checked_at_utc": "2026-12-29T10:31:31+00:00",
   "items": [
     {
       "area": "Peipsi järv",
@@ -1413,6 +1413,10 @@
     ],
     [
       1798539392,
+      []
+    ],
+    [
+      1798540291,
       []
     ]
   ]
