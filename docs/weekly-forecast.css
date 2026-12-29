@@ -1,0 +1,14 @@
+#okf-weekly {margin-block:12px;min-width:0}
+#okf-weekly h3 {margin-top:0}
+#okf-weekly-info {overflow-wrap:anywhere}
+#okf-weekly table {width:100%;table-layout:fixed;border-collapse:collapse;font-size:.88rem}
+#okf-weekly th,#okf-weekly td {padding:.58rem .42rem;border-bottom:1px solid var(--lv-line,#436064);text-align:left;overflow-wrap:anywhere;vertical-align:top}
+#okf-weekly thead th {font-size:.76rem;background:var(--lv-table-head,#173436)}
+#okf-weekly tbody th {font-weight:600}
+#okf-weekly tbody tr.weekly-later {background:var(--lv-table-stripe,#102729)}
+#okf-weekly .weekly-models {display:block;margin-top:.18rem;font-size:.68rem;font-weight:400;line-height:1.15;opacity:.8}
+@media(max-width:450px){
+  #okf-weekly th,#okf-weekly td {padding:.45rem .22rem;font-size:.79rem}
+  #okf-weekly thead th {font-size:.68rem}
+  #okf-weekly .weekly-models {font-size:.6rem}
+}
