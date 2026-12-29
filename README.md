@@ -56,3 +56,49 @@ Kui muudad `docs/index.html` sisest JavaScripti, käivita
 `python scripts/update_csp.py --check` kontrollib vastavust; regressiooni- ja
 avaldamisvoog ei lase aegunud poliitikat läbi. Ära luba skriptidele
 `unsafe-inline`. Andmefailide tavauuendus ei nõua räside muutmist.
+
+### Pikema ilmaprognoosi kandidaat (testiharu)
+
+Ilmaprognoosilehel saab valida 6, 12, 24, 48 või 72 tundi; lühema
+andmekatte korral näidatakse olemasolevat tundide arvu. Varasemad 24/48 tunni
+kokkuvõtted ja hoiatusloogika on eraldi ning jäävad muutmata.
+
+Uus 7-päeva vaade (homsest alates, seitse täis Eesti kalenderpäeva) kasutab
+valikulist `state.json.weather.weekly` välja. See ei tee brauserist uusi
+allikapäringuid. ECMWF IFS ja NOAA GFS esitatakse eraldi allikatena, nende
+täispäevade hinnangute vahemikuna. Vahemik ei ole tõenäosus ega ametlik
+hoiatus. Puuduvad või aegunud hinnangud on kriipsud, mitte nullid. Sademete
+ja puhangute väärtused kuuluvad eelnevasse tunnivahemikku; järgmise päeva
+kesköö lõpetab eelmise päeva summa/maksimumi. Päeva temperatuur on
+tunniandmete min/max. 23/25 tunnised Eesti päevad ja aastavahetus on testitud.
+
+**Windowsi andmetootja tuleb enne avaldamist eraldi testkeskkonnas kontrollida.**
+`scripts/prepare_weekly_windows_candidate.py` loob ainult uude kausta kaks
+kohaliku lähtekoodi kandidaatkoopiat ning `weekly_forecast.py` abimooduli;
+ei muuda sisendfaile ega ekspordi reaalset andmebaasi. Näiteks:
+
+```sh
+python scripts/prepare_weekly_windows_candidate.py --server /safe-copy/server.py --exporter /safe-copy/export_snapshot.py --output /new-weekly-staging
+```
+
+Kandidaat pikendab juba olemasolevat ECMWF/GFS päringut kümne kalendripäevani (ka südaööd ületava ekspordi korral)
+(seitse järgmist päeva ja sulgev kesköötund), jättes lühemate mudelite
+päringud samaks. Põhiprognoos saab endiselt esimese viie päeva sisendi ja avalik
+`places[].models[].hours` jääb 72-tunni piiriga. Ainult selgesõnalise
+`forecast_days` ulatuse tagasilükkamise korral on üks viiepäevane tagasikäik;
+429/403 või üldine võrgutõrge ei käivita uusi lisapäringuid. Nädala
+andmetootja ja eksportija peavad abimooduli puudumisel toimima vanaviisi.
+Abimooduli IANA 2026c Europe/Tallinn varu-TZif (esmalt eelistatakse
+paigaldatud ajavööndiandmeid) väldib uue Windowsi sõltuvuse paigaldamist.
+Allikas on [Open-Meteo](https://open-meteo.com/en/docs); pikemad mudelid
+[ECMWF](https://open-meteo.com/en/docs/ecmwf-api) ja [GFS](https://open-meteo.com/en/docs/gfs-api).
+Enne kasutuselevõttu tuleb kontrollida tegelikku andmekatet ja teenuse
+kasutustingimusi; uut ajastatud päringut või tasulist teenust ei looda.
+
+```sh
+python -B scripts/test_weekly_forecast.py
+node scripts/test_weekly_forecast_ui.cjs
+python scripts/update_csp.py --check
+```
+
+Ära lae avalikku hoidlasse Windowsi privaatset lähtekoodi ega kandidaatkoopiaid.
