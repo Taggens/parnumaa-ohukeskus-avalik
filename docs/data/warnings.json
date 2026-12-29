@@ -1,7 +1,7 @@
 {
   "schema": "official-warnings-v1",
   "status": "ok",
-  "checked_at_utc": "2026-12-29T03:35:59+00:00",
+  "checked_at_utc": "2026-12-29T03:46:32+00:00",
   "items": [
     {
       "area": "Peipsi järv",
@@ -13,19 +13,19 @@
     },
     {
       "area": "Soome lahe idaosa",
-      "message": "Lõuna- ja edelatuul puhanguti 15 m/s. Laine kõrgus 1-2 m.  2026-12-29 12:00 - 2026-12-30 00:00",
+      "message": "Lõuna- ja kagutuul puhanguti 15 m/s. Laine kõrgus 1-2 m.  2026-12-29 00:00 - 2026-12-29 12:00",
       "area_en": "Eastern Gulf of Finland",
-      "message_en": "South, southwest wind in gusts to 15 m/s. Wave height 1-2 m.  2026-12-29 12:00 - 2026-12-30 00:00",
-      "starts_at_utc": "2026-12-29T10:00:00+00:00",
-      "ends_at_utc": "2026-12-29T22:00:00+00:00"
+      "message_en": "South, southeast in gusts to 15 m/s. Wave height 1-2 m.   2026-12-29 00:00 - 2026-12-29 12:00",
+      "starts_at_utc": "2026-12-28T22:00:00+00:00",
+      "ends_at_utc": "2026-12-29T10:00:00+00:00"
     },
     {
       "area": "Läänemere põhjaosa",
-      "message": "Edela- ja läänetuul puhanguti 15 m/s. Laine kõrgus 1-2.5 m.   2026-12-29 00:00 - 2026-12-29 05:00",
+      "message": "Lääne- ja edelatuul 13, puhanguti kuni 18 m/s. Laine kõrgus 1,5-3 m.   2026-12-29 05:00 - 2026-12-30 11:00",
       "area_en": "Northern Baltic Sea",
-      "message_en": "Southwest, west in gusts to 15 m/s. Wave height 1-2.5 m.  2026-12-29 00:00 - 2026-12-29 05:00",
-      "starts_at_utc": "2026-12-28T22:00:00+00:00",
-      "ends_at_utc": "2026-12-29T03:00:00+00:00"
+      "message_en": "West, southwest 13, in gusts to 18 m/s. Wave height 1.5-3 m.  2026-12-29 05:00 - 2026-12-30 11:00",
+      "starts_at_utc": "2026-12-29T03:00:00+00:00",
+      "ends_at_utc": "2026-12-30T09:00:00+00:00"
     },
     {
       "area": "Liivi lahe põhjaosa",
@@ -1769,6 +1769,17 @@
     ],
     [
       1798515359,
+      [
+        [
+          "Liivi lahe põhjaosa",
+          "Lõuna- ja edelatuul 12, puhanguti kuni 17 m/s. Laine kõrgus 1-2 m.",
+          "2026-12-28T23:00:00+00:00",
+          "2026-12-29T04:00:00+00:00"
+        ]
+      ]
+    ],
+    [
+      1798515992,
       [
         [
           "Liivi lahe põhjaosa",
