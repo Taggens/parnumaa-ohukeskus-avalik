@@ -3,12 +3,6 @@
   "stations": {
     "taltech": [
       {
-        "time": "2026-12-29T02:40:00Z",
-        "temperature": 2.6,
-        "pressure": 987.3,
-        "humidity": 100.0
-      },
-      {
         "time": "2026-12-29T02:55:00Z",
         "temperature": 2.6,
         "pressure": 987.3,
@@ -97,21 +91,15 @@
         "temperature": 3.4,
         "pressure": 987.8,
         "humidity": 91.1
+      },
+      {
+        "time": "2026-12-29T06:40:00Z",
+        "temperature": 3.3,
+        "pressure": 987.8,
+        "humidity": 92.5
       }
     ],
     "coast": [
-      {
-        "time": "2026-12-29T02:35:57Z",
-        "temperature": 2.5,
-        "pressure": 990.6,
-        "humidity": 95.6
-      },
-      {
-        "time": "2026-12-29T02:46:34Z",
-        "temperature": 2.6,
-        "pressure": 990.5,
-        "humidity": 95.9
-      },
       {
         "time": "2026-12-29T03:01:56Z",
         "temperature": 2.7,
@@ -195,6 +183,12 @@
         "temperature": 3.4,
         "pressure": 990.6,
         "humidity": 91.7
+      },
+      {
+        "time": "2026-12-29T06:31:30Z",
+        "temperature": 3.4,
+        "pressure": 990.7,
+        "humidity": 92.2
       }
     ],
     "airport": [
@@ -326,6 +320,10 @@
       {
         "time": "2026-12-29T06:10:00Z",
         "level": 62.0
+      },
+      {
+        "time": "2026-12-29T06:20:00Z",
+        "level": 61.0
       }
     ]
   },
@@ -2344,7 +2342,7 @@
         "timestamp_verified": true,
         "period_start_utc": "2026-12-29T05:00:00Z",
         "observed_at_utc": "2026-12-29T06:00:00Z",
-        "source_received_at_utc": "2026-12-29T06:29:01Z",
+        "source_received_at_utc": "2026-12-29T06:44:55Z",
         "value_mm": 0.2
       }
     ]
@@ -2499,6 +2497,12 @@
         "published_at_utc": "2026-12-29T06:31:02Z",
         "wind_ms": 8.8,
         "gust_ms": 11.9
+      },
+      {
+        "observed_at_utc": "2026-12-29T06:40:00Z",
+        "published_at_utc": "2026-12-29T06:46:02Z",
+        "wind_ms": 7.4,
+        "gust_ms": 9.7
       }
     ]
   }
