@@ -1,26 +1,9 @@
 {
   "schema": "official-warnings-v1",
   "status": "ok",
-  "checked_at_utc": "2026-12-29T20:01:59+00:00",
+  "checked_at_utc": "2026-12-29T20:16:33+00:00",
   "items": [],
   "history_v1": [
-    [
-      1798481792,
-      [
-        [
-          "Liivi lahe põhjaosa",
-          "Edelatuul 12, puhanguti kuni 17 m/s. Laine kõrgus 1-2 m.",
-          "2026-12-28T23:00:00+00:00",
-          "2026-12-29T04:00:00+00:00"
-        ],
-        [
-          "Liivi lahe põhjaosa",
-          "Lõuna-, kagutuul 13, puhanguti 18 m/s. Laine kõrgus 1-2,5 m.",
-          "2026-12-28T17:00:00+00:00",
-          "2026-12-28T23:00:00+00:00"
-        ]
-      ]
-    ],
     [
       1798482691,
       [
@@ -854,6 +837,10 @@
     ],
     [
       1798574519,
+      []
+    ],
+    [
+      1798575393,
       []
     ]
   ]
