@@ -3,12 +3,6 @@
   "stations": {
     "taltech": [
       {
-        "time": "2026-12-29T16:40:00Z",
-        "temperature": 4.2,
-        "pressure": 991.5,
-        "humidity": 84.6
-      },
-      {
         "time": "2026-12-29T16:55:00Z",
         "temperature": 4.1,
         "pressure": 991.6,
@@ -97,6 +91,12 @@
         "temperature": 4.5,
         "pressure": 992.7,
         "humidity": 84.6
+      },
+      {
+        "time": "2026-12-29T20:40:00Z",
+        "temperature": 4.4,
+        "pressure": 992.8,
+        "humidity": 86.2
       }
     ],
     "coast": [
@@ -195,6 +195,12 @@
         "temperature": 4.2,
         "pressure": 995.7,
         "humidity": 86.5
+      },
+      {
+        "time": "2026-12-29T20:31:32Z",
+        "temperature": 4.2,
+        "pressure": 995.6,
+        "humidity": 84.9
       }
     ],
     "airport": [
@@ -232,13 +238,14 @@
         "time": "2026-12-29T19:50:00Z",
         "temperature": 4.0,
         "pressure": 995.0
+      },
+      {
+        "time": "2026-12-29T20:20:00Z",
+        "temperature": 4.0,
+        "pressure": 995.0
       }
     ],
     "sea": [
-      {
-        "time": "2026-12-29T13:40:00Z",
-        "level": 66.0
-      },
       {
         "time": "2026-12-29T13:50:00Z",
         "level": 66.0
@@ -341,6 +348,10 @@
       },
       {
         "time": "2026-12-29T20:20:00Z",
+        "level": 54.0
+      },
+      {
+        "time": "2026-12-29T20:30:00Z",
         "level": 54.0
       }
     ]
@@ -2836,7 +2847,7 @@
         "timestamp_verified": true,
         "period_start_utc": "2026-12-29T19:00:00Z",
         "observed_at_utc": "2026-12-29T20:00:00Z",
-        "source_received_at_utc": "2026-12-29T20:28:32Z",
+        "source_received_at_utc": "2026-12-29T20:44:28Z",
         "value_mm": 0.0
       }
     ]
@@ -3225,6 +3236,12 @@
         "published_at_utc": "2026-12-29T20:31:04Z",
         "wind_ms": 7.7,
         "gust_ms": 9.6
+      },
+      {
+        "observed_at_utc": "2026-12-29T20:40:00Z",
+        "published_at_utc": "2026-12-29T20:46:03Z",
+        "wind_ms": 7.1,
+        "gust_ms": 9.2
       }
     ]
   }
