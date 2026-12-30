@@ -91,15 +91,15 @@
         "temperature": 3.5,
         "pressure": 996.8,
         "humidity": 92.2
+      },
+      {
+        "time": "2026-12-30T12:25:00Z",
+        "temperature": 3.6,
+        "pressure": 996.8,
+        "humidity": 93.9
       }
     ],
     "coast": [
-      {
-        "time": "2026-12-30T08:31:32Z",
-        "temperature": 3.3,
-        "pressure": 999.1,
-        "humidity": 92.7
-      },
       {
         "time": "2026-12-30T08:46:32Z",
         "temperature": 3.8,
@@ -189,6 +189,12 @@
         "temperature": 3.4,
         "pressure": 999.8,
         "humidity": 92.1
+      },
+      {
+        "time": "2026-12-30T12:30:10Z",
+        "temperature": 3.3,
+        "pressure": 999.8,
+        "humidity": 92.9
       }
     ],
     "airport": [
@@ -225,6 +231,11 @@
       {
         "time": "2026-12-30T11:50:00Z",
         "temperature": 4.0,
+        "pressure": 999.0
+      },
+      {
+        "time": "2026-12-30T12:20:00Z",
+        "temperature": 3.0,
         "pressure": 999.0
       }
     ],
@@ -328,6 +339,10 @@
       {
         "time": "2026-12-30T11:50:00Z",
         "level": 49.0
+      },
+      {
+        "time": "2026-12-30T12:10:00Z",
+        "level": 50.0
       }
     ]
   },
@@ -2530,7 +2545,7 @@
         "timestamp_verified": true,
         "period_start_utc": "2026-12-30T11:00:00Z",
         "observed_at_utc": "2026-12-30T12:00:00Z",
-        "source_received_at_utc": "2026-12-30T12:11:09Z",
+        "source_received_at_utc": "2026-12-30T12:27:01Z",
         "value_mm": 0.4
       }
     ]
@@ -2883,6 +2898,12 @@
         "published_at_utc": "2026-12-30T12:16:02Z",
         "wind_ms": 8.2,
         "gust_ms": 9.7
+      },
+      {
+        "observed_at_utc": "2026-12-30T12:25:00Z",
+        "published_at_utc": "2026-12-30T12:31:02Z",
+        "wind_ms": 7.1,
+        "gust_ms": 8.4
       }
     ]
   }
