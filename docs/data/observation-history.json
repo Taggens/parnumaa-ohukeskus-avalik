@@ -3,12 +3,6 @@
   "stations": {
     "taltech": [
       {
-        "time": "2026-12-30T11:40:00Z",
-        "temperature": 3.6,
-        "pressure": 996.6,
-        "humidity": 85.1
-      },
-      {
         "time": "2026-12-30T11:55:00Z",
         "temperature": 3.7,
         "pressure": 996.6,
@@ -94,6 +88,12 @@
       },
       {
         "time": "2026-12-30T15:25:00Z",
+        "temperature": 3.5,
+        "pressure": 997.3,
+        "humidity": 100.0
+      },
+      {
+        "time": "2026-12-30T15:40:00Z",
         "temperature": 3.5,
         "pressure": 997.3,
         "humidity": 100.0
@@ -195,6 +195,12 @@
         "temperature": 3.3,
         "pressure": 1000.4,
         "humidity": 96.8
+      },
+      {
+        "time": "2026-12-30T15:31:32Z",
+        "temperature": 3.4,
+        "pressure": 1000.4,
+        "humidity": 97.3
       }
     ],
     "airport": [
@@ -232,13 +238,14 @@
         "time": "2026-12-30T14:50:00Z",
         "temperature": 3.0,
         "pressure": 1000.0
+      },
+      {
+        "time": "2026-12-30T15:20:00Z",
+        "temperature": 3.0,
+        "pressure": 1000.0
       }
     ],
     "sea": [
-      {
-        "time": "2026-12-30T08:40:00Z",
-        "level": 57.0
-      },
       {
         "time": "2026-12-30T08:50:00Z",
         "level": 58.0
@@ -342,6 +349,10 @@
       {
         "time": "2026-12-30T15:10:00Z",
         "level": 46.0
+      },
+      {
+        "time": "2026-12-30T15:30:00Z",
+        "level": 45.0
       }
     ]
   },
@@ -2654,7 +2665,7 @@
         "timestamp_verified": true,
         "period_start_utc": "2026-12-30T14:00:00Z",
         "observed_at_utc": "2026-12-30T15:00:00Z",
-        "source_received_at_utc": "2026-12-30T15:27:10Z",
+        "source_received_at_utc": "2026-12-30T15:43:16Z",
         "value_mm": 0.1
       }
     ]
@@ -3085,6 +3096,12 @@
         "published_at_utc": "2026-12-30T15:31:02Z",
         "wind_ms": 6.7,
         "gust_ms": 8.0
+      },
+      {
+        "observed_at_utc": "2026-12-30T15:40:00Z",
+        "published_at_utc": "2026-12-30T15:46:02Z",
+        "wind_ms": 7.0,
+        "gust_ms": 8.2
       }
     ]
   }
