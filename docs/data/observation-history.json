@@ -3,12 +3,6 @@
   "stations": {
     "taltech": [
       {
-        "time": "2026-12-30T16:40:00Z",
-        "temperature": 3.4,
-        "pressure": 997.3,
-        "humidity": 100.0
-      },
-      {
         "time": "2026-12-30T16:55:00Z",
         "temperature": 3.5,
         "pressure": 997.4,
@@ -97,15 +91,15 @@
         "temperature": 2.8,
         "pressure": 997.4,
         "humidity": 100.0
+      },
+      {
+        "time": "2026-12-30T20:40:00Z",
+        "temperature": 2.8,
+        "pressure": 997.0,
+        "humidity": 100.0
       }
     ],
     "coast": [
-      {
-        "time": "2026-12-30T16:46:42Z",
-        "temperature": 3.4,
-        "pressure": 1000.3,
-        "humidity": 96.5
-      },
       {
         "time": "2026-12-30T17:01:33Z",
         "temperature": 3.4,
@@ -195,6 +189,12 @@
         "temperature": 3.0,
         "pressure": 1000.6,
         "humidity": 97.1
+      },
+      {
+        "time": "2026-12-30T20:31:36Z",
+        "temperature": 3.0,
+        "pressure": 1000.5,
+        "humidity": 97.4
       }
     ],
     "airport": [
@@ -232,13 +232,14 @@
         "time": "2026-12-30T19:50:00Z",
         "temperature": 3.0,
         "pressure": 1000.0
+      },
+      {
+        "time": "2026-12-30T20:20:00Z",
+        "temperature": 3.0,
+        "pressure": 1000.0
       }
     ],
     "sea": [
-      {
-        "time": "2026-12-30T13:40:00Z",
-        "level": 47.0
-      },
       {
         "time": "2026-12-30T14:00:00Z",
         "level": 48.0
@@ -342,6 +343,10 @@
       {
         "time": "2026-12-30T20:10:00Z",
         "level": 38.0
+      },
+      {
+        "time": "2026-12-30T20:30:00Z",
+        "level": 37.0
       }
     ]
   },
@@ -2832,7 +2837,7 @@
         "timestamp_verified": true,
         "period_start_utc": "2026-12-30T19:00:00Z",
         "observed_at_utc": "2026-12-30T20:00:00Z",
-        "source_received_at_utc": "2026-12-30T20:29:19Z",
+        "source_received_at_utc": "2026-12-30T20:45:13Z",
         "value_mm": 0.0
       }
     ]
@@ -3382,6 +3387,12 @@
         "observed_at_utc": "2026-12-30T20:25:00Z",
         "published_at_utc": "2026-12-30T20:31:04Z",
         "wind_ms": 5.8,
+        "gust_ms": 6.6
+      },
+      {
+        "observed_at_utc": "2026-12-30T20:40:00Z",
+        "published_at_utc": "2026-12-30T20:46:03Z",
+        "wind_ms": 5.7,
         "gust_ms": 6.6
       }
     ]
