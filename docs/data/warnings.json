@@ -1,8 +1,17 @@
 {
   "schema": "official-warnings-v1",
   "status": "ok",
-  "checked_at_utc": "2026-12-30T10:31:34+00:00",
-  "items": [],
+  "checked_at_utc": "2026-12-30T10:46:28+00:00",
+  "items": [
+    {
+      "area": "Peipsi järv",
+      "message": "Kagutuul 10, puhanguti 14 m/s. Laine kõrgus 0,7-1,5 m. 2026-12-31 19:00 - 2027-01-01 07:00",
+      "area_en": "Lake Peipus",
+      "message_en": "Southeast 10, in gusts 14 m/s. Wave height 0.7-1.5 m. 2026-12-31 19:00 - 2027-01-01 07:00",
+      "starts_at_utc": "2026-12-31T17:00:00+00:00",
+      "ends_at_utc": "2027-01-01T05:00:00+00:00"
+    }
+  ],
   "history_v1": [
     [
       1798533992,
@@ -434,6 +443,10 @@
     ],
     [
       1798626694,
+      []
+    ],
+    [
+      1798627588,
       []
     ]
   ]
