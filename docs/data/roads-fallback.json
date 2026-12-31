@@ -1,6 +1,6 @@
 {
   "schema": "tark-tee-roads-v1",
-  "checked_at_utc": "2026-12-31T19:31:32.624143+00:00",
+  "checked_at_utc": "2026-12-31T19:46:24.721286+00:00",
   "stations": [
     {
       "name": "Audru",
@@ -15,51 +15,51 @@
     },
     {
       "name": "Häädemeeste",
-      "measured_at_utc": "2026-12-31T19:10:00+00:00",
+      "measured_at_utc": "2026-12-31T19:30:00+00:00",
       "status": "varske",
       "values": {
         "road_temp_c": 4.0,
         "air_temp_c": 4.6,
-        "precipitation_mm_h": 0.26,
+        "precipitation_mm_h": 0.15,
         "visibility_m": 20000,
-        "wind_ms": 3.5,
+        "wind_ms": 4.1,
         "road_status": "wet"
       }
     },
     {
       "name": "Ikla",
-      "measured_at_utc": "2026-12-31T19:15:00+00:00",
+      "measured_at_utc": "2026-12-31T19:25:00+00:00",
       "status": "varske",
       "values": {
         "road_temp_c": 4.0,
-        "air_temp_c": 4.7,
-        "precipitation_mm_h": 0.0,
-        "visibility_m": 10850,
-        "wind_ms": 5.1,
+        "air_temp_c": 4.8,
+        "precipitation_mm_h": 0.21,
+        "visibility_m": 12160,
+        "wind_ms": 5.0,
         "road_status": "wet"
       }
     },
     {
       "name": "Kanaküla",
-      "measured_at_utc": "2026-12-31T19:10:00+00:00",
+      "measured_at_utc": "2026-12-31T19:30:00+00:00",
       "status": "varske",
       "values": {
         "road_temp_c": 3.3,
         "air_temp_c": 4.0,
-        "precipitation_mm_h": 0.06,
-        "visibility_m": 6130,
+        "precipitation_mm_h": 0.19,
+        "visibility_m": 8040,
         "wind_ms": 0.8,
         "road_status": "wet"
       }
     },
     {
       "name": "Lihula",
-      "measured_at_utc": "2026-12-31T19:10:00+00:00",
+      "measured_at_utc": "2026-12-31T19:30:00+00:00",
       "status": "varske",
       "values": {
-        "road_temp_c": 3.8,
-        "air_temp_c": 4.6,
-        "precipitation_mm_h": 0.8,
+        "road_temp_c": 3.6,
+        "air_temp_c": 4.4,
+        "precipitation_mm_h": 0.1,
         "visibility_m": 2000,
         "wind_ms": 4.1,
         "road_status": "wet"
@@ -67,15 +67,15 @@
     },
     {
       "name": "Papiniidu",
-      "measured_at_utc": "2026-12-31T19:20:00+00:00",
+      "measured_at_utc": "2026-12-31T19:30:00+00:00",
       "status": "varske",
       "values": {
-        "road_temp_c": 4.3,
-        "air_temp_c": 4.4,
-        "precipitation_mm_h": 0.2,
-        "visibility_m": 20000,
-        "wind_ms": 3.8,
-        "road_status": "wet"
+        "road_temp_c": 4.1,
+        "air_temp_c": 4.3,
+        "precipitation_mm_h": 0.56,
+        "visibility_m": 17770,
+        "wind_ms": 3.1,
+        "road_status": "moist"
       }
     },
     {
@@ -93,40 +93,40 @@
     },
     {
       "name": "Ristiküla",
-      "measured_at_utc": "2026-12-31T19:10:00+00:00",
+      "measured_at_utc": "2026-12-31T19:20:00+00:00",
       "status": "varske",
       "values": {
         "road_temp_c": 3.5,
         "air_temp_c": 4.3,
-        "precipitation_mm_h": 0.15,
+        "precipitation_mm_h": 0.25,
         "visibility_m": 2000,
-        "wind_ms": 2.8,
+        "wind_ms": 3.9,
         "road_status": "wet"
       }
     },
     {
       "name": "Ünnaste",
-      "measured_at_utc": "2026-12-31T19:10:00+00:00",
+      "measured_at_utc": "2026-12-31T19:30:00+00:00",
       "status": "varske",
       "values": {
         "road_temp_c": 3.4,
         "air_temp_c": 3.9,
-        "precipitation_mm_h": 0.5,
+        "precipitation_mm_h": 0.02,
         "visibility_m": 2000,
-        "wind_ms": 2.7,
+        "wind_ms": 3.4,
         "road_status": "wet"
       }
     },
     {
       "name": "Võiste",
-      "measured_at_utc": "2026-12-31T19:20:00+00:00",
+      "measured_at_utc": "2026-12-31T19:30:00+00:00",
       "status": "varske",
       "values": {
         "road_temp_c": 3.9,
         "air_temp_c": 4.4,
-        "precipitation_mm_h": 0.46,
-        "visibility_m": 7020,
-        "wind_ms": 0.9,
+        "precipitation_mm_h": 0.07,
+        "visibility_m": 7860,
+        "wind_ms": 1.0,
         "road_status": "wet"
       }
     }
