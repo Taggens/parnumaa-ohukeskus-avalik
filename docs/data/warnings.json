@@ -1,15 +1,15 @@
 {
   "schema": "official-warnings-v1",
   "status": "ok",
-  "checked_at_utc": "2027-01-01T12:01:38+00:00",
+  "checked_at_utc": "2027-01-01T12:16:33+00:00",
   "items": [
     {
       "area": "Peipsi järv",
-      "message": "Lõuna- ja edelatuul 9, puhanguti 12 m/s. Laine kõrgus 0,6-1,2 m. 2027-01-01 13:00 - 2027-01-01 20:00",
+      "message": "Kagutuul 10, puhanguti 14 m/s. Laine kõrgus 0,7-1,5 m.  2027-01-02 15:00 - 2027-01-03 04:00",
       "area_en": "Lake Peipus",
-      "message_en": "South, southwest 9, in gusts 12 m/s. Wave height 0.6-1.2 m. 2027-01-01 13:00 - 2027-01-01 20:00",
-      "starts_at_utc": "2027-01-01T11:00:00+00:00",
-      "ends_at_utc": "2027-01-01T18:00:00+00:00"
+      "message_en": "Southeast 10, in gusts to 14 m/s. Wave height 0.7-1.5 m.   2027-01-02 15:00 - 2027-01-03 04:00",
+      "starts_at_utc": "2027-01-02T13:00:00+00:00",
+      "ends_at_utc": "2027-01-03T02:00:00+00:00"
     },
     {
       "area": "Soome lahe idaosa",
@@ -29,11 +29,11 @@
     },
     {
       "area": "Läänemere põhjaosa",
-      "message": "Edela- ja lõunatuul 14, puhanguti kuni 20 m/s. Laine kõrgus 1,5-3 m. 2027-01-01 18:00 - 2027-01-02 05:00",
+      "message": "Kagu- ja idatuul puhanguti kuni 16 m/s. Laine kõrgus 1-2 m.  2027-01-02 13:00 - 2027-01-02 22:00",
       "area_en": "Northern Baltic Sea",
-      "message_en": "South, southwest 14, in gusts to 20 m/s. Wave height 1.5-3 m. 2027-01-01 18:00 - 2027-01-02 05:00",
-      "starts_at_utc": "2027-01-01T16:00:00+00:00",
-      "ends_at_utc": "2027-01-02T03:00:00+00:00"
+      "message_en": "Southeast, east in gusts to 16 m/s. Wave height 1-2 m.  2027-01-02 13:00 - 2027-01-02 22:00",
+      "starts_at_utc": "2027-01-02T11:00:00+00:00",
+      "ends_at_utc": "2027-01-02T20:00:00+00:00"
     },
     {
       "area": "Väinameri",
@@ -51,26 +51,18 @@
       "starts_at_utc": "2027-01-01T11:00:00+00:00",
       "ends_at_utc": "2027-01-02T03:00:00+00:00",
       "source": "official_warning_map"
+    },
+    {
+      "area": "Liivi lahe põhjaosa",
+      "area_en": "Northern Gulf of Riga",
+      "message": "Kagu- ja idatuul puhanguti 16 m/s. Laine kõrgus 1-2 m.",
+      "message_en": "Southeast, east in gusts 16 m/s. Wave height 1-2 m.",
+      "starts_at_utc": "2027-01-02T10:00:00+00:00",
+      "ends_at_utc": "2027-01-02T20:00:00+00:00",
+      "source": "official_warning_map"
     }
   ],
   "history_v1": [
-    [
-      1798712188,
-      [
-        [
-          "Liivi lahe põhjaosa",
-          "Lõuna- ja edelatuul puhanguti 15 m/s. Laine kõrgus 1-2 m.",
-          "2026-12-31T22:00:00+00:00",
-          "2027-01-01T02:00:00+00:00"
-        ],
-        [
-          "Liivi lahe põhjaosa",
-          "Lõuna- ja kagutuul puhanguti 15 m/s. Laine kõrgus 1-2 m.",
-          "2026-12-31T17:00:00+00:00",
-          "2026-12-31T22:00:00+00:00"
-        ]
-      ]
-    ],
     [
       1798713088,
       [
@@ -1888,6 +1880,23 @@
     [
       1798804898,
       [
+        [
+          "Liivi lahe põhjaosa",
+          "Lõuna- ja edelatuul 12, puhanguti kuni 18 m/s. Laine kõrgus 1-2,5 m.",
+          "2027-01-01T11:00:00+00:00",
+          "2027-01-02T03:00:00+00:00"
+        ]
+      ]
+    ],
+    [
+      1798805793,
+      [
+        [
+          "Liivi lahe põhjaosa",
+          "Kagu- ja idatuul puhanguti 16 m/s. Laine kõrgus 1-2 m.",
+          "2027-01-02T10:00:00+00:00",
+          "2027-01-02T20:00:00+00:00"
+        ],
         [
           "Liivi lahe põhjaosa",
           "Lõuna- ja edelatuul 12, puhanguti kuni 18 m/s. Laine kõrgus 1-2,5 m.",
