@@ -1,10 +1,10 @@
 {
   "schema": "tark-tee-roads-v1",
-  "checked_at_utc": "2027-01-01T21:31:30.124271+00:00",
+  "checked_at_utc": "2027-01-01T21:46:29.100731+00:00",
   "stations": [
     {
       "name": "Audru",
-      "measured_at_utc": "2027-01-01T21:10:00+00:00",
+      "measured_at_utc": "2027-01-01T21:20:00+00:00",
       "status": "varske",
       "values": {
         "road_temp_c": 2.0,
@@ -28,27 +28,27 @@
     },
     {
       "name": "Ikla",
-      "measured_at_utc": "2027-01-01T21:15:00+00:00",
+      "measured_at_utc": "2027-01-01T21:30:00+00:00",
       "status": "varske",
       "values": {
-        "road_temp_c": 1.4,
+        "road_temp_c": 1.5,
         "air_temp_c": 3.1,
         "precipitation_mm_h": 0.0,
         "visibility_m": 20000,
-        "wind_ms": 4.8,
+        "wind_ms": 4.4,
         "road_status": "moist"
       }
     },
     {
       "name": "Kanaküla",
-      "measured_at_utc": "2027-01-01T21:10:00+00:00",
+      "measured_at_utc": "2027-01-01T21:30:00+00:00",
       "status": "varske",
       "values": {
-        "road_temp_c": -1.2,
-        "air_temp_c": 0.7,
+        "road_temp_c": -1.6,
+        "air_temp_c": 0.6,
         "precipitation_mm_h": 0.0,
-        "visibility_m": 16990,
-        "wind_ms": 0.6
+        "visibility_m": 11980,
+        "wind_ms": 0.5
       }
     },
     {
@@ -65,15 +65,15 @@
     },
     {
       "name": "Papiniidu",
-      "measured_at_utc": "2027-01-01T21:10:00+00:00",
+      "measured_at_utc": "2027-01-01T21:30:00+00:00",
       "status": "varske",
       "values": {
-        "road_temp_c": 1.6,
-        "air_temp_c": 2.6,
+        "road_temp_c": 1.9,
+        "air_temp_c": 2.5,
         "precipitation_mm_h": 0.0,
         "visibility_m": 20000,
-        "wind_ms": 3.1,
-        "road_status": "wet"
+        "wind_ms": 2.9,
+        "road_status": "moist"
       }
     },
     {
@@ -91,14 +91,14 @@
     },
     {
       "name": "Ristiküla",
-      "measured_at_utc": "2027-01-01T21:10:00+00:00",
+      "measured_at_utc": "2027-01-01T21:30:00+00:00",
       "status": "varske",
       "values": {
-        "road_temp_c": -0.5,
-        "air_temp_c": 1.7,
+        "road_temp_c": -0.2,
+        "air_temp_c": 1.8,
         "precipitation_mm_h": 0.0,
         "visibility_m": 2000,
-        "wind_ms": 3.3,
+        "wind_ms": 2.8,
         "road_status": "wet"
       }
     },
