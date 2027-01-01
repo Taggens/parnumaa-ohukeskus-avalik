@@ -189,6 +189,12 @@
         "temperature": 3.4,
         "pressure": 994.7,
         "humidity": 89.0
+      },
+      {
+        "time": "2027-01-01T18:16:42Z",
+        "temperature": 3.3,
+        "pressure": 994.7,
+        "humidity": 89.8
       }
     ],
     "airport": [
