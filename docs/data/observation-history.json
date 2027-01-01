@@ -3,12 +3,6 @@
   "stations": {
     "taltech": [
       {
-        "time": "2027-01-01T06:10:00Z",
-        "temperature": 4.9,
-        "pressure": 990.3,
-        "humidity": 99.5
-      },
-      {
         "time": "2027-01-01T06:25:00Z",
         "temperature": 5.1,
         "pressure": 990.3,
@@ -189,6 +183,12 @@
         "temperature": 4.6,
         "pressure": 993.1,
         "humidity": 96.2
+      },
+      {
+        "time": "2027-01-01T10:01:31Z",
+        "temperature": 4.5,
+        "pressure": 993.1,
+        "humidity": 96.8
       }
     ],
     "airport": [
@@ -224,6 +224,11 @@
       },
       {
         "time": "2027-01-01T09:20:00Z",
+        "temperature": 5.0,
+        "pressure": 993.0
+      },
+      {
+        "time": "2027-01-01T09:50:00Z",
         "temperature": 5.0,
         "pressure": 993.0
       }
@@ -355,28 +360,28 @@
         "max_c": null
       },
       "41127": {
-        "observed_hours": 11,
-        "complete": false,
-        "min_c": null,
-        "max_c": null
+        "observed_hours": 12,
+        "complete": true,
+        "min_c": 4.5,
+        "max_c": 5.3
       },
       "41174": {
-        "observed_hours": 10,
+        "observed_hours": 11,
         "complete": false,
         "min_c": null,
         "max_c": null
       },
       "41196": {
-        "observed_hours": 11,
-        "complete": false,
-        "min_c": null,
-        "max_c": null
+        "observed_hours": 12,
+        "complete": true,
+        "min_c": 4.5,
+        "max_c": 5.4
       },
       "41197": {
-        "observed_hours": 11,
-        "complete": false,
-        "min_c": null,
-        "max_c": null
+        "observed_hours": 12,
+        "complete": true,
+        "min_c": 4.9,
+        "max_c": 5.3
       },
       "41803": {
         "observed_hours": 11,
@@ -385,10 +390,10 @@
         "max_c": null
       },
       "86031": {
-        "observed_hours": 11,
-        "complete": false,
-        "min_c": null,
-        "max_c": null
+        "observed_hours": 12,
+        "complete": true,
+        "min_c": 5.4,
+        "max_c": 6.2
       }
     },
     "hours": {
@@ -760,6 +765,28 @@
         "41127": [
           5.1,
           5.2
+        ]
+      },
+      "2027-01-01T10:00:00Z": {
+        "41196": [
+          4.7,
+          5.2
+        ],
+        "86031": [
+          5.5,
+          5.6
+        ],
+        "41174": [
+          5.1,
+          5.3
+        ],
+        "41197": [
+          5.1,
+          5.3
+        ],
+        "41127": [
+          5.1,
+          5.3
         ]
       }
     }
