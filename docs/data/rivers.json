@@ -1,17 +1,17 @@
 {
  "schema": "river-monitor-v1",
- "generated_at_utc": "2027-01-01T20:03:36Z",
+ "generated_at_utc": "2027-01-01T20:16:37Z",
  "observations": {
   "source": "https://ilmateenistus.ee/ilma_andmed/xml/observations.php",
   "source_status": "ok",
-  "feed_timestamp_utc": "2027-01-01T20:03:38Z",
+  "feed_timestamp_utc": "2027-01-01T20:16:39Z",
   "station_measurement_time_verified": false,
   "datum_note": "Sisevete waterlevel: cm Amsterdami nulli suhtes, üksikjaama mõõtmishetk kinnitamata",
   "stations": [
    {
     "code": "41137",
     "name": "Aesoo",
-    "cm": 138.0,
+    "cm": 139.0,
     "station_time_verified": false
    },
    {
@@ -23,7 +23,7 @@
    {
     "code": "41174",
     "name": "Kaansoo",
-    "cm": 150.0,
+    "cm": 151.0,
     "station_time_verified": false
    },
    {
@@ -35,19 +35,19 @@
    {
     "code": "41198",
     "name": "Nurme",
-    "cm": null,
+    "cm": 249.0,
     "station_time_verified": false
    },
    {
     "code": "41127",
     "name": "Oore",
-    "cm": 177.0,
+    "cm": 179.0,
     "station_time_verified": false
    },
    {
     "code": "41140",
     "name": "Riisa",
-    "cm": 175.0,
+    "cm": 176.0,
     "station_time_verified": false
    },
    {
@@ -2761,6 +2761,10 @@
      {
       "t": "2027-01-01T19:00:00Z",
       "cm": 138.0
+     },
+     {
+      "t": "2027-01-01T20:00:00Z",
+      "cm": 139.0
      }
     ]
    },
@@ -3050,6 +3054,10 @@
      {
       "t": "2027-01-01T19:00:00Z",
       "cm": 199.0
+     },
+     {
+      "t": "2027-01-01T20:00:00Z",
+      "cm": 200.0
      }
     ]
    },
@@ -3335,6 +3343,10 @@
      {
       "t": "2027-01-01T19:00:00Z",
       "cm": 149.0
+     },
+     {
+      "t": "2027-01-01T20:00:00Z",
+      "cm": 150.0
      }
     ]
    },
@@ -3624,6 +3636,10 @@
      {
       "t": "2027-01-01T19:00:00Z",
       "cm": 171.0
+     },
+     {
+      "t": "2027-01-01T20:00:00Z",
+      "cm": 172.0
      }
     ]
    },
@@ -3909,6 +3925,14 @@
      {
       "t": "2027-01-01T18:00:00Z",
       "cm": 247.0
+     },
+     {
+      "t": "2027-01-01T19:00:00Z",
+      "cm": 248.0
+     },
+     {
+      "t": "2027-01-01T20:00:00Z",
+      "cm": 249.0
      }
     ]
    },
@@ -4198,6 +4222,10 @@
      {
       "t": "2027-01-01T19:00:00Z",
       "cm": 178.0
+     },
+     {
+      "t": "2027-01-01T20:00:00Z",
+      "cm": 179.0
      }
     ]
    },
@@ -4487,6 +4515,10 @@
      {
       "t": "2027-01-01T19:00:00Z",
       "cm": 175.0
+     },
+     {
+      "t": "2027-01-01T20:00:00Z",
+      "cm": 176.0
      }
     ]
    },
@@ -4775,6 +4807,10 @@
      },
      {
       "t": "2027-01-01T19:00:00Z",
+      "cm": 104.0
+     },
+     {
+      "t": "2027-01-01T20:00:00Z",
       "cm": 104.0
      }
     ]
