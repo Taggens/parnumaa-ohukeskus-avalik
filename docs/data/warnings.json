@@ -1,7 +1,7 @@
 {
   "schema": "official-warnings-v1",
   "status": "ok",
-  "checked_at_utc": "2027-01-02T06:46:31+00:00",
+  "checked_at_utc": "2027-01-02T07:01:30+00:00",
   "items": [
     {
       "area": "Peipsi järv",
@@ -54,28 +54,6 @@
     }
   ],
   "history_v1": [
-    [
-      1798778802,
-      [
-        [
-          "Liivi lahe põhjaosa",
-          "Lõuna- ja edelatuul 12, puhanguti kuni 18 m/s. Laine kõrgus 1-2,5 m.",
-          "2027-01-01T11:00:00+00:00",
-          "2027-01-02T03:00:00+00:00"
-        ]
-      ]
-    ],
-    [
-      1798779689,
-      [
-        [
-          "Liivi lahe põhjaosa",
-          "Lõuna- ja edelatuul 12, puhanguti kuni 18 m/s. Laine kõrgus 1-2,5 m.",
-          "2027-01-01T11:00:00+00:00",
-          "2027-01-02T03:00:00+00:00"
-        ]
-      ]
-    ],
     [
       1798780592,
       [
@@ -1592,6 +1570,17 @@
     ],
     [
       1798872391,
+      [
+        [
+          "Liivi lahe põhjaosa",
+          "Kagu- ja idatuul 13, puhanguti kuni 18 m/s. Laine kõrgus 1-2,5 m.",
+          "2027-01-02T09:00:00+00:00",
+          "2027-01-02T21:00:00+00:00"
+        ]
+      ]
+    ],
+    [
+      1798873290,
       [
         [
           "Liivi lahe põhjaosa",
