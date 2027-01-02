@@ -1,7 +1,7 @@
 {
   "schema": "official-warnings-v1",
   "status": "ok",
-  "checked_at_utc": "2027-01-02T11:31:33+00:00",
+  "checked_at_utc": "2027-01-02T11:46:42+00:00",
   "items": [
     {
       "area": "Peipsi järv",
@@ -13,17 +13,17 @@
     },
     {
       "area": "Soome lahe idaosa",
-      "message": "Kagu- ja idatuul 12, puhanguti 17 m/s. Laine kõrgus 1-2,5 m.  2027-01-02 16:00 - 2027-01-03 06:00",
+      "message": "Kagu- ja idatuul puhanguti kuni 16 m/s. Laine kõrgus 1-2,5 m.  2027-01-02 16:00 - 2027-01-03 06:00",
       "area_en": "Eastern Gulf of Finland",
-      "message_en": "Southeast, east 12, in gusts 17 m/s. Wave height 1-2.5 m.  2027-01-02 16:00 - 2027-01-03 06:00",
+      "message_en": "Southeast, east in gusts to 16 m/s. Wave height 1-2.5 m.  2027-01-02 16:00 - 2027-01-03 06:00",
       "starts_at_utc": "2027-01-02T14:00:00+00:00",
       "ends_at_utc": "2027-01-03T04:00:00+00:00"
     },
     {
       "area": "Soome lahe lääneosa",
-      "message": "Kagu- ja idatuul 12, puhanguti kuni 17 m/s. Laine kõrgus 1-2,5 m.   2027-01-02 16:00 - 2027-01-03 00:00",
+      "message": "Kagu- ja idatuul puhanguti 15 m/s. Laine kõrgus 1-2,5 m.   2027-01-02 16:00 - 2027-01-03 00:00",
       "area_en": "Western Gulf of Finland",
-      "message_en": "Southeast, east 12, in gusts to 17 m/s. Wave height 1-2.5 m. 2027-01-02 16:00 - 2027-01-03 00:00",
+      "message_en": "Southeast, east in gusts 15 m/s. Wave height 1-2.5 m. 2027-01-02 16:00 - 2027-01-03 00:00",
       "starts_at_utc": "2027-01-02T14:00:00+00:00",
       "ends_at_utc": "2027-01-02T22:00:00+00:00"
     },
@@ -49,22 +49,11 @@
       "message": "Kagu- ja idatuul 13, puhanguti kuni 18 m/s. Laine kõrgus 1-2,5 m.",
       "message_en": "Southeast, east 13, in gusts to 18 m/s. \nWave height 1-2.5 m.",
       "starts_at_utc": "2027-01-02T09:00:00+00:00",
-      "ends_at_utc": "2027-01-02T21:00:00+00:00",
+      "ends_at_utc": "2027-01-02T22:00:00+00:00",
       "source": "official_warning_map"
     }
   ],
   "history_v1": [
-    [
-      1798796791,
-      [
-        [
-          "Liivi lahe põhjaosa",
-          "Lõuna- ja edelatuul 12, puhanguti kuni 18 m/s. Laine kõrgus 1-2,5 m.",
-          "2027-01-01T11:00:00+00:00",
-          "2027-01-02T03:00:00+00:00"
-        ]
-      ]
-    ],
     [
       1798797707,
       [
@@ -1598,6 +1587,17 @@
           "Kagu- ja idatuul 13, puhanguti kuni 18 m/s. Laine kõrgus 1-2,5 m.",
           "2027-01-02T09:00:00+00:00",
           "2027-01-02T21:00:00+00:00"
+        ]
+      ]
+    ],
+    [
+      1798890402,
+      [
+        [
+          "Liivi lahe põhjaosa",
+          "Kagu- ja idatuul 13, puhanguti kuni 18 m/s. Laine kõrgus 1-2,5 m.",
+          "2027-01-02T09:00:00+00:00",
+          "2027-01-02T22:00:00+00:00"
         ]
       ]
     ]
